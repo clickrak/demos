@@ -1,11 +1,23 @@
 {
- "asOf": "2026-11-24",
+ "asOf": "2026-12-08",
  "source": "https://gtfs.ztp.krakow.pl/",
  "feeds": [
   "GTFS_KRK_T.zip",
   "GTFS_KRK_A.zip"
  ],
  "method": "z przystanków Dworzec Główny, wtorek rano 7:30–8:30, najwyżej jedna przesiadka",
+ "origins": {
+  "hub": {
+   "name": "Dworzec Główny",
+   "stops": "Dworzec Główny…"
+  },
+  "rynek": {
+   "name": "Rynek Główny",
+   "lat": 50.0617,
+   "lon": 19.9373,
+   "walkM": 600
+  }
+ },
  "campuses": {
   "uj-centrum": {
    "address": "ul. Gołębia 16",
@@ -56,6 +68,11 @@
       "3"
      ]
     ]
+   },
+   "fromRynek": {
+    "min": 9,
+    "median": 9,
+    "via": []
    }
   },
   "uj-filologie": {
@@ -112,6 +129,11 @@
       "179"
      ]
     ]
+   },
+   "fromRynek": {
+    "min": 17,
+    "median": 17,
+    "via": []
    }
   },
   "uj-psych": {
@@ -159,6 +181,16 @@
      [
       "bus",
       "179"
+     ]
+    ]
+   },
+   "fromRynek": {
+    "min": 16,
+    "median": 17,
+    "via": [
+     [
+      "tram",
+      "75"
      ]
     ]
    }
@@ -216,6 +248,11 @@
       "502"
      ]
     ]
+   },
+   "fromRynek": {
+    "min": 9,
+    "median": 9,
+    "via": []
    }
   },
   "uj-kampus": {
@@ -260,6 +297,16 @@
       "tram",
       "3"
      ],
+     [
+      "tram",
+      "12"
+     ]
+    ]
+   },
+   "fromRynek": {
+    "min": 32,
+    "median": 33,
+    "via": [
      [
       "tram",
       "12"
@@ -320,6 +367,11 @@
       "502"
      ]
     ]
+   },
+   "fromRynek": {
+    "min": 8,
+    "median": 8,
+    "via": []
    }
   },
   "ujcm-zdrowie": {
@@ -372,6 +424,11 @@
       "179"
      ]
     ]
+   },
+   "fromRynek": {
+    "min": 14,
+    "median": 14,
+    "via": []
    }
   },
   "ujcm-farmacja": {
@@ -431,6 +488,16 @@
      [
       "bus",
       "304"
+     ]
+    ]
+   },
+   "fromRynek": {
+    "min": 37,
+    "median": 39,
+    "via": [
+     [
+      "tram",
+      "3"
      ]
     ]
    }
@@ -493,6 +560,20 @@
      [
       "bus",
       "179"
+     ]
+    ]
+   },
+   "fromRynek": {
+    "min": 20,
+    "median": 20,
+    "via": [
+     [
+      "tram",
+      "75"
+     ],
+     [
+      "bus",
+      "194"
      ]
     ]
    }
@@ -560,6 +641,16 @@
       "7"
      ]
     ]
+   },
+   "fromRynek": {
+    "min": 19,
+    "median": 19,
+    "via": [
+     [
+      "tram",
+      "3"
+     ]
+    ]
    }
   },
   "pk-czyzyny": {
@@ -608,6 +699,20 @@
     "min": 18,
     "median": 20,
     "via": [
+     [
+      "tram",
+      "15"
+     ]
+    ]
+   },
+   "fromRynek": {
+    "min": 31,
+    "median": 31,
+    "via": [
+     [
+      "tram",
+      "12"
+     ],
      [
       "tram",
       "15"
@@ -666,6 +771,16 @@
     "min": 7,
     "median": 7,
     "via": []
+   },
+   "fromRynek": {
+    "min": 20,
+    "median": 22,
+    "via": [
+     [
+      "tram",
+      "12"
+     ]
+    ]
    }
   },
   "uken": {
@@ -714,6 +829,16 @@
      [
       "bus",
       "714"
+     ]
+    ]
+   },
+   "fromRynek": {
+    "min": 23,
+    "median": 25,
+    "via": [
+     [
+      "bus",
+      "704"
      ]
     ]
    }
@@ -781,6 +906,16 @@
       "15"
      ]
     ]
+   },
+   "fromRynek": {
+    "min": 31,
+    "median": 34,
+    "via": [
+     [
+      "tram",
+      "1"
+     ]
+    ]
    }
   },
   "ur": {
@@ -836,6 +971,11 @@
       "179"
      ]
     ]
+   },
+   "fromRynek": {
+    "min": 17,
+    "median": 17,
+    "via": []
    }
   },
   "uafm": {
@@ -882,6 +1022,16 @@
       "7"
      ]
     ]
+   },
+   "fromRynek": {
+    "min": 21,
+    "median": 23,
+    "via": [
+     [
+      "tram",
+      "78"
+     ]
+    ]
    }
   },
   "ksm": {
@@ -921,6 +1071,16 @@
       "tram",
       "3"
      ],
+     [
+      "tram",
+      "78"
+     ]
+    ]
+   },
+   "fromRynek": {
+    "min": 21,
+    "median": 23,
+    "via": [
      [
       "tram",
       "78"
@@ -981,6 +1141,11 @@
       "502"
      ]
     ]
+   },
+   "fromRynek": {
+    "min": 9,
+    "median": 9,
+    "via": []
    }
   },
   "sapsp": {
@@ -1039,6 +1204,16 @@
      [
       "tram",
       "5"
+     ]
+    ]
+   },
+   "fromRynek": {
+    "min": 40,
+    "median": 41,
+    "via": [
+     [
+      "bus",
+      "502"
      ]
     ]
    }
@@ -1102,6 +1277,16 @@
       "179"
      ]
     ]
+   },
+   "fromRynek": {
+    "min": 14,
+    "median": 15,
+    "via": [
+     [
+      "tram",
+      "1"
+     ]
+    ]
    }
   },
   "asp-wfp": {
@@ -1161,6 +1346,11 @@
       "502"
      ]
     ]
+   },
+   "fromRynek": {
+    "min": 9,
+    "median": 9,
+    "via": []
    }
   },
   "pk-wa": {
@@ -1201,6 +1391,16 @@
      [
       "bus",
       "714"
+     ]
+    ]
+   },
+   "fromRynek": {
+    "min": 23,
+    "median": 25,
+    "via": [
+     [
+      "bus",
+      "704"
      ]
     ]
    }
@@ -1245,6 +1445,16 @@
      [
       "bus",
       "130"
+     ]
+    ]
+   },
+   "fromRynek": {
+    "min": 23,
+    "median": 25,
+    "via": [
+     [
+      "bus",
+      "704"
      ]
     ]
    }
@@ -1296,6 +1506,11 @@
    "fromHub": {
     "min": 8,
     "median": 10,
+    "via": []
+   },
+   "fromRynek": {
+    "min": 16,
+    "median": 16,
     "via": []
    }
   },
@@ -1349,6 +1564,11 @@
       "3"
      ]
     ]
+   },
+   "fromRynek": {
+    "min": 9,
+    "median": 9,
+    "via": []
    }
   },
   "uj-wpia": {
@@ -1404,6 +1624,11 @@
       "74"
      ]
     ]
+   },
+   "fromRynek": {
+    "min": 10,
+    "median": 10,
+    "via": []
    }
   },
   "uj-grodzka52": {
@@ -1460,6 +1685,11 @@
       "3"
      ]
     ]
+   },
+   "fromRynek": {
+    "min": 9,
+    "median": 9,
+    "via": []
    }
   },
   "uj-wh": {
@@ -1515,6 +1745,11 @@
       "74"
      ]
     ]
+   },
+   "fromRynek": {
+    "min": 10,
+    "median": 10,
+    "via": []
    }
   },
   "amuz": {
@@ -1563,6 +1798,11 @@
    ],
    "fromHub": {
     "min": 8,
+    "median": 11,
+    "via": []
+   },
+   "fromRynek": {
+    "min": 11,
     "median": 11,
     "via": []
    }
@@ -1620,6 +1860,11 @@
       "74"
      ]
     ]
+   },
+   "fromRynek": {
+    "min": 8,
+    "median": 8,
+    "via": []
    }
   },
   "asp-wm": {
@@ -1673,6 +1918,11 @@
     "min": 4,
     "median": 4,
     "via": []
+   },
+   "fromRynek": {
+    "min": 11,
+    "median": 11,
+    "via": []
    }
   },
   "uj-wgg": {
@@ -1719,6 +1969,16 @@
       "12"
      ]
     ]
+   },
+   "fromRynek": {
+    "min": 31,
+    "median": 32,
+    "via": [
+     [
+      "tram",
+      "12"
+     ]
+    ]
    }
   },
   "uj-insp": {
@@ -1757,7 +2017,7 @@
     },
     {
      "name": "Park Jordana",
-     "m": 390,
+     "m": 400,
      "tram": [
       "14"
      ],
@@ -1771,6 +2031,16 @@
      [
       "bus",
       "179"
+     ]
+    ]
+   },
+   "fromRynek": {
+    "min": 20,
+    "median": 21,
+    "via": [
+     [
+      "tram",
+      "14"
      ]
     ]
    }
@@ -1825,6 +2095,20 @@
      [
       "tram",
       "70"
+     ]
+    ]
+   },
+   "fromRynek": {
+    "min": 41,
+    "median": 45,
+    "via": [
+     [
+      "tram",
+      "1"
+     ],
+     [
+      "bus",
+      "174"
      ]
     ]
    }
