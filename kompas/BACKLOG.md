@@ -1578,7 +1578,7 @@ fits the focus, take the first "next week" item that does.
 | v3.6 | Ukrainian 3b: studies | 126 offers (name, notes, next steps), subject names in `requires`, declaration helper and compare in Ukrainian | Sonnet + Opus | **done 25 Nov 2026 (3.6.0)** |
 | v3.7 | Ukrainian 4: Ukraine data stream | Research and tags for Ukraine-related education and dedicated diplomas, filter and badges, certificate route page | Opus + Sonnet | **done 26 Nov 2026 (3.7.0)**; trimmed (7 big Kraków universities, no new card); moved items in X6 |
 | v3.8 | UI/UX (was v3.1) | Links in Kierunki with an official `url` per offer (11), strengths as the foundation (10), sources page (7) | Opus + Sonnet | **done 27 Nov 2026 (3.8.0)**; url for UJ, UJ CM, AGH, UEK, UKEN (58); 27 offers without url moved (Y-cut) |
-| v3.9 | Functionality (was v3.2) | Travel time from Rynek or Dworzec (12) | Opus | after v3.7 |
+| v3.9 | Functionality (was v3.2) | Travel time from Rynek or Dworzec (12) | Opus | **planned 3 Dec 2026** (see "v3.9 tasks"; one session, not split) |
 | v3.10 | UI/UX (was v3.3) | Parent summary (9) | Opus | after v3.8 |
 | v4.0 | Major | Exact thresholds (UJ and UJ CM, SD5), GUS 2024 pay (6, ST5), points estimate (8) | Opus + Sonnet | Szymon 24 Nov 2026: "can wait for 4.0" |
 
@@ -2641,3 +2641,85 @@ University names stay Polish in every language; source titles stay Polish (as de
 Safest readings used (Szymon can change them before 22:45): one plinth with stones, not pillars; the link text says "strona kierunku ↗"
 in every view; the sources page is a footer link, not a tab.
 
+### v3.9 tasks (Functionality: travel time from Rynek or Dworzec, item 12; planned 3 Dec 2026)
+
+**Planner, 3 Dec 2026. Set `3.9.0`.** State before: 3.8.0 pushed 27 Nov; appVersion 3.8.0. Tests on 3 Dec: `snapshot.mjs` (30 kids,
+unchanged), `syntax.mjs` (46 data files; "studia offers without url: 27"), `run.mjs` (42 of 42 cards in a top 3), `liceum.mjs`,
+`ui_text.py` (54 screens, Polish unchanged), `UI_LANG=en ui_text.py` all pass; radar unchanged (every Studia field at level 3 or 4).
+Liceum v2.15 (Ukrainian) was pushed in between; it does not touch the Studia travel code.
+
+**What is there today.** `kompas/tools/transport.py` (run only by the Action "Kompas transport data", `.github/workflows/kompas-transport.yml`,
+on push of `transport.py` or `campuses.json`; a run takes about 30 s and commits `transport.json` itself) computes for each campus
+`fromHub` = {min, median, via} from the stops named "Dworzec Główny…", Tuesday 7:30–8:30, at most one change. The app (`studia/app.js`
+`commute()`, about line 688) shows `startMin` (home → Dworzec, chips 10–90 on the "Długość" screen, `vLength`) **plus** `fromHub`.
+`commute()` is used in the offer detail, compare table (`app.compare.row_commute`), path page, results "all places" list and the story
+"Kraków" section (`story.js` about line 249). The story map (`krakowSvg`, `story.js` about line 98) already has `HUB` and `RYNEK`
+(50.0617, 19.9373) points; rings every 2 km and the labels (`story.krk.min_from_hub`, uses `fromHub.median`) are from Dworzec.
+`startMin` is **not** in scoring, the export (`core/export.js`) or `snapshot.mjs`. The `method` line in `transport.json` is Polish and
+shows inside Ukrainian and English sentences (left for this release in v3.5/v3.8).
+**Network note:** this cloud session cannot reach `gtfs.ztp.krakow.pl` (proxy 403). Do not run `transport.py` here; let the Action run it.
+
+**Size.** About 1.5 h, mostly Opus; no web research, one Sonnet helper for strings. Not split. Order: TR1 (push early, the Action runs
+while you code) → TR2 → TR3 → TR4 → layout check → SR3.9. One task = one commit; `git pull --rebase` before every push (the Action
+itself pushes `transport.json`, and Liceum may push the same night; keep both sides).
+**This release changes the Polish app on purpose** (the start question and every travel time line). Before any `--update`, diff the old
+and new dumps and make sure **only** travel texts and the start question differ; write the diff summary in the commit message.
+Scoring of all 30 kids must stay unchanged. Every new text through `t()` with strings in `pl.json`, `ua.json` **and** `en.json` (UK-G).
+
+- [ ] **TR1 (Opus, 25 min) `fromRynek` in `transport.py` (data).** Generalise `run(t0)` so it starts from a set of origin stops, each with
+  its own start offset (seconds of walking). Origin "hub" stays exactly as now (stops whose name starts with "Dworzec Główny", offset 0),
+  so `fromHub` does not change. New origin "rynek": the point Rynek Główny 50.0617, 19.9373 (same as `RYNEK` in `story.js`; OpenStreetMap)
+  and every stop within 600 m, offset = walking time from the point (`dist / WALK`, same walking model as at the destination). Write
+  `fromRynek` = {min, median, via} next to `fromHub` for every campus. Add an `origins` object to the top of the file:
+  `{"hub": {"name": "Dworzec Główny", "stops": "Dworzec Główny…"}, "rynek": {"name": "Rynek Główny", "lat": …, "lon": …, "walkM": 600}}`;
+  keep the old `method` text (3.8.0 is live while the Action runs). Check before push: `python3 -m py_compile kompas/tools/transport.py`.
+  Push **only** `transport.py` (commit "Kompas Studia v3.9 TR1: travel times from Rynek Główny"), then watch the run:
+  `gh api "repos/clickrak/demos/actions/workflows/411990487/runs?per_page=1"` (about 30 s; on failure read the job log via
+  `gh api repos/clickrak/demos/actions/runs/<id>/jobs`, fix once and push again). Then `git pull --rebase` and check: every Kraków campus
+  that has `fromHub` also has `fromRynek`; all `fromHub` values identical to before (`git diff` on `transport.json`); sanity: `uj-centrum`
+  (ul. Gołębia, near the Rynek) is faster from Rynek than from Dworzec; no `fromRynek.min` below 2 or above 70. Add to `tests/run.mjs`
+  a warning line like the existing one for `fromHub` ("no fromRynek for campus …").
+  **If the Action fails twice:** stop the release, write the error here, push only BACKLOG.md; the app part waits (no app change without data).
+- [ ] **TR2 (Opus, 30 min) The kid picks the start point (screen + functionality).** New answer `startFrom`: `"rynek"` | `"dworzec"`,
+  default `"rynek"` (safest reading, Szymon's title says "from the centre"). On the "Długość" screen (`vLength`) the home-minutes chips
+  are replaced by one question with two chips (`app.length.start_q` new text, e.g. pl "Skąd liczyć czas dojazdu?"; chips
+  `app.length.start_rynek` "Rynek Główny", `app.length.start_dworzec` "Dworzec Główny") and a note `app.length.start_note` (pl, about:
+  "Liczymy od centrum, a nie od twojego domu, żeby nikt nie miał gorzej przez to, gdzie mieszka."). Remove `START_MIN` chips and the
+  `app.length.from_file` / `app.length.note` lines from the screen (keys can be deleted from all three files if no other code uses them).
+  `commute(c)`: take `c.tr.fromRynek` or `c.tr.fromHub` by `A.startFrom`, **no home minutes added**; text keys
+  `app.commute.from_rynek` (pl "z Rynku ok. {lo}–{hi} min") and `app.commute.from_hub` (pl "z Dworca ok. {lo}–{hi} min"); same
+  lo/hi rule as now (min, max(median, min+5)). `app.commute.range` can go. Old files: `startMin` stays in the state and in the saved
+  file (do not delete it, Liceum-style files stay readable) but is not used; a file without `startFrom` opens with `"rynek"`; if a loaded
+  file has a `startMin` and no `startFrom`, show once on the "Długość" screen `app.length.old_start` (pl "Twój plik miał {n} min z domu.
+  Teraz czas liczymy od centrum."). Personas in `personas.json` get `"startFrom"` (mix both values, e.g. every third kid "dworzec") so
+  both paths are clicked in tests; keep their `startMin`. Notes under the lists (`app.path.transport`, `app.results.transport`): drop
+  "plus twój dojazd na Dworzec Główny" and show the method from new keys `app.transport.method_rynek` / `app.transport.method_hub`
+  (pl from the current `method` text, e.g. "z przystanków przy Rynku Głównym (do 600 m pieszo), wtorek rano 7:30–8:30, najwyżej jedna
+  przesiadka") instead of `data.transport.method`, so no Polish line sits inside Ukrainian or English sentences any more.
+  Files: `studia/app.js`, `studia/data/personas.json`, `studia/i18n/{pl,ua,en}.json`. One commit.
+  Check: `run.mjs`, `snapshot.mjs` (scoring identical; if a hash moves only because `startFrom` is in the answers, confirm with the field
+  removed, then `--update` and say so in the commit), the compare table row "Dojazd" follows the chip.
+- [ ] **TR3 (Opus, 15 min) Story map follows the start point.** In `story.js` `krakowSvg`: the rings every 2 km and the labels under the
+  campus pins are centred on / counted from the chosen point (`RYNEK` or `HUB`); label key `story.krk.min_from_rynek` next to the existing
+  `story.krk.min_from_hub`, picked by `A.startFrom` (pass `A` through `ctx`, it is already there). The highlighted square/circle is the
+  chosen start. Lead and caption: `story.krakow.lead` and `story.krakow.caption` get a `_rynek` variant (pl, about: "…czas dojazdu z Rynku
+  Głównego…", "Okręgi co 2 km od Rynku."); the Dworzec texts stay as they are. No new tab, no new screen. One commit.
+  Check: `?test`, a kid with `rynek` and one with `dworzec`: labels and rings move; 375 and 1280 px; scroll steps still work.
+- [ ] **TR4 (Sonnet, one call, after TR2–TR3 keys exist) Strings ua and en.** Brief: `studia/i18n/glossary.json`, the Polish strings of the
+  new keys, rules UK-B/E/F. Place names: ua «Ринкова площа (Rynek Główny)» and «Головний вокзал (Dworzec Główny)», en "Main Square
+  (Rynek Główny)" and "Kraków Główny station (Dworzec Główny)" (as the current ua/en texts write the station); short forms on chips if
+  the long ones do not fit at 375 px. Opus reviews against the glossary; `tools/i18n_review.py` picks up the new keys; `REVIEWED.md`:
+  new strings "written by AI, not yet read". One commit with TR3 or alone.
+- [ ] **Layout check (Opus, 10 min).** `?lang=pl|ua|en`, 375 and 1280 px, three looks (none, `?skin=pop`, `?skin=neon`), 2 test kids
+  (one per start point): "Długość" screen, offer detail, compare, path page, results "all places", story "Kraków". Nothing wider than the
+  screen, no script errors, no Polish method line left inside ua/en sentences.
+- [ ] **SR3.9 (Opus) Review and release 3.9.0.** All tests (`snapshot.mjs`, `syntax.mjs`, `run.mjs`, `liceum.mjs`, `ui_text.py`,
+  `UI_LANG=en python3 kompas/tests/ui_text.py`); diffs checked before any `--update`; radar re-run (must not move). Version 3.9.0 in the
+  four places (search "3.8.0" in `kompas/studia`). Release table row v3.9 → done; short "Kompas Studia v3.9.0" section in the spec doc
+  ("Kompas – study & school choice app (spec)", Claude Docs). Push to main.
+
+**Not in v3.9:** door-to-door times from a home address (would need the home location: no personal data, no runtime calls); evening or
+weekend times; travel for offers outside Kraków; the Y-cut `url` work from v3.8 (weekend review picks the slot); thresholds, GUS pay and
+points estimate (v4.0).
+**Safest readings used (Szymon can change them before 22:45):** start chip default **Rynek Główny**; the home-minutes question is removed
+(not kept as a third option); Rynek origin = stops within 600 m of the square, walking time counted.
