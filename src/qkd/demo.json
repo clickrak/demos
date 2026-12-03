@@ -1,0 +1,12 @@
+{
+  "static": "app.html",
+  "title": "A Key Made of Light (QKD) · v0.1",
+  "ogTitle": "Klucz ze światła · How quantum key distribution works, from a photon to a bank",
+  "description": "An interactive explainer (PL / EN) of quantum key distribution: from a single photon to a finished key, Poland's PIONIER-Q network, how a bank could deploy QKD next to PQC, and Polish hardware such as Creotech Quantum.",
+  "cardText": "Send single photons and catch Eve listening in, build a key step by step (sifting, error correction, privacy amplification), see why distance matters, relay a key across PIONIER-Q, and walk through a bank reference architecture with PQC. Polish and English. v0.1.",
+  "tags": ["Quantum", "Security", "Explainer", "PL / EN", "v0.1"],
+  "imageAlt": "A key made of light: a single photon travelling along a fibre between Alice and Bob, with Poland's PIONIER-Q network",
+  "locale": "pl_PL",
+  "theme": { "background": "#FFFFFF" },
+  "faviconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#05080D\"/><line x1=\"8\" y1=\"32\" x2=\"56\" y2=\"32\" stroke=\"#155E75\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"32\" r=\"12\" fill=\"#22D3EE\" opacity=\".3\"/><circle cx=\"34\" cy=\"32\" r=\"6\" fill=\"#ECFEFF\"/><line x1=\"28\" y1=\"38\" x2=\"40\" y2=\"26\" stroke=\"#05080D\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg>"
+}

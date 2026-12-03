@@ -1,0 +1,1304 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Klucz ze światła · QKD</title>
+<meta name="description" content="Interaktywne wyjaśnienie kwantowej dystrybucji klucza (QKD): od pojedynczego fotonu do gotowego klucza, sieć PIONIER-Q, wdrożenie w banku i polskie technologie (Creotech Quantum). PL / EN.">
+<!-- site-head -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14161b; --muted:#5b6170; --line:#e3e5ea; --paper:#ffffff; --soft:#f5f6f8;
+  --red:#d7263d; --ph:#22d3ee; --ph2:#67e8f9; --eve:#f43f5e; --ok:#22c55e; --warn:#f59e0b; --violet:#8b5cf6;
+  --dark:#05080d; --dark-ink:#e6edf3; --dark-muted:#94a3b8; --dark-line:#1c2633; --panel:#0b1119;
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body[data-lang="pl"] [lang="en"], body[data-lang="en"] [lang="pl"]{display:none !important}
+a{color:inherit}
+p{margin:0 0 .8em}
+code{font:13px var(--mono);background:rgba(127,127,127,.14);padding:1px 5px;border-radius:5px}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important;scroll-behavior:auto !important}}
+
+/* top bar */
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--ph);width:0;z-index:70}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;pointer-events:none}
+.topbar>*{pointer-events:auto}
+.tl{display:flex;gap:8px;align-items:center}
+.home,.ver{font:600 12px/1 var(--sans);padding:8px 12px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.88);backdrop-filter:blur(8px);color:var(--ink);text-decoration:none}
+.ver{font-family:var(--mono);color:var(--muted)}
+.langpill{display:flex;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);overflow:hidden}
+.langpill button{border:0;background:transparent;font:600 12px/1 var(--sans);padding:8px 12px;cursor:pointer;color:var(--muted)}
+.langpill button[aria-pressed="true"]{background:var(--ink);color:#fff}
+body.indark .home,body.indark .ver,body.indark .langpill{background:rgba(14,20,30,.85);border-color:var(--dark-line);color:var(--dark-ink)}
+body.indark .langpill button{color:var(--dark-muted)}
+body.indark .langpill button[aria-pressed="true"]{background:var(--dark-ink);color:var(--dark)}
+
+/* type */
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.kicker{display:inline-block;font:600 12px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.dk .kicker{color:var(--ph)}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.08;letter-spacing:-.01em}
+h1{font-size:clamp(38px,6.4vw,76px);margin:.1em 0 .25em}
+h2{font-size:clamp(28px,4.4vw,50px);margin:.2em 0 .35em}
+h3{font-size:clamp(21px,2.4vw,26px);margin:.1em 0 .4em}
+.lead{font-size:clamp(17px,1.9vw,20px);color:var(--muted)}
+.muted{color:var(--muted)}
+.dk .lead,.dk .muted{color:var(--dark-muted)}
+.small{font-size:14px}
+.mono{font-family:var(--mono)}
+.hint{font:500 13px/1.4 var(--mono);color:var(--muted);margin-top:10px}
+.dk .hint{color:var(--dark-muted)}
+.tag{display:inline-block;font:600 11px/1 var(--mono);letter-spacing:.06em;padding:5px 8px;border-radius:99px;background:var(--soft);color:var(--ink);margin:0 4px 4px 0}
+
+/* scrollytelling */
+.scrolly{position:relative}
+.scrolly .sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding:64px 0 16px;overflow:hidden}
+.scrolly .graphic{width:min(52%,600px);margin-left:max(16px,calc((100vw - 1100px)/2 + 16px));display:flex;align-items:center;justify-content:center}
+.scrolly .steps{position:relative;z-index:2;margin-top:-100vh;pointer-events:none}
+.scrolly .card{pointer-events:auto}
+.step{min-height:100vh;display:flex;align-items:center;justify-content:flex-end;padding:0 16px;max-width:1100px;margin:0 auto}
+.card{max-width:400px;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:0 12px 40px rgba(20,22,27,.08);opacity:.3;transition:opacity .45s;color:var(--ink)}
+.card.wide{max-width:480px}
+.step.active .card{opacity:1}
+.card ul{margin:.3em 0 .6em;padding-left:1.1em}
+.card li{margin:.2em 0}
+.card .ana{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:15px}
+.card .ana b{display:block;font:600 12px/1.3 var(--mono);color:var(--red);margin-bottom:2px}
+@media (max-width:820px){
+  .scrolly .sticky{align-items:flex-start;padding-top:56px}
+  .scrolly .graphic{width:100%;margin:0;padding:0 12px;height:46vh}
+  .scrolly .graphic>svg{max-height:46vh}
+  .step{align-items:flex-end;justify-content:center;padding-bottom:5vh}
+  .card{max-width:100%;padding:18px}
+  .card h1{font-size:34px}
+}
+
+/* opening map */
+#map{width:100%;height:auto;max-height:82vh;overflow:visible}
+#map .pl{fill:#f4f5f8;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round}
+#map text{font-family:var(--sans);fill:var(--ink)}
+#map .lbl{font-size:13px;font-weight:600}
+#map .lbl2{font-size:11px;fill:var(--muted)}
+#map .bb{fill:none;stroke:var(--ph);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s ease}
+#map.on1 .bb{stroke-dashoffset:0}
+#map .bbglow{fill:none;stroke:var(--ph);stroke-width:9;opacity:0;transition:opacity 1s 1s}
+#map.on1 .bbglow{opacity:.18}
+#map .xb{fill:none;stroke:var(--violet);stroke-width:2;stroke-dasharray:5 5;opacity:0;transition:opacity .8s}
+#map.on2 .xb{opacity:1}
+#map .xl{opacity:0;transition:opacity .8s .3s}
+#map.on2 .xl{opacity:1}
+#map .badge{opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s}
+#map.on1 .badge{opacity:1;transform:none}
+#map .city circle{fill:var(--ink)}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(3.2);opacity:0}}
+#map .sat{opacity:0;transition:opacity .8s .6s}
+#map.on2 .sat{opacity:1}
+#map .beam{stroke:var(--violet);stroke-width:1.5;stroke-dasharray:2 5;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-14}}
+#map .hn{opacity:0;transition:opacity .6s}
+#map.on0 .hn{opacity:1}
+
+/* dark lab */
+.dk{background:var(--dark);color:var(--dark-ink)}
+#lab{padding:20vh 0 18vh;position:relative}
+.lab-intro{max-width:760px;margin:0 auto 16vh;padding:0 16px;text-align:center}
+.lab-block{max-width:1100px;margin:0 auto 18vh;padding:0 16px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:center}
+.lab-block.wide{grid-template-columns:minmax(0,1fr);gap:22px}
+.lab-block.wide .txt{max-width:780px}
+@media(max-width:820px){.lab-block{grid-template-columns:minmax(0,1fr);gap:18px;margin-bottom:13vh}}
+.step-no{font:600 12px/1 var(--mono);letter-spacing:.12em;color:var(--ph);margin-bottom:10px;display:block}
+.panel{background:var(--panel);border:1px solid var(--dark-line);border-radius:18px;padding:14px;color:var(--dark-ink)}
+.cap{font:12px/1.4 var(--mono);color:var(--dark-muted);margin-top:8px}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.btn{font:600 14px/1 var(--sans);padding:10px 14px;border-radius:10px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s,opacity .2s}
+.btn:hover{background:rgba(127,127,127,.12)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.solid{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dk .btn.solid{background:var(--dark-ink);color:var(--dark);border-color:var(--dark-ink)}
+.btn.on{background:var(--ph);color:#04121a;border-color:var(--ph);box-shadow:0 0 16px rgba(34,211,238,.45)}
+.btn.evebtn.on{background:var(--eve);border-color:var(--eve);color:#fff;box-shadow:0 0 16px rgba(244,63,94,.5)}
+.btn small{display:block;font:500 11px/1.2 var(--sans);opacity:.8;margin-top:3px}
+.seg{display:inline-flex;border:1.5px solid currentColor;border-radius:10px;overflow:hidden}
+.seg button{border:0;background:transparent;color:inherit;font:600 14px/1 var(--mono);padding:9px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ph);color:#04121a}
+.seg .lb{font:600 11px/1 var(--sans);padding:0 8px;align-self:center;opacity:.75}
+.msg{min-height:44px;margin-top:10px;font-size:14px;color:#fde68a}
+.missions{list-style:none;padding:0;margin:14px 0 0;font-size:14px}
+.missions li{padding:6px 0 6px 28px;position:relative;border-top:1px solid var(--dark-line);color:var(--dark-muted)}
+.missions li::before{content:"";position:absolute;left:4px;top:10px;width:14px;height:14px;border-radius:4px;border:1.5px solid var(--dark-muted)}
+.missions li.done{color:var(--dark-ink)}
+.missions li.done::before{background:var(--ok);border-color:var(--ok)}
+.missions li.done::after{content:"✓";position:absolute;left:6px;top:5px;font-size:12px;color:#05080d;font-weight:700}
+
+/* photon lab */
+#ph{width:100%;height:auto;display:block}
+#ph text{font-family:var(--sans);fill:var(--dark-ink);font-size:13px}
+#ph .sub{fill:var(--dark-muted);font-size:11px}
+#ph .det{fill:#101826;stroke:#334155;stroke-width:1.5;transition:fill .15s}
+#ph .det.hit{fill:var(--ph);stroke:var(--ph)}
+#ph .evebox{opacity:0;transition:opacity .35s}
+#ph.eve .evebox{opacity:1}
+#ph .evebox.hit rect{fill:rgba(244,63,94,.35)}
+.phgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+@media(max-width:820px){.phgrid{grid-template-columns:minmax(0,1fr)}}
+.stat{width:100%;border-collapse:collapse;font:13px/1.35 var(--mono);margin-top:6px}
+.stat td,.stat th{padding:6px 6px;border-bottom:1px solid var(--dark-line);text-align:right}
+.stat th{color:var(--dark-muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.stat td:first-child,.stat th:first-child{text-align:left;font-family:var(--sans)}
+.ctl-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.ctl-row .who{font:600 12px/1 var(--mono);letter-spacing:.08em;color:var(--dark-muted);min-width:56px}
+
+/* key factory */
+.kfhead{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.kfhead button{font:600 12px/1.2 var(--sans);padding:7px 10px;border-radius:99px;border:1px solid var(--dark-line);background:transparent;color:var(--dark-muted);cursor:pointer}
+.kfhead button.cur{background:var(--ph);color:#04121a;border-color:var(--ph)}
+.kfhead button.done{color:var(--dark-ink);border-color:#334155}
+.kfhead button:disabled{opacity:.35;cursor:not-allowed}
+.tiles{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px}
+@media(max-width:700px){.tiles{grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}}
+.tile{border-radius:6px;background:#121b28;border:1px solid #1e2a3a;font:600 11px/1.15 var(--mono);text-align:center;padding:3px 0;transition:opacity .35s,background .35s,border-color .35s,transform .35s;color:var(--dark-ink)}
+.tile .b{color:var(--dark-muted);display:block}
+.tile.lost{opacity:.18}
+.tile.drop{opacity:.22}
+.tile.smp{background:rgba(245,158,11,.18);border-color:var(--warn)}
+.tile.smp.err{background:rgba(244,63,94,.28);border-color:var(--eve)}
+.tile.key{background:rgba(34,211,238,.12);border-color:rgba(34,211,238,.6)}
+.tile.fixed{background:rgba(245,158,11,.28);border-color:var(--warn)}
+@media(max-width:520px){.tile{font-size:9.5px}}
+.kfbody{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;margin-top:14px}
+@media(max-width:820px){.kfbody{grid-template-columns:minmax(0,1fr)}}
+.kfnote{font-size:15px}
+.kfnote h4{font:700 19px/1.2 var(--serif);margin:0 0 6px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.nums div{background:#0f1722;border:1px solid var(--dark-line);border-radius:10px;padding:8px 10px}
+.nums b{display:block;font:700 22px/1.1 var(--serif)}
+.nums span{font:500 11px/1.2 var(--mono);color:var(--dark-muted)}
+.bits{font:600 14px/1 var(--mono);display:grid;grid-template-columns:56px 1fr;gap:6px 8px;align-items:center;margin-top:8px}
+.bits .who{font:600 11px/1 var(--sans);color:var(--dark-muted)}
+.bits .row{display:flex;flex-wrap:wrap;gap:2px}
+.bits .row i{font-style:normal;width:17px;height:22px;display:grid;place-items:center;border-radius:4px;background:#121b28;transition:background .25s,color .25s}
+.bits .row i.sep{margin-left:6px}
+.bits .row i.hl{background:rgba(34,211,238,.35)}
+.bits .row i.bad{color:var(--eve)}
+.bits .row i.fx{background:rgba(245,158,11,.45);color:#fff}
+.bleg{font:500 12px/1.3 var(--mono);color:var(--dark-muted);margin-top:12px}
+.bgrid{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:6px;font:600 14px/1 var(--mono)}
+.bgrp{display:grid;gap:3px}
+.bgrp .row{display:flex;gap:2px}
+.bgrp .row i{font-style:normal;width:17px;height:22px;display:grid;place-items:center;border-radius:4px;background:#121b28;transition:background .25s,color .25s}
+.bgrp .row+.row i{background:#0d1a26}
+.bgrp i.hl{background:rgba(34,211,238,.35) !important}
+.bgrp i.bad{color:var(--eve)}
+.bgrp i.fx{background:rgba(245,158,11,.45) !important;color:#fff}
+.verdict{font-weight:600;min-height:24px;margin-top:10px}
+.keyout{font:600 15px/1.5 var(--mono);word-break:break-all;background:#0f1722;border:1px solid rgba(34,211,238,.5);border-radius:10px;padding:10px 12px;margin-top:10px;color:var(--ph2)}
+
+/* distance chart */
+#chart{width:100%;height:auto;display:block}
+#chart text{font-family:var(--mono);fill:var(--dark-muted);font-size:11px}
+#chart .grid{stroke:#1c2633}
+.sl{display:grid;gap:4px;margin-top:10px}
+.sl label{font-size:14px;color:var(--dark-muted);display:flex;justify-content:space-between;gap:8px}
+.sl label b{color:var(--dark-ink);font-family:var(--mono)}
+input[type=range]{width:100%;accent-color:var(--ph)}
+.big{font:700 clamp(34px,5.6vw,54px)/1 var(--serif)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.kpis div{background:#0f1722;border:1px solid var(--dark-line);border-radius:12px;padding:10px 12px}
+.kpis span{display:block;font:500 11px/1.2 var(--mono);color:var(--dark-muted);margin-bottom:4px}
+.kpis b{font:700 22px/1.1 var(--serif)}
+@media(max-width:520px){.kpis b{font-size:18px}}
+
+/* network */
+#net{width:100%;height:auto;display:block}
+#net .pl{fill:#0e1520;stroke:#2b3a4e;stroke-width:1.2}
+#net .edge{stroke:#2b4157;stroke-width:3;stroke-linecap:round;transition:stroke .3s}
+#net .edge.on{stroke:var(--ph)}
+#net .node circle.n{fill:#1e293b;stroke:var(--dark-ink);stroke-width:1.5;cursor:pointer;transition:fill .25s}
+#net .node.from circle.n{fill:var(--ph)}
+#net .node.to circle.n{fill:var(--ok)}
+#net .node.mid circle.n{fill:var(--warn)}
+#net .node:focus{outline:none}#net .node:focus-visible circle.n{stroke:var(--ph);stroke-width:3}
+#net text{font-family:var(--sans);fill:var(--dark-ink);font-size:13px;font-weight:600;pointer-events:none}
+#net .pk{fill:var(--ph2)}
+.relay{font:12.5px/1.4 var(--mono);width:100%;border-collapse:collapse;margin-top:8px}
+.relay td,.relay th{padding:6px;border-bottom:1px solid var(--dark-line);text-align:left;vertical-align:top}
+.relay th{color:var(--dark-muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.relay .warnc{color:var(--warn)}
+.netgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:start}
+@media(max-width:820px){.netgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* KMS */
+.kmsgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:820px){.kmsgrid{grid-template-columns:minmax(0,1fr)}}
+.tank{position:relative;height:150px;border:1.5px solid #334155;border-radius:14px;overflow:hidden;background:#0a111b}
+.tank i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,var(--ph2),#0891b2);transition:height .25s,background .4s}
+.tank span{position:absolute;left:12px;top:10px;font:600 13px var(--mono);color:#fff;text-shadow:0 1px 3px #000}
+.tank.empty i{background:linear-gradient(180deg,#fb7185,#be123c)}
+pre.api{font:12px/1.5 var(--mono);background:#0a111b;border:1px solid var(--dark-line);border-radius:10px;padding:10px 12px;overflow-x:auto;margin:8px 0 0;color:#cbd5e1;white-space:pre}
+pre.api .k{color:var(--ph2)} pre.api .c{color:#64748b}
+
+/* light sections */
+.sec{padding:15vh 0}
+.grid2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:center;margin-bottom:13vh}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr);gap:18px}}
+.wcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;color:var(--ink)}
+.wcard .sl label{color:var(--muted)} .wcard .sl label b{color:var(--ink)}
+.wcard .btn.on{color:#04121a}
+table.cmp{width:100%;border-collapse:collapse;font-size:15px}
+table.cmp th,table.cmp td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.cmp th{font:600 12px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+table.cmp td:first-child{font-weight:600;white-space:nowrap}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.mtl{position:relative;height:74px;margin:14px 0 4px}
+.mtl .bar{position:absolute;height:24px;border-radius:6px;font:600 12px/24px var(--mono);color:#fff;padding:0 8px;white-space:nowrap;overflow:hidden;transition:left .3s,width .3s}
+.mtl .x{top:0;background:#0ea5e9}
+.mtl .y{top:0;background:#6366f1}
+.mtl .z{top:40px;background:var(--ink)}
+.mtl .now{position:absolute;left:0;top:-6px;bottom:-6px;width:2px;background:var(--red)}
+.mverdict{font-weight:600;font-size:17px;margin-top:8px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.presets button{font:500 13px/1.2 var(--sans);padding:7px 10px;border-radius:99px;border:1px solid var(--line);background:var(--soft);cursor:pointer;color:var(--ink)}
+/* hybrid */
+#hyb{width:100%;height:auto;display:block}
+#hyb text{font-family:var(--sans);font-size:13px;fill:var(--ink)}
+#hyb .in rect{fill:#fff;stroke:var(--ink);stroke-width:1.5;transition:fill .3s,stroke .3s}
+#hyb .in.broken rect{fill:#fee2e2;stroke:#dc2626}
+#hyb .in .st{font:600 11px var(--mono)}
+#hyb .wire{stroke:var(--ink);stroke-width:2;fill:none;transition:stroke .3s,opacity .3s}
+#hyb .wire.broken{stroke:#dc2626;stroke-dasharray:5 4;opacity:.7}
+#hyb .out rect{transition:fill .3s}
+/* architecture */
+#arch{width:100%;height:auto;display:block}
+#arch text{font-family:var(--sans);font-size:12.5px;fill:var(--ink)}
+#arch .t2{font-size:10.5px;fill:var(--muted)}
+#arch .cmp rect{fill:#fff;stroke:#c7cbd4;stroke-width:1.5;transition:fill .3s,stroke .3s,stroke-width .3s}
+#arch .cmp.hl rect{fill:#ecfeff;stroke:#0891b2;stroke-width:2.5}
+#arch .lnk{fill:none;stroke:#c7cbd4;stroke-width:2;transition:stroke .3s,stroke-width .3s}
+#arch .lnk.hl{stroke:#0891b2;stroke-width:3.5}
+#arch .q{stroke-dasharray:3 5}
+#arch .zone{fill:#f8fafc;stroke:#e2e8f0;stroke-width:1.5}
+.jwrap{padding:20px}
+.journey{position:relative;display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:14px}
+.jtrack{position:absolute;left:6%;right:6%;top:18px;height:2px;background:var(--line)}
+.jtrack i{display:block;height:100%;width:0;background:#0891b2;transition:width .5s}
+.jn{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:transparent;cursor:pointer;font:inherit;color:var(--muted);padding:0}
+.jn .ic{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;font:600 13px var(--mono);transition:background .3s,border-color .3s,color .3s,box-shadow .3s}
+.jn .lb{font:600 11.5px/1.25 var(--sans);text-align:center}
+.jn.done{color:var(--ink)} .jn.done .ic{border-color:var(--ink)}
+.jn.cur{color:var(--ink)} .jn.cur .ic{background:#0891b2;border-color:#0891b2;color:#fff;box-shadow:0 0 0 6px rgba(8,145,178,.18)}
+.jn:focus-visible{outline:3px solid #0891b2;outline-offset:3px;border-radius:8px}
+.jcap{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;min-height:140px}
+.jcap .n{font:600 12px/1 var(--mono);color:#0891b2}
+.jcap h4{font:700 21px/1.2 var(--serif);margin:6px 0 8px}
+.jcap p{margin:0 0 10px;max-width:780px}
+@media(max-width:720px){.journey{grid-template-columns:repeat(4,1fr);row-gap:12px}.jtrack{display:none}.jcap{min-height:200px}}
+.fit{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:18px}
+.fit>div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff}
+.fit h4{font:700 17px/1.25 var(--serif);margin:6px 0 6px}
+.fit p{font-size:14px;margin:0;color:var(--muted)}
+.fb{font:600 11px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:5px 8px;border-radius:99px;display:inline-block}
+.fb.g{background:#dcfce7;color:#166534}.fb.m{background:#fef3c7;color:#92400e}.fb.n{background:#e0e7ff;color:#3730a3}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+@media(max-width:900px){.road{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.road{grid-template-columns:1fr}}
+.road>div{border-top:4px solid var(--ink);background:var(--soft);border-radius:0 0 14px 14px;padding:14px 16px}
+.road>div:nth-child(2){border-color:#0891b2}.road>div:nth-child(3){border-color:var(--red)}.road>div:nth-child(4){border-color:#6366f1}
+.road .w{font:600 12px/1 var(--mono);color:var(--muted)}
+.road h4{font:700 18px/1.2 var(--serif);margin:6px 0 8px}
+.road ul{margin:0;padding-left:1.1em;font-size:14px}
+.road li{margin:.25em 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:18px}
+.case{border:1px solid var(--line);border-radius:16px;padding:18px;background:#fff}
+.case .y{font:600 12px var(--mono);color:var(--red)}
+.case h4{font:700 19px/1.2 var(--serif);margin:6px 0 8px}
+.case p{font-size:14.5px;margin:.3em 0 0}
+.limits{border:1.5px dashed #c7cbd4;border-radius:18px;padding:18px 22px;margin-top:12vh}
+.limits ul{margin:.4em 0 0;padding-left:1.1em}
+.limits li{margin:.35em 0}
+
+/* Poland */
+#s-pl{background:linear-gradient(180deg,#fff 0,#fff 60%,#fdf2f4 100%)}
+.flag{display:inline-block;width:28px;height:18px;border:1px solid var(--line);vertical-align:-3px;margin-right:6px;background:linear-gradient(#fff 50%,#d7263d 50%)}
+.ct{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){.ct{grid-template-columns:minmax(0,1fr)}}
+.facts{list-style:none;padding:0;margin:0}
+.facts li{padding:10px 0 10px 76px;border-top:1px solid var(--line);position:relative;font-size:15.5px}
+.facts li b.y{position:absolute;left:0;top:13px;font:600 11px/1.2 var(--mono);color:var(--red);width:70px}
+#box{width:100%;height:auto;display:block}
+#box text{font-family:var(--sans);font-size:12.5px;fill:var(--ink)}
+#box .part{cursor:pointer}
+#box .part rect{fill:#fff;stroke:#c7cbd4;stroke-width:1.5;transition:fill .25s,stroke .25s}
+#box .part.pl rect{stroke:var(--red)}
+#box .part.sel rect{fill:#fff1f2;stroke:var(--red);stroke-width:2.5}
+#box .part:focus{outline:none}
+#box .part:focus-visible rect{stroke-width:3}
+.boxcap{min-height:120px;border-top:1px solid var(--line);margin-top:10px;padding-top:12px}
+.boxcap h4{font:700 18px/1.2 var(--serif);margin:0 0 6px}
+.boxcap p{font-size:14.5px;margin:0 0 6px}
+.eco{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:20px}
+.eco>div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff}
+.eco h4{font:700 17px/1.2 var(--serif);margin:0 0 6px}
+.eco p{font-size:14px;margin:0;color:var(--muted)}
+.why{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:18px}
+.why>div{background:var(--ink);color:#fff;border-radius:16px;padding:18px}
+.why .n{font:600 12px var(--mono);color:#fda4af}
+.why h4{font:700 18px/1.2 var(--serif);margin:6px 0 8px}
+.why p{font-size:14.5px;margin:0;color:#cbd5e1}
+.disc{font-size:13px;color:var(--muted);margin-top:16px;max-width:780px}
+
+.sx{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:700px){#arch{min-width:720px}#box{min-width:440px}.sx::after{content:"↔";display:block;text-align:right;font:600 12px var(--mono);color:var(--muted)}
+  #chart text{font-size:16px}#chart .db{display:none}#chart .ylab{display:none}}
+footer{border-top:1px solid var(--line);padding:12vh 0 10vh}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:36px}
+footer h3{font-size:22px}
+footer ol,footer ul{padding-left:1.1em;font-size:15px}
+footer li{margin:.35em 0}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.flow>div{position:relative;border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.flow>div:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:14px;font:600 14px var(--mono);color:var(--red);z-index:1}
+.flow b{display:block;font:700 17px/1.2 var(--serif);margin-bottom:6px}
+.flow p{font-size:13.5px;margin:0;color:var(--muted)}
+@media(max-width:900px){.flow{grid-template-columns:1fr}.flow>div:not(:last-child)::after{content:"↓";right:auto;left:18px;top:auto;bottom:-15px}}
+.fmake{margin-bottom:9vh}
+.sibling{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:14px 18px;text-decoration:none;max-width:560px;margin-top:20px;background:#fff}
+.sibling .ion{width:40px;height:40px;border-radius:10px;background:radial-gradient(circle,#ede9fe 0 18%,#8b5cf6 30%,#06070b 70%);flex:none}
+.scroll-cue{display:inline-block;margin-top:10px;font:600 13px var(--mono);color:var(--muted);animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+</style>
+</head>
+<body data-lang="pl">
+<div class="progress" id="progress"></div>
+<div class="topbar">
+  <div class="tl"><a class="home" href="../">← Demos</a><span class="ver" title="version">v0.1</span></div>
+  <div class="langpill" role="group" aria-label="Language">
+    <button data-lang="pl" aria-pressed="true">PL</button>
+    <button data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</div>
+
+<!-- ============ 0. OPENING ============ -->
+<section class="scrolly" id="s-open">
+  <div class="sticky"><div class="graphic"><svg id="map" viewBox="0 0 520 500" role="img" aria-label="PIONIER-Q quantum network in Poland, schematic"></svg></div></div>
+  <div class="steps">
+    <div class="step" data-step="0"><div class="card wide">
+      <span class="kicker"><span lang="pl">Kwantowa dystrybucja klucza · QKD</span><span lang="en">Quantum key distribution · QKD</span></span>
+      <h1><span lang="pl">Klucz ze światła</span><span lang="en">A key made of light</span></h1>
+      <p class="lead"><span lang="pl">Od pojedynczego fotonu do gotowego klucza szyfrującego. Jak działa QKD, jak wygląda sieć PIONIER-Q, jak bank mógłby to wdrożyć — i co w tym robi Polska.</span><span lang="en">From a single photon to a ready-to-use encryption key. How QKD works, what the PIONIER-Q network looks like, how a bank could deploy it — and what Poland builds itself.</span></p>
+      <span class="scroll-cue"><span lang="pl">Przewijaj powoli ↓</span><span lang="en">Scroll slowly ↓</span></span>
+    </div></div>
+    <div class="step" data-step="1"><div class="card">
+      <span class="kicker"><span lang="pl">Problem</span><span lang="en">The problem</span></span>
+      <h3><span lang="pl">„Nagraj teraz, odszyfruj później”</span><span lang="en">“Record now, decrypt later”</span></h3>
+      <p lang="pl">Każde szyfrowane połączenie zaczyna się od uzgodnienia wspólnego, tajnego klucza. Dziś robi się to matematyką (RSA, krzywe eliptyczne). Duży komputer kwantowy mógłby ją złamać algorytmem Shora.</p>
+      <p lang="en">Every encrypted connection starts by agreeing on a shared secret key. Today this is done with maths (RSA, elliptic curves). A large quantum computer could break that maths with Shor's algorithm.</p>
+      <div class="ana"><b><span lang="pl">Dlaczego już dziś?</span><span lang="en">Why today?</span></b><span lang="pl">Ktoś może nagrywać ruch teraz i odszyfrować go za kilka lat. Dane, które muszą być tajne długo, są zagrożone już teraz.</span><span lang="en">Someone can record traffic now and decrypt it in a few years. Data that must stay secret for a long time is at risk already.</span></div>
+    </div></div>
+    <div class="step" data-step="2"><div class="card">
+      <span class="kicker"><span lang="pl">Dwie odpowiedzi</span><span lang="en">Two answers</span></span>
+      <h3><span lang="pl">Nowa matematyka albo fizyka</span><span lang="en">New maths, or physics</span></h3>
+      <ul lang="pl">
+        <li><b>PQC</b> — kryptografia postkwantowa: nowe algorytmy w zwykłym oprogramowaniu (standardy NIST z 2024 r.). Działa wszędzie.</li>
+        <li><b>QKD</b> — klucz z pojedynczych fotonów. Podsłuch zostawia ślad, bo tak działa fizyka. Potrzebuje własnego światłowodu lub satelity.</li>
+      </ul>
+      <ul lang="en">
+        <li><b>PQC</b> — post-quantum cryptography: new algorithms in ordinary software (NIST standards from 2024). Works everywhere.</li>
+        <li><b>QKD</b> — a key made from single photons. Eavesdropping leaves a trace, because that is how physics works. Needs its own fibre or a satellite.</li>
+      </ul>
+      <p class="small muted"><span lang="pl">Ta strona jest o QKD — ale na końcu pokażemy, jak obie metody łączy się w banku.</span><span lang="en">This page is about QKD — but at the end we show how a bank combines both.</span></p>
+    </div></div>
+    <div class="step" data-step="3"><div class="card">
+      <span class="kicker">PIONIER-Q</span>
+      <h3><span lang="pl">1770 km sieci kwantowej w Polsce</span><span lang="en">1,770 km of quantum network in Poland</span></h3>
+      <p lang="pl">Polska sieć QKD zbudowana na światłowodach sieci naukowej PIONIER. Łączy Warszawę, Poznań, Gdańsk, Kraków i Wrocław. Koordynuje ją PCSS (Poznań), działa od 2024 r. Urządzenia QKD przekazują klucze do szyfratorów na obu końcach łącza.</p>
+      <p lang="en">Poland's QKD network, built on the fibres of the PIONIER research network. It links Warsaw, Poznań, Gdańsk, Kraków and Wrocław. Coordinated by PCSS (Poznań), operational since 2024. QKD devices hand keys to encryptors at both ends of each link.</p>
+      <p class="small muted"><span lang="pl">Partnerzy: PCSS, NASK, ICM, WCSS, AGH (Cyfronet), TASK. Polska część europejskiej EuroQCI.</span><span lang="en">Partners: PCSS, NASK, ICM, WCSS, AGH (Cyfronet), TASK. Poland's part of the European EuroQCI.</span></p>
+    </div></div>
+    <div class="step" data-step="4"><div class="card">
+      <span class="kicker"><span lang="pl">Dalej niż granica</span><span lang="en">Beyond the border</span></span>
+      <h3><span lang="pl">Do sąsiadów i w kosmos</span><span lang="en">To the neighbours, and to space</span></h3>
+      <p lang="pl">Planowane są łącza do Niemiec, Czech, Słowacji i Danii (przez nowy odcinek Poznań–Szczecin–Gdańsk) oraz Litwy. Projekt <b>PIONIER-Q-SAT</b> (lider NASK, 2026–2029) buduje pierwszą w Polsce mobilną optyczną stację naziemną do satelitarnego QKD, m.in. z satelitą Eagle-1.</p>
+      <p lang="en">Links are planned to Germany, Czechia, Slovakia and Denmark (via a new Poznań–Szczecin–Gdańsk section), and to Lithuania. The <b>PIONIER-Q-SAT</b> project (led by NASK, 2026–2029) is building Poland's first mobile optical ground station for satellite QKD, including with the Eagle-1 satellite.</p>
+      <p class="small muted"><span lang="pl">Mapa jest schematem, nie dokładną trasą światłowodów.</span><span lang="en">The map is a schematic, not the exact fibre route.</span></p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============ 1. LAB (dark) ============ -->
+<section id="lab" class="dk">
+  <div class="lab-intro">
+    <span class="kicker"><span lang="pl">Od fotonu do klucza</span><span lang="en">From photon to key</span></span>
+    <h2><span lang="pl">Zbudujmy klucz krok po kroku</span><span lang="en">Let's build a key, step by step</span></h2>
+    <p class="lead"><span lang="pl">Alicja i Bob chcą mieć wspólny tajny klucz. Ewa chce go poznać. Wszystko poniżej to protokół BB84 (1984) — podstawa większości urządzeń QKD.</span><span lang="en">Alice and Bob want a shared secret key. Eve wants to learn it. Everything below is the BB84 protocol (1984) — the basis of most QKD devices.</span></p>
+  </div>
+
+  <!-- 01 photon -->
+  <div class="lab-block wide">
+    <div class="txt">
+      <span class="step-no">01 · <span lang="pl">FOTON</span><span lang="en">THE PHOTON</span></span>
+      <h3><span lang="pl">Jeden bit w jednej cząstce światła</span><span lang="en">One bit in one particle of light</span></h3>
+      <p lang="pl">Alicja zapisuje bit w <b>polaryzacji</b> fotonu — w kierunku, w którym drga światło. Ma dwa „alfabety” (bazy): <b>+</b> (poziomo = 0, pionowo = 1) i <b>×</b> (ukośnie / = 0, \ = 1). Bob mierzy w jednej z baz. <b>Ta sama baza → wynik pewny. Inna baza → wynik losowy, 50/50.</b> A pomiar zmienia foton — nie da się go „podejrzeć” i oddać nietkniętego.</p>
+      <p lang="en">Alice writes a bit into the <b>polarisation</b> of a photon — the direction in which the light vibrates. She has two “alphabets” (bases): <b>+</b> (horizontal = 0, vertical = 1) and <b>×</b> (diagonal / = 0, \ = 1). Bob measures in one of the bases. <b>Same basis → a certain result. Other basis → a random result, 50/50.</b> And measuring changes the photon — you cannot “peek” and pass it on untouched.</p>
+    </div>
+    <div class="panel">
+      <div class="phgrid">
+        <div>
+          <svg id="ph" viewBox="0 0 640 240" role="img" aria-label="A photon travels from Alice to Bob"></svg>
+          <div class="ctl-row"><span class="who" data-i18n="alice"></span>
+            <span class="seg" id="aBit"><span class="lb">bit</span><button data-v="0" aria-pressed="true">0</button><button data-v="1" aria-pressed="false">1</button></span>
+            <span class="seg" id="aBas"><span class="lb" data-i18n="basis"></span><button data-v="0" aria-pressed="true">+</button><button data-v="1" aria-pressed="false">×</button></span>
+          </div>
+          <div class="ctl-row"><span class="who">BOB</span>
+            <span class="seg" id="bBas"><span class="lb" data-i18n="basis"></span><button data-v="0" aria-pressed="true">+</button><button data-v="1" aria-pressed="false">×</button></span>
+            <button class="btn evebtn" id="phEve"></button>
+          </div>
+          <div class="ctrls">
+            <button class="btn solid" id="phSend"></button>
+            <button class="btn" id="phMany"></button>
+          </div>
+        </div>
+        <div>
+          <table class="stat">
+            <thead><tr><th></th><th data-i18n="phN"></th><th data-i18n="phMatch"></th></tr></thead>
+            <tbody><tr><td data-i18n="phSame"></td><td id="sN">0</td><td id="sM">–</td></tr>
+                   <tr><td data-i18n="phDiff"></td><td id="dN">0</td><td id="dM">–</td></tr></tbody>
+          </table>
+          <div class="msg" id="phMsg" aria-live="polite"></div>
+          <ul class="missions" id="phMis"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 eve text -->
+  <div class="lab-block">
+    <div class="txt">
+      <span class="step-no">02 · <span lang="pl">EWA</span><span lang="en">EVE</span></span>
+      <h3><span lang="pl">Podsłuch zostawia ślad</span><span lang="en">Eavesdropping leaves a trace</span></h3>
+      <p lang="pl">Ewa nie wie, w której bazie Alicja wysłała foton. Mierzy na ślepo i wysyła dalej nowy foton. W połowie przypadków trafia w złą bazę i psuje stan. Efekt: <b>ok. 25% błędów</b> w bitach, w których Alicja i Bob użyli tej samej bazy.</p>
+      <p lang="en">Eve does not know which basis Alice used. She measures blindly and sends a new photon on. Half the time she picks the wrong basis and spoils the state. The result: <b>about 25% errors</b> in the bits where Alice and Bob used the same basis.</p>
+      <p class="small muted"><span lang="pl">Nie da się też skopiować nieznanego stanu kwantowego (twierdzenie o zakazie klonowania). Ewa nie może zrobić kopii i zmierzyć jej później.</span><span lang="en">An unknown quantum state also cannot be copied (the no-cloning theorem). Eve cannot make a copy and measure it later.</span></p>
+    </div>
+    <div class="panel">
+      <div class="kpis" style="margin-top:0">
+        <div><span data-i18n="eveA"></span><b>0%</b></div>
+        <div><span data-i18n="eveB"></span><b style="color:var(--warn)">1–4%</b></div>
+        <div><span data-i18n="eveC"></span><b style="color:var(--eve)">≈25%</b></div>
+      </div>
+      <p class="cap" style="margin-top:12px"><span lang="pl">Stopa błędów w bitach z tą samą bazą (QBER). Granica dla BB84: ok. 11% — powyżej klucza nie da się już bezpiecznie „wyczyścić”. Sprawdź w kroku 01: włącz Ewę i wyślij 50 fotonów.</span><span lang="en">Error rate in same-basis bits (QBER). The limit for BB84 is about 11% — above it the key can no longer be safely “cleaned”. Check it in step 01: turn on Eve and send 50 photons.</span></p>
+    </div>
+  </div>
+
+  <!-- 03 key factory -->
+  <div class="lab-block wide">
+    <div class="txt">
+      <span class="step-no">03 · <span lang="pl">FABRYKA KLUCZA</span><span lang="en">THE KEY FACTORY</span></span>
+      <h3><span lang="pl">128 fotonów → kilkanaście bitów pewnego klucza</span><span lang="en">128 photons → a dozen or so bits of a safe key</span></h3>
+      <p lang="pl">Surowe pomiary to jeszcze nie klucz. Po wysłaniu fotonów Alicja i Bob rozmawiają przez zwykły, publiczny (ale uwierzytelniony) kanał. Pięć etapów — przejdź przez nie przyciskiem „Dalej”.</p>
+      <p lang="en">Raw measurements are not a key yet. After the photons are sent, Alice and Bob talk over an ordinary, public (but authenticated) channel. Five stages — go through them with “Next”.</p>
+    </div>
+    <div class="panel">
+      <div class="kfhead" id="kfHead"></div>
+      <div class="tiles" id="kfTiles" aria-label="Photons"></div>
+      <div class="kfbody">
+        <div class="kfnote" id="kfNote" aria-live="polite"></div>
+        <div>
+          <div class="nums" id="kfNums"></div>
+          <div class="ctrls">
+            <button class="btn" id="kfPrev">‹</button>
+            <button class="btn solid" id="kfNext"></button>
+            <button class="btn" id="kfNew"></button>
+            <button class="btn evebtn" id="kfEve"></button>
+          </div>
+        </div>
+      </div>
+      <div id="kfExtra"></div>
+    </div>
+  </div>
+
+  <!-- 04 distance -->
+  <div class="lab-block wide">
+    <div class="txt">
+      <span class="step-no">04 · <span lang="pl">ODLEGŁOŚĆ</span><span lang="en">DISTANCE</span></span>
+      <h3><span lang="pl">Światłowód gubi fotony</span><span lang="en">Fibre loses photons</span></h3>
+      <p lang="pl">Typowy światłowód traci ok. <b>0,2 dB na kilometr</b>: po 100 km dociera 1 foton na 100, po 200 km — 1 na 10 000. Fotonu nie można wzmocnić (to byłoby kopiowanie). Gdy sygnał słabnie, przeważa szum detektora i błędy rosną. Dlatego jeden odcinek QKD ma zwykle ok. 100 km, a rekordy laboratoryjne kilkaset.</p>
+      <p lang="en">Typical fibre loses about <b>0.2 dB per kilometre</b>: after 100 km, 1 photon in 100 arrives; after 200 km, 1 in 10,000. A photon cannot be amplified (that would be copying). As the signal fades, detector noise takes over and errors rise. That is why one QKD hop is usually about 100 km, and lab records a few hundred.</p>
+    </div>
+    <div class="panel">
+      <svg id="chart" viewBox="0 0 640 300" role="img" aria-label="Key rate versus distance"></svg>
+      <div class="phgrid" style="margin-top:6px">
+        <div>
+          <div class="sl"><label><span data-i18n="dKm"></span><b id="dKmV"></b></label><input type="range" id="dKm" min="0" max="300" step="5" value="80"></div>
+          <div class="sl"><label><span data-i18n="dEve"></span><b id="dEveV"></b></label><input type="range" id="dEve" min="0" max="100" step="5" value="0"></div>
+          <div class="ctl-row"><span class="seg" id="dDet"><span class="lb" data-i18n="dDet"></span><button data-v="spad" aria-pressed="true">SPAD</button><button data-v="snspd" aria-pressed="false">SNSPD</button></span></div>
+        </div>
+        <div>
+          <div class="kpis" style="margin-top:0">
+            <div><span data-i18n="dLoss"></span><b id="kLoss"></b></div>
+            <div><span>QBER</span><b id="kQ"></b></div>
+            <div><span data-i18n="dRate"></span><b id="kR"></b></div>
+          </div>
+          <div class="verdict" id="dVer"></div>
+        </div>
+      </div>
+      <p class="cap"><span lang="pl">Model uproszczony (BB84, impulsy 100 MHz, pułapki zostały pominięte), do nauki — nie do projektowania. SPAD: tańszy detektor półprzewodnikowy. SNSPD: nadprzewodzący, chłodzony do kilku kelwinów, czulszy i cichszy.</span><span lang="en">Simplified model (BB84, 100 MHz pulses, many details left out), for learning — not for design. SPAD: cheaper semiconductor detector. SNSPD: superconducting, cooled to a few kelvin, more sensitive and quieter.</span></p>
+    </div>
+  </div>
+
+  <!-- 05 network -->
+  <div class="lab-block wide">
+    <div class="txt">
+      <span class="step-no">05 · <span lang="pl">SIEĆ</span><span lang="en">THE NETWORK</span></span>
+      <h3><span lang="pl">Zaufane węzły: jak przenieść klucz przez kraj</span><span lang="en">Trusted nodes: how to carry a key across a country</span></h3>
+      <p lang="pl">Kraków i Gdańsk dzieli zbyt wiele kilometrów na jeden odcinek. Sieci takie jak PIONIER-Q łączą więc krótkie odcinki w łańcuch. Każdy węzeł ma osobny klucz QKD z sąsiadem i „przepakowuje” klucz końcowy (operacja XOR). <b>Cena: każdy węzeł pośredni na chwilę zna klucz.</b> Dlatego węzły muszą być strzeżone jak skarbiec.</p>
+      <p lang="en">Kraków and Gdańsk are too far apart for one hop. Networks like PIONIER-Q chain short hops together. Each node has its own QKD key with its neighbour and “repacks” the end-to-end key (an XOR operation). <b>The price: every intermediate node briefly knows the key.</b> So the nodes must be guarded like a vault.</p>
+      <p class="small muted"><span lang="pl">Kliknij miasto startowe, potem docelowe.</span><span lang="en">Click a start city, then a destination.</span></p>
+    </div>
+    <div class="panel">
+      <div class="netgrid">
+        <svg id="net" viewBox="0 0 520 500" role="img" aria-label="Key relay across trusted nodes"></svg>
+        <div>
+          <div class="msg" id="netMsg" style="color:var(--dark-ink);margin-top:0"></div>
+          <table class="relay" id="relay"></table>
+          <p class="cap" id="netNote"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 06 KMS -->
+  <div class="lab-block wide">
+    <div class="txt">
+      <span class="step-no">06 · <span lang="pl">UŻYCIE KLUCZA</span><span lang="en">USING THE KEY</span></span>
+      <h3><span lang="pl">QKD nie szyfruje danych. Dostarcza klucze.</span><span lang="en">QKD does not encrypt data. It delivers keys.</span></h3>
+      <p lang="pl">Gotowe klucze trafiają do <b>systemu zarządzania kluczami (KMS)</b>. Szyfrator (np. sieciowy, AES-256) pobiera je przez standardowe API (ETSI GS QKD 014) i co kilka sekund wymienia klucz. Druga strona dostaje ten sam klucz po jego identyfikatorze. Jeśli szyfratory zużywają więcej, niż QKD produkuje — zapas się kończy.</p>
+      <p lang="en">Finished keys go to a <b>key management system (KMS)</b>. An encryptor (e.g. a network encryptor, AES-256) fetches them through a standard API (ETSI GS QKD 014) and swaps the key every few seconds. The other side gets the same key by its ID. If the encryptors use more than QKD produces, the buffer runs dry.</p>
+    </div>
+    <div class="panel">
+      <div class="kmsgrid">
+        <div>
+          <div class="tank" id="tank"><i></i><span id="tankTxt"></span></div>
+          <div class="sl"><label><span data-i18n="kProd"></span><b id="kProdV"></b></label></div>
+          <div class="sl"><label><span data-i18n="kTun"></span><b id="kTunV"></b></label><input type="range" id="kTun" min="1" max="40" step="1" value="4"></div>
+          <div class="ctl-row"><span class="seg" id="kPer"><span class="lb" data-i18n="kPer"></span><button data-v="1" aria-pressed="false">1 s</button><button data-v="10" aria-pressed="true">10 s</button><button data-v="60" aria-pressed="false">60 s</button></span></div>
+          <div class="verdict" id="kVer"></div>
+        </div>
+        <div>
+          <pre class="api" id="api"></pre>
+          <p class="cap"><span lang="pl">Przykład zapytań w stylu ETSI GS QKD 014 (uproszczony). Tempo produkcji klucza pochodzi z suwaków w kroku 04.</span><span lang="en">Example requests in the style of ETSI GS QKD 014 (simplified). The key production rate comes from the sliders in step 04.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. BANK ============ -->
+<section class="sec" id="s-bank">
+  <div class="wrap">
+    <span class="kicker"><span lang="pl">Wdrożenie</span><span lang="en">Implementation</span></span>
+    <h2><span lang="pl">Jak bank mógłby to wdrożyć</span><span lang="en">How a bank could deploy it</span></h2>
+    <p class="lead" style="max-width:720px;margin-bottom:9vh"><span lang="pl">Ćwiczenie architektoniczne na publicznych informacjach — nie opis żadnego konkretnego banku. Zaczynamy od pytania, które dane są zagrożone, a kończymy na planie.</span><span lang="en">An architecture exercise based on public information — not a description of any specific bank. We start with which data is at risk and end with a plan.</span></p>
+
+    <div class="grid2">
+      <div>
+        <h3><span lang="pl">Czy moje dane są już zagrożone?</span><span lang="en">Is my data already at risk?</span></h3>
+        <p lang="pl">Prosta reguła (nierówność Moski): jeśli <b>czas, przez który dane muszą być tajne (x)</b> plus <b>czas migracji systemów (y)</b> jest dłuższy niż <b>czas do powstania groźnego komputera kwantowego (z)</b> — dane są zagrożone już dziś.</p>
+        <p lang="en">A simple rule (Mosca's inequality): if <b>how long the data must stay secret (x)</b> plus <b>how long migrating your systems takes (y)</b> is longer than <b>the time until a dangerous quantum computer exists (z)</b> — the data is at risk today.</p>
+        <p class="small muted"><span lang="pl">Nikt nie zna z. Ustaw własne założenie.</span><span lang="en">Nobody knows z. Set your own assumption.</span></p>
+      </div>
+      <div class="wcard">
+        <div class="sl"><label><span data-i18n="mX"></span><b id="mXv"></b></label><input type="range" id="mX" min="0" max="30" value="10"></div>
+        <div class="sl"><label><span data-i18n="mY"></span><b id="mYv"></b></label><input type="range" id="mY" min="1" max="15" value="6"></div>
+        <div class="sl"><label><span data-i18n="mZ"></span><b id="mZv"></b></label><input type="range" id="mZ" min="3" max="30" value="12"></div>
+        <div class="mtl" id="mtl"><div class="bar x" id="mbx">x</div><div class="bar y" id="mby">y</div><div class="bar z" id="mbz">z</div><div class="now"></div></div>
+        <div class="mverdict" id="mVer"></div>
+        <div class="presets" id="mPre"></div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h3><span lang="pl">PQC czy QKD? Najczęściej: PQC, a QKD w kilku miejscach</span><span lang="en">PQC or QKD? Usually: PQC, plus QKD in a few places</span></h3>
+        <p lang="pl">Europejskie agencje bezpieczeństwa (ANSSI, BSI, holenderska NLNCSA, szwedzka) w 2024 r. napisały wprost: priorytetem jest migracja do PQC. QKD nadaje się do niszowych zastosowań i jeszcze dojrzewa pod względem bezpieczeństwa.</p>
+        <p lang="en">European security agencies (ANSSI, BSI, the Dutch NLNCSA, the Swedish authority) said it plainly in 2024: the priority is migrating to PQC. QKD fits niche uses and its security is still maturing.</p>
+        <p lang="pl">Plan UE dla PQC: start do końca 2026 r., systemy wysokiego ryzyka (w tym finanse) do końca 2030 r., reszta do 2035 r.</p>
+        <p lang="en">The EU's PQC plan: start by end of 2026, high-risk systems (finance included) by end of 2030, the rest by 2035.</p>
+      </div>
+      <div class="wcard" style="overflow-x:auto">
+        <table class="cmp">
+          <thead><tr><th></th><th>PQC</th><th>QKD</th></tr></thead>
+          <tbody>
+            <tr><td data-i18n="cWhat"></td><td><span lang="pl">nowe algorytmy (ML-KEM, ML-DSA…)</span><span lang="en">new algorithms (ML-KEM, ML-DSA…)</span></td><td><span lang="pl">fizyka pojedynczych fotonów</span><span lang="en">physics of single photons</span></td></tr>
+            <tr><td data-i18n="cWhere"></td><td><span lang="pl">w oprogramowaniu, wszędzie</span><span lang="en">in software, everywhere</span></td><td><span lang="pl">własny światłowód lub satelita</span><span lang="en">own fibre or a satellite</span></td></tr>
+            <tr><td data-i18n="cDist"></td><td><span lang="pl">bez limitu</span><span lang="en">no limit</span></td><td><span lang="pl">~100 km na odcinek, dalej węzły zaufane</span><span lang="en">~100 km per hop, then trusted nodes</span></td></tr>
+            <tr><td data-i18n="cAuth"></td><td><span lang="pl">podpisy cyfrowe w standardzie</span><span lang="en">digital signatures included</span></td><td><span lang="pl">nie — kanał trzeba uwierzytelnić osobno</span><span lang="en">no — the channel must be authenticated separately</span></td></tr>
+            <tr><td data-i18n="cRisk"></td><td><span lang="pl">nowy atak matematyczny, błędy wdrożenia</span><span lang="en">a new maths attack, implementation bugs</span></td><td><span lang="pl">błędy sprzętu, przejęty węzeł, przecięty kabel</span><span lang="en">hardware flaws, a captured node, a cut fibre</span></td></tr>
+            <tr><td data-i18n="cCost"></td><td><span lang="pl">niski (aktualizacja)</span><span lang="en">low (an upgrade)</span></td><td><span lang="pl">wysoki (sprzęt, światłowód, ochrona)</span><span lang="en">high (hardware, fibre, guarding)</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h3><span lang="pl">Najlepiej razem: klucz hybrydowy</span><span lang="en">Best together: a hybrid key</span></h3>
+        <p lang="pl">Klucz końcowy można wyliczyć z kilku źródeł naraz (funkcja KDF). Napastnik musi złamać <b>wszystkie</b>. To tzw. obrona w głąb — i odpowiedź na pytanie „a co, jeśli PQC kiedyś padnie?”.</p>
+        <p lang="en">The final key can be derived from several sources at once (a KDF). An attacker must break <b>all of them</b>. This is defence in depth — and the answer to “what if PQC fails one day?”.</p>
+        <p class="small muted"><span lang="pl">Kliknij, co atakujący zdołał złamać.</span><span lang="en">Click what the attacker managed to break.</span></p>
+      </div>
+      <div class="wcard"><svg id="hyb" viewBox="0 0 600 250" role="img" aria-label="Hybrid key derivation"></svg></div>
+    </div>
+
+    <h3 style="margin-top:4vh"><span lang="pl">Architektura referencyjna: dwa centra danych</span><span lang="en">Reference architecture: two data centres</span></h3>
+    <p style="max-width:720px"><span lang="pl">Najczęstszy pierwszy przypadek w finansach: łącze między dwoma centrami danych w jednym mieście (replikacja, backup). Przejdź przez osiem kroków.</span><span lang="en">The most common first case in finance: the link between two data centres in one metro area (replication, backup). Walk through eight steps.</span></p>
+    <div class="wcard jwrap">
+      <div class="sx"><svg id="arch" viewBox="0 0 900 330" role="img" aria-label="Reference architecture"></svg></div>
+      <div class="journey" id="journey"><div class="jtrack"><i id="jfill"></i></div></div>
+      <div class="jcap" id="jcap" aria-live="polite"></div>
+      <div class="ctrls">
+        <button class="btn solid" id="jPlay"></button>
+        <button class="btn" id="jPrev" aria-label="Previous">‹</button>
+        <button class="btn" id="jNext" aria-label="Next">›</button>
+      </div>
+    </div>
+
+    <h3 style="margin-top:12vh"><span lang="pl">Gdzie QKD pasuje, a gdzie nie</span><span lang="en">Where QKD fits, and where it doesn't</span></h3>
+    <div class="fit" id="fit"></div>
+
+    <h3 style="margin-top:12vh"><span lang="pl">Plan w czterech fazach</span><span lang="en">A plan in four phases</span></h3>
+    <div class="road">
+      <div><span class="w"><span lang="pl">teraz – 2026</span><span lang="en">now – 2026</span></span><h4><span lang="pl">Inwentaryzacja</span><span lang="en">Inventory</span></h4>
+        <ul lang="pl"><li>spis algorytmów i kluczy (CBOM)</li><li>które dane muszą być tajne 10+ lat</li><li>pilotaż PQC: hybrydowy TLS</li></ul>
+        <ul lang="en"><li>list algorithms and keys (CBOM)</li><li>which data must stay secret 10+ years</li><li>PQC pilot: hybrid TLS</li></ul></div>
+      <div><span class="w">2027 – 2028</span><h4><span lang="pl">Próba QKD</span><span lang="en">QKD trial</span></h4>
+        <ul lang="pl"><li>PoC na jednym łączu DC↔DC</li><li>testy na sieci typu PIONIER-Q</li><li>ocena dostawców z UE, model zagrożeń węzłów</li></ul>
+        <ul lang="en"><li>PoC on one DC↔DC link</li><li>tests on a network like PIONIER-Q</li><li>evaluate EU vendors, threat-model the nodes</li></ul></div>
+      <div><span class="w"><span lang="pl">do 2030</span><span lang="en">by 2030</span></span><h4><span lang="pl">Wysokie ryzyko</span><span lang="en">High risk</span></h4>
+        <ul lang="pl"><li>PQC dla systemów wysokiego ryzyka (termin UE)</li><li>QKD jako dodatkowa warstwa tam, gdzie się opłaca</li><li>monitoring kluczy w SOC</li></ul>
+        <ul lang="en"><li>PQC for high-risk systems (EU deadline)</li><li>QKD as an extra layer where it pays off</li><li>key monitoring in the SOC</li></ul></div>
+      <div><span class="w"><span lang="pl">do 2035</span><span lang="en">by 2035</span></span><h4><span lang="pl">Reszta</span><span lang="en">The rest</span></h4>
+        <ul lang="pl"><li>PQC dla systemów średniego i niskiego ryzyka</li><li>łącza międzyinstytucjonalne przez sieci krajowe / EuroQCI</li></ul>
+        <ul lang="en"><li>PQC for medium- and low-risk systems</li><li>inter-institution links via national networks / EuroQCI</li></ul></div>
+    </div>
+
+    <h3 style="margin-top:12vh"><span lang="pl">Kto już próbował</span><span lang="en">Who has tried it</span></h3>
+    <div class="cases">
+      <div class="case"><span class="y">2023 · Londyn / London</span><h4>HSBC</h4>
+        <p lang="pl">Pierwszy bank w komercyjnej sieci QKD BT i Toshiby. Łącze ok. 62 km: siedziba w Canary Wharf ↔ centrum danych w Berkshire. W grudniu 2023 r. zabezpieczono kluczem z QKD transakcję FX na 30 mln euro.</p>
+        <p lang="en">The first bank on BT and Toshiba's commercial QKD network. A ~62 km link: Canary Wharf HQ ↔ a data centre in Berkshire. In December 2023 a €30 million FX trade was secured with a QKD key.</p></div>
+      <div class="case"><span class="y">2024 · JPMorgan Chase</span><h4>Q-CAN</h4>
+        <p lang="pl">Sieć QKD między dwoma centrami danych: tunele VPN 100 Gb/s na 46 km światłowodu, ponad 45 dni ciągłej pracy. Bank deklaruje „podwójną strategię”: PQC i QKD.</p>
+        <p lang="en">A QKD network between two data centres: 100 Gb/s VPN tunnels over 46 km of fibre, more than 45 days of continuous operation. The bank describes a “dual strategy”: PQC and QKD.</p></div>
+      <div class="case"><span class="y">2025 · Polska / Poland</span><h4>Optokrypt</h4>
+        <p lang="pl">Pierwsze polskie połączenie kwantowe na własnym systemie QKD: Ministerstwo Cyfryzacji ↔ WAT, przez węzeł zaufany w NASK, IPsec z AES-256. Zespół: WAT (lider), Teldat, NASK; projekt Wojsk Obrony Cyberprzestrzeni.</p>
+        <p lang="en">The first Polish quantum link on a home-grown QKD system: Ministry of Digital Affairs ↔ WAT, through a trusted node at NASK, IPsec with AES-256. Team: WAT (lead), Teldat, NASK; a Cyberspace Defence Forces project.</p></div>
+    </div>
+
+    <div class="limits">
+      <span class="kicker"><span lang="pl">Uczciwie o granicach</span><span lang="en">Honest about the limits</span></span>
+      <ul lang="pl">
+        <li><b>Uwierzytelnienie:</b> QKD nie wie, z kim rozmawia. Bez uwierzytelnionego kanału klasycznego Ewa podszyje się pod Boba.</li>
+        <li><b>Sprzęt to słaby punkt:</b> ataki celują w detektory i lasery, nie w fizykę. Potrzebna certyfikacja urządzeń.</li>
+        <li><b>Węzły zaufane</b> znają klucz — to zaufanie do operatora sieci, zapisane w umowie i audycie.</li>
+        <li><b>Dostępność:</b> przecięty światłowód = brak nowych kluczy. Potrzebna polityka awaryjna (np. sam PQC).</li>
+        <li><b>Koszt i zasięg:</b> dedykowane włókna, metro-odcinki, ograniczone tempo klucza.</li>
+      </ul>
+      <ul lang="en">
+        <li><b>Authentication:</b> QKD does not know who it is talking to. Without an authenticated classical channel, Eve can pose as Bob.</li>
+        <li><b>Hardware is the weak point:</b> attacks target detectors and lasers, not physics. Devices need certification.</li>
+        <li><b>Trusted nodes</b> know the key — this is trust in the network operator, written into contracts and audits.</li>
+        <li><b>Availability:</b> a cut fibre = no new keys. You need a fallback policy (e.g. PQC alone).</li>
+        <li><b>Cost and reach:</b> dedicated fibres, metro-length hops, limited key rate.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. POLAND ============ -->
+<section class="sec" id="s-pl">
+  <div class="wrap">
+    <span class="kicker"><span class="flag" aria-hidden="true"></span><span lang="pl">Suwerenność technologiczna</span><span lang="en">Technological sovereignty</span></span>
+    <h2><span lang="pl">Polska ma własne klocki</span><span lang="en">Poland has its own building blocks</span></h2>
+    <p class="lead" style="max-width:720px;margin-bottom:8vh"><span lang="pl">W QKD bezpieczeństwo siedzi w sprzęcie. Kto zbudował pudełko, ten wie, co w nim jest. Dlatego dla Europy i Polski ważne jest, by mieć własnych producentów — od detektora po całą sieć.</span><span lang="en">In QKD, security lives in the hardware. Whoever built the box knows what is inside. That is why it matters for Europe and Poland to have their own makers — from the detector to the whole network.</span></p>
+
+    <div class="ct">
+      <div>
+        <h3>Creotech Quantum</h3>
+        <p lang="pl">Spółka wydzielona z Creotech Instruments (polskiego producenta satelitów), notowana na GPW. Projektuje i produkuje elektronikę oraz całe systemy dla technologii kwantowych — także dla obronności i kosmosu.</p>
+        <p lang="en">A spin-off of Creotech Instruments (a Polish satellite maker), listed on the Warsaw Stock Exchange. It designs and makes electronics and complete systems for quantum technologies — including for defence and space.</p>
+        <ul class="facts">
+          <li><b class="y">DV-QKD</b><span lang="pl">Własny system QKD (dyskretne stany fotonów) w formie modułu PCIe, rozwijany w projekcie UE <b>eCAUSIS</b> — Creotech jako koordynator, z AIT (Austria) i Fraunhofer HHI (Niemcy). Budżet ok. 6,96 mln euro, z czego ok. 4,52 mln z UE.</span><span lang="en">Its own QKD system (discrete photon states) as a PCIe module, developed in the EU <b>eCAUSIS</b> project — Creotech as coordinator, with AIT (Austria) and Fraunhofer HHI (Germany). Budget about €6.96 million, of which about €4.52 million from the EU.</span></li>
+          <li><b class="y">06.2026</b><span lang="pl">Testy na prawdziwych światłowodach PCSS w Poznaniu: ok. 1 kb/s klucza przy tłumieniu do 26 dB, QBER ok. 4%, praca stabilna.</span><span lang="en">Tests on real PCSS fibre in Poznań: about 1 kb/s of key at up to 26 dB loss, QBER about 4%, stable operation.</span></li>
+          <li><b class="y">09.2026</b><span lang="pl">Komisja Europejska pozytywnie oceniła wyniki eCAUSIS. Plan: wejście na rynek w 2026 r., zdolność produkcji do 1000 modułów rocznie, z opcją do 10 000.</span><span lang="en">The European Commission positively assessed eCAUSIS. Plan: market launch in 2026, capacity of up to 1,000 modules a year, with an option for 10,000.</span></li>
+          <li><b class="y">ESA</b><span lang="pl">Kontrakt ESA (2,33 mln euro, Creotech lideruje) na nadprzewodzące detektory pojedynczych fotonów (SNSPD) do stacji naziemnych QKD i łączności laserowej.</span><span lang="en">An ESA contract (€2.33 million, Creotech leads) for superconducting single-photon detectors (SNSPD) for QKD ground stations and laser communications.</span></li>
+          <li><b class="y">SAT</b><span lang="pl">W PIONIER-Q-SAT współtworzy z WAT odbiornik QKD do mobilnej stacji naziemnej (łączność m.in. z satelitą Eagle-1).</span><span lang="en">In PIONIER-Q-SAT it co-develops, with WAT, the QKD receiver for the mobile ground station (links incl. the Eagle-1 satellite).</span></li>
+          <li><b class="y">⏱</b><span lang="pl">Kompetencje w synchronizacji czasu White Rabbit (dokładność poniżej nanosekundy) i w elektronice sterującej Sinara — tej samej otwartej rodzinie sprzętu, której używa polski komputer kwantowy MIKOK.</span><span lang="en">Know-how in White Rabbit time synchronisation (sub-nanosecond) and in Sinara control electronics — the same open hardware family used by the Polish MIKOK quantum computer.</span></li>
+        </ul>
+      </div>
+      <div class="wcard">
+        <b><span lang="pl">Co jest w środku urządzenia QKD?</span><span lang="en">What is inside a QKD device?</span></b>
+        <p class="small muted" style="margin:4px 0 8px"><span lang="pl">Kliknij element. Czerwona ramka = polski lub współtworzony przez Polaków wkład w projektach opisanych obok.</span><span lang="en">Click a part. Red frame = Polish or Polish co-developed contribution in the projects listed alongside.</span></p>
+        <div class="sx"><svg id="box" viewBox="0 0 480 300" role="img" aria-label="Parts of a QKD system"></svg></div>
+        <div class="boxcap" id="boxCap" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:12vh"><span lang="pl">Polski ekosystem QKD</span><span lang="en">Poland's QKD ecosystem</span></h3>
+    <div class="eco">
+      <div><h4>PCSS · PIONIER-Q</h4><p><span lang="pl">Koordynator krajowej sieci QKD (1770 km, 5 miast), polski wkład w EuroQCI. Testbed dla firm i instytucji.</span><span lang="en">Coordinator of the national QKD network (1,770 km, 5 cities), Poland's part of EuroQCI. A testbed for companies and institutions.</span></p></div>
+      <div><h4>NASK</h4><p><span lang="pl">Lider PIONIER-Q-SAT (satelitarne QKD, łącze do Litwy). Węzeł zaufany w łączu Optokrypt.</span><span lang="en">Leads PIONIER-Q-SAT (satellite QKD, link to Lithuania). Trusted node in the Optokrypt link.</span></p></div>
+      <div><h4>WAT · Teldat</h4><p><span lang="pl">Optokrypt: krajowy system QKD; projekt zainicjowany i nadzorowany przez Wojska Obrony Cyberprzestrzeni.</span><span lang="en">Optokrypt: a home-grown QKD system; a project initiated and supervised by the Cyberspace Defence Forces.</span></p></div>
+      <div><h4>UW · NLPQT</h4><p><span lang="pl">Uniwersytet Warszawski i PCSS uruchomili dwa systemy QKD w ramach Narodowego Laboratorium Fotoniki i Technologii Kwantowych (NLPQT).</span><span lang="en">The University of Warsaw and PCSS launched two QKD systems within the National Laboratory for Photonics and Quantum Technologies (NLPQT).</span></p></div>
+      <div><h4>Creotech Quantum</h4><p><span lang="pl">Moduł DV-QKD, detektory, elektronika i synchronizacja czasu — producent sprzętu.</span><span lang="en">DV-QKD module, detectors, electronics and timing — a hardware maker.</span></p></div>
+    </div>
+
+    <h3 style="margin-top:12vh"><span lang="pl">Dlaczego „swoje” ma znaczenie</span><span lang="en">Why “our own” matters</span></h3>
+    <div class="why">
+      <div><span class="n">01</span><h4><span lang="pl">Zaufanie do sprzętu</span><span lang="en">Trust in hardware</span></h4><p><span lang="pl">Fizyka jest bezpieczna, urządzenie — niekoniecznie. Dostęp do projektu i produkcji ułatwia audyt i certyfikację.</span><span lang="en">The physics is safe; the device may not be. Access to the design and production makes audit and certification easier.</span></p></div>
+      <div><span class="n">02</span><h4><span lang="pl">Łańcuch dostaw</span><span lang="en">Supply chain</span></h4><p><span lang="pl">Lasery, detektory i chipy podlegają kontroli eksportu. Własna produkcja w UE zmniejsza ryzyko, że zabraknie części.</span><span lang="en">Lasers, detectors and chips are subject to export controls. EU production lowers the risk of running out of parts.</span></p></div>
+      <div><span class="n">03</span><h4><span lang="pl">Europejska infrastruktura</span><span lang="en">European infrastructure</span></h4><p><span lang="pl">EuroQCI obejmuje wszystkie 27 państw UE i ESA. Polskie firmy mogą być dostawcami, nie tylko klientami.</span><span lang="en">EuroQCI covers all 27 EU countries and ESA. Polish companies can be suppliers, not just customers.</span></p></div>
+      <div><span class="n">04</span><h4><span lang="pl">Kompetencje na lata</span><span lang="en">Skills for decades</span></h4><p><span lang="pl">Te same umiejętności — fotony, czas, elektronika — służą komputerom kwantowym, satelitom i czujnikom.</span><span lang="en">The same skills — photons, timing, electronics — serve quantum computers, satellites and sensors.</span></p></div>
+    </div>
+    <p class="disc"><span lang="pl">Informacje o firmach pochodzą z ich komunikatów i prasy branżowej (stan: grudzień 2026). Plany produktowe mogą się zmienić. To nie jest rekomendacja inwestycyjna.</span><span lang="en">Company information comes from their announcements and trade press (as of December 2026). Product plans may change. This is not investment advice.</span></p>
+  </div>
+</section>
+
+<!-- ============ 4. FOOTER ============ -->
+<footer>
+  <div class="wrap fmake">
+    <h3><span lang="pl">Jak powstała ta strona</span><span lang="en">How this page was made</span></h3>
+    <div class="flow">
+      <div><b><span lang="pl">Pomysł</span><span lang="en">Idea</span></b><p lang="pl">Druga część po stronie o komputerze z pułapką jonową. Cel: pokazać QKD od fizyki do architektury.</p><p lang="en">A follow-up to the ion-trap computer page. Goal: show QKD from physics to architecture.</p></div>
+      <div><b><span lang="pl">Źródła</span><span lang="en">Sources</span></b><p lang="pl">Tylko publiczne: PCSS, NASK, gov.pl, KE, ANSSI/BSI, komunikaty firm i banków.</p><p lang="en">Public only: PCSS, NASK, gov.pl, the European Commission, ANSSI/BSI, company and bank announcements.</p></div>
+      <div><b>Claude</b><p lang="pl">Research, scenariusz, symulacje i kod. Testy w Chrome bez okna (Playwright), na komputerze i telefonie.</p><p lang="en">Research, storyboard, simulations and code. Tests in headless Chrome (Playwright), desktop and phone.</p></div>
+      <div><b><span lang="pl">Kod</span><span lang="en">Code</span></b><p lang="pl">Jeden plik HTML, bez frameworka. SVG, <code>IntersectionObserver</code>. BB84 Monte Carlo, Cascade, hasz Toeplitza, prosty model tempa klucza.</p><p lang="en">One HTML file, no framework. SVG, <code>IntersectionObserver</code>. BB84 Monte Carlo, Cascade, Toeplitz hashing, a simple key-rate model.</p></div>
+      <div><b>github.io</b><p lang="pl">Statyczny hosting GitHub Pages. Bez serwera i ciasteczek — tylko anonimowy licznik (GoatCounter).</p><p lang="en">Static hosting on GitHub Pages. No server, no cookies — just an anonymous counter (GoatCounter).</p></div>
+    </div>
+    <a class="sibling" href="../ion-trap/"><span class="ion"></span><span><b><span lang="pl">Część 1: Jak złapać atom i kazać mu liczyć</span><span lang="en">Part 1: How to catch an atom and make it compute</span></b><br><span class="small muted"><span lang="pl">Komputer kwantowy z pułapką jonową — MIKOK, Warszawa →</span><span lang="en">An ion-trap quantum computer — MIKOK, Warsaw →</span></span></span></a>
+  </div>
+  <div class="wrap fgrid">
+    <div>
+      <h3><span lang="pl">Autor</span><span lang="en">Author</span></h3>
+      <p>Szymon Domagała</p>
+      <p><a href="https://www.linkedin.com/in/ACoAAANnAjQBw-kRkeI2nsyqt8HqS2Pd2IPuafo" target="_blank" rel="noopener">LinkedIn ↗</a></p>
+      <p class="small muted"><span lang="pl">Wersja v0.1 · grudzień 2026. Prywatny projekt edukacyjny; nie wyraża stanowiska żadnego pracodawcy.</span><span lang="en">Version v0.1 · December 2026. A private educational project; it does not represent any employer's position.</span></p>
+    </div>
+    <div>
+      <h3><span lang="pl">Źródła</span><span lang="en">Sources</span></h3>
+      <ol class="small">
+        <li><a href="https://pionierq.pionier.net.pl/en/" target="_blank" rel="noopener">PIONIER-Q — <span lang="pl">strona projektu</span><span lang="en">project site</span></a></li>
+        <li><a href="https://connect.geant.org/2026/06/17/pcss-piast-dynasty-from-the-first-polish-state-to-the-ai-and-quantum-valley" target="_blank" rel="noopener">GÉANT CONNECT — PCSS, PIONIER-Q (2026)</a></li>
+        <li><a href="https://www.gov.pl/web/cyfryzacja/przelom-w-wymianie-strategicznych-danych--pierwsze-polskie-polaczenie-kwantowe" target="_blank" rel="noopener">gov.pl — <span lang="pl">pierwsze polskie połączenie kwantowe (Optokrypt)</span><span lang="en">first Polish quantum link (Optokrypt)</span></a></li>
+        <li><a href="https://creotech.pl/news/creotech-instruments-joins-consortium-to-develop-a-quantum-key-distribution-qkd-ground-station/" target="_blank" rel="noopener">Creotech — PIONIER-Q-SAT</a></li>
+        <li><a href="https://thequantuminsider.com/2026/09/25/creotech-quantum-qkd-system-commercialization/" target="_blank" rel="noopener">The Quantum Insider — Creotech Quantum eCAUSIS</a></li>
+        <li><a href="https://itwiz.pl/creotech-quantum-o-krok-od-komercjalizacji-system-qkd-zdal-testy-w-sieci-swiatlowodowej/" target="_blank" rel="noopener">ITwiz — <span lang="pl">testy QKD w sieci PCSS</span><span lang="en">QKD tests on PCSS fibre</span></a></li>
+        <li><a href="https://thequantuminsider.com/2026/09/21/creotech-quantum-leads-project-for-the-next-generation-of-secure-quantum-and-optical-communications/" target="_blank" rel="noopener">The Quantum Insider — Creotech ESA SNSPD</a></li>
+        <li><a href="https://cyber.gouv.fr/en/publications/jointly-led-international-publications/position-paper-on-quantum-key-distribution/" target="_blank" rel="noopener">ANSSI / BSI / NLNCSA / SE — Position paper on QKD (2024)</a></li>
+        <li><a href="https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography" target="_blank" rel="noopener">EU — Coordinated PQC roadmap (2025)</a></li>
+        <li><a href="https://www.springlex.eu/en/packages/dora/rts-rmf-regulation/article-6/" target="_blank" rel="noopener">DORA — RTS 2024/1774, <span lang="pl">art. 6 (szyfrowanie)</span><span lang="en">Art. 6 (encryption)</span></a></li>
+        <li><a href="https://www.hsbc.com/news-and-views/news/media-releases/2023/hsbc-pioneers-quantum-protection-for-ai-powered-fx-trading" target="_blank" rel="noopener">HSBC — QKD FX trial (2023)</a></li>
+        <li><a href="https://www.jpmorgan.com/technology/news/firm-establishes-quantum-secured-crypto-agile-network" target="_blank" rel="noopener">JPMorgan Chase — Q-CAN (2024)</a></li>
+        <li><span lang="pl">BB84 (Bennett, Brassard 1984); Cascade (Brassard, Salvail 1993); ETSI GS QKD 014</span><span lang="en">BB84 (Bennett, Brassard 1984); Cascade (Brassard, Salvail 1993); ETSI GS QKD 014</span></li>
+      </ol>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+var saved=store.get('qkd-lang')||store.get('ion-lang');
+var LANG=saved==='en'?'en':(saved==='pl'?'pl':((navigator.language||'pl').slice(0,2)==='pl'?'pl':'en'));
+function L(pl,en){return '<span lang="pl">'+pl+'</span><span lang="en">'+en+'</span>'}
+var R=Math.random;
+function rb(){return R()<.5?1:0}
+function h2(p){if(p<=0||p>=1)return 0;return -p*Math.log2(p)-(1-p)*Math.log2(1-p)}
+var NS='http://www.w3.org/2000/svg';
+
+/* ---------- strings ---------- */
+var T={
+  docTitle:{pl:'Klucz ze światła · QKD',en:'A key made of light · QKD'},
+  alice:{pl:'ALICJA',en:'ALICE'}, basis:{pl:'baza',en:'basis'},
+  eveOff:{pl:'Ewa: wyłączona',en:'Eve: off'}, eveOn:{pl:'Ewa podsłuchuje',en:'Eve is listening'},
+  send1:{pl:'▶ Wyślij foton',en:'▶ Send a photon'}, send50:{pl:'Wyślij 50 losowych',en:'Send 50 random'},
+  phN:{pl:'fotony',en:'photons'}, phMatch:{pl:'wynik = bit Alicji',en:'result = Alice\'s bit'},
+  phSame:{pl:'ta sama baza',en:'same basis'}, phDiff:{pl:'inna baza',en:'different basis'},
+  m1:{pl:'Wyślij 3 fotony w tej samej bazie (bez Ewy) — zawsze zgodne',en:'Send 3 photons in the same basis (no Eve) — always a match'},
+  m2:{pl:'Zmień bazę Boba i wyślij kilka — wynik raz 0, raz 1',en:'Change Bob\'s basis and send a few — sometimes 0, sometimes 1'},
+  m3:{pl:'Włącz Ewę i wyślij 50 losowych — ok. 25% błędów',en:'Turn on Eve and send 50 random — about 25% errors'},
+  rSame:{pl:'Ta sama baza: Bob odczytał {r} — zgodnie z Alicją. Pewność.',en:'Same basis: Bob read {r} — matches Alice. Certain.'},
+  rDiff:{pl:'Inna baza: Bob odczytał {r}. To czysty los — 50/50, niezależnie od bitu Alicji.',en:'Different basis: Bob read {r}. Pure chance — 50/50, whatever Alice\'s bit was.'},
+  rEveBad:{pl:'Ewa zmierzyła w złej bazie i wysłała zły foton. Mimo tej samej bazy Bob odczytał {r} ≠ {a}. Ślad podsłuchu!',en:'Eve measured in the wrong basis and sent on a wrong photon. Despite the same basis Bob read {r} ≠ {a}. A trace of eavesdropping!'},
+  rEveOk:{pl:'Ewa zmierzyła po drodze. Tym razem bez śladu — ale nie zawsze się jej uda.',en:'Eve measured on the way. No trace this time — but she won\'t always be lucky.'},
+  r50:{pl:'Wysłano 50 fotonów z losowymi bitami i bazami. Spójrz na tabelę.',en:'Sent 50 photons with random bits and bases. Look at the table.'},
+  stg:[{pl:'1 · Wysyłanie',en:'1 · Sending'},{pl:'2 · Bazy',en:'2 · Bases'},{pl:'3 · Kontrola',en:'3 · Check'},{pl:'4 · Korekcja',en:'4 · Correction'},{pl:'5 · Prywatność',en:'5 · Privacy'},{pl:'6 · Klucz',en:'6 · Key'}],
+  next:{pl:'Dalej ›',en:'Next ›'}, again:{pl:'↺ Nowa runda',en:'↺ New round'},
+  kfEveOff:{pl:'Ewa: wyłączona',en:'Eve: off'}, kfEveOn:{pl:'Ewa podsłuchuje',en:'Eve is listening'},
+  nSent:{pl:'wysłane',en:'sent'}, nDet:{pl:'dotarły',en:'arrived'}, nSift:{pl:'ta sama baza',en:'same basis'},
+  nSmp:{pl:'ujawnione do kontroli',en:'revealed for checking'}, nQ:{pl:'błędy (QBER)',en:'errors (QBER)'}, nLeft:{pl:'zostaje bitów',en:'bits left'},
+  nLeak:{pl:'ujawnione parzystości',en:'parities revealed'}, nErr:{pl:'poprawione błędy',en:'errors fixed'}, nOut:{pl:'bitów klucza',en:'key bits'}, nIn:{pl:'wejście',en:'input'}, nEveK:{pl:'odjęte za wiedzę Ewy',en:'removed for Eve\'s knowledge'},
+  ecStep:{pl:'Następne porównanie',en:'Next comparison'}, ecAll:{pl:'Do końca',en:'Run to the end'},
+  dKm:{pl:'Długość światłowodu',en:'Fibre length'}, dEve:{pl:'Ewa przechwytuje fotonów',en:'Eve intercepts photons'}, dDet:{pl:'detektor',en:'detector'},
+  dLoss:{pl:'tłumienie',en:'loss'}, dRate:{pl:'tempo klucza',en:'key rate'},
+  dOk:{pl:'✓ Klucz powstaje. Wystarczy na {n} nowych kluczy AES-256 na sekundę.',en:'✓ A key is produced. Enough for {n} new AES-256 keys per second.'},
+  dSlow:{pl:'✓ Klucz powstaje, ale wolno: jeden klucz AES-256 co {n} s.',en:'✓ A key is produced, but slowly: one AES-256 key every {n} s.'},
+  dZero:{pl:'✗ Zero bitów klucza. Za dużo błędów — protokół przerywa i nic nie wycieka.',en:'✗ Zero key bits. Too many errors — the protocol aborts and nothing leaks.'},
+  chartY:{pl:'bity klucza / s',en:'key bits / s'}, aesLine:{pl:'1 klucz AES-256 / s',en:'1 AES-256 key / s'},
+  creo:{pl:'test PCSS: ~1 kb/s, 26 dB',en:'PCSS test: ~1 kb/s, 26 dB'},
+  kProd:{pl:'Produkcja klucza (z kroku 04)',en:'Key production (from step 04)'}, kTun:{pl:'Liczba tuneli szyfrujących',en:'Number of encrypted tunnels'}, kPer:{pl:'nowy klucz co',en:'new key every'},
+  kUp:{pl:'✓ Produkcja większa niż zużycie ({c}). Zapas rośnie.',en:'✓ Production exceeds use ({c}). The buffer grows.'},
+  kDown:{pl:'⚠ Zużycie ({c}) większe niż produkcja. Zapas maleje.',en:'⚠ Use ({c}) exceeds production. The buffer shrinks.'},
+  kEmpty:{pl:'✗ Zapas pusty. Szyfratory nie dostają nowych kluczy — polityka awaryjna: dłużej ten sam klucz albo sam PQC.',en:'✗ Buffer empty. Encryptors get no new keys — fallback policy: keep the key longer, or PQC alone.'},
+  tank:{pl:'zapas kluczy {p}% · symulacja ×10',en:'key buffer {p}% · simulation ×10'},
+  mX:{pl:'x · jak długo dane muszą być tajne',en:'x · how long the data must stay secret'}, mY:{pl:'y · ile potrwa migracja',en:'y · how long migration takes'}, mZ:{pl:'z · za ile lat groźny komputer kwantowy',en:'z · years until a dangerous quantum computer'},
+  yrs:{pl:'{n} lat',en:'{n} yrs'},
+  mBad:{pl:'✗ x + y = {s} > z = {z}. Te dane są zagrożone już dziś (nagraj teraz, odszyfruj później).',en:'✗ x + y = {s} > z = {z}. This data is at risk today (record now, decrypt later).'},
+  mOk:{pl:'✓ x + y = {s} ≤ z = {z}. Jest zapas — ale tylko jeśli migracja ruszy teraz.',en:'✓ x + y = {s} ≤ z = {z}. There is slack — but only if migration starts now.'},
+  jPlay:{pl:'▶ Pokaż kroki',en:'▶ Play the steps'}, jPause:{pl:'❚❚ Pauza',en:'❚❚ Pause'},
+  safe:{pl:'BEZPIECZNY',en:'SAFE'}, broken:{pl:'ZŁAMANY',en:'BROKEN'}, okS:{pl:'działa',en:'holds'}, brS:{pl:'złamany',en:'broken'},
+  click:{pl:'kliknij, by „złamać”',en:'click to “break”'}, sesKey:{pl:'Klucz sesji',en:'Session key'},
+  netPick:{pl:'Wybierz miasto docelowe.',en:'Now pick the destination.'},
+  cWhat:{pl:'Co to jest',en:'What it is'}, cWhere:{pl:'Gdzie działa',en:'Where it runs'}, cDist:{pl:'Zasięg',en:'Reach'}, cAuth:{pl:'Uwierzytelnienie',en:'Authentication'}, cRisk:{pl:'Co może zawieść',en:'What can fail'}, cCost:{pl:'Koszt',en:'Cost'},
+  _end:{pl:'',en:''}
+};
+function t(k,v){var s=(T[k]&&T[k][LANG])||k; if(v){for(var x in v){s=s.split('{'+x+'}').join(v[x])}} return s}
+var langHooks=[];
+function applyLang(){
+  document.body.dataset.lang=LANG; document.documentElement.lang=LANG; document.title=t('docTitle');
+  $$('[data-i18n]').forEach(function(el){el.textContent=t(el.dataset.i18n)});
+  $$('.langpill button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===LANG?'true':'false')});
+  langHooks.forEach(function(f){f()});
+}
+$$('.langpill button').forEach(function(b){b.addEventListener('click',function(){LANG=b.dataset.lang;store.set('qkd-lang',LANG);applyLang()})});
+
+/* ---------- helpers ---------- */
+function scrolly(root,onStep){
+  var steps=$$('.step',root);
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){steps.forEach(function(s){s.classList.toggle('active',s===e.target)});onStep(+e.target.dataset.step)}})},{rootMargin:'-45% 0px -45% 0px'});
+  steps.forEach(function(s){io.observe(s)});
+}
+function runWhenVisible(el,frame){
+  var on=false,raf=0,last=0;
+  function loop(ts){if(!on)return;var dt=last?Math.min(50,ts-last):16;last=ts;frame(dt/1000,ts/1000);raf=requestAnimationFrame(loop)}
+  new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!on){on=true;last=0;raf=requestAnimationFrame(loop)}else if(!v&&on){on=false;cancelAnimationFrame(raf)}}).observe(el);
+}
+function seg(el,cb){var bs=$$('button',el);bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});cb(b.dataset.v)})});
+  return function(v){bs.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===String(v)?'true':'false')})}}
+function fmtRate(r){if(r<=0)return '0';if(r>=1e6)return (r/1e6).toFixed(r>=1e7?0:1)+' Mb/s';if(r>=1e3)return (r/1e3).toFixed(r>=1e4?0:1)+' kb/s';return Math.round(r)+' b/s'}
+function bits(n){var s='';for(var i=0;i<n;i++)s+=rb();return s}
+function xorS(a,b){var s='';for(var i=0;i<a.length;i++)s+=(a[i]===b[i]?'0':'1');return s}
+
+/* progress + dark topbar */
+window.addEventListener('scroll',function(){var h=document.documentElement;$('#progress').style.width=(100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+'%';
+  var lab=$('#lab').getBoundingClientRect();document.body.classList.toggle('indark',lab.top<40&&lab.bottom>40)},{passive:true});
+
+/* ---------- geography ---------- */
+var PL=[[14.22,53.93],[14.75,54.02],[15.6,54.17],[16.4,54.45],[16.85,54.6],[17.55,54.77],[18.33,54.84],[18.6,54.72],[18.8,54.62],[18.55,54.45],[18.7,54.38],[19.25,54.33],[19.65,54.45],[20.4,54.38],[21.4,54.33],[22.79,54.36],[23.5,54.1],[23.48,53.9],[23.92,53.15],[23.6,52.6],[23.2,52.25],[23.65,52.07],[23.6,51.55],[24.1,51.0],[23.9,50.42],[23.4,50.3],[22.6,49.55],[22.88,49.0],[22.55,49.08],[21.95,49.35],[21.1,49.42],[20.4,49.4],[19.8,49.2],[19.45,49.6],[18.85,49.52],[18.6,49.95],[17.9,49.98],[17.6,50.27],[16.9,50.45],[16.3,50.65],[16.0,50.6],[15.4,50.8],[14.83,50.87],[15.0,51.1],[14.95,51.45],[14.7,52.07],[14.6,52.6],[14.15,52.85],[14.4,53.25],[14.28,53.7]];
+function P(ll){return [24+(ll[0]-14)*49.26, 20+(54.95-ll[1])*80]}
+var PLD='M'+PL.map(function(p){var q=P(p);return q[0].toFixed(1)+','+q[1].toFixed(1)}).join('L')+'Z';
+var CITY={G:{ll:[18.65,54.35],pl:'Gdańsk',en:'Gdańsk',dx:10,dy:-8},Pz:{ll:[16.93,52.41],pl:'Poznań',en:'Poznań',dx:-10,dy:-10,a:'end'},W:{ll:[21.01,52.23],pl:'Warszawa',en:'Warsaw',dx:10,dy:18},Wr:{ll:[17.04,51.11],pl:'Wrocław',en:'Wrocław',dx:-10,dy:18,a:'end'},K:{ll:[19.94,50.06],pl:'Kraków',en:'Kraków',dx:12,dy:18}};
+var EDGES=[['G','Pz'],['Pz','Wr'],['Wr','K'],['K','W'],['W','G'],['Pz','W']];
+function cp(k){return P(CITY[k].ll)}
+function cname(k){return CITY[k][LANG]}
+
+/* ---------- 0. OPENING MAP ---------- */
+(function(){
+  var svg=$('#map'),s='<path class="pl" d="'+PLD+'"/>';
+  EDGES.forEach(function(e){var a=cp(e[0]),b=cp(e[1]);s+='<line class="bbglow" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'"/>'});
+  EDGES.forEach(function(e){var a=cp(e[0]),b=cp(e[1]);s+='<line class="bb" pathLength="1" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'"/>'});
+  var Sz=P([14.55,53.43]),Pz=cp('Pz'),G=cp('G');
+  var X=[[Pz,Sz],[Sz,G],[Sz,P([14.0,54.35])],[Pz,P([14.3,52.35])],[cp('Wr'),P([16.25,50.62])],[cp('K'),P([19.85,49.3])],[cp('W'),P([23.45,54.1])]];
+  X.forEach(function(l){s+='<line class="xb" x1="'+l[0][0]+'" y1="'+l[0][1]+'" x2="'+l[1][0]+'" y2="'+l[1][1]+'"/>'});
+  var XL=[[P([14.0,54.35]),'DK',-6,-6,'end'],[P([14.3,52.35]),'DE',-6,4,'end'],[P([16.25,50.62]),'CZ',-6,10,'end'],[P([19.85,49.3]),'SK',0,16,'middle'],[P([23.45,54.1]),'LT',6,-6,'start'],[Sz,'Szczecin',-4,-8,'start']];
+  XL.forEach(function(l){s+='<text class="xl lbl2" style="fill:var(--violet);font-weight:600" x="'+(l[0][0]+l[2])+'" y="'+(l[0][1]+l[3])+'" text-anchor="'+l[4]+'">'+l[1]+'</text>'});
+  var W=cp('W');
+  s+='<g class="sat"><line class="beam" x1="455" y1="40" x2="'+W[0]+'" y2="'+W[1]+'"/><g transform="translate(455,34) rotate(-20)"><rect x="-6" y="-6" width="12" height="12" fill="var(--violet)"/><rect x="-28" y="-4" width="18" height="8" fill="none" stroke="var(--violet)" stroke-width="1.5"/><rect x="10" y="-4" width="18" height="8" fill="none" stroke="var(--violet)" stroke-width="1.5"/></g><text class="lbl2" x="512" y="64" text-anchor="end" style="fill:var(--violet);font-weight:600">PIONIER-Q-SAT</text></g>';
+  Object.keys(CITY).forEach(function(k){var c=cp(k),o=CITY[k];
+    s+='<g class="city"><circle class="pulse" cx="'+c[0]+'" cy="'+c[1]+'" r="5" style="fill:var(--ph)"/><circle cx="'+c[0]+'" cy="'+c[1]+'" r="5"/><text class="lbl" data-city="'+k+'" x="'+(c[0]+o.dx)+'" y="'+(c[1]+o.dy)+'" text-anchor="'+(o.a||'start')+'"></text></g>'});
+  s+='<g class="badge"><rect x="24" y="446" width="250" height="34" rx="17" fill="var(--ink)"/><text x="149" y="468" text-anchor="middle" style="fill:#fff;font:600 13px JetBrains Mono,monospace">PIONIER-Q · 1770 km</text></g>';
+  svg.innerHTML=s;
+  function names(){$$('[data-city]',svg).forEach(function(t){t.textContent=cname(t.dataset.city)})}
+  langHooks.push(names);
+  scrolly($('#s-open'),function(i){svg.classList.toggle('on1',i>=3);svg.classList.toggle('on2',i>=4)});
+})();
+
+/* ---------- 01. PHOTON LAB ---------- */
+(function(){
+  var svg=$('#ph');
+  var s='<defs><radialGradient id="pg"><stop offset="0" stop-color="#ecfeff"/><stop offset=".35" stop-color="#22d3ee"/><stop offset="1" stop-color="rgba(34,211,238,0)"/></radialGradient></defs>';
+  s+='<line x1="120" y1="125" x2="478" y2="125" stroke="#0f2a36" stroke-width="8" stroke-linecap="round"/><line x1="120" y1="125" x2="478" y2="125" stroke="#155e75" stroke-width="2"/>';
+  s+='<g><rect x="10" y="78" width="110" height="94" rx="12" fill="#101826" stroke="#334155" stroke-width="1.5"/><text x="65" y="100" text-anchor="middle" data-i18n="alice" style="font-weight:600;font-size:12px"></text><circle cx="65" cy="134" r="22" fill="none" stroke="#334155"/><line id="aPol" x1="49" y1="134" x2="81" y2="134" stroke="var(--ph)" stroke-width="3" stroke-linecap="round"/></g>';
+  s+='<g class="evebox" id="eveG"><rect x="255" y="70" width="100" height="110" rx="12" fill="rgba(244,63,94,.10)" stroke="var(--eve)" stroke-width="1.5"/><text x="305" y="92" text-anchor="middle" style="font-weight:600;font-size:12px;fill:var(--eve)">EWA / EVE</text><text id="eveBas" x="305" y="168" text-anchor="middle" style="font:600 18px JetBrains Mono,monospace;fill:var(--eve)"></text></g>';
+  s+='<line x1="500" y1="125" x2="600" y2="125" stroke="#1e293b" stroke-width="3"/><line x1="500" y1="125" x2="500" y2="38" stroke="#1e293b" stroke-width="3"/>';
+  s+='<g id="pbs" transform="translate(500,125)"><rect x="-22" y="-22" width="44" height="44" fill="#0f2233" stroke="#38bdf8" stroke-width="1.5"/><line x1="-22" y1="22" x2="22" y2="-22" stroke="#38bdf8" stroke-width="1.5"/></g>';
+  s+='<text x="500" y="182" text-anchor="middle" style="font-weight:600;font-size:12px">BOB</text><text id="bBasT" x="535" y="160" style="font:600 18px JetBrains Mono,monospace;fill:var(--ph)"></text>';
+  s+='<circle class="det" id="d0" cx="612" cy="125" r="17"/><text x="612" y="130" text-anchor="middle" style="font:600 14px JetBrains Mono,monospace">0</text>';
+  s+='<circle class="det" id="d1" cx="500" cy="28" r="17"/><text x="500" y="33" text-anchor="middle" style="font:600 14px JetBrains Mono,monospace">1</text>';
+  s+='<text class="sub" x="600" y="160" text-anchor="middle" data-i18n="ph0"></text>';
+  s+='<g id="phot" opacity="0"><circle r="16" fill="url(#pg)"/><line id="phL" x1="-11" y1="0" x2="11" y2="0" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></g>';
+  s+='<text class="sub" x="300" y="222" text-anchor="middle" id="phLeg"></text>';
+  svg.innerHTML=s;
+  T.ph0={pl:'detektory',en:'detectors'};
+  var S={ab:0,aBas:0,bBas:0,eve:false,busy:false,st:{sN:0,sM:0,dN:0,dM:0,d0:0,d1:0},eveN:0};
+  var SYM=['+','×'];
+  function ang(bas,bit){return (bas?45:0)+(bit?90:0)}
+  function setPol(el,a,cx,cy,len){var r=a*Math.PI/180;el.setAttribute('x1',cx-len*Math.cos(r));el.setAttribute('y1',cy+len*Math.sin(r));el.setAttribute('x2',cx+len*Math.cos(r));el.setAttribute('y2',cy-len*Math.sin(r))}
+  function draw(){setPol($('#aPol'),ang(S.aBas,S.ab),65,134,16);$('#bBasT').textContent=SYM[S.bBas];$('#pbs').setAttribute('transform','translate(500,125) rotate('+(S.bBas?-45:0)+')');
+    svg.classList.toggle('eve',S.eve);$('#phEve').textContent=S.eve?t('eveOn'):t('eveOff');$('#phEve').classList.toggle('on',S.eve);
+    $('#phLeg').textContent=LANG==='pl'?'+ : — = 0, | = 1     × : / = 0, \\ = 1':'+ : — = 0, | = 1     × : / = 0, \\ = 1'}
+  function pct(m,n){return n?Math.round(100*m/n)+'%':'–'}
+  function stats(){var st=S.st;$('#sN').textContent=st.sN;$('#sM').textContent=pct(st.sM,st.sN);$('#dN').textContent=st.dN;$('#dM').textContent=pct(st.dM,st.dN);mis()}
+  var M=[false,false,false];
+  function mis(){var st=S.st;if(!S.eve&&st.sN>=3&&st.sM===st.sN)M[0]=true;if(st.dN>=4&&st.d0>0&&st.d1>0)M[1]=true;if(S.eve&&S.eveN>=20)M[2]=true;
+    $('#phMis').innerHTML=['m1','m2','m3'].map(function(k,i){return '<li class="'+(M[i]?'done':'')+'">'+t(k)+'</li>'}).join('')}
+  /* physics of one photon */
+  function shoot(a,aB,bB,eve){var pb=aB,pv=a,eb=null,ebad=false;
+    if(eve){eb=rb();if(eb!==pb){pv=rb();ebad=true}pb=eb}
+    var r=(bB===pb)?pv:rb();return {r:r,eb:eb,ebad:ebad,pv:pv,pb:pb}}
+  function record(a,aB,bB,res,eve){var st=S.st;if(aB===bB){st.sN++;if(res===a)st.sM++;if(eve)S.eveN++}else{st.dN++;if(res===a)st.dM++;if(res)st.d1++;else st.d0++}}
+  var ph=$('#phot'),phL=$('#phL');
+  function anim(o){S.busy=true;var x=120,y=125,stage=0,curA=ang(S.aBas,S.ab),t0=performance.now();ph.setAttribute('opacity',1);
+    var eveX=305,meet=500,tx=o.r?500:612,ty=o.r?28:125;
+    function placeP(){ph.setAttribute('transform','translate('+x+','+y+')');setPol(phL,curA,0,0,11)}
+    function f(ts){var dt=Math.min(40,ts-t0);t0=ts;var v=0.42*dt;
+      if(stage===0){x+=v;if(S.eve&&x>=eveX){x=eveX;stage=1;$('#eveBas').textContent=SYM[o.eb];$('#eveG').classList.add('hit');curA=ang(o.eb,o.pv);setTimeout(function(){$('#eveG').classList.remove('hit');stage=2},350)}else if(!S.eve&&x>=meet){stage=3}}
+      else if(stage===2){x+=v;if(x>=meet){x=meet;stage=3}}
+      else if(stage===3){curA=ang(S.bBas,o.r);stage=4}
+      else if(stage===4){if(o.r){y-=v;if(y<=ty){y=ty;stage=5}}else{x+=v;if(x>=tx){x=tx;stage=5}}}
+      placeP();
+      if(stage===5){var d=$('#d'+o.r);d.classList.add('hit');setTimeout(function(){d.classList.remove('hit');ph.setAttribute('opacity',0);S.busy=false},420);return}
+      requestAnimationFrame(f)}
+    placeP();requestAnimationFrame(f)}
+  function send(){if(S.busy)return;var o=shoot(S.ab,S.aBas,S.bBas,S.eve);record(S.ab,S.aBas,S.bBas,o.r,S.eve);
+    var m;if(S.aBas!==S.bBas)m=t('rDiff',{r:o.r});else if(S.eve&&o.r!==S.ab)m=t('rEveBad',{r:o.r,a:S.ab});else if(S.eve)m=t('rEveOk');else m=t('rSame',{r:o.r});
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){$('#d'+o.r).classList.add('hit');setTimeout(function(){$('#d'+o.r).classList.remove('hit')},400)}else anim(o);
+    $('#phMsg').textContent=m;stats()}
+  function many(){for(var i=0;i<50;i++){var a=rb(),aB=rb(),bB=rb(),o=shoot(a,aB,bB,S.eve);record(a,aB,bB,o.r,S.eve)}$('#phMsg').textContent=t('r50');stats()}
+  function reset(){S.st={sN:0,sM:0,dN:0,dM:0,d0:0,d1:0};S.eveN=0}
+  seg($('#aBit'),function(v){S.ab=+v;draw()});seg($('#aBas'),function(v){S.aBas=+v;draw()});seg($('#bBas'),function(v){S.bBas=+v;draw()});
+  $('#phEve').addEventListener('click',function(){S.eve=!S.eve;reset();$('#phMsg').textContent='';draw();stats()});
+  $('#phSend').addEventListener('click',send);$('#phMany').addEventListener('click',many);
+  langHooks.push(function(){draw();stats();$('#phSend').textContent=t('send1');$('#phMany').textContent=t('send50')});
+})();
+
+/* ---------- 02. EVE KPI labels ---------- */
+T.eveA={pl:'idealny sprzęt, bez Ewy',en:'ideal hardware, no Eve'};
+T.eveB={pl:'prawdziwy sprzęt (szum)',en:'real hardware (noise)'};
+T.eveC={pl:'Ewa mierzy wszystko',en:'Eve measures everything'};
+
+/* ---------- 03. KEY FACTORY ---------- */
+(function(){
+  var N=128,LOSS=.12,NOISE=.03,THR=.11;
+  var K={eve:false,stage:0,max:0};
+  function run(){
+    var ph=[],i;
+    for(i=0;i<N;i++){var a=rb(),ab=rb(),lost=R()<LOSS,pb=ab,pv=a,eb=null;
+      if(K.eve){eb=rb();if(eb!==pb)pv=rb();pb=eb}
+      var bb=rb(),bv=null;if(!lost){bv=(bb===pb)?pv:rb();if(R()<NOISE)bv^=1}
+      ph.push({a:a,ab:ab,bb:bb,bv:bv,lost:lost,sift:!lost&&bb===ab,smp:false,fixed:false})}
+    var S=[];ph.forEach(function(p,j){if(p.sift)S.push(j)});
+    var ns=Math.max(4,Math.round(S.length/3)),pool=S.slice();
+    for(i=0;i<ns&&pool.length;i++){var k=Math.floor(R()*pool.length);ph[pool[k]].smp=true;pool.splice(k,1)}
+    var smp=S.filter(function(j){return ph[j].smp}),se=smp.filter(function(j){return ph[j].bv!==ph[j].a}).length;
+    var rem=S.filter(function(j){return !ph[j].smp});
+    K.ph=ph;K.S=S;K.smp=smp;K.se=se;K.q=smp.length?se/smp.length:0;K.rem=rem;K.det=ph.filter(function(p){return !p.lost}).length;
+    K.A=rem.map(function(j){return ph[j].a});K.B0=rem.map(function(j){return ph[j].bv});
+    K.trueErr=K.A.filter(function(v,x){return v!==K.B0[x]}).length;
+    buildEC();K.stage=0;K.max=0;K.pa=null;
+  }
+  /* Cascade-like: blocks, parity, binary search; several passes with shuffles */
+  function buildEC(){
+    var a=K.A,b=K.B0.slice(),n=a.length,ops=[],leak=0,fixes=0,pass=0,sizes=[8,8,12,16,16,24];
+    function par(arr,idx){var p=0;idx.forEach(function(i){p^=arr[i]});return p}
+    while(pass<sizes.length){
+      var perm=[],i;for(i=0;i<n;i++)perm.push(i);
+      if(pass>0){for(i=n-1;i>0;i--){var j=Math.floor(R()*(i+1)),tmp=perm[i];perm[i]=perm[j];perm[j]=tmp}}
+      var bs=sizes[pass];
+      for(var s0=0;s0<n;s0+=bs){var blk=perm.slice(s0,s0+bs);var pa=par(a,blk),pb=par(b,blk);leak++;ops.push({k:'blk',idx:blk,pa:pa,pb:pb,pass:pass});
+        if(pa!==pb){var lo=blk;while(lo.length>1){var half=lo.slice(0,Math.ceil(lo.length/2));var qa=par(a,half),qb=par(b,half);leak++;ops.push({k:'half',idx:half,pa:qa,pb:qb,pass:pass});lo=(qa!==qb)?half:lo.slice(half.length)}
+          b[lo[0]]^=1;fixes++;ops.push({k:'fix',idx:[lo[0]],pass:pass})}}
+      pass++;
+      var same=true;for(i=0;i<n;i++)if(a[i]!==b[i]){same=false;break}
+      if(same)break;
+    }
+    K.ops=ops;K.leak=leak;K.fixes=fixes;K.Bf=b;K.passes=pass;K.ecDone=0;K.ok=K.A.join('')===b.join('');
+  }
+  function ecState(upto){var b=K.B0.slice(),leak=0,fixed={};for(var i=0;i<upto;i++){var o=K.ops[i];if(o.k==='fix'){b[o.idx[0]]^=1;fixed[o.idx[0]]=1}else leak++}return {b:b,leak:leak,fixed:fixed}}
+  function toeplitz(x,m,seed){var n=x.length,out=[];for(var i=0;i<m;i++){var v=0;for(var j=0;j<n;j++)v^=(seed[i-j+n-1]&x[j]);out.push(v)}return out}
+  function doPA(){var n=K.A.length,eveK=Math.ceil(n*h2(Math.max(K.q,.01))),m=n-K.leak-eveK-4;
+    var seed=[];for(var i=0;i<n+Math.max(m,1)-1;i++)seed.push(rb());
+    K.pa={n:n,eveK:eveK,m:m,seed:seed,ka:m>0?toeplitz(K.A,m,seed):[],kb:m>0?toeplitz(K.Bf,m,seed):[]}}
+  function hex(bitsArr){var s='';for(var i=0;i<bitsArr.length;i+=4){var v=0,c=0;for(var j=i;j<Math.min(i+4,bitsArr.length);j++){v=v*2+bitsArr[j];c++}s+=v.toString(16).toUpperCase();if(c<4)s+='·'}return s.replace(/(.{4})/g,'$1 ').trim()}
+  var SY=['+','×'];
+  function tiles(){var st=K.stage,cur=st===3?ecState(K.ecDone):null,remPos={};K.rem.forEach(function(j,x){remPos[j]=x});
+    $('#kfTiles').innerHTML=K.ph.map(function(p,j){var c='tile';
+      if(p.lost)c+=' lost';else if(st>=1&&!p.sift)c+=' drop';
+      if(st>=2&&p.smp)c+=' smp'+(p.bv!==p.a?' err':'');
+      if(st>=3&&p.sift&&!p.smp){c+=' key';var x=remPos[j];if((st===3&&cur.fixed[x])||(st>3&&K.B0[x]!==K.A[x]))c+=' fixed'}
+      return '<div class="'+c+'">'+SY[p.ab]+p.a+'<span class="b">'+(p.lost?'—':SY[p.bb]+p.bv)+'</span></div>'}).join('')}
+  function nums(arr){$('#kfNums').innerHTML=arr.map(function(x){return '<div><b>'+x[0]+'</b><span>'+t(x[1])+'</span></div>'}).join('')}
+  function head(){$('#kfHead').innerHTML=T.stg.map(function(s,i){return '<button data-i="'+i+'" class="'+(i===K.stage?'cur':(i<=K.max?'done':''))+'" '+(i>K.max?'disabled':'')+'>'+s[LANG]+'</button>'}).join('');
+    $$('#kfHead button').forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.i)})})}
+  function bitRows(st){var cur=st===3?ecState(K.ecDone):{b:K.Bf,fixed:{}},op=(st===3&&K.ecDone<K.ops.length)?K.ops[K.ecDone]:null,hl={};
+    if(op)op.idx.forEach(function(i){hl[i]=1});
+    function cell(v,i,isB){var c=[];if(hl[i])c.push('hl');if(isB&&v!==K.A[i])c.push('bad');if(isB&&cur.fixed[i])c.push('fx');return '<i class="'+c.join(' ')+'">'+v+'</i>'}
+    var h='<div class="bleg">'+L('górny wiersz = Alicja, dolny = Bob','top row = Alice, bottom = Bob')+'</div><div class="bgrid">';
+    for(var g=0;g<K.A.length;g+=8){var ra='',rb2='';for(var i=g;i<Math.min(g+8,K.A.length);i++){ra+=cell(K.A[i],i,false);rb2+=cell(cur.b[i],i,true)}h+='<div class="bgrp"><div class="row">'+ra+'</div><div class="row">'+rb2+'</div></div>'}
+    return h+'</div>'}
+  function render(){var st=K.stage,q=(100*K.q).toFixed(1)+'%',note='',ex='';
+    tiles();head();
+    $('#kfNext').disabled=(st>=5)||(st===2&&K.q>THR);
+    if(st===0){note='<h4>'+L('Alicja wysyła 128 fotonów','Alice sends 128 photons')+'</h4><p>'+L('Każdy z losowym bitem i losową bazą (górny wiersz kafelka). Bob dla każdego losuje bazę i mierzy (dolny wiersz). Część fotonów ginie w światłowodzie (wyblakłe).','Each with a random bit and a random basis (top line of a tile). Bob picks a random basis for each and measures (bottom line). Some photons get lost in the fibre (faded).')+'</p>';
+      nums([[N,'nSent'],[K.det,'nDet'],[Math.round(100*K.det/N)+'%','nDet']].slice(0,2))}
+    else if(st===1){note='<h4>'+L('Porównanie baz — nie bitów','Compare bases — not bits')+'</h4><p>'+L('Bob mówi publicznie: „użyłem +, ×, ×…”. Alicja odpowiada, gdzie bazy się zgadzają. Same bity nie padają. Zostaje ok. połowa.','Bob says publicly: “I used +, ×, ×…”. Alice replies where the bases match. The bits themselves are never said. About half remain.')+'</p>';
+      nums([[K.det,'nDet'],[K.S.length,'nSift']])}
+    else if(st===2){var bad=K.q>THR;note='<h4>'+L('Kontrola: czy ktoś słuchał?','Check: was anyone listening?')+'</h4><p>'+L('Alicja i Bob ujawniają losową jedną trzecią bitów (żółte) i liczą błędy (czerwone). Te bity są już spalone — wyrzucamy je.','Alice and Bob reveal a random third of the bits (yellow) and count errors (red). Those bits are now burned — they are thrown away.')+'</p>'+
+      '<div class="verdict" style="color:'+(bad?'var(--eve)':(K.q>.06?'var(--warn)':'var(--ok)'))+'">'+(bad?L('✗ QBER '+q+' > 11%. Ktoś podsłuchiwał. Cały klucz odrzucony — spróbuj nowej rundy bez Ewy.','✗ QBER '+q+' > 11%. Someone was listening. The whole key is discarded — try a new round without Eve.'):(K.q>.06?L('⚠ QBER '+q+' — dużo błędów: szum albo podsłuch. Poniżej 11% klucz da się jeszcze „wyczyścić”, ale zostanie z niego mało.','⚠ QBER '+q+' — many errors: noise or eavesdropping. Below 11% the key can still be “cleaned”, but little of it will remain.'):L('✓ QBER '+q+' — to zwykły szum sprzętu. Idziemy dalej.','✓ QBER '+q+' — just hardware noise. Moving on.')))+'</div>'+(K.eve&&!bad?'<p class="small" style="color:var(--warn);margin-top:8px">'+L('⚠ Ewa była, a próbka jej nie wykryła — miała szczęście, bo próbka jest mała. Dlatego prawdziwe systemy sprawdzają tysiące bitów naraz.','⚠ Eve was there and the sample missed her — she got lucky because the sample is small. That is why real systems check thousands of bits at once.')+'</p>':'');
+      nums([[K.smp.length,'nSmp'],[q,'nQ'],[K.rem.length,'nLeft']])}
+    else if(st===3){var cs=ecState(K.ecDone),done=K.ecDone>=K.ops.length,op=done?null:K.ops[K.ecDone];
+      note='<h4>'+L('Korekcja błędów (Cascade)','Error correction (Cascade)')+'</h4><p>'+L('Alicja i Bob dzielą bity na bloki i porównują publicznie tylko <b>parzystość</b> (czy liczba jedynek jest parzysta). Jeśli się różni — dzielą blok na pół i szukają dalej, aż znajdą błędny bit. Każda ujawniona parzystość to 1 bit informacji dla Ewy — zapamiętujemy ile.','Alice and Bob split the bits into blocks and publicly compare only the <b>parity</b> (is the number of ones even). If it differs, they halve the block and keep searching until they find the wrong bit. Each revealed parity is 1 bit of information for Eve — we keep count.')+'</p><p class="small" style="color:var(--dark-muted)">'+L('Czerwone = błąd (Alicja i Bob go nie widzą — widzisz go tylko Ty). Kolejne przebiegi tasują bity, by złapać pary błędów w jednym bloku.','Red = an error (Alice and Bob cannot see it — only you can). Later passes shuffle the bits to catch pairs of errors in one block.')+'</p>';
+      if(op){var pr=op.k==='fix'?L('Znaleziony! Bob odwraca ten bit.','Found it! Bob flips this bit.'):(L('Przebieg ','Pass ')+(op.pass+1)+' · '+(op.k==='blk'?L('blok','block'):L('połowa','half'))+': '+L('parzystość','parity')+' A='+op.pa+', B='+op.pb+' → '+(op.pa===op.pb?L('zgodne','equal'):L('różne!','different!')));
+        ex='<div class="msg" style="color:var(--dark-ink)">'+pr+'</div>'}
+      else ex='<div class="verdict" style="color:var(--ok)">'+(K.ok?L('✓ Ciągi Alicji i Boba są identyczne (w praktyce sprawdza się to haszem).','✓ Alice\'s and Bob\'s strings are identical (in practice this is checked with a hash).'):L('Zostały błędy — w praktyce: kolejny przebieg albo odrzucenie bloku.','Errors remain — in practice: another pass or discard the block.'))+'</div>';
+      ex=bitRows(3)+ex+'<div class="ctrls"><button class="btn" id="ecStep" '+(done?'disabled':'')+'>'+t('ecStep')+'</button><button class="btn" id="ecAll" '+(done?'disabled':'')+'>'+t('ecAll')+'</button></div>';
+      nums([[K.rem.length,'nLeft'],[cs.leak,'nLeak'],[Object.keys(cs.fixed).length,'nErr']])}
+    else if(st===4){if(!K.pa)doPA();var pa=K.pa;
+      note='<h4>'+L('Wzmocnienie prywatności','Privacy amplification')+'</h4><p>'+L('Ewa mogła poznać trochę bitów (z podsłuchu i z ujawnionych parzystości). Alicja i Bob przepuszczają klucz przez losową funkcję skrótu (macierz Toeplitza, ziarno ujawnione publicznie) i dostają <b>krótszy</b> klucz, o którym Ewa nie wie praktycznie nic.','Eve may know a few bits (from eavesdropping and from revealed parities). Alice and Bob pass the key through a random hash function (a Toeplitz matrix, seed made public) and get a <b>shorter</b> key that Eve knows practically nothing about.')+'</p><p class="mono small" style="color:var(--dark-muted)">'+pa.n+' − '+K.leak+' ('+L('parzystości','parities')+') − '+pa.eveK+' (n·h(QBER)) − 4 ('+L('zapas','margin')+') = '+Math.max(0,pa.m)+'</p>';
+      nums([[pa.n,'nIn'],[K.leak+pa.eveK+4,'nEveK'],[Math.max(0,pa.m),'nOut']]);
+      ex=pa.m>0?(function(){var h='<div class="bleg">'+L('górny wiersz = Alicja, dolny = Bob — identyczne','top row = Alice, bottom = Bob — identical')+'</div><div class="bgrid">';for(var g=0;g<pa.m;g+=8){h+='<div class="bgrp"><div class="row">'+pa.ka.slice(g,g+8).map(function(v){return '<i>'+v+'</i>'}).join('')+'</div><div class="row">'+pa.kb.slice(g,g+8).map(function(v){return '<i>'+v+'</i>'}).join('')+'</div></div>'}return h+'</div>'})():'<div class="verdict" style="color:var(--warn)">'+L('Za mało bitów, by coś zostało. Prawdziwe urządzenia pracują na blokach 10⁵–10⁶ bitów — tam strata jest proporcjonalnie mała.','Too few bits for anything to remain. Real devices work on blocks of 10⁵–10⁶ bits — there the loss is proportionally small.')+'</div>'}
+    else if(st===5){if(!K.pa)doPA();var p5=K.pa,m=Math.max(0,p5.m);
+      note='<h4>'+L('Gotowy klucz','The finished key')+'</h4><p>'+L('Liczba bitów klucza ze 128 fotonów: '+m+'. Alicja i Bob mają te same bity, nikt inny ich nie zna. Na tym kończy się QKD — klucz idzie do szyfratora (krok 06).','Out of 128 photons, '+m+' bits remain. Alice and Bob both have them, nobody else does. This is where QKD ends — the key goes to an encryptor (step 06).')+'</p><p class="small" style="color:var(--dark-muted)">'+L('Do klucza AES-256 potrzeba 256 bitów, czyli ok. '+(m?Math.ceil(256/m):'∞')+' takich rund. Urządzenie robi to w tle setki razy na sekundę.','An AES-256 key needs 256 bits — about '+(m?Math.ceil(256/m):'∞')+' such rounds. A device does this in the background hundreds of times per second.')+'</p>';
+      nums([[N,'nSent'],[m,'nOut'],[(100*m/N).toFixed(0)+'%','nOut']].slice(0,2));
+      ex=m>0?'<div class="keyout">0x '+hex(p5.ka)+'</div>':''}
+    $('#kfNote').innerHTML=note;$('#kfExtra').innerHTML=ex;
+    var a=$('#ecStep'),b=$('#ecAll');
+    if(a)a.addEventListener('click',function(){K.ecDone++;render()});
+    if(b)b.addEventListener('click',function(){K.ecDone=K.ops.length;render()});
+    $('#kfEve').textContent=K.eve?t('kfEveOn'):t('kfEveOff');$('#kfEve').classList.toggle('on',K.eve);
+    $('#kfNext').textContent=t('next');$('#kfNew').textContent=t('again');$('#kfPrev').disabled=st===0;
+  }
+  function go(i){K.stage=i;if(i===4||i===5){K.ecDone=K.ops.length;if(!K.pa)doPA()}K.max=Math.max(K.max,i);render()}
+  $('#kfNext').addEventListener('click',function(){if(K.stage===3)K.ecDone=K.ops.length;go(Math.min(5,K.stage+1))});
+  $('#kfPrev').addEventListener('click',function(){go(Math.max(0,K.stage-1))});
+  $('#kfNew').addEventListener('click',function(){run();render()});
+  $('#kfEve').addEventListener('click',function(){K.eve=!K.eve;run();render()});
+  langHooks.push(render);run();
+})();
+
+/* ---------- 04. DISTANCE ---------- */
+var DIST={R:0,listeners:[]};
+(function(){
+  var D={km:80,eve:0,det:'spad'};
+  function model(L,det,eveF){var eta=det==='snspd'?.8:.15,d=det==='snspd'?1e-8:1e-6,mu=.5,nu=1e8,eopt=.02;
+    var Tr=Math.pow(10,-.02*L),ps=1-Math.exp(-mu*eta*Tr),pd=2*d,Q=(eopt*ps+d)/(ps+pd)+.25*eveF;Q=Math.min(.5,Q);
+    var s=.6*(1-h2(Q))-1.16*h2(Q);return {loss:.2*L,Q:Q,R:nu*(ps+pd)*.5*Math.max(0,s)}}
+  var X0=58,X1=622,Y0=262,Y1=18,LG=7;
+  function x(L){return X0+(L/300)*(X1-X0)} function y(lg){return Y0-(Math.max(0,Math.min(LG,lg))/LG)*(Y0-Y1)}
+  function curve(det){var pts=[];for(var L=0;L<=300;L+=2){var r=model(L,det,D.eve/100).R;if(r<1){if(pts.length)pts.push(x(L)+','+y(0));break}pts.push(x(L).toFixed(1)+','+y(Math.log10(r)).toFixed(1))}return pts.join(' ')}
+  function draw(){var svg=$('#chart'),s='',i;
+    var lab=['1','10','100','1k','10k','100k','1M','10M'];
+    for(i=0;i<=LG;i++){s+='<line class="grid" x1="'+X0+'" x2="'+X1+'" y1="'+y(i)+'" y2="'+y(i)+'"/><text x="'+(X0-6)+'" y="'+(y(i)+4)+'" text-anchor="end">'+lab[i]+'</text>'}
+    for(i=0;i<=300;i+=50){s+='<line class="grid" x1="'+x(i)+'" x2="'+x(i)+'" y1="'+Y1+'" y2="'+Y0+'"/><text x="'+x(i)+'" y="'+(Y0+16)+'" text-anchor="middle">'+i+' km</text><text class="db" x="'+x(i)+'" y="'+(Y0+30)+'" text-anchor="middle" style="opacity:.6">'+(i*.2)+' dB</text>'}
+    s+='<text class="ylab" x="'+(X0+60)+'" y="'+(Y1+12)+'" style="fill:var(--dark-ink)">'+t('chartY')+'</text>';
+    var ya=y(Math.log10(256));s+='<line x1="'+X0+'" x2="'+X1+'" y1="'+ya+'" y2="'+ya+'" stroke="#fde68a" stroke-dasharray="4 5" opacity=".6"/><text x="'+(X1-4)+'" y="'+(ya+16)+'" text-anchor="end" style="fill:#fde68a">'+t('aesLine')+'</text>';
+    s+='<polyline fill="none" stroke="'+(D.det==='spad'?'var(--ph)':'#3b6b7a')+'" stroke-width="'+(D.det==='spad'?3:1.8)+'" points="'+curve('spad')+'"/>';
+    s+='<polyline fill="none" stroke="'+(D.det==='snspd'?'var(--violet)':'#5b4a86')+'" stroke-width="'+(D.det==='snspd'?3:1.8)+'" points="'+curve('snspd')+'"/>';
+    var lb1=model(40,'spad',D.eve/100).R,lb2=model(40,'snspd',D.eve/100).R;
+    if(lb1>=1)s+='<text x="'+x(40)+'" y="'+(y(Math.log10(lb1))+18)+'" style="fill:var(--ph)">SPAD</text>';
+    if(lb2>=1)s+='<text x="'+x(40)+'" y="'+(y(Math.log10(lb2))-8)+'" style="fill:var(--violet)">SNSPD</text>';
+    var cx=x(130),cy=y(3);s+='<g><rect x="'+(cx-5)+'" y="'+(cy-5)+'" width="10" height="10" transform="rotate(45 '+cx+' '+cy+')" fill="#f43f5e"/><text x="'+(cx-10)+'" y="'+(cy-26)+'" text-anchor="end" style="fill:#fda4af">Creotech Quantum</text><text x="'+(cx-10)+'" y="'+(cy-11)+'" text-anchor="end" style="fill:#fda4af">'+t('creo')+'</text></g>';
+    var m=model(D.km,D.det,D.eve/100);s+='<line x1="'+x(D.km)+'" x2="'+x(D.km)+'" y1="'+Y1+'" y2="'+Y0+'" stroke="#fff" stroke-opacity=".5"/>';
+    if(m.R>=1)s+='<circle cx="'+x(D.km)+'" cy="'+y(Math.log10(m.R))+'" r="6" fill="#fff"/>';
+    svg.innerHTML=s;
+    $('#dKmV').textContent=D.km+' km';$('#dEveV').textContent=D.eve+'%';
+    $('#kLoss').textContent=m.loss.toFixed(0)+' dB';$('#kQ').textContent=(100*m.Q).toFixed(1)+'%';$('#kQ').style.color=m.R>0?'':'var(--eve)';$('#kR').textContent=fmtRate(m.R);
+    var v;if(m.R<=0)v=t('dZero');else if(m.R>=256)v=t('dOk',{n:Math.floor(m.R/256).toLocaleString(LANG==='pl'?'pl-PL':'en-GB')});else v=t('dSlow',{n:Math.round(256/m.R)});
+    $('#dVer').textContent=v;$('#dVer').style.color=m.R>0?'var(--ok)':'var(--eve)';
+    DIST.R=m.R;DIST.listeners.forEach(function(f){f()})}
+  $('#dKm').addEventListener('input',function(e){D.km=+e.target.value;draw()});
+  $('#dEve').addEventListener('input',function(e){D.eve=+e.target.value;draw()});
+  seg($('#dDet'),function(v){D.det=v;draw()});
+  langHooks.push(draw);
+})();
+
+/* ---------- 05. NETWORK ---------- */
+(function(){
+  var svg=$('#net'),N={from:'K',to:'G',path:null,anim:0};
+  var adj={};Object.keys(CITY).forEach(function(k){adj[k]=[]});EDGES.forEach(function(e){adj[e[0]].push(e[1]);adj[e[1]].push(e[0])});
+  function bfs(a,b){var prev={},q=[a],seen={};seen[a]=1;while(q.length){var u=q.shift();if(u===b)break;adj[u].forEach(function(v){if(!seen[v]){seen[v]=1;prev[v]=u;q.push(v)}})}
+    var p=[b];while(p[0]!==a){p.unshift(prev[p[0]])}return p}
+  var s='<path class="pl" d="'+PLD+'"/>';
+  EDGES.forEach(function(e){var a=cp(e[0]),b=cp(e[1]);s+='<line class="edge" data-e="'+e[0]+'-'+e[1]+'" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'"/>'});
+  Object.keys(CITY).forEach(function(k){var c=cp(k),o=CITY[k];s+='<g class="node" data-c="'+k+'" tabindex="0" role="button"><circle class="n" cx="'+c[0]+'" cy="'+c[1]+'" r="11"/><text data-city="'+k+'" x="'+(c[0]+o.dx*1.4)+'" y="'+(c[1]+o.dy)+'" text-anchor="'+(o.a||'start')+'"></text></g>'});
+  s+='<circle class="pk" id="pk" r="7" opacity="0"/>';
+  svg.innerHTML=s;
+  var keyK='';
+  function pick(k){if(N.path){N.from=k;N.to=null;N.path=null;$('#relay').innerHTML='';$('#netNote').textContent='';$('#netMsg').textContent=t('netPick');paint();return}
+    if(k===N.from)return;N.to=k;route()}
+  function route(){N.path=bfs(N.from,N.to);keyK=bits(8);N.hops=N.path.slice(1).map(function(){return bits(8)});paint();table(0);N.anim=0;N.t=0}
+  function paint(){$$('.node',svg).forEach(function(g){var k=g.dataset.c;g.classList.toggle('from',k===N.from);g.classList.toggle('to',k===N.to);g.classList.toggle('mid',!!N.path&&N.path.indexOf(k)>0&&k!==N.to)});
+    $$('.edge',svg).forEach(function(l){var e=l.dataset.e.split('-'),on=false;if(N.path)for(var i=0;i<N.path.length-1;i++){if((N.path[i]===e[0]&&N.path[i+1]===e[1])||(N.path[i]===e[1]&&N.path[i+1]===e[0]))on=true}l.classList.toggle('on',on)});
+    $$('[data-city]',svg).forEach(function(t){t.textContent=cname(t.dataset.city)})}
+  function table(upto){if(!N.path)return;var p=N.path,h='<tr><th>'+L('odcinek','hop')+'</th><th>'+L('klucz QKD odcinka','hop QKD key')+'</th><th>'+L('wysłane: K ⊕ k','sent: K ⊕ k')+'</th></tr>';
+    for(var i=0;i<p.length-1;i++){var vis=i<upto;h+='<tr style="opacity:'+(vis?1:.35)+'"><td>'+cname(p[i])+' → '+cname(p[i+1])+'</td><td>k'+(i+1)+'='+N.hops[i]+'</td><td>'+xorS(keyK,N.hops[i])+(i<p.length-2&&vis?'<br><span class="warnc">⚠ '+cname(p[i+1])+L(' odszyfrowuje: zna K',' decrypts: knows K')+'</span>':'')+'</td></tr>'}
+    $('#relay').innerHTML=h;
+    var mids=p.length-2;$('#netMsg').innerHTML=L('Klucz K = ','Key K = ')+'<b class="mono">'+keyK+'</b> · '+cname(p[0])+' → '+cname(p[p.length-1])+(upto>=p.length-1?' ✓':'');
+    $('#netNote').innerHTML=mids?L('Węzły pośrednie: '+mids+'. Każdy z nich przez chwilę zna K — musi być fizycznie chroniony i audytowany. Prawdziwe długie odcinki mają też węzły co ok. 100 km.','Intermediate nodes: '+mids+'. Each briefly knows K — it must be physically protected and audited. Real long sections also have nodes every ~100 km.'):L('Bezpośrednie łącze — bez węzłów pośrednich (na mapie; w rzeczywistości długi odcinek ma węzły co ok. 100 km).','A direct link — no intermediate nodes (on the map; in reality a long section has nodes every ~100 km).')}
+  $$('.node',svg).forEach(function(g){g.addEventListener('click',function(){pick(g.dataset.c)});g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(g.dataset.c)}})});
+  var pk=$('#pk');
+  runWhenVisible(svg,function(dt){if(!N.path){pk.setAttribute('opacity',0);return}var hops=N.path.length-1;N.t+=dt;var per=1.1,tot=hops*per+1.6,tt=N.t%tot,i=Math.floor(tt/per);
+    if(i>=hops){pk.setAttribute('opacity',0);if(N.anim<hops){N.anim=hops;table(hops)}return}
+    var f=(tt-i*per)/per,a=cp(N.path[i]),b=cp(N.path[i+1]);pk.setAttribute('cx',a[0]+(b[0]-a[0])*f);pk.setAttribute('cy',a[1]+(b[1]-a[1])*f);pk.setAttribute('opacity',1);
+    if(i+1>N.anim||(i===0&&N.anim===hops)){N.anim=i+1;table(i+1)}});
+  langHooks.push(function(){paint();if(N.path)table(N.anim);else $('#netMsg').textContent=t('netPick')});
+  route();
+})();
+
+/* ---------- 06. KMS ---------- */
+(function(){
+  var CAP=1048576,K={buf:CAP*.5,tun:4,per:10,acc:0,n:0};
+  function uuid(){var h='';for(var i=0;i<32;i++){h+=Math.floor(R()*16).toString(16);if(i===7||i===11||i===15||i===19)h+='-'}return h}
+  function b64(){var c='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/',s='';for(var i=0;i<43;i++)s+=c[Math.floor(R()*64)];return s+'='}
+  function api(){var id=uuid();$('#api').innerHTML='<span class="c"># '+(LANG==='pl'?'Szyfrator A prosi swój KMS o nowy klucz':'Encryptor A asks its KMS for a new key')+'</span>\n<span class="k">GET</span> /api/v1/keys/<b>ENC_B</b>/enc_keys?number=1&amp;size=256\n→ {"keys":[{"key_ID":"'+id+'",\n     "key":"'+b64()+'"}]}\n\n<span class="c"># '+(LANG==='pl'?'Szyfrator B pobiera ten sam klucz po ID':'Encryptor B fetches the same key by ID')+'</span>\n<span class="k">POST</span> /api/v1/keys/<b>ENC_A</b>/dec_keys\n   {"key_IDs":[{"key_ID":"'+id+'"}]}\n→ <span class="c">'+(LANG==='pl'?'ten sam klucz 256 bitów':'the same 256-bit key')+'</span>'}
+  function cons(){return K.tun*256/K.per}
+  function ui(){var p=Math.round(100*K.buf/CAP),tk=$('#tank');tk.querySelector('i').style.height=p+'%';tk.classList.toggle('empty',K.buf<=0);$('#tankTxt').textContent=t('tank',{p:p});
+    $('#kProdV').textContent=fmtRate(DIST.R);$('#kTunV').textContent=K.tun;
+    var c=cons(),v,col;if(K.buf<=0&&c>DIST.R){v=t('kEmpty');col='var(--eve)'}else if(DIST.R>=c){v=t('kUp',{c:fmtRate(c)});col='var(--ok)'}else{v=t('kDown',{c:fmtRate(c)});col='var(--warn)'}
+    var ve=$('#kVer');ve.textContent=v;ve.style.color=col}
+  $('#kTun').addEventListener('input',function(e){K.tun=+e.target.value;ui()});
+  seg($('#kPer'),function(v){K.per=+v;ui()});
+  var acc=0;
+  runWhenVisible($('#tank'),function(dt){var sd=dt*10;K.buf=Math.max(0,Math.min(CAP,K.buf+(DIST.R-cons())*sd));K.acc+=sd;if(K.acc>=K.per){K.acc=0;if(K.buf>0)api()}acc+=dt;if(acc>.2){acc=0;ui()}});
+  DIST.listeners.push(ui);langHooks.push(function(){ui();api()});
+})();
+
+/* ---------- BANK: Mosca ---------- */
+(function(){
+  var M={x:10,y:6,z:12};
+  var PRE=[[L('Sesja w aplikacji','App session'),0,6],[L('Umowa kredytu hipotecznego','Mortgage contract'),30,6],[L('Klucz główny CA','Root CA key'),15,6],[L('Dane klienta (KYC)','Customer data (KYC)'),10,6]];
+  $('#mPre').innerHTML=PRE.map(function(p,i){return '<button data-i="'+i+'">'+p[0]+'</button>'}).join('');
+  $$('#mPre button').forEach(function(b){b.addEventListener('click',function(){var p=PRE[+b.dataset.i];M.x=p[1];M.y=p[2];$('#mX').value=M.x;$('#mY').value=M.y;draw()})});
+  function draw(){var max=Math.max(M.x+M.y,M.z,20)+2,W=$('#mtl').clientWidth||400,sc=W/max;
+    var bx=$('#mbx'),by=$('#mby'),bz=$('#mbz');bx.style.left='0px';bx.style.width=(M.x*sc)+'px';by.style.left=(M.x*sc)+'px';by.style.width=(M.y*sc)+'px';bz.style.left='0px';bz.style.width=(M.z*sc)+'px';
+    bx.textContent='x';by.textContent='y';bz.textContent='z';
+    $('#mXv').textContent=t('yrs',{n:M.x});$('#mYv').textContent=t('yrs',{n:M.y});$('#mZv').textContent=t('yrs',{n:M.z});
+    var s=M.x+M.y,bad=s>M.z,v=$('#mVer');v.textContent=bad?t('mBad',{s:s,z:M.z}):t('mOk',{s:s,z:M.z});v.style.color=bad?'#dc2626':'#16a34a';bz.style.background=bad?'#dc2626':'var(--ink)'}
+  ['mX','mY','mZ'].forEach(function(id){$('#'+id).addEventListener('input',function(e){M[id.slice(1).toLowerCase()]=+e.target.value;draw()})});
+  window.addEventListener('resize',draw);langHooks.push(draw);
+})();
+
+/* ---------- BANK: hybrid KDF ---------- */
+(function(){
+  var H=[{k:'ecdh',pl:'ECDH (klasyczny)',en:'ECDH (classical)',b:false},{k:'mlkem',pl:'ML-KEM (PQC)',en:'ML-KEM (PQC)',b:false},{k:'qkd',pl:'QKD',en:'QKD',b:false}];
+  function draw(){var s='',i;
+    H.forEach(function(h,i){var y=20+i*75;s+='<g class="in'+(h.b?' broken':'')+'" data-i="'+i+'" style="cursor:pointer" tabindex="0" role="button"><rect x="10" y="'+y+'" width="190" height="56" rx="10"/><text x="24" y="'+(y+24)+'" style="font-weight:600">'+h[LANG]+'</text><text class="st" x="24" y="'+(y+43)+'" style="fill:'+(h.b?'#dc2626':'#16a34a')+'">'+(h.b?'✗ '+t('brS'):'✓ '+t('okS'))+' · '+t('click')+'</text></g>';
+      s+='<path class="wire'+(h.b?' broken':'')+'" d="M200,'+(y+28)+' C250,'+(y+28)+' 250,125 290,125"/>'});
+    var safe=H.some(function(h){return !h.b});
+    s+='<rect x="290" y="95" width="110" height="60" rx="10" fill="#14161b"/><text x="345" y="122" text-anchor="middle" style="fill:#fff;font-weight:600">KDF</text><text x="345" y="140" text-anchor="middle" style="fill:#cbd5e1;font-size:11px">HKDF / SHA-384</text>';
+    s+='<path class="wire" d="M400,125 L450,125"/><g class="out"><rect x="450" y="88" width="140" height="74" rx="12" fill="'+(safe?'#dcfce7':'#fee2e2')+'" stroke="'+(safe?'#16a34a':'#dc2626')+'" stroke-width="2"/><text x="520" y="116" text-anchor="middle" style="font-weight:600">'+t('sesKey')+'</text><text x="520" y="142" text-anchor="middle" style="font:700 14px JetBrains Mono,monospace;fill:'+(safe?'#16a34a':'#dc2626')+'">'+(safe?t('safe'):t('broken'))+'</text></g>';
+    $('#hyb').innerHTML=s;
+    $$('#hyb .in').forEach(function(g){function tg(){H[+g.dataset.i].b=!H[+g.dataset.i].b;draw()}g.addEventListener('click',tg);g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}})})}
+  langHooks.push(draw);
+})();
+
+/* ---------- BANK: architecture journey ---------- */
+(function(){
+  var C={APP1:[40,30,140,46,L('Systemy banku','Bank systems'),L('replikacja, backup','replication, backup')],ENC1:[200,30,130,46,L('Szyfrator','Encryptor'),'AES-256 · L1/L2'],KMS1:[200,135,130,46,'KMS','ETSI 014'],QKD1:[200,240,130,46,L('QKD · Alicja','QKD · Alice'),L('nadajnik','transmitter')],HSM1:[40,135,140,46,'HSM / PKI','ML-DSA · ML-KEM'],SOC:[40,240,140,46,'SOC / SIEM',L('QBER, tempo, zapas','QBER, rate, buffer')],
+    ENC2:[570,30,130,46,L('Szyfrator','Encryptor'),'AES-256 · L1/L2'],KMS2:[570,135,130,46,'KMS','ETSI 014'],QKD2:[570,240,130,46,L('QKD · Bob','QKD · Bob'),L('odbiornik','receiver')],APP2:[720,30,140,46,L('Systemy banku','Bank systems'),'DC2'],HSM2:[720,135,140,46,'HSM / PKI','ML-DSA · ML-KEM'],
+    NAT:[370,280,160,40,L('Sieć krajowa / EuroQCI','National network / EuroQCI'),L('np. PIONIER-Q','e.g. PIONIER-Q')]};
+  var LK={ld:'M330,53 L570,53',lc:'M330,158 L570,158',lq:'M330,263 L570,263',lqk1:'M265,240 L265,181',lqk2:'M635,240 L635,181',lke1:'M265,135 L265,76',lke2:'M635,135 L635,76',lae1:'M180,53 L200,53',lae2:'M700,53 L720,53',lh1:'M180,158 L200,158',lh2:'M700,158 L720,158',lsq:'M180,263 L200,263',lnat:'M450,263 L450,280'};
+  var J=[
+    {n:L('Włókno','Fibre'),h:['QKD1','QKD2','lq'],t:L('Ciemne włókno i para QKD','Dark fibre and a QKD pair'),p:L('Między centrami danych (zwykle kilkanaście–kilkadziesiąt km) biegnie osobne włókno lub kanał w tym samym kablu. Na obu końcach stoją urządzenia QKD: nadajnik (Alicja) i odbiornik (Bob).','Between the data centres (usually tens of km) runs a dedicated fibre or a channel in the same cable. At each end stands a QKD device: transmitter (Alice) and receiver (Bob).')},
+    {n:L('Tożsamość','Identity'),h:['KMS1','KMS2','lc','HSM1','HSM2','lh1','lh2'],t:L('Uwierzytelniony kanał klasyczny','An authenticated classical channel'),p:L('Rozmowa o bazach i parzystościach idzie zwykłą siecią. Musi być uwierzytelniona — na start klucz współdzielony, potem podpisy postkwantowe (ML-DSA) z HSM. Bez tego Ewa podszyje się pod drugą stronę.','The talk about bases and parities goes over an ordinary network. It must be authenticated — a pre-shared key to start, then post-quantum signatures (ML-DSA) from an HSM. Without it, Eve can pose as the other side.')},
+    {n:'KMS',h:['KMS1','KMS2','lqk1','lqk2'],t:L('Magazyn kluczy (KMS)','The key store (KMS)'),p:L('Gotowe klucze trafiają do KMS po obu stronach, każdy z identyfikatorem. KMS udostępnia je przez standardowe API (ETSI GS QKD 014), więc szyfratory nie muszą znać fizyki.','Finished keys go into the KMS on both sides, each with an ID. The KMS serves them through a standard API (ETSI GS QKD 014), so encryptors don\'t need to know the physics.')},
+    {n:L('Szyfrowanie','Encryption'),h:['ENC1','ENC2','ld','lke1','lke2','APP1','APP2','lae1','lae2'],t:L('Szyfratory wymieniają klucz co kilka sekund','Encryptors swap the key every few seconds'),p:L('Ruch replikacji idzie przez szyfratory warstwy 1 lub 2 z AES-256. Klucz z QKD zmieniają często — nawet gdyby jeden wyciekł, odsłania tylko kilka sekund ruchu. AES-256 uznaje się za odporny na komputery kwantowe.','Replication traffic goes through layer-1 or layer-2 encryptors with AES-256. They swap the QKD key often — even if one leaked, it exposes only a few seconds of traffic. AES-256 is considered resistant to quantum computers.')},
+    {n:L('Hybryda','Hybrid'),h:['ENC1','ENC2','HSM1','HSM2','lh1','lh2','KMS1','KMS2'],t:L('Klucz QKD + klucz PQC','QKD key + PQC key'),p:L('Szyfrator łączy klucz z QKD z kluczem z ML-KEM w funkcji KDF. Atakujący musi złamać oba. To zalecany sposób: QKD nigdy jako jedyna ochrona.','The encryptor combines the QKD key with an ML-KEM key in a KDF. An attacker must break both. This is the recommended way: QKD never as the only protection.')},
+    {n:'SOC',h:['SOC','lsq','QKD1'],t:L('Monitoring w SOC','Monitoring in the SOC'),p:L('QBER, tempo klucza i zapas w KMS idą do SIEM. Nagły wzrost QBER może oznaczać podsłuch — albo zgięty kabel. Potrzebne progi alarmów i procedura: co robimy, gdy kluczy brakuje.','QBER, key rate and KMS buffer go to the SIEM. A sudden QBER jump may mean tapping — or a bent cable. You need alarm thresholds and a procedure: what to do when keys run out.')},
+    {n:L('Ład','Governance'),h:['HSM1','HSM2','SOC','KMS1','KMS2'],t:L('Polityka, regulacje, certyfikacja','Policy, regulation, certification'),p:L('Standardy techniczne DORA (RTS o zarządzaniu ryzykiem ICT) wymagają polityki szyfrowania i zarządzania kluczami oraz aktualizacji kryptografii wraz z rozwojem kryptoanalizy. Do tego: inwentarz kryptografii, ocena dostawcy, certyfikacja urządzeń, ochrona fizyczna szaf QKD.','DORA technical standards (the RTS on the ICT risk management framework) require an encryption and key management policy, and updating cryptography as cryptanalysis develops. Plus: a crypto inventory, vendor assessment, device certification, physical protection of the QKD racks.')},
+    {n:L('Dalej','Further'),h:['NAT','lnat','QKD1','QKD2'],t:L('Poza metro: sieć krajowa','Beyond the metro: a national network'),p:L('Łącze z inną instytucją lub innym miastem może pójść przez sieć operatora (np. PIONIER-Q, w przyszłości EuroQCI i satelity). Wtedy węzły operatora znają klucz — to zaufanie trzeba opisać w umowie i audycie.','A link to another institution or city can go over an operator\'s network (e.g. PIONIER-Q, in future EuroQCI and satellites). Then the operator\'s nodes know the key — that trust must be written into the contract and audit.')}
+  ];
+  var svg=$('#arch');
+  function build(){var s='<rect class="zone" x="20" y="10" width="330" height="290" rx="14"/><rect class="zone" x="550" y="10" width="330" height="290" rx="14"/>';
+    s+='<text x="30" y="306" class="t2" style="font-weight:600">DC1</text><text x="860" y="306" class="t2" text-anchor="end" style="font-weight:600">DC2</text>';
+    Object.keys(LK).forEach(function(k){s+='<path class="lnk'+(k==='lq'||k==='lnat'?' q':'')+'" id="'+k+'" d="'+LK[k]+'"/>'});
+    s+='<text x="450" y="46" text-anchor="middle" class="t2" data-i18n="ldT"></text>';
+    s+='<text x="450" y="151" text-anchor="middle" class="t2" data-i18n="lcT"></text><text x="450" y="256" text-anchor="middle" class="t2" data-i18n="lqT"></text>';
+    Object.keys(C).forEach(function(k){var c=C[k];s+='<g class="cmp" id="c'+k+'"><rect x="'+c[0]+'" y="'+c[1]+'" width="'+c[2]+'" height="'+c[3]+'" rx="9"/><text x="'+(c[0]+10)+'" y="'+(c[1]+19)+'" style="font-weight:600" data-k="'+k+'" data-f="4"></text><text class="t2" x="'+(c[0]+10)+'" y="'+(c[1]+35)+'" data-k="'+k+'" data-f="5"></text></g>'});
+    svg.innerHTML=s;labels()}
+  T.ldT={pl:'dane, szyfrowane AES-256',en:'data, AES-256 encrypted'};T.lcT={pl:'kanał klasyczny, uwierzytelniony',en:'classical channel, authenticated'};T.lqT={pl:'kanał kwantowy: pojedyncze fotony',en:'quantum channel: single photons'};
+  function strip(h){var d=document.createElement('div');d.innerHTML=h;var e=d.querySelector('[lang="'+LANG+'"]');return e?e.textContent:d.textContent}
+  function labels(){$$('#arch [data-k]').forEach(function(el){el.textContent=strip(C[el.dataset.k][+el.dataset.f])});
+    $$('#arch [data-i18n]').forEach(function(el){el.textContent=t(el.dataset.i18n)});
+  }
+  var cur=0,playing=false,timer=null,jr=$('#journey');
+  jr.innerHTML+=J.map(function(j,i){return '<button class="jn" data-i="'+i+'"><span class="ic">'+(i+1)+'</span><span class="lb">'+j.n+'</span></button>'}).join('');
+  $$('.jn',jr).forEach(function(b){b.addEventListener('click',function(){stop();go(+b.dataset.i)})});
+  function go(i){cur=i;var j=J[i];
+    $$('#arch .cmp').forEach(function(g){g.classList.toggle('hl',j.h.indexOf(g.id.slice(1))>=0)});
+    $$('#arch .lnk').forEach(function(l){l.classList.toggle('hl',j.h.indexOf(l.id)>=0)});
+    $$('.jn',jr).forEach(function(b,k){b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)});
+    $('#jfill').style.width=(100*i/(J.length-1))+'%';
+    $('#jcap').innerHTML='<span class="n">'+(i+1)+' / '+J.length+'</span><h4>'+j.t+'</h4><p>'+j.p+'</p>'}
+  function btn(){$('#jPlay').textContent=playing?t('jPause'):t('jPlay')}
+  function stop(){playing=false;clearTimeout(timer);btn()}
+  function tick(){if(!playing)return;if(cur>=J.length-1){stop();return}go(cur+1);timer=setTimeout(tick,5200)}
+  $('#jPlay').addEventListener('click',function(){if(playing){stop();return}playing=true;if(cur===J.length-1)go(0);btn();timer=setTimeout(tick,3600)});
+  $('#jPrev').addEventListener('click',function(){stop();go(Math.max(0,cur-1))});
+  $('#jNext').addEventListener('click',function(){stop();go(Math.min(J.length-1,cur+1))});
+  build();langHooks.push(function(){labels();btn();go(cur)});go(0);
+})();
+
+/* ---------- BANK: fit ---------- */
+(function(){
+  var F=[
+    ['g',L('Replikacja DC ↔ DC w jednym mieście','DC ↔ DC replication in one metro'),L('Krótka trasa, własne włókno, dużo danych o długim życiu. Klasyczny pierwszy przypadek.','Short route, own fibre, lots of long-lived data. The classic first case.')],
+    ['g',L('Kopie kluczy głównych i CA między ośrodkami','Root key and CA backups between sites'),L('Mało danych, ogromna wartość. Nawet wolne tempo klucza wystarczy.','Little data, huge value. Even a slow key rate is enough.')],
+    ['m',L('Łącze z bankiem centralnym, izbą rozliczeniową, innym bankiem','Link to the central bank, a clearing house, another bank'),L('Przez sieć krajową z węzłami zaufanymi. Zależy od oferty operatora i modelu zaufania.','Via a national network with trusted nodes. Depends on the operator\'s offer and the trust model.')],
+    ['m',L('Łącze grupowe między krajami (np. Warszawa ↔ Paryż)','Cross-border group link (e.g. Warsaw ↔ Paris)'),L('Za daleko dla jednego światłowodu. W przyszłości satelity EuroQCI; dziś PQC.','Too far for one fibre. In future EuroQCI satellites; today PQC.')],
+    ['n',L('Oddziały i bankomaty','Branches and ATMs'),L('Tysiące lokalizacji bez dedykowanego włókna. Tu działa PQC.','Thousands of sites without dedicated fibre. PQC works here.')],
+    ['n',L('Aplikacja mobilna i bankowość internetowa','Mobile app and online banking'),L('Klienci na telefonach i laptopach. Hybrydowy TLS z ML-KEM.','Customers on phones and laptops. Hybrid TLS with ML-KEM.')],
+    ['n',L('Płatności kartowe','Card payments'),L('Karty, terminale, standardy branżowe — migracja PQC w całym ekosystemie.','Cards, terminals, industry standards — PQC migration across the ecosystem.')],
+    ['n',L('Chmura publiczna i SaaS','Public cloud and SaaS'),L('Brak dostępu do włókna dostawcy. PQC w TLS i w zarządzaniu kluczami.','No access to the provider\'s fibre. PQC in TLS and key management.')]
+  ];
+  var B={g:L('dobrze pasuje','good fit'),m:L('może, później','maybe, later'),n:L('raczej PQC','PQC instead')};
+  $('#fit').innerHTML=F.map(function(f){return '<div><span class="fb '+f[0]+'">'+B[f[0]]+'</span><h4>'+f[1]+'</h4><p>'+f[2]+'</p></div>'}).join('');
+})();
+
+/* ---------- POLAND: inside the box ---------- */
+(function(){
+  var PARTS=[
+    {k:'rng',x:10,y:16,w:145,pl:0,n:L('Generator losowy','Random generator'),s:'QRNG',d:L('Losuje bity i bazy Alicji oraz bazy Boba. Jeśli losowanie jest przewidywalne, cała fizyka na nic.','Draws Alice\'s bits and bases and Bob\'s bases. If the randomness is predictable, all the physics is wasted.'),p:''},
+    {k:'tx',x:167,y:16,w:145,pl:0,n:L('Nadajnik','Transmitter'),s:L('laser + modulator','laser + modulator'),d:L('Bardzo słabe impulsy lasera (średnio mniej niż 1 foton) z zakodowanym stanem. Dodatkowe „impulsy-wabiki” (decoy) wykrywają sprytniejsze ataki.','Very weak laser pulses (less than 1 photon on average) carrying the state. Extra “decoy” pulses reveal cleverer attacks.'),p:''},
+    {k:'det',x:324,y:16,w:145,pl:1,n:L('Detektory fotonów','Photon detectors'),s:'SPAD · SNSPD',d:L('Serce odbiornika i najczęstszy cel ataków. SPAD — półprzewodnikowe; SNSPD — nadprzewodzące, chłodzone, najczulsze.','The heart of the receiver and the most common attack target. SPAD — semiconductor; SNSPD — superconducting, cooled, most sensitive.'),p:L('Creotech Quantum prowadzi projekt ESA (2,33 mln euro) dla detektorów SNSPD do stacji naziemnych QKD. W eCAUSIS detektory SPAD 1300 nm wnosił partner Fraunhofer HHI.','Creotech Quantum leads an ESA project (€2.33M) on SNSPD detectors for QKD ground stations. In eCAUSIS, 1300 nm SPAD detectors came from partner Fraunhofer HHI.')},
+    {k:'sync',x:10,y:100,w:145,pl:1,n:L('Synchronizacja','Time sync'),s:'White Rabbit',d:L('Alicja i Bob muszą wiedzieć, który foton jest który — z dokładnością do ułamków nanosekundy.','Alice and Bob must know which photon is which — to a fraction of a nanosecond.'),p:L('Creotech ma kompetencje w White Rabbit (synchronizacja poniżej nanosekundy, technologia z CERN).','Creotech has White Rabbit know-how (sub-nanosecond sync, a CERN technology).')},
+    {k:'fpga',x:167,y:100,w:145,pl:1,n:L('Elektronika','Electronics'),s:'FPGA · PCIe',d:L('Sterowanie, zbieranie kliknięć, uzgadnianie baz, korekcja błędów, wzmocnienie prywatności — wszystko, co widziałeś w kroku 03, w czasie rzeczywistym.','Control, collecting clicks, basis sifting, error correction, privacy amplification — everything from step 03, in real time.'),p:L('Własny moduł DV-QKD Creotech Quantum w formacie PCIe (projekt eCAUSIS). Firma buduje też elektronikę sterującą Sinara.','Creotech Quantum\'s own DV-QKD module in PCIe form (eCAUSIS project). The company also builds Sinara control electronics.')},
+    {k:'kms',x:324,y:100,w:145,pl:0,n:'KMS',s:'ETSI 014 / 020',d:L('Przechowuje klucze i wydaje je szyfratorom przez standardowe API.','Stores keys and hands them to encryptors through a standard API.'),p:L('W eCAUSIS KMS (AURORA, ETSI 014/020) dostarczył partner AIT z Austrii.','In eCAUSIS the KMS (AURORA, ETSI 014/020) came from partner AIT, Austria.')},
+    {k:'enc',x:10,y:184,w:145,pl:0,n:L('Szyfrator','Encryptor'),s:'AES-256',d:L('Osobne urządzenie, które faktycznie szyfruje dane kluczem z KMS.','A separate device that actually encrypts the data with a key from the KMS.'),p:L('W polskim łączu Optokrypt użyto IPsec z AES-256; w projekcie uczestniczył m.in. Teldat.','The Polish Optokrypt link used IPsec with AES-256; Teldat was among the participants.')},
+    {k:'ogs',x:167,y:184,w:302,pl:1,n:L('Stacja naziemna dla satelitów','Satellite ground station'),s:L('odbiornik QKD z kosmosu','QKD receiver from space'),d:L('Teleskop i odbiornik, które łapią fotony z satelity. Sposób na odległości, których światłowód nie pokona.','A telescope and receiver that catch photons from a satellite. The answer to distances fibre cannot cover.'),p:L('W PIONIER-Q-SAT odbiornik QKD do mobilnej stacji opracowują WAT i Creotech; po projekcie zostaje w NASK i PCSS.','In PIONIER-Q-SAT the QKD receiver for the mobile station is developed by WAT and Creotech; afterwards it stays with NASK and PCSS.')}
+  ];
+  var sel='fpga';
+  function draw(){var s='';PARTS.forEach(function(p){s+='<g class="part'+(p.pl?' pl':'')+(p.k===sel?' sel':'')+'" data-k="'+p.k+'" tabindex="0" role="button"><rect x="'+p.x+'" y="'+p.y+'" width="'+p.w+'" height="66" rx="10"/><text x="'+(p.x+12)+'" y="'+(p.y+28)+'" style="font-weight:600">'+strip(p.n)+'</text><text x="'+(p.x+12)+'" y="'+(p.y+48)+'" style="fill:var(--muted);font:500 11px JetBrains Mono,monospace">'+strip(p.s)+'</text>'+(p.pl?'<rect x="'+(p.x+p.w-26)+'" y="'+(p.y+44)+'" width="16" height="10" style="fill:#fff;stroke:#c7cbd4;stroke-width:.6"/><rect x="'+(p.x+p.w-26)+'" y="'+(p.y+49)+'" width="16" height="5" style="fill:#d7263d;stroke:none"/>':'')+'</g>'});
+    s+='<text x="240" y="286" text-anchor="middle" style="fill:var(--muted);font-size:11.5px">'+(LANG==='pl'?'Każda strona łącza (Alicja i Bob) ma podobny zestaw.':'Each end of the link (Alice and Bob) has a similar set.')+'</text>';
+    $('#box').innerHTML=s;
+    $$('#box .part').forEach(function(g){function pk(){sel=g.dataset.k;draw()}g.addEventListener('click',pk);g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pk()}})});
+    var p=PARTS.filter(function(x){return x.k===sel})[0];
+    $('#boxCap').innerHTML='<h4>'+p.n+'</h4><p>'+p.d+'</p>'+(p.p?'<p><b style="color:var(--red)">'+(p.pl?'🇵🇱 ':'🇪🇺 ')+'</b>'+p.p+'</p>':'')}
+  function strip(h){var d=document.createElement('div');d.innerHTML=h;var e=d.querySelector('[lang="'+LANG+'"]');return e?e.textContent:d.textContent}
+  langHooks.push(draw);
+})();
+
+applyLang();
+})();
+</script>
+</body>
+</html>
