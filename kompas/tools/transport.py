@@ -4,8 +4,9 @@ Runs in GitHub Actions (the app itself never calls anything outside):
   1. geocodes each campus address with OpenStreetMap Nominatim (once per address),
   2. downloads the official Kraków GTFS timetables (gtfs.ztp.krakow.pl),
   3. finds the nearest stops and their lines, and the travel time from
-     Kraków Główny (stops named "Dworzec Główny…") on a weekday morning,
-     with at most one change.
+     Kraków Główny (stops named "Dworzec Główny…", `fromHub`) and from
+     Rynek Główny (every stop within 600 m of the square, walking time
+     counted, `fromRynek`) on a weekday morning, with at most one change.
 Writes kompas/studia/data/db/pl/krakow/transport.json.
 
 Usage: python3 kompas/tools/transport.py
@@ -24,6 +25,8 @@ FEEDS = ['GTFS_KRK_T.zip', 'GTFS_KRK_A.zip']
 DEPARTURES = [7 * 3600 + 30 * 60 + i * 600 for i in range(7)]  # 7:30 … 8:30
 WALK = 1.2 / 1.25          # m/s, with a detour factor
 TRANSFER_M, DEST_M, NEAR_M = 250, 700, 500
+RYNEK = (50.0617, 19.9373)  # Rynek Główny, OpenStreetMap (same point as RYNEK in studia/story.js)
+RYNEK_M = 600               # stops within this walk of the square count as a start
 
 
 def get(url, tries=3):
@@ -145,8 +148,10 @@ def main():
         return sorted(out)
     foot = {sid: [(o, d) for d, o in near(la, lo, TRANSFER_M) if o != sid] for sid, (_, la, lo) in stops.items()}
 
-    hub = [sid for sid, (n, _, _) in stops.items() if n.startswith('Dworzec Główny')]
-    print('hub stops', len(hub))
+    # Origins: stop -> seconds of walking before the stop is reached.
+    hub = {sid: 0 for sid, (n, _, _) in stops.items() if n.startswith('Dworzec Główny')}
+    rynek = {sid: d / WALK for d, sid in near(*RYNEK, RYNEK_M)}
+    print('hub stops', len(hub), 'rynek stops', len(rynek))
     tripl = list(trips.values())
 
     def walk_from(best):
@@ -157,8 +162,8 @@ def main():
                 if a < out.get(o, (1e18,))[0]: out[o] = (a, via)
         return out
 
-    def run(t0):
-        best = walk_from({s: (t0, ()) for s in hub})
+    def run(t0, origin):
+        best = walk_from({s: (t0 + off, ()) for s, off in origin.items()})
         result = dict(best)
         for rnd in (1, 2):
             new = {}
@@ -177,19 +182,27 @@ def main():
             best = new
         return result
 
-    runs = [(t0, run(t0)) for t0 in DEPARTURES]
+    runs = {name: [(t0, run(t0, origin)) for t0 in DEPARTURES] for name, origin in (('hub', hub), ('rynek', rynek))}
 
     out = {'asOf': infos[0]['serviceDay'], 'source': GTFS_BASE, 'feeds': [i['feed'] for i in infos],
-           'method': 'z przystanków Dworzec Główny, wtorek rano 7:30–8:30, najwyżej jedna przesiadka', 'campuses': {}}
+           'method': 'z przystanków Dworzec Główny, wtorek rano 7:30–8:30, najwyżej jedna przesiadka',
+           'origins': {'hub': {'name': 'Dworzec Główny', 'stops': 'Dworzec Główny…'},
+                       'rynek': {'name': 'Rynek Główny', 'lat': RYNEK[0], 'lon': RYNEK[1], 'walkM': RYNEK_M}},
+           'campuses': {}}
     for c in campuses:
         if c['lat'] is None: continue
         pos = (c['lat'], c['lon'])
         dest = near(*pos, DEST_M)
-        times, vias = [], defaultdict(int)
-        for t0, res in runs:
-            opts = [(res[s][0] + d / WALK - t0, res[s][1]) for d, s in dest if s in res]
-            if opts:
-                m, via = min(opts); times.append(m / 60); vias[via] += 1
+
+        def times_from(name):
+            times, vias = [], defaultdict(int)
+            for t0, res in runs[name]:
+                opts = [(res[s][0] + d / WALK - t0, res[s][1]) for d, s in dest if s in res]
+                if opts:
+                    m, via = min(opts); times.append(m / 60); vias[via] += 1
+            if not times: return None
+            via = max(vias, key=vias.get)
+            return {'min': round(min(times)), 'median': round(statistics.median(times)), 'via': [list(v) for v in via]}
         # Nearest stops, one entry per stop name (tram and bus platforms often share a name).
         byname = {}
         for d, s in near(*pos, NEAR_M):
@@ -204,13 +217,13 @@ def main():
             ls = sorted(e['lines'], key=lambda x: (len(x[1]), x[1]))
             ns.append({'name': n, 'm': round(e['m'] / 10) * 10, 'tram': [l for t, l in ls if t == 'tram' and day(l, t)],
                        'bus': [l for t, l in ls if t == 'bus' and day(l, t)][:6]})
-        via = max(vias, key=vias.get) if vias else ()
         out['campuses'][c['id']] = {
             'address': c['address'], 'lat': round(c['lat'], 5), 'lon': round(c['lon'], 5), 'geo': c['how'], 'geoVersion': GEO_VERSION, 'handGeo': c.get('geo'),
             'stops': ns,
-            'fromHub': {'min': round(min(times)), 'median': round(statistics.median(times)), 'via': [list(v) for v in via]} if times else None
+            'fromHub': times_from('hub'),
+            'fromRynek': times_from('rynek')
         }
-        print(c['id'], out['campuses'][c['id']]['fromHub'], ns[:1])
+        print(c['id'], out['campuses'][c['id']]['fromHub'], out['campuses'][c['id']]['fromRynek'], ns[:1])
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1))
 
 
