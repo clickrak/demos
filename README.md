@@ -10,6 +10,7 @@ Small interactive web demos. Each folder is one demo, served as a plain static p
 | Odkryj Zelków: an isometric adventure map for kids around Zelków on the Kraków Jura (PL) | [`zelkow/`](zelkow/) |
 | How to Catch an Atom: an interactive explainer of an ion-trap quantum computer (PL / EN) | [`ion-trap/`](ion-trap/) |
 | A Key Made of Light (v0.1): quantum key distribution from a photon to a bank, PIONIER-Q, Creotech Quantum (PL / EN) | [`qkd/`](qkd/) |
+| Changing Every Lock (v0.1): post-quantum cryptography in practice — TLS, PKI, HSM, data at rest, where it hurts (PL / EN) | [`pqc/`](pqc/) |
 | Rhythm Cartography: 50 years of electronic music, mapped and playable | [`rhythm-cartography/`](rhythm-cartography/) |
 | Extended Lines: black and white photographs whose geometry leaks onto the page | [`extended-lines/`](extended-lines/) |
 

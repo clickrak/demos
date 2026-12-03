@@ -1,0 +1,1087 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wymiana wszystkich zamków · PQC</title>
+<meta name="description" content="Interaktywne wyjaśnienie, jak wdrożyć kryptografię postkwantową (PQC) w praktyce: klucze symetryczne i asymetryczne, rozmiar w TLS, terminacja TLS, dane w spoczynku, podpisy, HSM — i gdzie boli użytkownika, firmę i instytucję. PL / EN.">
+<!-- site-head -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14161b; --muted:#5b6170; --line:#e3e5ea; --paper:#ffffff; --soft:#f5f6f8;
+  --red:#d7263d; --ph:#22d3ee; --ph2:#67e8f9; --eve:#f43f5e; --ok:#22c55e; --warn:#f59e0b; --violet:#8b5cf6;
+  --dark:#05080d; --dark-ink:#e6edf3; --dark-muted:#94a3b8; --dark-line:#1c2633; --panel:#0b1119;
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body[data-lang="pl"] [lang="en"], body[data-lang="en"] [lang="pl"]{display:none !important}
+a{color:inherit}
+p{margin:0 0 .8em}
+code{font:13px var(--mono);background:rgba(127,127,127,.14);padding:1px 5px;border-radius:5px}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important;scroll-behavior:auto !important}}
+
+/* top bar */
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--ph);width:0;z-index:70}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;pointer-events:none}
+.topbar>*{pointer-events:auto}
+.tl{display:flex;gap:8px;align-items:center}
+.home,.ver{font:600 12px/1 var(--sans);padding:8px 12px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.88);backdrop-filter:blur(8px);color:var(--ink);text-decoration:none}
+.ver{font-family:var(--mono);color:var(--muted)}
+.langpill{display:flex;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);overflow:hidden}
+.langpill button{border:0;background:transparent;font:600 12px/1 var(--sans);padding:8px 12px;cursor:pointer;color:var(--muted)}
+.langpill button[aria-pressed="true"]{background:var(--ink);color:#fff}
+body.indark .home,body.indark .ver,body.indark .langpill{background:rgba(14,20,30,.85);border-color:var(--dark-line);color:var(--dark-ink)}
+body.indark .langpill button{color:var(--dark-muted)}
+body.indark .langpill button[aria-pressed="true"]{background:var(--dark-ink);color:var(--dark)}
+
+/* type */
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.kicker{display:inline-block;font:600 12px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.dk .kicker{color:var(--ph)}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.08;letter-spacing:-.01em}
+h1{font-size:clamp(38px,6.4vw,76px);margin:.1em 0 .25em}
+h2{font-size:clamp(28px,4.4vw,50px);margin:.2em 0 .35em}
+h3{font-size:clamp(21px,2.4vw,26px);margin:.1em 0 .4em}
+.lead{font-size:clamp(17px,1.9vw,20px);color:var(--muted)}
+.muted{color:var(--muted)}
+.dk .lead,.dk .muted{color:var(--dark-muted)}
+.small{font-size:14px}
+.mono{font-family:var(--mono)}
+.hint{font:500 13px/1.4 var(--mono);color:var(--muted);margin-top:10px}
+.dk .hint{color:var(--dark-muted)}
+.tag{display:inline-block;font:600 11px/1 var(--mono);letter-spacing:.06em;padding:5px 8px;border-radius:99px;background:var(--soft);color:var(--ink);margin:0 4px 4px 0}
+
+/* scrollytelling */
+.scrolly{position:relative}
+.scrolly .sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding:64px 0 16px;overflow:hidden}
+.scrolly .graphic{width:min(52%,600px);margin-left:max(16px,calc((100vw - 1100px)/2 + 16px));display:flex;align-items:center;justify-content:center}
+.scrolly .steps{position:relative;z-index:2;margin-top:-100vh;pointer-events:none}
+.scrolly .card{pointer-events:auto}
+.step{min-height:100vh;display:flex;align-items:center;justify-content:flex-end;padding:0 16px;max-width:1100px;margin:0 auto}
+.card{max-width:400px;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:0 12px 40px rgba(20,22,27,.08);opacity:.3;transition:opacity .45s;color:var(--ink)}
+.card.wide{max-width:480px}
+.step.active .card{opacity:1}
+.card ul{margin:.3em 0 .6em;padding-left:1.1em}
+.card li{margin:.2em 0}
+.card .ana{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:15px}
+.card .ana b{display:block;font:600 12px/1.3 var(--mono);color:var(--red);margin-bottom:2px}
+@media (max-width:820px){
+  .scrolly .sticky{align-items:flex-start;padding-top:56px}
+  .scrolly .graphic{width:100%;margin:0;padding:0 12px;height:46vh}
+  .scrolly .graphic>svg{max-height:46vh}
+  .step{align-items:flex-end;justify-content:center;padding-bottom:5vh}
+  .card{max-width:100%;padding:18px}
+  .card h1{font-size:34px}
+}
+
+/* opening map */
+#map{width:100%;height:auto;max-height:82vh;overflow:visible}
+#map .pl{fill:#f4f5f8;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round}
+#map text{font-family:var(--sans);fill:var(--ink)}
+#map .lbl{font-size:13px;font-weight:600}
+#map .lbl2{font-size:11px;fill:var(--muted)}
+#map .bb{fill:none;stroke:var(--ph);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s ease}
+#map.on1 .bb{stroke-dashoffset:0}
+#map .bbglow{fill:none;stroke:var(--ph);stroke-width:9;opacity:0;transition:opacity 1s 1s}
+#map.on1 .bbglow{opacity:.18}
+#map .xb{fill:none;stroke:var(--violet);stroke-width:2;stroke-dasharray:5 5;opacity:0;transition:opacity .8s}
+#map.on2 .xb{opacity:1}
+#map .xl{opacity:0;transition:opacity .8s .3s}
+#map.on2 .xl{opacity:1}
+#map .badge{opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s}
+#map.on1 .badge{opacity:1;transform:none}
+#map .city circle{fill:var(--ink)}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(3.2);opacity:0}}
+#map .sat{opacity:0;transition:opacity .8s .6s}
+#map.on2 .sat{opacity:1}
+#map .beam{stroke:var(--violet);stroke-width:1.5;stroke-dasharray:2 5;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-14}}
+#map .hn{opacity:0;transition:opacity .6s}
+#map.on0 .hn{opacity:1}
+
+/* dark lab */
+.dk{background:var(--dark);color:var(--dark-ink)}
+#lab{padding:20vh 0 18vh;position:relative}
+.lab-intro{max-width:760px;margin:0 auto 16vh;padding:0 16px;text-align:center}
+.lab-block{max-width:1100px;margin:0 auto 18vh;padding:0 16px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:center}
+.lab-block.wide{grid-template-columns:minmax(0,1fr);gap:22px}
+.lab-block.wide .txt{max-width:780px}
+@media(max-width:820px){.lab-block{grid-template-columns:minmax(0,1fr);gap:18px;margin-bottom:13vh}}
+.step-no{font:600 12px/1 var(--mono);letter-spacing:.12em;color:var(--ph);margin-bottom:10px;display:block}
+.panel{background:var(--panel);border:1px solid var(--dark-line);border-radius:18px;padding:14px;color:var(--dark-ink)}
+.cap{font:12px/1.4 var(--mono);color:var(--dark-muted);margin-top:8px}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.btn{font:600 14px/1 var(--sans);padding:10px 14px;border-radius:10px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s,opacity .2s}
+.btn:hover{background:rgba(127,127,127,.12)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.solid{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dk .btn.solid{background:var(--dark-ink);color:var(--dark);border-color:var(--dark-ink)}
+.btn.on{background:var(--ph);color:#04121a;border-color:var(--ph);box-shadow:0 0 16px rgba(34,211,238,.45)}
+.btn.evebtn.on{background:var(--eve);border-color:var(--eve);color:#fff;box-shadow:0 0 16px rgba(244,63,94,.5)}
+.btn small{display:block;font:500 11px/1.2 var(--sans);opacity:.8;margin-top:3px}
+.seg{display:inline-flex;border:1.5px solid currentColor;border-radius:10px;overflow:hidden}
+.seg button{border:0;background:transparent;color:inherit;font:600 14px/1 var(--mono);padding:9px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ph);color:#04121a}
+.seg .lb{font:600 11px/1 var(--sans);padding:0 8px;align-self:center;opacity:.75}
+.msg{min-height:44px;margin-top:10px;font-size:14px;color:#fde68a}
+.missions{list-style:none;padding:0;margin:14px 0 0;font-size:14px}
+.missions li{padding:6px 0 6px 28px;position:relative;border-top:1px solid var(--dark-line);color:var(--dark-muted)}
+.missions li::before{content:"";position:absolute;left:4px;top:10px;width:14px;height:14px;border-radius:4px;border:1.5px solid var(--dark-muted)}
+.missions li.done{color:var(--dark-ink)}
+.missions li.done::before{background:var(--ok);border-color:var(--ok)}
+.missions li.done::after{content:"✓";position:absolute;left:6px;top:5px;font-size:12px;color:#05080d;font-weight:700}
+
+/* photon lab */
+#ph{width:100%;height:auto;display:block}
+#ph text{font-family:var(--sans);fill:var(--dark-ink);font-size:13px}
+#ph .sub{fill:var(--dark-muted);font-size:11px}
+#ph .det{fill:#101826;stroke:#334155;stroke-width:1.5;transition:fill .15s}
+#ph .det.hit{fill:var(--ph);stroke:var(--ph)}
+#ph .evebox{opacity:0;transition:opacity .35s}
+#ph.eve .evebox{opacity:1}
+#ph .evebox.hit rect{fill:rgba(244,63,94,.35)}
+.phgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+@media(max-width:820px){.phgrid{grid-template-columns:minmax(0,1fr)}}
+.stat{width:100%;border-collapse:collapse;font:13px/1.35 var(--mono);margin-top:6px}
+.stat td,.stat th{padding:6px 6px;border-bottom:1px solid var(--dark-line);text-align:right}
+.stat th{color:var(--dark-muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.stat td:first-child,.stat th:first-child{text-align:left;font-family:var(--sans)}
+.ctl-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.ctl-row .who{font:600 12px/1 var(--mono);letter-spacing:.08em;color:var(--dark-muted);min-width:56px}
+
+/* key factory */
+.kfhead{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.kfhead button{font:600 12px/1.2 var(--sans);padding:7px 10px;border-radius:99px;border:1px solid var(--dark-line);background:transparent;color:var(--dark-muted);cursor:pointer}
+.kfhead button.cur{background:var(--ph);color:#04121a;border-color:var(--ph)}
+.kfhead button.done{color:var(--dark-ink);border-color:#334155}
+.kfhead button:disabled{opacity:.35;cursor:not-allowed}
+.tiles{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px}
+@media(max-width:700px){.tiles{grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}}
+.tile{border-radius:6px;background:#121b28;border:1px solid #1e2a3a;font:600 11px/1.15 var(--mono);text-align:center;padding:3px 0;transition:opacity .35s,background .35s,border-color .35s,transform .35s;color:var(--dark-ink)}
+.tile .b{color:var(--dark-muted);display:block}
+.tile.lost{opacity:.18}
+.tile.drop{opacity:.22}
+.tile.smp{background:rgba(245,158,11,.18);border-color:var(--warn)}
+.tile.smp.err{background:rgba(244,63,94,.28);border-color:var(--eve)}
+.tile.key{background:rgba(34,211,238,.12);border-color:rgba(34,211,238,.6)}
+.tile.fixed{background:rgba(245,158,11,.28);border-color:var(--warn)}
+@media(max-width:520px){.tile{font-size:9.5px}}
+.kfbody{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;margin-top:14px}
+@media(max-width:820px){.kfbody{grid-template-columns:minmax(0,1fr)}}
+.kfnote{font-size:15px}
+.kfnote h4{font:700 19px/1.2 var(--serif);margin:0 0 6px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.nums div{background:#0f1722;border:1px solid var(--dark-line);border-radius:10px;padding:8px 10px}
+.nums b{display:block;font:700 22px/1.1 var(--serif)}
+.nums span{font:500 11px/1.2 var(--mono);color:var(--dark-muted)}
+.bits{font:600 14px/1 var(--mono);display:grid;grid-template-columns:56px 1fr;gap:6px 8px;align-items:center;margin-top:8px}
+.bits .who{font:600 11px/1 var(--sans);color:var(--dark-muted)}
+.bits .row{display:flex;flex-wrap:wrap;gap:2px}
+.bits .row i{font-style:normal;width:17px;height:22px;display:grid;place-items:center;border-radius:4px;background:#121b28;transition:background .25s,color .25s}
+.bits .row i.sep{margin-left:6px}
+.bits .row i.hl{background:rgba(34,211,238,.35)}
+.bits .row i.bad{color:var(--eve)}
+.bits .row i.fx{background:rgba(245,158,11,.45);color:#fff}
+.bleg{font:500 12px/1.3 var(--mono);color:var(--dark-muted);margin-top:12px}
+.bgrid{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:6px;font:600 14px/1 var(--mono)}
+.bgrp{display:grid;gap:3px}
+.bgrp .row{display:flex;gap:2px}
+.bgrp .row i{font-style:normal;width:17px;height:22px;display:grid;place-items:center;border-radius:4px;background:#121b28;transition:background .25s,color .25s}
+.bgrp .row+.row i{background:#0d1a26}
+.bgrp i.hl{background:rgba(34,211,238,.35) !important}
+.bgrp i.bad{color:var(--eve)}
+.bgrp i.fx{background:rgba(245,158,11,.45) !important;color:#fff}
+.verdict{font-weight:600;min-height:24px;margin-top:10px}
+.keyout{font:600 15px/1.5 var(--mono);word-break:break-all;background:#0f1722;border:1px solid rgba(34,211,238,.5);border-radius:10px;padding:10px 12px;margin-top:10px;color:var(--ph2)}
+
+/* distance chart */
+#chart{width:100%;height:auto;display:block}
+#chart text{font-family:var(--mono);fill:var(--dark-muted);font-size:11px}
+#chart .grid{stroke:#1c2633}
+.sl{display:grid;gap:4px;margin-top:10px}
+.sl label{font-size:14px;color:var(--dark-muted);display:flex;justify-content:space-between;gap:8px}
+.sl label b{color:var(--dark-ink);font-family:var(--mono)}
+input[type=range]{width:100%;accent-color:var(--ph)}
+.big{font:700 clamp(34px,5.6vw,54px)/1 var(--serif)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.kpis div{background:#0f1722;border:1px solid var(--dark-line);border-radius:12px;padding:10px 12px}
+.kpis span{display:block;font:500 11px/1.2 var(--mono);color:var(--dark-muted);margin-bottom:4px}
+.kpis b{font:700 22px/1.1 var(--serif)}
+@media(max-width:520px){.kpis b{font-size:18px}}
+
+/* network */
+#net{width:100%;height:auto;display:block}
+#net .pl{fill:#0e1520;stroke:#2b3a4e;stroke-width:1.2}
+#net .edge{stroke:#2b4157;stroke-width:3;stroke-linecap:round;transition:stroke .3s}
+#net .edge.on{stroke:var(--ph)}
+#net .node circle.n{fill:#1e293b;stroke:var(--dark-ink);stroke-width:1.5;cursor:pointer;transition:fill .25s}
+#net .node.from circle.n{fill:var(--ph)}
+#net .node.to circle.n{fill:var(--ok)}
+#net .node.mid circle.n{fill:var(--warn)}
+#net .node:focus{outline:none}#net .node:focus-visible circle.n{stroke:var(--ph);stroke-width:3}
+#net text{font-family:var(--sans);fill:var(--dark-ink);font-size:13px;font-weight:600;pointer-events:none}
+#net .pk{fill:var(--ph2)}
+.relay{font:12.5px/1.4 var(--mono);width:100%;border-collapse:collapse;margin-top:8px}
+.relay td,.relay th{padding:6px;border-bottom:1px solid var(--dark-line);text-align:left;vertical-align:top}
+.relay th{color:var(--dark-muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.relay .warnc{color:var(--warn)}
+.netgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:start}
+@media(max-width:820px){.netgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* KMS */
+.kmsgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:820px){.kmsgrid{grid-template-columns:minmax(0,1fr)}}
+.tank{position:relative;height:150px;border:1.5px solid #334155;border-radius:14px;overflow:hidden;background:#0a111b}
+.tank i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,var(--ph2),#0891b2);transition:height .25s,background .4s}
+.tank span{position:absolute;left:12px;top:10px;font:600 13px var(--mono);color:#fff;text-shadow:0 1px 3px #000}
+.tank.empty i{background:linear-gradient(180deg,#fb7185,#be123c)}
+pre.api{font:12px/1.5 var(--mono);background:#0a111b;border:1px solid var(--dark-line);border-radius:10px;padding:10px 12px;overflow-x:auto;margin:8px 0 0;color:#cbd5e1;white-space:pre}
+pre.api .k{color:var(--ph2)} pre.api .c{color:#64748b}
+
+/* light sections */
+.sec{padding:15vh 0}
+.grid2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:center;margin-bottom:13vh}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr);gap:18px}}
+.wcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;color:var(--ink)}
+.wcard .sl label{color:var(--muted)} .wcard .sl label b{color:var(--ink)}
+.wcard .btn.on{color:#04121a}
+table.cmp{width:100%;border-collapse:collapse;font-size:15px}
+table.cmp th,table.cmp td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.cmp th{font:600 12px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+table.cmp td:first-child{font-weight:600;white-space:nowrap}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.mtl{position:relative;height:74px;margin:14px 0 4px}
+.mtl .bar{position:absolute;height:24px;border-radius:6px;font:600 12px/24px var(--mono);color:#fff;padding:0 8px;white-space:nowrap;overflow:hidden;transition:left .3s,width .3s}
+.mtl .x{top:0;background:#0ea5e9}
+.mtl .y{top:0;background:#6366f1}
+.mtl .z{top:40px;background:var(--ink)}
+.mtl .now{position:absolute;left:0;top:-6px;bottom:-6px;width:2px;background:var(--red)}
+.mverdict{font-weight:600;font-size:17px;margin-top:8px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.presets button{font:500 13px/1.2 var(--sans);padding:7px 10px;border-radius:99px;border:1px solid var(--line);background:var(--soft);cursor:pointer;color:var(--ink)}
+/* hybrid */
+#hyb{width:100%;height:auto;display:block}
+#hyb text{font-family:var(--sans);font-size:13px;fill:var(--ink)}
+#hyb .in rect{fill:#fff;stroke:var(--ink);stroke-width:1.5;transition:fill .3s,stroke .3s}
+#hyb .in.broken rect{fill:#fee2e2;stroke:#dc2626}
+#hyb .in .st{font:600 11px var(--mono)}
+#hyb .wire{stroke:var(--ink);stroke-width:2;fill:none;transition:stroke .3s,opacity .3s}
+#hyb .wire.broken{stroke:#dc2626;stroke-dasharray:5 4;opacity:.7}
+#hyb .out rect{transition:fill .3s}
+/* architecture */
+#arch{width:100%;height:auto;display:block}
+#arch text{font-family:var(--sans);font-size:12.5px;fill:var(--ink)}
+#arch .t2{font-size:10.5px;fill:var(--muted)}
+#arch .cmp rect{fill:#fff;stroke:#c7cbd4;stroke-width:1.5;transition:fill .3s,stroke .3s,stroke-width .3s}
+#arch .cmp.hl rect{fill:#ecfeff;stroke:#0891b2;stroke-width:2.5}
+#arch .lnk{fill:none;stroke:#c7cbd4;stroke-width:2;transition:stroke .3s,stroke-width .3s}
+#arch .lnk.hl{stroke:#0891b2;stroke-width:3.5}
+#arch .q{stroke-dasharray:3 5}
+#arch .zone{fill:#f8fafc;stroke:#e2e8f0;stroke-width:1.5}
+.jwrap{padding:20px}
+.journey{position:relative;display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:14px}
+.jtrack{position:absolute;left:6%;right:6%;top:18px;height:2px;background:var(--line)}
+.jtrack i{display:block;height:100%;width:0;background:#0891b2;transition:width .5s}
+.jn{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:transparent;cursor:pointer;font:inherit;color:var(--muted);padding:0}
+.jn .ic{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;font:600 13px var(--mono);transition:background .3s,border-color .3s,color .3s,box-shadow .3s}
+.jn .lb{font:600 11.5px/1.25 var(--sans);text-align:center}
+.jn.done{color:var(--ink)} .jn.done .ic{border-color:var(--ink)}
+.jn.cur{color:var(--ink)} .jn.cur .ic{background:#0891b2;border-color:#0891b2;color:#fff;box-shadow:0 0 0 6px rgba(8,145,178,.18)}
+.jn:focus-visible{outline:3px solid #0891b2;outline-offset:3px;border-radius:8px}
+.jcap{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;min-height:140px}
+.jcap .n{font:600 12px/1 var(--mono);color:#0891b2}
+.jcap h4{font:700 21px/1.2 var(--serif);margin:6px 0 8px}
+.jcap p{margin:0 0 10px;max-width:780px}
+@media(max-width:720px){.journey{grid-template-columns:repeat(4,1fr);row-gap:12px}.jtrack{display:none}.jcap{min-height:200px}}
+.fit{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:18px}
+.fit>div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff}
+.fit h4{font:700 17px/1.25 var(--serif);margin:6px 0 6px}
+.fit p{font-size:14px;margin:0;color:var(--muted)}
+.fb{font:600 11px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:5px 8px;border-radius:99px;display:inline-block}
+.fb.g{background:#dcfce7;color:#166534}.fb.m{background:#fef3c7;color:#92400e}.fb.n{background:#e0e7ff;color:#3730a3}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+@media(max-width:900px){.road{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.road{grid-template-columns:1fr}}
+.road>div{border-top:4px solid var(--ink);background:var(--soft);border-radius:0 0 14px 14px;padding:14px 16px}
+.road>div:nth-child(2){border-color:#0891b2}.road>div:nth-child(3){border-color:var(--red)}.road>div:nth-child(4){border-color:#6366f1}
+.road .w{font:600 12px/1 var(--mono);color:var(--muted)}
+.road h4{font:700 18px/1.2 var(--serif);margin:6px 0 8px}
+.road ul{margin:0;padding-left:1.1em;font-size:14px}
+.road li{margin:.25em 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:18px}
+.case{border:1px solid var(--line);border-radius:16px;padding:18px;background:#fff}
+.case .y{font:600 12px var(--mono);color:var(--red)}
+.case h4{font:700 19px/1.2 var(--serif);margin:6px 0 8px}
+.case p{font-size:14.5px;margin:.3em 0 0}
+.limits{border:1.5px dashed #c7cbd4;border-radius:18px;padding:18px 22px;margin-top:12vh}
+.limits ul{margin:.4em 0 0;padding-left:1.1em}
+.limits li{margin:.35em 0}
+
+/* Poland */
+#s-pl{background:linear-gradient(180deg,#fff 0,#fff 60%,#fdf2f4 100%)}
+.flag{display:inline-block;width:28px;height:18px;border:1px solid var(--line);vertical-align:-3px;margin-right:6px;background:linear-gradient(#fff 50%,#d7263d 50%)}
+.ct{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){.ct{grid-template-columns:minmax(0,1fr)}}
+.facts{list-style:none;padding:0;margin:0}
+.facts li{padding:10px 0 10px 76px;border-top:1px solid var(--line);position:relative;font-size:15.5px}
+.facts li b.y{position:absolute;left:0;top:13px;font:600 11px/1.2 var(--mono);color:var(--red);width:70px}
+#box{width:100%;height:auto;display:block}
+#box text{font-family:var(--sans);font-size:12.5px;fill:var(--ink)}
+#box .part{cursor:pointer}
+#box .part rect{fill:#fff;stroke:#c7cbd4;stroke-width:1.5;transition:fill .25s,stroke .25s}
+#box .part.pl rect{stroke:var(--red)}
+#box .part.sel rect{fill:#fff1f2;stroke:var(--red);stroke-width:2.5}
+#box .part:focus{outline:none}
+#box .part:focus-visible rect{stroke-width:3}
+.boxcap{min-height:120px;border-top:1px solid var(--line);margin-top:10px;padding-top:12px}
+.boxcap h4{font:700 18px/1.2 var(--serif);margin:0 0 6px}
+.boxcap p{font-size:14.5px;margin:0 0 6px}
+.eco{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:20px}
+.eco>div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff}
+.eco h4{font:700 17px/1.2 var(--serif);margin:0 0 6px}
+.eco p{font-size:14px;margin:0;color:var(--muted)}
+.why{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:18px}
+.why>div{background:var(--ink);color:#fff;border-radius:16px;padding:18px}
+.why .n{font:600 12px var(--mono);color:#fda4af}
+.why h4{font:700 18px/1.2 var(--serif);margin:6px 0 8px}
+.why p{font-size:14.5px;margin:0;color:#cbd5e1}
+.disc{font-size:13px;color:var(--muted);margin-top:16px;max-width:780px}
+
+.sx{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:700px){#arch{min-width:720px}#box{min-width:440px}.sx::after{content:"↔";display:block;text-align:right;font:600 12px var(--mono);color:var(--muted)}
+  #chart text{font-size:16px}#chart .db{display:none}#chart .ylab{display:none}}
+footer{border-top:1px solid var(--line);padding:12vh 0 10vh}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:36px}
+footer h3{font-size:22px}
+footer ol,footer ul{padding-left:1.1em;font-size:15px}
+footer li{margin:.35em 0}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.flow>div{position:relative;border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.flow>div:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:14px;font:600 14px var(--mono);color:var(--red);z-index:1}
+.flow b{display:block;font:700 17px/1.2 var(--serif);margin-bottom:6px}
+.flow p{font-size:13.5px;margin:0;color:var(--muted)}
+@media(max-width:900px){.flow{grid-template-columns:1fr}.flow>div:not(:last-child)::after{content:"↓";right:auto;left:18px;top:auto;bottom:-15px}}
+.fmake{margin-bottom:9vh}
+.sibling{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:14px 18px;text-decoration:none;max-width:560px;margin-top:20px;background:#fff}
+.sibling .ion{width:40px;height:40px;border-radius:10px;background:radial-gradient(circle,#ede9fe 0 18%,#8b5cf6 30%,#06070b 70%);flex:none}
+.scroll-cue{display:inline-block;margin-top:10px;font:600 13px var(--mono);color:var(--muted);animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+/* ===== PQC app additions ===== */
+@media(max-width:700px){#chain{min-width:780px}}
+.seg{flex-wrap:wrap}.seg button{white-space:nowrap}
+:root{--asym:#f59e0b;--sym:#38bdf8;--pq:#10b981;--bad:#ef4444}
+.progress{background:var(--pq)}
+.dk .kicker{color:var(--pq)}
+.step-no{color:var(--pq)}
+.btn.on{background:var(--pq);border-color:var(--pq);color:#03140d;box-shadow:0 0 16px rgba(16,185,129,.45)}
+.btn.qon{background:var(--bad);border-color:var(--bad);color:#fff;box-shadow:0 0 16px rgba(239,68,68,.5)}
+.seg button[aria-pressed="true"]{background:var(--pq);color:#03140d}
+input[type=range]{accent-color:var(--pq)}
+/* opening path */
+#path{width:100%;height:auto;max-height:84vh;overflow:visible}
+#path text{font-family:var(--sans);fill:var(--ink)}
+#path .nd rect{fill:#fff;stroke:#c7cbd4;stroke-width:1.5}
+#path .nd .nm{font-size:13.5px;font-weight:600}
+#path .nd .sb{font-size:11px;fill:var(--muted)}
+#path .lk{stroke:#c7cbd4;stroke-width:2}
+#path .bd rect{transition:fill .5s,stroke .5s}
+#path .bd text{font:700 11px var(--mono);transition:fill .5s}
+#path .bd{opacity:0;transition:opacity .5s}
+#path.s1 .bd,#path.s2 .bd,#path.s3 .bd,#path.s4 .bd{opacity:1}
+#path .bd.a rect{fill:#fef3c7;stroke:var(--asym)} #path .bd.a text{fill:#92400e}
+#path .bd.s rect{fill:#e0f2fe;stroke:var(--sym)} #path .bd.s text{fill:#075985}
+#path.s2 .bd.a rect,#path.s3 .bd.a rect{fill:#fee2e2;stroke:var(--bad)} #path.s2 .bd.a text,#path.s3 .bd.a text{fill:#b91c1c}
+#path.s4 .bd.a rect{fill:#d1fae5;stroke:var(--pq)} #path.s4 .bd.a text{fill:#065f46}
+#path .rec{opacity:0;transition:opacity .5s}
+#path.s3 .rec{opacity:1}
+#path .tag2{opacity:0;transition:opacity .5s}
+#path.s3 .tag2{opacity:1}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font:600 12px var(--mono);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+/* security bars */
+.secbars{display:grid;gap:7px}
+.sb-row{display:grid;grid-template-columns:150px 1fr 84px;gap:10px;align-items:center;font-size:14px}
+.sb-row .nm{font-family:var(--mono);font-size:13px}
+.sb-row .nm small{display:block;font:500 10.5px var(--sans);color:var(--dark-muted)}
+.sb-track{position:relative;height:16px;border-radius:99px;background:#0f1722;overflow:hidden}
+.sb-track i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;transition:width .8s cubic-bezier(.2,.8,.2,1),background .6s}
+.sb-track .thr{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff;opacity:.5}
+.sb-row .v{font:600 13px var(--mono);text-align:right}
+@media(max-width:560px){.sb-row{grid-template-columns:110px 1fr 64px;font-size:12px}.sb-row .nm{font-size:11.5px}}
+/* size chart */
+.szrow{display:grid;grid-template-columns:160px 1fr;gap:10px;align-items:center;margin:5px 0;font-size:13px}
+.szrow .nm{font-family:var(--mono);font-size:12.5px}
+.szrow .nm small{display:block;font:500 10.5px var(--sans);color:var(--dark-muted)}
+.szbar{display:flex;flex-direction:column;gap:2px}
+.szbar div{height:11px;border-radius:3px;position:relative;transition:width .6s}
+.szbar span{font:500 10.5px var(--mono);color:var(--dark-muted);white-space:nowrap}
+@media(max-width:560px){.szrow{grid-template-columns:110px 1fr}}
+/* handshake */
+.hsgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px}
+@media(max-width:820px){.hsgrid{grid-template-columns:minmax(0,1fr)}}
+.flight{display:flex;height:30px;border-radius:8px;overflow:hidden;background:#0f1722;margin-top:6px}
+.flight i{display:block;height:100%;transition:width .5s;position:relative}
+.flight i:not(:last-child){border-right:1px solid #05080d}
+.pk{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
+.pk i{width:14px;height:14px;border-radius:3px;background:#1e293b;border:1px solid #334155}
+.pk i.cw{background:rgba(16,185,129,.35);border-color:var(--pq)}
+.pk i.ov{background:rgba(239,68,68,.35);border-color:var(--bad)}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 12px;font:500 11.5px var(--mono);color:var(--dark-muted);margin-top:6px}
+.lgd b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.tl{position:relative;height:56px;margin-top:10px}
+.tl .seg2{position:absolute;top:8px;height:22px;border-radius:6px;font:600 11px/22px var(--mono);color:#03140d;padding:0 6px;white-space:nowrap;overflow:hidden;transition:left .4s,width .4s}
+.tl .ax{position:absolute;left:0;right:0;top:38px;font:500 11px var(--mono);color:var(--dark-muted)}
+/* termination chain */
+#chain{width:100%;height:auto;display:block}
+#chain text{font-family:var(--sans);fill:var(--dark-ink);font-size:12.5px}
+#chain .sub{fill:var(--dark-muted);font-size:10.5px}
+#chain .hop{cursor:pointer}
+#chain .hop rect{fill:#101826;stroke:#334155;stroke-width:1.5;transition:fill .3s,stroke .3s}
+#chain .hop.up rect{fill:#052e22;stroke:var(--pq)}
+#chain .hop.old rect{stroke:var(--bad);stroke-dasharray:4 3}
+#chain .hop:focus{outline:none}
+#chain .hop:focus-visible rect{stroke-width:3}
+#chain .seg{stroke-width:5;stroke-linecap:round;transition:stroke .3s}
+#chain .seg.pq{stroke:var(--pq)} #chain .seg.cl{stroke:var(--asym)} #chain .seg.br{stroke:var(--bad);stroke-dasharray:6 6}
+.reqs{font-size:14px;margin:8px 0 0;padding-left:1.1em}
+.reqs li{margin:.25em 0}
+/* at rest */
+.layers{display:grid;gap:8px}
+.layer{border:1.5px solid #334155;border-radius:12px;padding:10px 12px;background:#0f1722;transition:border-color .4s,background .4s}
+.layer.ok{border-color:var(--pq)} .layer.weak{border-color:var(--asym);background:rgba(245,158,11,.08)} .layer.br{border-color:var(--bad);background:rgba(239,68,68,.12)}
+.layer .lh{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.layer .lh b{font-size:14.5px}
+.layer .st{font:600 11.5px var(--mono)}
+.layer p{font-size:13px;color:var(--dark-muted);margin:4px 0 0}
+.layer .seg{margin-top:6px;font-size:12px}
+.layer .seg button{font-size:12px;padding:6px 9px}
+/* signatures lifetime */
+.lt{display:grid;gap:6px;margin-top:10px}
+.lt-row{display:grid;grid-template-columns:190px 1fr;gap:10px;align-items:center;font-size:13.5px}
+.lt-row .nm small{display:block;font:500 11px var(--sans);color:var(--dark-muted)}
+.lt-track{position:relative;height:18px;background:#0f1722;border-radius:5px}
+.lt-track i{position:absolute;top:0;bottom:0;border-radius:5px;background:var(--sym);transition:background .3s}
+.lt-track i.red{background:var(--bad)}
+.lt-z{position:absolute;top:-6px;bottom:-6px;width:2px;background:#fde68a;z-index:2}
+.lt-ax{display:grid;grid-template-columns:190px 1fr;gap:10px;font:500 11px var(--mono);color:var(--dark-muted)}
+.lt-ax div{display:flex;justify-content:space-between}
+@media(max-width:560px){.lt-row,.lt-ax{grid-template-columns:120px 1fr}.lt-row{font-size:12px}}
+/* HSM checklist */
+.chk{list-style:none;padding:0;margin:0}
+.chk li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--dark-line);font-size:14.5px;cursor:pointer}
+.chk li input{margin-top:4px;accent-color:var(--pq);width:16px;height:16px;flex:none}
+.chk li small{display:block;color:var(--dark-muted);font-size:12.5px}
+.gauge{height:14px;border-radius:99px;background:#0f1722;overflow:hidden;margin-top:8px}
+.gauge i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--asym),var(--pq));transition:width .4s}
+/* heatmap */
+.who3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 26px}
+@media(max-width:760px){.who3{grid-template-columns:minmax(0,1fr)}}
+.who3>div{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff}
+.who3 h4{font:700 19px/1.2 var(--serif);margin:4px 0 8px}
+.who3 ul{margin:0;padding-left:1.1em;font-size:14.5px}
+.who3 li{margin:.3em 0}
+.hm{display:grid;grid-template-columns:minmax(150px,1.6fr) repeat(3,minmax(0,1fr));gap:4px;font-size:13.5px}
+.hm .h{font:600 11px/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:6px 4px;text-align:center}
+.hm .rl{padding:8px 6px;font-weight:600;display:flex;align-items:center;line-height:1.25}
+.hm button.c{border:0;border-radius:8px;cursor:pointer;font:600 12px var(--mono);color:#14161b;min-height:38px;transition:transform .15s,box-shadow .15s}
+.hm button.c:hover{transform:scale(1.04)}
+.hm button.c.sel{box-shadow:0 0 0 3px var(--ink)}
+.hm .l0{background:#f1f5f9;color:#94a3b8}.hm .l1{background:#d1fae5}.hm .l2{background:#fde68a}.hm .l3{background:#fca5a5}
+.hmcap{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;min-height:110px}
+.hmcap h4{font:700 19px/1.2 var(--serif);margin:0 0 6px}
+.hmlg{display:flex;flex-wrap:wrap;gap:12px;font:500 12px var(--mono);color:var(--muted);margin-top:10px}
+.hmlg b{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:4px;vertical-align:-2px}
+@media(max-width:620px){.hm{grid-template-columns:minmax(110px,1.4fr) repeat(3,minmax(0,1fr));font-size:12px}.hm .h{font-size:9.5px}}
+/* playbook */
+pre.cfg{font:12.5px/1.55 var(--mono);background:#0b1119;color:#d1d5db;border-radius:12px;padding:12px 14px;overflow-x:auto;margin:10px 0 0;white-space:pre}
+pre.cfg .c{color:#6b7280} pre.cfg .k{color:#6ee7b7}
+.jn.cur .ic{background:var(--pq);border-color:var(--pq)}
+.jtrack i{background:var(--pq)}
+.jcap .n{color:#059669}
+/* status */
+.stat3{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:18px}
+.stat3>div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff}
+.stat3 .d{font:600 11.5px var(--mono);color:#059669}
+.stat3 h4{font:700 17px/1.2 var(--serif);margin:6px 0 6px}
+.stat3 p{font-size:14px;margin:0;color:var(--muted)}
+.stat3 .w .d{color:var(--red)}
+/* timeline */
+.tline{position:relative;margin-top:22px;padding-left:22px;border-left:2px solid var(--line)}
+.tline>div{position:relative;padding:0 0 18px 10px}
+.tline>div::before{content:"";position:absolute;left:-29px;top:4px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+.tline>div.f::before{border-color:#059669;background:#d1fae5}
+.tline .y{font:600 13px var(--mono);color:var(--red)}
+.tline p{margin:2px 0 0;font-size:15px}
+.sibs{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.sibs .sibling{margin-top:0}
+.sibling .qk{width:40px;height:40px;border-radius:10px;background:radial-gradient(circle,#ecfeff 0 16%,#22d3ee 30%,#05080d 70%);flex:none}
+</style>
+</head>
+<body data-lang="pl">
+<div class="progress" id="progress"></div>
+<div class="topbar">
+  <div class="tl"><a class="home" href="../">← Demos</a><span class="ver" title="version">v0.1</span></div>
+  <div class="langpill" role="group" aria-label="Language">
+    <button data-lang="pl" aria-pressed="true">PL</button>
+    <button data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</div>
+
+<!-- ============ 0. OPENING ============ -->
+<section class="scrolly" id="s-open">
+  <div class="sticky"><div class="graphic"><svg id="path" viewBox="0 0 520 560" role="img" aria-label="The path of one bank transfer and the cryptography on it"></svg></div></div>
+  <div class="steps">
+    <div class="step" data-step="0"><div class="card wide">
+      <span class="kicker"><span lang="pl">Kryptografia postkwantowa · PQC</span><span lang="en">Post-quantum cryptography · PQC</span></span>
+      <h1><span lang="pl">Wymiana wszystkich zamków</span><span lang="en">Changing every lock</span></h1>
+      <p class="lead"><span lang="pl">PQC to „tylko” nowe algorytmy. Ale żeby je wdrożyć, trzeba wymienić zamki w całym mieście — i to tak, żeby nikt nie został zamknięty na zewnątrz. Gdzie to boli, kogo i jak to wygląda w praktyce.</span><span lang="en">PQC is “just” new algorithms. But deploying them means changing the locks across a whole city — without locking anyone out. Where it hurts, whom, and what it looks like in practice.</span></p>
+      <p class="small muted"><span lang="pl">Obok: droga jednego przelewu w banku. Każde pudełko używa kryptografii.</span><span lang="en">Alongside: the path of one bank transfer. Every box uses cryptography.</span></p>
+      <span class="scroll-cue"><span lang="pl">Przewijaj powoli ↓</span><span lang="en">Scroll slowly ↓</span></span>
+    </div></div>
+    <div class="step" data-step="1"><div class="card">
+      <span class="kicker"><span lang="pl">Dwa rodzaje kluczy</span><span lang="en">Two kinds of keys</span></span>
+      <h3><span lang="pl">Kłódka z dziurką i sejf na szyfr</span><span lang="en">A padlock and a combination safe</span></h3>
+      <p lang="pl"><b style="color:#b45309">A — asymetryczne</b> (RSA, krzywe eliptyczne): para kluczy, publiczny i prywatny. Służą do <b>uzgodnienia klucza</b> z kimś obcym i do <b>podpisu</b>. Używane krótko, na starcie.</p>
+      <p lang="en"><b style="color:#b45309">A — asymmetric</b> (RSA, elliptic curves): a key pair, public and private. Used to <b>agree a key</b> with a stranger and to <b>sign</b>. Used briefly, at the start.</p>
+      <p lang="pl"><b style="color:#0369a1">S — symetryczne</b> (AES): jeden wspólny klucz. Szyfruje właściwe dane — gigabajty ruchu i całe bazy.</p>
+      <p lang="en"><b style="color:#0369a1">S — symmetric</b> (AES): one shared key. Encrypts the actual data — gigabytes of traffic and whole databases.</p>
+    </div></div>
+    <div class="step" data-step="2"><div class="card">
+      <span class="kicker"><span lang="pl">Komputer kwantowy</span><span lang="en">A quantum computer</span></span>
+      <h3><span lang="pl">Łamie A. Tylko osłabia S.</span><span lang="en">Breaks A. Only weakens S.</span></h3>
+      <p lang="pl">Algorytm Shora łamie RSA i krzywe eliptyczne całkowicie. Algorytm Grovera tylko „przyspiesza zgadywanie” klucza symetrycznego — AES-256 dalej jest mocny.</p>
+      <p lang="en">Shor's algorithm breaks RSA and elliptic curves completely. Grover's algorithm only “speeds up guessing” a symmetric key — AES-256 stays strong.</p>
+      <div class="ana"><b><span lang="pl">Wniosek</span><span lang="en">Takeaway</span></b><span lang="pl">PQC wymienia prawie tylko część A. Ale A jest prawie wszędzie.</span><span lang="en">PQC replaces almost only the A part. But A is almost everywhere.</span></div>
+    </div></div>
+    <div class="step" data-step="3"><div class="card">
+      <span class="kicker"><span lang="pl">Dwa zagrożenia</span><span lang="en">Two threats</span></span>
+      <h3><span lang="pl">Tajemnice: już dziś. Podpisy: później.</span><span lang="en">Secrets: today. Signatures: later.</span></h3>
+      <ul lang="pl"><li><b>Poufność</b>: ruch nagrany dziś da się odszyfrować po „Q-day”. Dlatego wymiana klucza (TLS, VPN) jest pilna.</li><li><b>Podpisy</b>: fałszerstwo będzie możliwe dopiero po Q-day. Ale korzenie zaufania (CA, firmware w bankomatach) żyją 10–25 lat — trzeba je wymienić wcześniej.</li></ul>
+      <ul lang="en"><li><b>Confidentiality</b>: traffic recorded today can be decrypted after “Q-day”. That is why key exchange (TLS, VPN) is urgent.</li><li><b>Signatures</b>: forgery only becomes possible after Q-day. But trust anchors (CAs, firmware in ATMs) live 10–25 years — they must be replaced earlier.</li></ul>
+    </div></div>
+    <div class="step" data-step="4"><div class="card">
+      <span class="kicker"><span lang="pl">Terminy</span><span lang="en">Deadlines</span></span>
+      <h3>2026 · 2030 · 2035</h3>
+      <p lang="pl"><b>UE:</b> start do końca 2026, systemy wysokiego ryzyka (w tym finanse) do końca 2030, reszta do 2035. <b>NIST</b> (raport IR 8547, wersja ostateczna z 27.10.2026): RSA i krzywe eliptyczne „przestarzałe” po 2030, zakazane po 2035 — przy każdej długości klucza.</p>
+      <p lang="en"><b>EU:</b> start by end of 2026, high-risk systems (finance included) by end of 2030, the rest by 2035. <b>NIST</b> (IR 8547, final version of 27 Oct 2026): RSA and elliptic curves “deprecated” after 2030, disallowed after 2035 — at every key size.</p>
+      <p class="small muted"><span lang="pl">Polska: Strategia Cyberbezpieczeństwa RP 2025–2029 (marzec 2026) przewiduje krajowy plan migracji do PQC.</span><span lang="en">Poland: the national Cybersecurity Strategy 2025–2029 (March 2026) includes a national PQC migration plan.</span></p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============ 1. LAB ============ -->
+<section id="lab" class="dk">
+  <div class="lab-intro">
+    <span class="kicker"><span lang="pl">Jak to działa w praktyce</span><span lang="en">How it works in practice</span></span>
+    <h2><span lang="pl">Siedem miejsc, gdzie PQC zmienia rzeczy</span><span lang="en">Seven places where PQC changes things</span></h2>
+    <p class="lead"><span lang="pl">Od algorytmów, przez bajty w sieci, po HSM. Każdy blok ma coś do kliknięcia.</span><span lang="en">From algorithms, through bytes on the wire, to the HSM. Every block has something to click.</span></p>
+  </div>
+
+  <!-- 01 -->
+  <div class="lab-block">
+    <div class="txt">
+      <span class="step-no">01 · <span lang="pl">CO PADA, CO ZOSTAJE</span><span lang="en">WHAT FALLS, WHAT STAYS</span></span>
+      <h3><span lang="pl">Bity bezpieczeństwa przed i po</span><span lang="en">Security bits, before and after</span></h3>
+      <p lang="pl">„Bity bezpieczeństwa” mówią, ile pracy potrzeba do złamania: 128 bitów to 2¹²⁸ prób — więcej niż da się policzyć. Włącz komputer kwantowy i zobacz, co się dzieje.</p>
+      <p lang="en">“Security bits” tell you how much work a break takes: 128 bits means 2¹²⁸ tries — more than can ever be computed. Turn on the quantum computer and watch.</p>
+      <p class="small muted"><span lang="pl">Uproszczenie: liczby pokazują rząd wielkości. AES-128 po Groverze ma teoretycznie 64 bity, ale w praktyce taki atak i tak jest bardzo drogi — mimo to do danych na dekady wybiera się AES-256.</span><span lang="en">Simplified: numbers show orders of magnitude. AES-128 under Grover has 64 bits in theory, but such an attack is still very expensive in practice — still, for data kept for decades, AES-256 is the choice.</span></p>
+    </div>
+    <div class="panel">
+      <div class="secbars" id="secbars"></div>
+      <div class="ctrls"><button class="btn" id="qBtn"></button><span class="hint" data-i18n="thr128"></span></div>
+    </div>
+  </div>
+
+  <!-- 02 -->
+  <div class="lab-block wide">
+    <div class="txt">
+      <span class="step-no">02 · <span lang="pl">ROZMIAR</span><span lang="en">SIZE</span></span>
+      <h3><span lang="pl">Nowe klucze są szybkie, ale grube</span><span lang="en">The new keys are fast, but fat</span></h3>
+      <p lang="pl">ML-KEM i ML-DSA liczą się szybko — często szybciej niż RSA. Problemem nie jest procesor, tylko <b>bajty</b>: klucz publiczny ML-KEM jest ok. 37 razy większy niż X25519, a podpis ML-DSA ok. 45 razy większy niż ECDSA. To bajty, które lecą przez sieć, siedzą w certyfikatach, kartach i HSM.</p>
+      <p lang="en">ML-KEM and ML-DSA compute fast — often faster than RSA. The problem is not the CPU but the <b>bytes</b>: an ML-KEM public key is about 37 times larger than X25519, and an ML-DSA signature about 45 times larger than ECDSA. Those bytes travel over the network and sit in certificates, cards and HSMs.</p>
+    </div>
+    <div class="panel">
+      <div class="ctl-row" style="margin-top:0"><span class="seg" id="szKind"><button data-v="kem" aria-pressed="true" data-i18n="szKem"></button><button data-v="sig" aria-pressed="false" data-i18n="szSig"></button></span><span class="lgd" id="szLg"></span></div>
+      <div id="sz" style="margin-top:10px"></div>
+      <p class="cap"><span lang="pl">Skala liniowa. Rozmiary wg standardów FIPS 203/204/205; FN-DSA (FIPS 206) to wciąż projekt.</span><span lang="en">Linear scale. Sizes per FIPS 203/204/205; FN-DSA (FIPS 206) is still a draft.</span></p>
+    </div>
+  </div>
+
+  <!-- 03 -->
+  <div class="lab-block wide">
+    <div class="txt">
+      <span class="step-no">03 · <span lang="pl">UŚCISK DŁONI TLS</span><span lang="en">THE TLS HANDSHAKE</span></span>
+      <h3><span lang="pl">Gdzie te bajty bolą: pierwsze połączenie</span><span lang="en">Where the bytes hurt: the first connection</span></h3>
+      <p lang="pl">Każde połączenie HTTPS zaczyna się od „uścisku dłoni”: klient wysyła ofertę (ClientHello), serwer odpowiada kluczem i łańcuchem certyfikatów. Złóż własny uścisk i zobacz, ile pakietów leci i czy mieści się w pierwszym „oknie” TCP (ok. 10 pakietów).</p>
+      <p lang="en">Every HTTPS connection starts with a “handshake”: the client sends an offer (ClientHello), the server answers with a key and a certificate chain. Build your own handshake and see how many packets fly and whether they fit in TCP's first “window” (about 10 packets).</p>
+      <p class="small muted"><span lang="pl">Dziś: wymiana klucza jest już hybrydowa w większości przeglądarek, certyfikaty wciąż klasyczne. Chrome nie planuje dodawać do magazynu zaufanych korzeni zwykłych certyfikatów X.509 z PQC i stawia na „Merkle Tree Certificates”.</span><span lang="en">Today: key exchange is already hybrid in most browsers, certificates are still classical. Chrome has no plan to add ordinary PQC X.509 certificates to its root store and is betting on “Merkle Tree Certificates”.</span></p>
+    </div>
+    <div class="panel">
+      <div class="hsgrid">
+        <div>
+          <div class="ctl-row" style="margin-top:0"><span class="who" data-i18n="hsKex"></span></div>
+          <div class="ctl-row" style="margin-top:4px"><span class="seg" id="hsK"><button data-v="x" aria-pressed="false">X25519</button><button data-v="h" aria-pressed="true">X25519MLKEM768</button><button data-v="m" aria-pressed="false">ML-KEM-1024</button></span></div>
+          <div class="ctl-row"><span class="who" data-i18n="hsCert"></span></div>
+          <div class="ctl-row" style="margin-top:4px"><span class="seg" id="hsS"><button data-v="ec" aria-pressed="true">ECDSA</button><button data-v="rsa" aria-pressed="false">RSA-2048</button><button data-v="d44" aria-pressed="false">ML-DSA-44</button><button data-v="d65" aria-pressed="false">ML-DSA-65</button><button data-v="mtc" aria-pressed="false">MTC</button></span></div>
+          <div class="sl"><label><span data-i18n="hsRtt"></span><b id="hsRttV"></b></label><input type="range" id="hsRtt" min="10" max="200" step="5" value="60"></div>
+          <div class="kpis">
+            <div><span>ClientHello</span><b id="hsCH"></b></div>
+            <div><span data-i18n="hsSrv"></span><b id="hsSF"></b></div>
+            <div><span data-i18n="hsTime"></span><b id="hsT"></b></div>
+          </div>
+        </div>
+        <div>
+          <div class="cap" style="margin-top:0" data-i18n="hsComp"></div>
+          <div class="flight" id="hsBar"></div>
+          <div class="lgd" id="hsLg"></div>
+          <div class="cap" data-i18n="hsPk"></div>
+          <div class="pk" id="hsPk"></div>
+          <div class="verdict" id="hsVer"></div>
+        </div>
+      </div>
+      <p class="cap"><span lang="pl">Model uproszczony: pakiet 1460 B, okno początkowe 10 pakietów, dwa podpisy SCT, jeden certyfikat pośredni, nowe połączenie TCP + TLS 1.3. MTC — szacunek dla eksperymentu Chrome/Cloudflare.</span><span lang="en">Simplified model: 1,460 B packets, initial window of 10 packets, two SCT signatures, one intermediate certificate, a new TCP + TLS 1.3 connection. MTC — an estimate for the Chrome/Cloudflare experiment.</span></p>
+    </div>
+  </div>
+
+  <!-- 04 -->
+  <div class="lab-block wide">
+    <div class="txt">
+      <span class="step-no">04 · <span lang="pl">TERMINACJA TLS</span><span lang="en">TLS TERMINATION</span></span>
+      <h3><span lang="pl">Bezpieczny jest tylko najsłabszy odcinek</span><span lang="en">You are only as safe as the weakest hop</span></h3>
+      <p lang="pl">Szyfrowanie „od telefonu do bazy” to w praktyce łańcuch osobnych połączeń. Każde pudełko, które <b>kończy TLS</b> (CDN, load balancer, bramka API, proxy inspekcji), otwiera nowe połączenie dalej. Każdy odcinek trzeba zaktualizować osobno. Kliknij pudełka, by je zaktualizować.</p>
+      <p lang="en">Encryption “from the phone to the database” is in practice a chain of separate connections. Every box that <b>terminates TLS</b> (CDN, load balancer, API gateway, inspection proxy) opens a new connection onwards. Each hop must be upgraded on its own. Click the boxes to upgrade them.</p>
+    </div>
+    <div class="panel">
+      <div class="sx"><svg id="chain" viewBox="0 0 900 200" role="img" aria-label="A chain of TLS terminations"></svg></div>
+      <div class="ctrls"><button class="btn" id="chAll" data-i18n="chAll"></button><button class="btn" id="chNone" data-i18n="chNone"></button><button class="btn" id="chOld"></button></div>
+      <div class="verdict" id="chVer"></div>
+      <ul class="reqs" id="chReq"></ul>
+    </div>
+  </div>
+
+  <!-- 05 -->
+  <div class="lab-block">
+    <div class="txt">
+      <span class="step-no">05 · <span lang="pl">DANE W SPOCZYNKU</span><span lang="en">DATA AT REST</span></span>
+      <h3><span lang="pl">Baza jest zwykle OK. Uważaj na „kopertę”.</span><span lang="en">The database is usually fine. Watch the “envelope”.</span></h3>
+      <p lang="pl">Dane na dysku szyfruje się kluczem symetrycznym (DEK). Ten klucz „zawija się” w drugi klucz (KEK) w KMS lub HSM — to tzw. szyfrowanie kopertowe. Kłopot pojawia się tam, gdzie klucz jest zawijany lub przesyłany <b>przez RSA</b>: przy kopiach zapasowych, depozycie kluczy, przenoszeniu między ośrodkami.</p>
+      <p lang="en">Data on disk is encrypted with a symmetric key (DEK). That key is “wrapped” in a second key (KEK) in a KMS or HSM — so-called envelope encryption. Trouble appears where a key is wrapped or transported <b>with RSA</b>: in backups, key escrow, moving keys between sites.</p>
+      <p class="small muted"><span lang="pl">Ustaw warstwy, potem włącz komputer kwantowy.</span><span lang="en">Set the layers, then turn on the quantum computer.</span></p>
+    </div>
+    <div class="panel">
+      <div class="layers" id="layers"></div>
+      <div class="ctrls"><button class="btn" id="arQ"></button></div>
+      <div class="verdict" id="arVer"></div>
+    </div>
+  </div>
+
+  <!-- 06 -->
+  <div class="lab-block wide">
+    <div class="txt">
+      <span class="step-no">06 · <span lang="pl">PODPISY I ŁAŃCUCHY ZAUFANIA</span><span lang="en">SIGNATURES AND CHAINS OF TRUST</span></span>
+      <h3><span lang="pl">Co żyje dłużej niż do Q-day?</span><span lang="en">What lives longer than until Q-day?</span></h3>
+      <p lang="pl">Podpis złożony dziś nie zostanie „odczytany” — ale po Q-day ktoś może podrobić <b>nowy</b> podpis kluczem, któremu wszyscy ufają. Groźne są więc rzeczy, które ufają jednemu kluczowi przez wiele lat: certyfikaty główne, firmware w urządzeniach, karty, archiwa podpisanych umów. Przesuń datę Q-day.</p>
+      <p lang="en">A signature made today won't be “read” — but after Q-day someone can forge a <b>new</b> signature with a key everyone trusts. So the danger lies in things that trust one key for many years: root certificates, device firmware, cards, archives of signed contracts. Move the Q-day date.</p>
+    </div>
+    <div class="panel">
+      <div class="sl" style="margin-top:0"><label><span data-i18n="ltZ"></span><b id="ltZv"></b></label><input type="range" id="ltZ" min="2028" max="2045" value="2035"></div>
+      <div class="lt" id="lt"></div>
+      <div class="lt-ax"><span></span><div><span>2026</span><span>2036</span><span>2046</span><span>2056</span></div></div>
+      <div class="verdict" id="ltVer"></div>
+      <p class="cap"><span lang="pl">Czasy życia są typowe, nie dokładne. Certyfikaty TLS skracają się do 47 dni (2029) — to pomaga: częsta wymiana uczy automatyzacji.</span><span lang="en">Lifetimes are typical, not exact. TLS certificates are shrinking to 47 days (2029) — that helps: frequent renewal forces automation.</span></p>
+    </div>
+  </div>
+
+  <!-- 07 -->
+  <div class="lab-block">
+    <div class="txt">
+      <span class="step-no">07 · HSM</span>
+      <h3><span lang="pl">Sejf na klucze też trzeba wymienić</span><span lang="en">The key vault needs upgrading too</span></h3>
+      <p lang="pl">HSM to sprzętowy sejf, w którym żyją najważniejsze klucze banku: korzenie CA, klucze do podpisu, klucze PIN. Główni producenci mają już firmware z ML-KEM i ML-DSA. Ale „ma algorytm” to nie to samo co „ma certyfikat FIPS 140-3 z tym algorytmem w środku”. Pierwsze takie walidacje pojawiły się w lipcu i sierpniu 2026 r.; wiele popularnych modeli wciąż czeka w kolejce.</p>
+      <p lang="en">An HSM is the hardware vault where a bank's most important keys live: CA roots, signing keys, PIN keys. The main vendors already ship firmware with ML-KEM and ML-DSA. But “has the algorithm” is not the same as “has a FIPS 140-3 certificate with that algorithm inside”. The first such validations came in July and August 2026; many popular models are still in the queue.</p>
+      <p class="small muted"><span lang="pl">Zaznacz, co już masz.</span><span lang="en">Tick what you already have.</span></p>
+    </div>
+    <div class="panel">
+      <ul class="chk" id="chk"></ul>
+      <div class="gauge"><i id="chkG"></i></div>
+      <div class="verdict" id="chkV"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. WHERE IT HURTS ============ -->
+<section class="sec" id="s-hurt">
+  <div class="wrap">
+    <span class="kicker"><span lang="pl">Gdzie boli</span><span lang="en">Where it hurts</span></span>
+    <h2><span lang="pl">Użytkownik, firma, instytucja</span><span lang="en">The user, the company, the institution</span></h2>
+    <p class="lead" style="max-width:740px"><span lang="pl">Ten sam algorytm boli każdego inaczej. Użytkownik prawie nic nie zauważy — o ile jego urządzenie dostaje aktualizacje. Firma musi znaleźć całą kryptografię u siebie. Instytucje muszą zgrać cały ekosystem.</span><span lang="en">The same algorithm hurts everyone differently. The user will notice almost nothing — as long as their device gets updates. A company has to find all of its own cryptography. Institutions have to coordinate a whole ecosystem.</span></p>
+    <div class="who3">
+      <div><span class="kicker"><span lang="pl">Użytkownik</span><span lang="en">End user</span></span><h4><span lang="pl">Prawie niewidoczne</span><span lang="en">Almost invisible</span></h4>
+        <ul lang="pl"><li>przeglądarka i telefon robią to same</li><li>boli stary sprzęt bez aktualizacji</li><li>kiedyś: nowa karta, token, e-dowód</li></ul>
+        <ul lang="en"><li>the browser and phone do it themselves</li><li>old devices without updates are the pain</li><li>at some point: a new card, token, eID</li></ul></div>
+      <div><span class="kicker"><span lang="pl">Firma</span><span lang="en">Company</span></span><h4><span lang="pl">Znajdź, wymień, przetestuj</span><span lang="en">Find, replace, test</span></h4>
+        <ul lang="pl"><li>gdzie w ogóle jest kryptografia?</li><li>czekanie na dostawców i ich firmware</li><li>skrzynki sieciowe, HSM, PKI, stare systemy</li></ul>
+        <ul lang="en"><li>where is the cryptography at all?</li><li>waiting for vendors and their firmware</li><li>network appliances, HSMs, PKI, legacy</li></ul></div>
+      <div><span class="kicker"><span lang="pl">Instytucja</span><span lang="en">Institution</span></span><h4><span lang="pl">Zgrać cały ekosystem</span><span lang="en">Align a whole ecosystem</span></h4>
+        <ul lang="pl"><li>terminy regulacyjne (UE 2030)</li><li>rozliczenia, karty, e-podpis — wszyscy naraz</li><li>archiwa i urządzenia na dekady</li></ul>
+        <ul lang="en"><li>regulatory deadlines (EU 2030)</li><li>clearing, cards, e-signatures — everyone at once</li><li>archives and devices that last decades</li></ul></div>
+    </div>
+    <h3><span lang="pl">Mapa bólu</span><span lang="en">The pain map</span></h3>
+    <p class="small muted"><span lang="pl">Kliknij komórkę. Ocena jest subiektywna — to punkt startu do rozmowy.</span><span lang="en">Click a cell. The rating is subjective — a starting point for discussion.</span></p>
+    <div class="wcard"><div class="hm" id="hm"></div>
+      <div class="hmlg"><span><b class="l0" style="background:#f1f5f9"></b><span data-i18n="hm0"></span></span><span><b style="background:#d1fae5"></b><span data-i18n="hm1"></span></span><span><b style="background:#fde68a"></b><span data-i18n="hm2"></span></span><span><b style="background:#fca5a5"></b><span data-i18n="hm3"></span></span></div>
+      <div class="hmcap" id="hmCap" aria-live="polite"></div></div>
+
+    <h3 style="margin-top:12vh"><span lang="pl">Jak to wdrożyć: osiem kroków</span><span lang="en">How to roll it out: eight steps</span></h3>
+    <p style="max-width:720px"><span lang="pl">Kolejność, która działa w dużej organizacji. Przy każdym kroku — konkretny przykład.</span><span lang="en">An order that works in a large organisation. Each step comes with a concrete example.</span></p>
+    <div class="wcard jwrap">
+      <div class="journey" id="journey"><div class="jtrack"><i id="jfill"></i></div></div>
+      <div class="jcap" id="jcap" aria-live="polite"></div>
+      <div class="ctrls">
+        <button class="btn solid" id="jPlay"></button>
+        <button class="btn" id="jPrev" aria-label="Previous">‹</button>
+        <button class="btn" id="jNext" aria-label="Next">›</button>
+      </div>
+    </div>
+
+    <h3 style="margin-top:12vh"><span lang="pl">Co już działa (grudzień 2026)</span><span lang="en">What already works (December 2026)</span></h3>
+    <div class="stat3">
+      <div><span class="d">2024 → 2026</span><h4><span lang="pl">Przeglądarki i telefony</span><span lang="en">Browsers and phones</span></h4><p><span lang="pl">Chrome, Firefox i Edge oferują hybrydowe X25519MLKEM768. Od iOS 26 i macOS 26 robi to każda aplikacja używająca systemowego URLSession.</span><span lang="en">Chrome, Firefox and Edge offer hybrid X25519MLKEM768. Since iOS 26 and macOS 26 every app using the system URLSession does too.</span></p></div>
+      <div><span class="d">04.2026</span><h4><span lang="pl">Ponad 65% ruchu</span><span lang="en">Over 65% of traffic</span></h4><p><span lang="pl">Tyle ludzkiego ruchu do Cloudflare szło już szyfrowaniem postkwantowym. Cloudflare celuje w pełne PQ (także uwierzytelnianie) w 2029 r.</span><span lang="en">That much human traffic to Cloudflare was already post-quantum encrypted. Cloudflare targets full PQ (authentication too) in 2029.</span></p></div>
+      <div><span class="d">04.2025</span><h4>OpenSSL 3.5 · OpenSSH 10</h4><p><span lang="pl">OpenSSL 3.5 (LTS do 2030) domyślnie oferuje X25519MLKEM768. OpenSSH 10 domyślnie używa mlkem768x25519-sha256.</span><span lang="en">OpenSSL 3.5 (LTS until 2030) offers X25519MLKEM768 by default. OpenSSH 10 uses mlkem768x25519-sha256 by default.</span></p></div>
+      <div><span class="d">07–08.2026</span><h4><span lang="pl">HSM z certyfikatem</span><span lang="en">Certified HSMs</span></h4><p><span lang="pl">Pierwsze HSM z FIPS 140-3 poziom 3 i PQC w granicy modułu (m.in. Thales Luna T-Series, Crypto4A). Wiele popularnych modeli wciąż w kolejce CMVP.</span><span lang="en">The first HSMs with FIPS 140-3 level 3 and PQC inside the module boundary (e.g. Thales Luna T-Series, Crypto4A). Many popular models are still in the CMVP queue.</span></p></div>
+      <div class="w"><span class="d"><span lang="pl">w toku</span><span lang="en">in progress</span></span><h4><span lang="pl">Certyfikaty WWW</span><span lang="en">Web certificates</span></h4><p><span lang="pl">Uwierzytelnianie postkwantowe w sieci jeszcze nie działa na co dzień. Chrome testuje Merkle Tree Certificates z Cloudflare; FN-DSA (FIPS 206) to wciąż projekt.</span><span lang="en">Post-quantum authentication on the web is not yet everyday. Chrome is testing Merkle Tree Certificates with Cloudflare; FN-DSA (FIPS 206) is still a draft.</span></p></div>
+      <div class="w"><span class="d">08.2026</span><h4><span lang="pl">Karty płatnicze</span><span lang="en">Payment cards</span></h4><p><span lang="pl">EMVCo: brak natychmiastowego zagrożenia dla podpisów RSA i ECC w kartach, ale infrastruktura terminali potrzebuje min. 10 lat na zmiany. IDEMIA ma pierwszą platformę kart z PQC certyfikowaną przez EMVCo.</span><span lang="en">EMVCo: no immediate threat to RSA and ECC signatures in cards, but terminal infrastructure needs at least 10 years for changes. IDEMIA has the first EMVCo-certified card platform with PQC.</span></p></div>
+    </div>
+
+    <h3 style="margin-top:12vh"><span lang="pl">Oś czasu</span><span lang="en">Timeline</span></h3>
+    <div class="tline">
+      <div><span class="y">08.2024</span><p><span lang="pl">NIST publikuje FIPS 203 (ML-KEM), 204 (ML-DSA), 205 (SLH-DSA).</span><span lang="en">NIST publishes FIPS 203 (ML-KEM), 204 (ML-DSA), 205 (SLH-DSA).</span></p></div>
+      <div><span class="y">04.2025</span><p><span lang="pl">OpenSSL 3.5 i OpenSSH 10 — hybrydy domyślnie.</span><span lang="en">OpenSSL 3.5 and OpenSSH 10 — hybrids by default.</span></p></div>
+      <div><span class="y">06.2025</span><p><span lang="pl">Państwa UE przyjmują skoordynowaną mapę drogową PQC.</span><span lang="en">EU countries adopt the coordinated PQC roadmap.</span></p></div>
+      <div><span class="y">02.2026</span><p><span lang="pl">Chrome ogłasza program Merkle Tree Certificates.</span><span lang="en">Chrome announces its Merkle Tree Certificates programme.</span></p></div>
+      <div><span class="y">03.2026</span><p><span lang="pl">Strategia Cyberbezpieczeństwa RP 2025–2029 z planem migracji do PQC.</span><span lang="en">Poland's Cybersecurity Strategy 2025–2029 with a PQC migration plan.</span></p></div>
+      <div><span class="y">10.2026</span><p><span lang="pl">Ostateczny NIST IR 8547: RSA/ECC przestarzałe po 2030, zakazane po 2035.</span><span lang="en">Final NIST IR 8547: RSA/ECC deprecated after 2030, disallowed after 2035.</span></p></div>
+      <div class="f"><span class="y"><span lang="pl">koniec 2026</span><span lang="en">end of 2026</span></span><p><span lang="pl">UE: krajowe plany PQC i pierwsze pilotaże.</span><span lang="en">EU: national PQC plans and first pilots.</span></p></div>
+      <div class="f"><span class="y">2029</span><p><span lang="pl">Certyfikaty TLS ważne maks. 47 dni. Cloudflare: cel pełnego PQ.</span><span lang="en">TLS certificates valid max. 47 days. Cloudflare: full-PQ target.</span></p></div>
+      <div class="f"><span class="y"><span lang="pl">koniec 2030</span><span lang="en">end of 2030</span></span><p><span lang="pl">UE: systemy wysokiego ryzyka (w tym finanse) na PQC.</span><span lang="en">EU: high-risk systems (finance included) on PQC.</span></p></div>
+      <div class="f"><span class="y">2035</span><p><span lang="pl">UE: reszta systemów. NIST: RSA i ECC zakazane.</span><span lang="en">EU: the remaining systems. NIST: RSA and ECC disallowed.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap fmake">
+    <h3><span lang="pl">Seria o technologiach kwantowych</span><span lang="en">The quantum technology series</span></h3>
+    <div class="sibs">
+      <a class="sibling" href="../ion-trap/"><span class="ion"></span><span><b><span lang="pl">Część 1: Jak złapać atom i kazać mu liczyć</span><span lang="en">Part 1: How to catch an atom and make it compute</span></b><br><span class="small muted"><span lang="pl">Komputer kwantowy z pułapką jonową →</span><span lang="en">An ion-trap quantum computer →</span></span></span></a>
+      <a class="sibling" href="../qkd/"><span class="qk"></span><span><b><span lang="pl">Część 2: Klucz ze światła</span><span lang="en">Part 2: A key made of light</span></b><br><span class="small muted"><span lang="pl">QKD, PIONIER-Q, Creotech →</span><span lang="en">QKD, PIONIER-Q, Creotech →</span></span></span></a>
+    </div>
+  </div>
+  <div class="wrap fgrid">
+    <div>
+      <h3><span lang="pl">Autor</span><span lang="en">Author</span></h3>
+      <p>Szymon Domagała</p>
+      <p><a href="https://www.linkedin.com/in/ACoAAANnAjQBw-kRkeI2nsyqt8HqS2Pd2IPuafo" target="_blank" rel="noopener">LinkedIn ↗</a></p>
+      <p class="small muted"><span lang="pl">Wersja v0.1 · grudzień 2026. Prywatny projekt edukacyjny; nie wyraża stanowiska żadnego pracodawcy. Jeden plik HTML, bez frameworka; research, scenariusz i kod z pomocą Claude.</span><span lang="en">Version v0.1 · December 2026. A private educational project; it does not represent any employer's position. One HTML file, no framework; research, storyboard and code with help from Claude.</span></p>
+    </div>
+    <div>
+      <h3><span lang="pl">Źródła</span><span lang="en">Sources</span></h3>
+      <ol class="small">
+        <li><a href="https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography" target="_blank" rel="noopener">EU — Coordinated PQC roadmap (2025)</a></li>
+        <li><a href="https://postquantum.com/security-pqc/nist-ir-8547-final/" target="_blank" rel="noopener">NIST IR 8547 final (10.2026) — <span lang="pl">omówienie</span><span lang="en">summary</span></a></li>
+        <li><a href="https://itwiz.pl/q-day-coraz-blizej-polska-musi-przyspieszyc-przygotowania-do-ery-komputerow-kwantowych/" target="_blank" rel="noopener">ITwiz — <span lang="pl">Polska, raport Instytutu Łączności</span><span lang="en">Poland, National Institute of Telecommunications report</span></a></li>
+        <li><a href="https://security.googleblog.com/2026/02/cultivating-robust-and-efficient.html" target="_blank" rel="noopener">Google — Merkle Tree Certificates (02.2026)</a></li>
+        <li><a href="https://blog.cloudflare.com/post-quantum-roadmap" target="_blank" rel="noopener">Cloudflare — <span lang="pl">cel 2029</span><span lang="en">2029 target</span> (04.2026)</a></li>
+        <li><a href="https://support.apple.com/en-us/122756" target="_blank" rel="noopener">Apple — <span lang="pl">PQ w TLS od iOS 26</span><span lang="en">PQ in TLS from iOS 26</span></a></li>
+        <li><a href="https://openssl-library.org/news/openssl-3.5-notes" target="_blank" rel="noopener">OpenSSL 3.5 release notes</a> · <a href="https://www.openssh.com/pq.html" target="_blank" rel="noopener">OpenSSH PQ</a></li>
+        <li><a href="https://www.encryptionconsulting.com/are-your-hsms-pqc-ready/" target="_blank" rel="noopener"><span lang="pl">Stan PQC w HSM (2026)</span><span lang="en">State of PQC in HSMs (2026)</span></a></li>
+        <li><a href="https://postquantum.com/security-pqc/emvco-quantum-position-paper/" target="_blank" rel="noopener">EMVCo — <span lang="pl">stanowisko o kartach (08.2026)</span><span lang="en">position on cards (08.2026)</span></a></li>
+        <li><a href="https://www.springlex.eu/en/packages/dora/rts-rmf-regulation/article-6/" target="_blank" rel="noopener">DORA — RTS 2024/1774, <span lang="pl">art. 6</span><span lang="en">Art. 6</span></a></li>
+        <li><span lang="pl">Rozmiary kluczy: FIPS 203, 204, 205; projekt FIPS 206.</span><span lang="en">Key sizes: FIPS 203, 204, 205; draft FIPS 206.</span></li>
+      </ol>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+var saved=store.get('pqc-lang')||store.get('qkd-lang')||store.get('ion-lang');
+var LANG=saved==='en'?'en':(saved==='pl'?'pl':((navigator.language||'pl').slice(0,2)==='pl'?'pl':'en'));
+function L(pl,en){return '<span lang="pl">'+pl+'</span><span lang="en">'+en+'</span>'}
+function S(pl,en){return LANG==='pl'?pl:en}
+var T={
+  docTitle:{pl:'Wymiana wszystkich zamków · PQC',en:'Changing every lock · PQC'},
+  qOff:{pl:'⚛ Włącz komputer kwantowy',en:'⚛ Turn on the quantum computer'}, qOn:{pl:'⚛ Komputer kwantowy działa',en:'⚛ Quantum computer is running'},
+  thr128:{pl:'biała kreska = 128 bitów, dziś standard',en:'white line = 128 bits, today\'s standard'},
+  szKem:{pl:'Wymiana klucza',en:'Key exchange'}, szSig:{pl:'Podpis',en:'Signature'},
+  hsKex:{pl:'WYMIANA KLUCZA',en:'KEY EXCHANGE'}, hsCert:{pl:'PODPIS W CERTYFIKATACH',en:'SIGNATURE IN CERTIFICATES'},
+  hsRtt:{pl:'Opóźnienie sieci (RTT)',en:'Network delay (RTT)'}, hsSrv:{pl:'odpowiedź serwera',en:'server reply'}, hsTime:{pl:'do pierwszych danych',en:'to first data'},
+  hsComp:{pl:'Z czego składa się odpowiedź serwera (skala do 25 KB, kreska = okno TCP)',en:'What the server reply is made of (scale to 25 KB, line = TCP window)'},
+  hsPk:{pl:'Pakiety odpowiedzi: zielone mieszczą się w pierwszym oknie TCP',en:'Reply packets: green ones fit in the first TCP window'},
+  chAll:{pl:'Zaktualizuj wszystko',en:'Upgrade everything'}, chNone:{pl:'Stan wyjściowy',en:'Starting point'},
+  chOldOff:{pl:'Klient: nowy telefon',en:'Client: new phone'}, chOldOn:{pl:'Klient: stary telefon',en:'Client: old phone'},
+  ltZ:{pl:'Rok, w którym powstaje groźny komputer kwantowy (założenie)',en:'Year a dangerous quantum computer appears (assumption)'},
+  hm0:{pl:'prawie nic',en:'almost nothing'},hm1:{pl:'mało',en:'a little'},hm2:{pl:'średnio',en:'medium'},hm3:{pl:'mocno',en:'a lot'},
+  jPlay:{pl:'▶ Pokaż kroki',en:'▶ Play the steps'}, jPause:{pl:'❚❚ Pauza',en:'❚❚ Pause'},
+  _end:{pl:'',en:''}
+};
+function t(k,v){var s=(T[k]&&T[k][LANG])||k; if(v){for(var x in v){s=s.split('{'+x+'}').join(v[x])}} return s}
+var langHooks=[];
+function applyLang(){
+  document.body.dataset.lang=LANG; document.documentElement.lang=LANG; document.title=t('docTitle');
+  $$('[data-i18n]').forEach(function(el){el.textContent=t(el.dataset.i18n)});
+  $$('.langpill button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===LANG?'true':'false')});
+  langHooks.forEach(function(f){f()});
+}
+$$('.langpill button').forEach(function(b){b.addEventListener('click',function(){LANG=b.dataset.lang;store.set('pqc-lang',LANG);applyLang()})});
+function scrolly(root,onStep){
+  var steps=$$('.step',root);
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){steps.forEach(function(s){s.classList.toggle('active',s===e.target)});onStep(+e.target.dataset.step)}})},{rootMargin:'-45% 0px -45% 0px'});
+  steps.forEach(function(s){io.observe(s)});
+}
+function seg(el,cb){var bs=$$('button',el);bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});cb(b.dataset.v)})})}
+function kb(n){return n>=1000?(n/1000).toFixed(n>=10000?0:1)+' KB':n+' B'}
+window.addEventListener('scroll',function(){var h=document.documentElement;$('#progress').style.width=(100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+'%';
+  var lab=$('#lab').getBoundingClientRect();document.body.classList.toggle('indark',lab.top<40&&lab.bottom>40)},{passive:true});
+
+/* ---------- 0. OPENING: path of a transfer ---------- */
+(function(){
+  var H=[
+    ['Telefon klienta','Customer\'s phone','aplikacja banku','bank app','AS',1],
+    ['CDN / WAF','CDN / WAF','pierwsza terminacja TLS','first TLS termination','AS',1],
+    ['Load balancer','Load balancer','TLS, klucz w HSM','TLS, key in an HSM','AS',0],
+    ['Bramka API','API gateway','tokeny JWT (podpis)','JWT tokens (signed)','AS',0],
+    ['Mikroserwisy','Microservices','mTLS między usługami','mTLS between services','AS',0],
+    ['Baza danych','Database','szyfrowanie na dysku (TDE)','encryption on disk (TDE)','AS',0],
+    ['HSM / KMS','HSM / KMS','klucze główne, podpisy','master keys, signatures','AS',0],
+    ['Kopia zapasowa','Backup','taśmy, chmura','tapes, cloud','S',0],
+    ['Partner: KIR, SWIFT','Partner: clearing, SWIFT','podpisane komunikaty','signed messages','AS',1]
+  ];
+  var svg=$('#path');
+  function draw(){var s='',x=110,w=300,h=44;
+    H.forEach(function(n,i){var y=12+i*60;
+      if(i<H.length-1)s+='<line class="lk" x1="'+(x+w/2)+'" y1="'+(y+h)+'" x2="'+(x+w/2)+'" y2="'+(y+60)+'"/>';
+      if(n[5])s+='<g class="rec"><circle cx="'+(x+w/2-40)+'" cy="'+(y+h+8)+'" r="4" fill="#ef4444"/><text x="'+(x+w/2-48)+'" y="'+(y+h+12)+'" text-anchor="end" style="font:600 10.5px JetBrains Mono,monospace;fill:#b91c1c">'+S('nagrywanie ruchu','recording traffic')+'</text></g>';
+      s+='<g class="nd"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="10"/><text class="nm" x="'+(x+14)+'" y="'+(y+19)+'">'+S(n[0],n[1])+'</text><text class="sb" x="'+(x+14)+'" y="'+(y+35)+'">'+S(n[2],n[3])+'</text></g>';
+      var bx=x+w-14;n[4].split('').reverse().forEach(function(k){bx-=30;s+='<g class="bd '+(k==='A'?'a':'s')+'"><rect x="'+bx+'" y="'+(y+12)+'" width="26" height="20" rx="5" stroke-width="1.5"/><text x="'+(bx+13)+'" y="'+(y+26)+'" text-anchor="middle">'+k+'</text></g>'});
+      if(i===3||i===6||i===8)s+='<text class="tag2" x="'+(x+w+8)+'" y="'+(y+27)+'" style="font:600 10.5px JetBrains Mono,monospace;fill:#b91c1c">'+S('podpis ✗ później','signature ✗ later')+'</text>';
+    });
+    svg.innerHTML=s}
+  langHooks.push(draw);
+  scrolly($('#s-open'),function(i){svg.setAttribute('class','s'+i)});
+})();
+
+/* ---------- 01. security bits ---------- */
+(function(){
+  var A=[['RSA-2048',['podpis, wymiana klucza','signature, key exchange'],112,0,'a'],['X25519 / ECDH',['wymiana klucza','key exchange'],128,0,'a'],['ECDSA P-256',['podpis','signature'],128,0,'a'],
+    ['AES-128',['szyfrowanie danych','data encryption'],128,64,'s'],['AES-256',['szyfrowanie danych','data encryption'],256,128,'s'],['SHA-256',['skrót (odwrócenie)','hash (preimage)'],256,128,'s'],
+    ['ML-KEM-768',['nowa wymiana klucza','new key exchange'],192,192,'p'],['ML-DSA-65',['nowy podpis','new signature'],192,192,'p']];
+  var q=false,C={a:'var(--asym)',s:'var(--sym)',p:'var(--pq)'};
+  function draw(){$('#secbars').innerHTML=A.map(function(r){var v=q?r[3]:r[2],col=C[r[4]];if(q&&v===0)col='var(--bad)';else if(q&&v<128)col='var(--asym)';
+      var lab=q&&v===0?'✗ 0':(q&&r[3]!==r[2]?'≈'+v:v);
+      return '<div class="sb-row"><div class="nm">'+r[0]+'<small>'+S(r[1][0],r[1][1])+'</small></div><div class="sb-track"><i style="width:'+Math.max(1.5,100*v/256)+'%;background:'+col+'"></i><span class="thr" style="left:50%"></span></div><div class="v" style="color:'+(q&&v===0?'var(--bad)':'')+'">'+lab+'</div></div>'}).join('');
+    var b=$('#qBtn');b.textContent=q?t('qOn'):t('qOff');b.classList.toggle('qon',q)}
+  $('#qBtn').addEventListener('click',function(){q=!q;draw()});
+  langHooks.push(draw);
+})();
+
+/* ---------- 02. sizes ---------- */
+(function(){
+  var D={kem:[['X25519','',32,32],['ECDH P-256','',65,65],['RSA-2048',['transport klucza','key transport'],256,256],['ML-KEM-512','FIPS 203',800,768],['ML-KEM-768','FIPS 203',1184,1088],['ML-KEM-1024','FIPS 203',1568,1568],['X25519MLKEM768',['hybryda w TLS','hybrid in TLS'],1216,1120]],
+    sig:[['Ed25519','',32,64],['ECDSA P-256','',65,72],['RSA-2048','',256,256],['ML-DSA-44','FIPS 204',1312,2420],['ML-DSA-65','FIPS 204',1952,3309],['ML-DSA-87','FIPS 204',2592,4627],['FN-DSA-512',['projekt FIPS 206','draft FIPS 206'],897,666],['SLH-DSA-128s','FIPS 205',32,7856]]};
+  var kind='kem';
+  function draw(){var rows=D[kind],max=0;rows.forEach(function(r){max=Math.max(max,r[2],r[3])});
+    $('#szLg').innerHTML='<span><b style="background:#a78bfa"></b>'+S('klucz publiczny','public key')+'</span><span><b style="background:'+(kind==='kem'?'#38bdf8':'#f59e0b')+'"></b>'+(kind==='kem'?S('szyfrogram / odpowiedź','ciphertext / reply'):S('podpis','signature'))+'</span>';
+    $('#sz').innerHTML=rows.map(function(r){var sub=Array.isArray(r[1])?S(r[1][0],r[1][1]):r[1],pq=r[0].indexOf('ML')===0||r[0].indexOf('X25519ML')===0||r[0].indexOf('FN')===0||r[0].indexOf('SLH')===0;
+      return '<div class="szrow"><div class="nm" style="color:'+(pq?'var(--pq)':'')+'">'+r[0]+(sub?'<small>'+sub+'</small>':'')+'</div><div class="szbar"><div style="width:'+Math.max(.6,100*r[2]/max)+'%;background:#a78bfa"></div><div style="width:'+Math.max(.6,100*r[3]/max)+'%;background:'+(kind==='kem'?'#38bdf8':'#f59e0b')+'"></div><span>'+r[2].toLocaleString()+' B · '+r[3].toLocaleString()+' B</span></div></div>'}).join('')}
+  seg($('#szKind'),function(v){kind=v;draw()});
+  langHooks.push(draw);
+})();
+
+/* ---------- 03. TLS handshake ---------- */
+(function(){
+  var KX={x:{ch:32,sh:32},h:{ch:1216+36,sh:1120},m:{ch:1568,sh:1568}};
+  var SG={ec:{pk:91,sig:72},rsa:{pk:294,sig:256},d44:{pk:1334,sig:2420},d65:{pk:1974,sig:3309}};
+  var st={k:'h',s:'ec',rtt:60},MSS=1460,CW=10;
+  function calc(){var k=KX[st.k],parts;
+    var ch=260+k.ch;
+    if(st.s==='mtc'){var d=SG.d44;parts=[['ks',90+k.sh],['ky',400+d.pk],['sg',2420],['pr',600],['ot',76]]}
+    else{var g=SG[st.s];parts=[['ks',90+k.sh],['ky',2*(400)+2*g.pk+10],['sg',2*g.sig+g.sig],['sct',2*(40+g.sig)],['ot',76]]}
+    var tot=parts.reduce(function(a,p){return a+p[1]},0);return {ch:ch,parts:parts,tot:tot}}
+  var COL={ks:'#38bdf8',ky:'#a78bfa',sg:'#f59e0b',sct:'#fb7185',pr:'#34d399',ot:'#64748b'};
+  var NM={ks:['udział klucza','key share'],ky:['klucze i dane certyfikatów','keys and certificate data'],sg:['podpisy w łańcuchu + CertificateVerify','chain signatures + CertificateVerify'],sct:['podpisy CT (SCT)','CT signatures (SCT)'],pr:['dowód Merkle (MTC)','Merkle proof (MTC)'],ot:['reszta','other']};
+  function draw(){var r=calc(),pk=Math.ceil(r.tot/MSS),chp=Math.ceil(r.ch/MSS),extra=0,cw=CW,sent=CW;while(sent<pk){extra++;cw*=2;sent+=cw}
+    var ms=(2+extra)*st.rtt;
+    $('#hsCH').textContent=kb(r.ch)+' · '+chp+' '+S(chp>1?'pak.':'pak.',chp>1?'pkts':'pkt');$('#hsSF').textContent=kb(r.tot);$('#hsT').textContent=ms+' ms';$('#hsRttV').textContent=st.rtt+' ms';
+    var bar=$('#hsBar');bar.style.position='relative';bar.innerHTML=r.parts.map(function(p){return '<i style="width:'+(100*p[1]/25000)+'%;background:'+COL[p[0]]+'" title="'+p[1]+' B"></i>'}).join('')+'<span style="position:absolute;left:'+(100*CW*MSS/25000)+'%;top:-4px;bottom:-4px;width:2px;background:#fff"></span>';
+    $('#hsLg').innerHTML=r.parts.map(function(p){return '<span><b style="background:'+COL[p[0]]+'"></b>'+S(NM[p[0]][0],NM[p[0]][1])+' '+kb(p[1])+'</span>'}).join('');
+    var h='';for(var i=0;i<pk;i++)h+='<i class="'+(i<CW?'cw':'ov')+'"></i>';$('#hsPk').innerHTML=h;
+    var v=extra?S('✗ Nie mieści się w pierwszym oknie: +'+extra+' RTT (≈ +'+extra*st.rtt+' ms) przy każdym nowym połączeniu.','✗ Does not fit the first window: +'+extra+' RTT (≈ +'+extra*st.rtt+' ms) on every new connection.'):S('✓ Mieści się w pierwszym oknie TCP — bez dodatkowego czekania.','✓ Fits in the first TCP window — no extra waiting.');
+    if(chp>1)v+=' '+S('⚠ ClientHello zajmuje '+chp+' pakiety — stare zapory i load balancery, które czytają tylko pierwszy pakiet, mogą zrywać połączenie.','⚠ The ClientHello takes '+chp+' packets — old firewalls and load balancers that read only the first packet may drop the connection.');
+    var ve=$('#hsVer');ve.textContent=v;ve.style.color=extra?'#fca5a5':(chp>1?'#fde68a':'var(--pq)')}
+  seg($('#hsK'),function(v){st.k=v;draw()});seg($('#hsS'),function(v){st.s=v;draw()});
+  $('#hsRtt').addEventListener('input',function(e){st.rtt=+e.target.value;draw()});
+  langHooks.push(draw);
+})();
+
+/* ---------- 04. termination chain ---------- */
+(function(){
+  var N=[
+    ['Klient','Client','telefon, laptop','phone, laptop','Aktualny system (np. iOS 26+, nowy Chrome lub Android) i aktualna biblioteka TLS w aplikacji.','An up-to-date OS (e.g. iOS 26+, recent Chrome or Android) and a current TLS library in the app.'],
+    ['CDN / WAF','CDN / WAF','u dostawcy','at the provider','Włącz hybrydę u dostawcy i sprawdź też odcinek od CDN do twojego serwera (origin).','Enable the hybrid at the provider, and also check the hop from the CDN to your own server (origin).'],
+    ['Load balancer','Load balancer','klucz w HSM','key in an HSM','Nowe firmware lub OpenSSL 3.5+. Gdy przyjdą certyfikaty PQ, HSM musi umieć ML-DSA.','New firmware or OpenSSL 3.5+. When PQ certificates arrive, the HSM must handle ML-DSA.'],
+    ['Inspekcja TLS','TLS inspection','zapora, DLP','firewall, DLP','Aktualizacja albo wymiana sprzętu. Stare skrzynki odrzucają ClientHello w dwóch pakietach.','Update or replace the appliance. Old boxes reject a two-packet ClientHello.'],
+    ['Bramka API','API gateway','JWT, mTLS','JWT, mTLS','Hybryda w TLS. Podpisy tokenów (JWT) zostaną na RSA/ECDSA, aż biblioteki i standardy dojrzeją.','Hybrid in TLS. Token signatures (JWT) stay on RSA/ECDSA until libraries and standards mature.'],
+    ['Mikroserwis','Microservice','service mesh','service mesh','Nowa wersja proxy w siatce usług i bibliotek TLS w aplikacjach.','A new version of the service-mesh proxies and of the TLS libraries in the apps.'],
+    ['Baza danych','Database','TLS do bazy','TLS to the DB','Sterowniki (JDBC/ODBC) i serwer bazy z nową biblioteką TLS — zwykle ostatnie w kolejce.','Drivers (JDBC/ODBC) and the DB server with a new TLS library — usually last in line.']];
+  var up=[1,1,0,0,0,0,0],old=false,svg=$('#chain');
+  var W=104,G=24,X0=14,Y=30,HH=78;
+  function draw(){var s='',i;
+    for(i=0;i<N.length-1;i++){var a=X0+i*(W+G)+W,b=a+G,cls=segc(i);s+='<line class="seg '+cls+'" x1="'+(a+2)+'" y1="'+(Y+HH/2)+'" x2="'+(b-2)+'" y2="'+(Y+HH/2)+'"/>'}
+    N.forEach(function(n,i){var x=X0+i*(W+G),u=i===0?!old:up[i];
+      s+='<g class="hop'+(u?' up':'')+(i===0&&old?' old':'')+'" data-i="'+i+'" tabindex="0" role="button"><rect x="'+x+'" y="'+Y+'" width="'+W+'" height="'+HH+'" rx="10"/><text x="'+(x+10)+'" y="'+(Y+24)+'" style="font-weight:600">'+S(n[0],n[1])+'</text><text class="sub" x="'+(x+10)+'" y="'+(Y+42)+'">'+S(n[2],n[3])+'</text><text x="'+(x+10)+'" y="'+(Y+64)+'" style="font:600 11px JetBrains Mono,monospace;fill:'+(u?'var(--pq)':'var(--asym)')+'">'+(u?'PQ ✓':(i===0&&old?S('stary','old'):S('klasyczny','classical')))+'</text></g>'});
+    s+='<text x="14" y="150" class="sub">'+S('Kolor odcinka:','Hop colour:')+'</text><line x1="110" y1="146" x2="140" y2="146" class="seg pq"/><text x="146" y="150" class="sub">'+S('hybryda PQ','PQ hybrid')+'</text><line x1="240" y1="146" x2="270" y2="146" class="seg cl"/><text x="276" y="150" class="sub">'+S('klasyczny — do nagrania','classical — recordable')+'</text><line x1="440" y1="146" x2="470" y2="146" class="seg br"/><text x="476" y="150" class="sub">'+S('ryzyko zerwania (stara skrzynka)','risk of drops (old appliance)')+'</text>';
+    s+='<text x="14" y="190" class="sub">'+S('Kliknij pudełko, by je zaktualizować. Odcinek jest postkwantowy, gdy oba końce są zaktualizowane.','Click a box to upgrade it. A hop is post-quantum when both ends are upgraded.')+'</text>';
+    svg.innerHTML=s;
+    $$('.hop',svg).forEach(function(g){function tg(){var i=+g.dataset.i;if(i===0){old=!old}else up[i]=up[i]?0:1;draw()}g.addEventListener('click',tg);g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}})});
+    var pq=0;for(i=0;i<N.length-1;i++)if(segc(i)==='pq')pq++;
+    var v=S('Odcinki postkwantowe: '+pq+' z '+(N.length-1)+'.','Post-quantum hops: '+pq+' of '+(N.length-1)+'.');
+    if(pq===N.length-1)v+=' '+S('Cały łańcuch chroniony przed „nagraj teraz, odszyfruj później”.','The whole chain is protected against “record now, decrypt later”.');
+    else if(pq===1&&up[1]&&!up[2])v+=' '+S('Typowy stan: PQ tylko do CDN. Dalej ruch jest klasyczny.','A typical state: PQ only up to the CDN. Beyond it, traffic is classical.');
+    if(old)v+=' '+S('Stary telefon: pierwszy odcinek klasyczny — to, co wysyła ten klient, ktoś może nagrać i kiedyś odczytać.','Old phone: the first hop is classical — what this client sends can be recorded and read one day.');
+    var ve=$('#chVer');ve.textContent=v;ve.style.color=pq===N.length-1?'var(--pq)':'#fde68a';
+    $('#chReq').innerHTML=N.map(function(n,i){var u=i===0?!old:up[i];return u?'':'<li><b>'+S(n[0],n[1])+':</b> '+S(n[4],n[5])+'</li>'}).join('');
+    $('#chOld').textContent=old?t('chOldOn'):t('chOldOff');$('#chOld').classList.toggle('qon',old)}
+  function segc(i){var a=i===0?!old:up[i],b=up[i+1];if(a&&b)return 'pq';if(i+1===3&&!up[3]&&a)return 'br';if(i===3&&!up[3]&&b)return 'cl';return 'cl'}
+  $('#chAll').addEventListener('click',function(){up=[1,1,1,1,1,1,1];old=false;draw()});
+  $('#chNone').addEventListener('click',function(){up=[1,1,0,0,0,0,0];old=false;draw()});
+  $('#chOld').addEventListener('click',function(){old=!old;draw()});
+  langHooks.push(draw);
+})();
+
+/* ---------- 05. data at rest ---------- */
+(function(){
+  var LY=[
+    {k:'data',n:['Dane: szyfrowanie bazy i plików','Data: encrypting the DB and files'],d:['Klucz danych (DEK) szyfruje rekordy, pliki, kopie.','The data key (DEK) encrypts records, files, backups.'],o:[['aes128','AES-128'],['aes256','AES-256']],v:'aes256'},
+    {k:'wrap',n:['Koperta: DEK zawinięty kluczem KEK','Envelope: the DEK wrapped by a KEK'],d:['KEK żyje w KMS lub HSM i nigdy go nie opuszcza.','The KEK lives in the KMS or HSM and never leaves it.'],o:[['aeskw','AES-256 Key Wrap'],['rsa','RSA-OAEP-2048']],v:'aeskw'},
+    {k:'move',n:['Przenoszenie kluczy: backup, depozyt, drugi ośrodek','Moving keys: backup, escrow, second site'],d:['Jak klucz trafia do kopii zapasowej lub innego HSM.','How a key gets into a backup or another HSM.'],o:[['rsa','RSA-2048'],['mlkem','ML-KEM-768'],['psk','AES (wspólny klucz)']],v:'rsa'}];
+  var q=false;
+  function stat(l){var v=l.v;if(!q)return 'ok';if(v==='rsa')return 'br';if(v==='aes128')return 'weak';return 'ok'}
+  function draw(){$('#layers').innerHTML=LY.map(function(l,i){var s=stat(l),lab={ok:q?S('✓ odporne','✓ resistant'):S('✓ dziś OK','✓ fine today'),weak:S('≈ osłabione (Grover)','≈ weakened (Grover)'),br:S('✗ złamane (Shor)','✗ broken (Shor)')}[s];
+      return '<div class="layer '+s+'"><div class="lh"><b>'+(i+1)+'. '+S(l.n[0],l.n[1])+'</b><span class="st" style="color:'+(s==='br'?'var(--bad)':(s==='weak'?'var(--asym)':'var(--pq)'))+'">'+lab+'</span></div><p>'+S(l.d[0],l.d[1])+'</p><span class="seg" data-i="'+i+'">'+l.o.map(function(o){return '<button data-v="'+o[0]+'" aria-pressed="'+(o[0]===l.v)+'">'+(o[0]==='psk'?S('AES (wspólny klucz)','AES (shared key)'):o[1])+'</button>'}).join('')+'</span></div>'}).join('');
+    $$('#layers .seg').forEach(function(sg){seg(sg,function(v){LY[+sg.dataset.i].v=v;draw()})});
+    var b=$('#arQ');b.textContent=q?t('qOn'):t('qOff');b.classList.toggle('qon',q);
+    var br=LY.some(function(l){return stat(l)==='br'}),wk=LY.some(function(l){return stat(l)==='weak'}),v,c;
+    if(!q){v=S('Bez komputera kwantowego wszystko działa. Włącz go.','Without a quantum computer everything works. Turn it on.');c='var(--dark-muted)'}
+    else if(br){v=S('✗ Dane do odczytu dla każdego, kto ma kopię zawiniętego klucza (np. stary backup). Mocny AES nic nie da, jeśli klucz leży w kopercie z RSA.','✗ The data can be read by anyone holding a copy of the wrapped key (e.g. an old backup). Strong AES does not help if the key sits in an RSA envelope.');c='#fca5a5'}
+    else if(wk){v=S('≈ W praktyce bezpieczne, ale dla archiwów na dekady wybierz AES-256.','≈ Safe in practice, but for archives kept for decades choose AES-256.');c='#fde68a'}
+    else{v=S('✓ Dane w spoczynku bezpieczne. Tu PQC prawie nic nie zmienia — wystarczy AES-256 i brak RSA w kopertach.','✓ Data at rest is safe. PQC changes almost nothing here — AES-256 and no RSA in the envelopes is enough.');c='var(--pq)'}
+    var ve=$('#arVer');ve.textContent=v;ve.style.color=c}
+  $('#arQ').addEventListener('click',function(){q=!q;draw()});
+  langHooks.push(draw);
+})();
+
+/* ---------- 06. signature lifetimes ---------- */
+(function(){
+  var A=[[['Certyfikat TLS serwera','Server TLS certificate'],['1 rok → 47 dni (2029)','1 year → 47 days (2029)'],1],[['Certyfikat pośredni CA','Intermediate CA certificate'],['typowo 5–10 lat','typically 5–10 years'],7],[['Certyfikat główny CA','Root CA certificate'],['typowo 20–25 lat','typically 20–25 years'],22],
+    [['Klucz podpisu aplikacji','App signing key'],['zmiana jest trudna','hard to change'],25],[['Firmware bankomatu, terminala','ATM and terminal firmware'],['klucz producenta w urządzeniu','vendor key inside the device'],12],[['Karta płatnicza','Payment card'],['3–5 lat; terminale dłużej','3–5 years; terminals longer'],5],
+    [['e-dowód, karta z e-podpisem','eID, e-signature card'],['ważność ok. 10 lat','valid about 10 years'],10],[['Umowa kredytu z e-podpisem','Mortgage signed electronically'],['dowód w archiwum ~30 lat','evidence kept ~30 years'],30],[['Licznik, urządzenie IoT/OT','Meter, IoT/OT device'],['wymiana co 15+ lat','replaced every 15+ years'],15]];
+  var Z=2035,Y0=2026,SPAN=30;
+  function draw(){var red=0;$('#ltZv').textContent=Z;
+    $('#lt').innerHTML=A.map(function(a){var end=Y0+a[2],r=end>Z;if(r)red++;return '<div class="lt-row"><div class="nm">'+S(a[0][0],a[0][1])+'<small>'+S(a[1][0],a[1][1])+'</small></div><div class="lt-track"><i class="'+(r?'red':'')+'" style="left:0;width:'+Math.min(100,100*a[2]/SPAN)+'%"></i><span class="lt-z" style="left:'+(100*(Z-Y0)/SPAN)+'%"></span></div></div>'}).join('');
+    var v=$('#ltVer');v.textContent=S(red+' z '+A.length+' przeżyje Q-day ('+Z+'). Te trzeba przenieść na PQC wcześniej — a archiwa podpisów co jakiś czas „odświeżać” nowym znacznikiem czasu.',red+' of '+A.length+' outlive Q-day ('+Z+'). Those must move to PQC earlier — and signature archives need periodic “refreshing” with a new timestamp.');v.style.color=red?'#fca5a5':'var(--pq)'}
+  $('#ltZ').addEventListener('input',function(e){Z=+e.target.value;draw()});
+  langHooks.push(draw);
+})();
+
+/* ---------- 07. HSM checklist ---------- */
+(function(){
+  var C=[['Firmware z ML-KEM i ML-DSA','Firmware with ML-KEM and ML-DSA','z certyfikatem algorytmów NIST (CAVP)','with NIST algorithm certificates (CAVP)'],
+    ['FIPS 140-3 poziom 3 z PQC w granicy modułu','FIPS 140-3 level 3 with PQC inside the module boundary','to nie to samo co „ma algorytm”','not the same as “has the algorithm”'],
+    ['API dla aplikacji','APIs for applications','PKCS#11, JCE, KSP z mechanizmami PQC','PKCS#11, JCE, KSP with PQC mechanisms'],
+    ['Pojemność i wydajność','Capacity and performance','większe klucze w kopiach, klastrach, partycjach','larger keys in backups, clusters, partitions'],
+    ['Plan ceremonii nowego klucza głównego','A plan for the new root key ceremony','nowy root PQ obok starego','a new PQ root next to the old one'],
+    ['Przenoszenie kluczy bez RSA','Moving keys without RSA','kopie i klonowanie między HSM','backups and cloning between HSMs'],
+    ['Podpisy firmware samego HSM','Signatures on the HSM\'s own firmware','np. LMS lub XMSS (podpisy oparte na skrótach)','e.g. LMS or XMSS (hash-based signatures)'],
+    ['Roadmapa dostawcy z datami w umowie','Vendor roadmap with dates in the contract','co, kiedy, z jakim certyfikatem','what, when, with which certificate']];
+  var on={};
+  function draw(){$('#chk').innerHTML=C.map(function(c,i){return '<li data-i="'+i+'"><input type="checkbox" '+(on[i]?'checked':'')+' aria-label="'+S(c[0],c[1])+'"><span>'+S(c[0],c[1])+'<small>'+S(c[2],c[3])+'</small></span></li>'}).join('');
+    $$('#chk li').forEach(function(li){li.addEventListener('click',function(e){var i=+li.dataset.i;on[i]=!on[i];draw()})});
+    var n=Object.keys(on).filter(function(k){return on[k]}).length;$('#chkG').style.width=(100*n/C.length)+'%';
+    var v=$('#chkV');v.textContent=n<=2?S('Na starcie ('+n+'/8). Najpierw zapytaj dostawcę o firmware i certyfikaty.','Just starting ('+n+'/8). First ask the vendor about firmware and certificates.'):(n<=5?S('W drodze ('+n+'/8). Brakujące punkty to zwykle umowa i ceremonie.','On the way ('+n+'/8). The missing items are usually the contract and the ceremonies.'):S('Gotowe na pilotaż ('+n+'/8).','Ready for a pilot ('+n+'/8).'));v.style.color=n<=2?'#fca5a5':(n<=5?'#fde68a':'var(--pq)')}
+  langHooks.push(draw);
+})();
+
+/* ---------- HEATMAP ---------- */
+(function(){
+  var R=[
+   [['Strony WWW i API (TLS)','Websites and APIs (TLS)'],[1,2,2],['Przeglądarka robi to sama. Kłopot mają tylko stare urządzenia bez aktualizacji.','The browser does it by itself. Only old, unpatched devices have trouble.'],['CDN, load balancery, WAF i inspekcja TLS muszą obsłużyć hybrydę; stare skrzynki zrywają duży ClientHello.','CDNs, load balancers, WAFs and TLS inspection must handle the hybrid; old boxes drop a large ClientHello.'],['Setki usług publicznych; terminy UE i krajowe; trzeba mierzyć, ile ruchu jest już PQ.','Hundreds of public services; EU and national deadlines; you must measure how much traffic is already PQ.']],
+   [['Aplikacje mobilne','Mobile apps'],[1,2,2],['Wystarczy aktualizacja aplikacji i systemu. Stary telefon bez aktualizacji zostaje w tyle.','An app and OS update is enough. An old phone without updates falls behind.'],['Przypinanie certyfikatów (pinning), zewnętrzne SDK, minimalna wersja systemu.','Certificate pinning, third-party SDKs, the minimum OS version.'],['Decyzja, kiedy przestać wspierać stare telefony — to dotyka wykluczenia cyfrowego.','Deciding when to stop supporting old phones — this touches digital exclusion.']],
+   [['VPN i łącza między ośrodkami','VPNs and site-to-site links'],[1,3,3],['Klient VPN do pracy zdalnej trzeba zaktualizować.','The remote-work VPN client needs an update.'],['Sprzętowe koncentratory VPN często wymagają wymiany, nie tylko aktualizacji.','Hardware VPN concentrators often need replacing, not just updating.'],['Łącza między instytucjami i oddziałami; długie cykle zakupowe.','Links between institutions and branches; long procurement cycles.']],
+   [['Ruch wewnętrzny (mTLS, bazy)','Internal traffic (mTLS, databases)'],[0,2,2],['Niewidoczne dla użytkownika.','Invisible to the user.'],['Setki usług i sterowników; łatwo zapomnieć o odcinku do bazy.','Hundreds of services and drivers; the hop to the database is easy to forget.'],['Stare systemy (mainframe, aplikacje sprzed lat) bez nowych bibliotek.','Legacy systems (mainframes, old applications) without new libraries.']],
+   [['PKI i certyfikaty','PKI and certificates'],[1,3,3],['Może zobaczyć błąd certyfikatu, jeśli coś skonfigurowano źle.','May see a certificate error if something is misconfigured.'],['Nowe korzenie, podwójne łańcuchy, automatyzacja odnowień (47 dni w 2029).','New roots, dual chains, automated renewals (47 days in 2029).'],['Kwalifikowane usługi zaufania eIDAS, certyfikaty PSD2 (QWAC/QSealC) — cały rynek musi się przestawić.','eIDAS qualified trust services, PSD2 certificates (QWAC/QSealC) — the whole market must switch.']],
+   [['HSM i KMS','HSMs and KMS'],[0,3,3],['Niewidoczne.','Invisible.'],['Nowe firmware, certyfikaty FIPS 140-3 z PQC, pojemność, ceremonie kluczy.','New firmware, FIPS 140-3 certificates with PQC, capacity, key ceremonies.'],['Klucze najwyższej wagi (rozliczenia, PIN, korzenie CA); sprzęt kupowany na dekadę.','Keys of the highest value (clearing, PIN, CA roots); hardware bought for a decade.']],
+   [['Dane w spoczynku i kopie','Data at rest and backups'],[0,1,2],['Niewidoczne.','Invisible.'],['Zwykle już AES — sprawdź AES-128 i klucze zawinięte przez RSA.','Usually AES already — check for AES-128 and keys wrapped with RSA.'],['Archiwa trzymane dekadami; stare taśmy z kluczami w kopertach RSA.','Archives kept for decades; old tapes with keys in RSA envelopes.']],
+   [['Podpisy dokumentów i archiwa','Document signatures and archives'],[2,2,3],['Nowe narzędzia do podpisu i karty z e-podpisem w kolejnym cyklu.','New signing tools and e-signature cards in the next cycle.'],['Podpisane umowy i faktury muszą zachować ważność dowodową.','Signed contracts and invoices must keep their evidential value.'],['Długoterminowa ważność podpisów: odświeżanie znaczników czasu w archiwach na 30 lat.','Long-term signature validity: refreshing timestamps in 30-year archives.']],
+   [['Karty, bankomaty, terminale','Cards, ATMs, terminals'],[2,2,3],['Kiedyś nowa karta — najpewniej w zwykłym cyklu wymiany.','A new card one day — most likely in the normal renewal cycle.'],['Sklepy i ich terminale płatnicze; koszt wymiany sprzętu.','Shops and their payment terminals; the cost of new hardware.'],['Cały ekosystem EMV; terminale potrzebują min. 10 lat na zmiany.','The whole EMV ecosystem; terminals need at least 10 years for changes.']],
+   [['Oprogramowanie i firmware','Software and firmware'],[2,2,3],['Urządzenia, których nie da się zaktualizować, kiedyś przestaną dostawać poprawki.','Devices that cannot be updated will one day stop getting fixes.'],['Podpis kodu, potoki CI/CD, aktualizacje u klientów.','Code signing, CI/CD pipelines, updates at customers.'],['Bankomaty, systemy przemysłowe: klucz zaufania „wypalony” w sprzęcie.','ATMs, industrial systems: a trust key “burned” into hardware.']],
+   [['IoT i OT (urządzenia na lata)','IoT and OT (long-lived devices)'],[2,3,3],['Inteligentny dom bez aktualizacji producenta zostaje z klasyczną kryptografią.','A smart home without vendor updates is stuck with classical cryptography.'],['Słabe procesory i mała pamięć; duże klucze PQC są tu problemem.','Weak CPUs and little memory; large PQC keys are a problem here.'],['Energetyka, liczniki, sygnalizacja — cykle 15+ lat.','Energy, meters, signalling — 15+ year cycles.']],
+   [['Partnerzy i protokoły branżowe','Partners and industry protocols'],[0,2,3],['Niewidoczne.','Invisible.'],['Czekanie na partnerów: EDI, SFTP, API B2B — sam nie zmienisz.','Waiting for partners: EDI, SFTP, B2B APIs — you cannot change them alone.'],['Rozliczenia, SWIFT, systemy płatności, bank centralny — migracja musi być zsynchronizowana.','Clearing, SWIFT, payment systems, the central bank — migration must be synchronised.']],
+   [['Komunikatory i e-mail','Messaging and e-mail'],[0,2,2],['Signal i iMessage mają już ochronę postkwantową.','Signal and iMessage already have post-quantum protection.'],['Szyfrowana poczta (S/MIME) i jej archiwa.','Encrypted e-mail (S/MIME) and its archives.'],['Bezpieczna poczta urzędowa i komunikacja niejawna.','Secure official mail and classified communication.']]
+  ];
+  var sel=[4,2];
+  function draw(){var h='<div></div><div class="h">'+S('Użytkownik','End user')+'</div><div class="h">'+S('Firma','Company')+'</div><div class="h">'+S('Instytucja','Institution')+'</div>';
+    R.forEach(function(r,i){h+='<div class="rl">'+S(r[0][0],r[0][1])+'</div>';r[1].forEach(function(l,j){h+='<button class="c l'+l+(sel[0]===i&&sel[1]===j?' sel':'')+'" data-i="'+i+'" data-j="'+j+'" aria-label="'+S(r[0][0],r[0][1])+'">'+['·','●','●●','●●●'][l]+'</button>'})});
+    $('#hm').innerHTML=h;
+    $$('#hm button.c').forEach(function(b){b.addEventListener('click',function(){sel=[+b.dataset.i,+b.dataset.j];draw()})});
+    var r=R[sel[0]],who=[S('Użytkownik','End user'),S('Firma','Company'),S('Instytucja','Institution')][sel[1]],tx=r[2+sel[1]];
+    $('#hmCap').innerHTML='<span class="kicker">'+who+' · '+t('hm'+r[1][sel[1]])+'</span><h4>'+S(r[0][0],r[0][1])+'</h4><p>'+S(tx[0],tx[1])+'</p>'}
+  langHooks.push(draw);
+})();
+
+/* ---------- PLAYBOOK ---------- */
+(function(){
+  var J=[
+    {n:['Spis','Inventory'],ce:'<span class="c"># CBOM fragment (CycloneDX, simplified)</span>\n{ "type": "cryptographic-asset",\n  "name": "RSA-2048",\n  "cryptoProperties": { "assetType": "algorithm" },\n  "<span class="k">where</span>": "payments-gw: TLS cert + HSM slot 3",\n  "<span class="k">owner</span>": "payments team" }',t:['1. Znajdź całą kryptografię','1. Find all the cryptography'],p:['Najdłuższy krok. Skanuj certyfikaty, konfiguracje TLS, kod, HSM, umowy z dostawcami. Wynik zapisz jako CBOM — „spis składników kryptograficznych”, jak lista składników produktu.','The longest step. Scan certificates, TLS configs, code, HSMs, vendor contracts. Record the result as a CBOM — a “cryptographic bill of materials”, like an ingredient list.'],c:'<span class="c"># fragment CBOM (CycloneDX, uproszczony)</span>\n{ "type": "cryptographic-asset",\n  "name": "RSA-2048",\n  "cryptoProperties": { "assetType": "algorithm" },\n  "<span class="k">where</span>": "payments-gw: TLS cert + HSM slot 3",\n  "<span class="k">owner</span>": "zespół płatności" }'},
+    {n:['Priorytety','Priorities'],ce:'<span class="c"># simple scoring</span>\npriority = secrecy_years × exposure × difficulty\n\nTLS to customers       30 × 3 × 1 = 90  <span class="k">← now</span>\nroot CA                25 × 1 × 3 = 75\ndatabase (AES-256)     30 × 1 × 0 =  0',t:['2. Ustal, co pierwsze','2. Decide what goes first'],p:['Najpierw to, co chroni dane tajne długo i jest wystawione na zewnątrz (nagrywanie ruchu). Potem korzenie zaufania i urządzenia na lata. Na końcu reszta.','First what protects long-lived secrets and faces the outside (traffic recording). Then trust anchors and long-lived devices. The rest last.'],c:'<span class="c"># prosta punktacja</span>\npriorytet = czas_tajności × ekspozycja × trudność_zmiany\n\nTLS do klientów        30 × 3 × 1 = 90  <span class="k">← teraz</span>\nroot CA                25 × 1 × 3 = 75\nbaza (AES-256)         30 × 1 × 0 =  0'},
+    {n:['Zwinność','Agility'],ce:'<span class="c"># instead of "RSA" hard-coded in 40 places:</span>\ncrypto-policy:\n  kem: <span class="k">X25519MLKEM768</span>   <span class="c"># one change</span>\n  sig: ECDSA-P256       <span class="c"># → ML-DSA-65 once the PKI is ready</span>\n  sym: AES-256-GCM',t:['3. Krypto-zwinność','3. Crypto-agility'],p:['Algorytm ma być ustawieniem, nie kodem. Wtedy następna zmiana (a będzie) to konfiguracja, nie projekt. Certyfikaty na 47 dni w 2029 r. i tak wymuszą pełną automatyzację.','The algorithm should be a setting, not code. Then the next change (there will be one) is configuration, not a project. 47-day certificates in 2029 will force full automation anyway.'],c:'<span class="c"># zamiast "RSA" wpisanego w 40 miejscach kodu:</span>\ncrypto-policy:\n  kem: <span class="k">X25519MLKEM768</span>   <span class="c"># jedna zmiana</span>\n  sig: ECDSA-P256       <span class="c"># → ML-DSA-65, gdy PKI gotowa</span>\n  sym: AES-256-GCM'},
+    {n:['Hybryda','Hybrid'],ce:'<span class="c"># nginx with OpenSSL 3.5+</span>\nssl_protocols TLSv1.3 TLSv1.2;\nssl_ecdh_curve <span class="k">X25519MLKEM768</span>:X25519:prime256v1;\n\n<span class="c"># test from outside</span>\nopenssl s_client -connect bank.example:443 \\\n  -groups X25519MLKEM768 &lt;/dev/null | grep Negotiated',t:['4. Hybryda w TLS — najszybszy zysk','4. Hybrid TLS — the quickest win'],p:['Wymiana klucza X25519MLKEM768 chroni przed „nagraj teraz, odszyfruj później” i nie wymaga nowych certyfikatów. W OpenSSL 3.5 jest domyślna — często wystarczy aktualizacja.','X25519MLKEM768 key exchange protects against “record now, decrypt later” and needs no new certificates. In OpenSSL 3.5 it is the default — often an update is enough.'],c:'<span class="c"># nginx z OpenSSL 3.5+</span>\nssl_protocols TLSv1.3 TLSv1.2;\nssl_ecdh_curve <span class="k">X25519MLKEM768</span>:X25519:prime256v1;\n\n<span class="c"># test z zewnątrz</span>\nopenssl s_client -connect bank.example:443 \\\n  -groups X25519MLKEM768 &lt;/dev/null | grep Negotiated'},
+    {n:['Skrzynki','Appliances'],ce:'<span class="c"># macOS 26: temporary compatibility mode (diagnosis only)</span>\ndefaults write com.apple.network.tls \\\n  AllowPQTLSFallback -bool true\n\n<span class="c"># check: SNI in the 2nd packet, IDS, old WAFs</span>',t:['5. Przetestuj skrzynki po drodze','5. Test the appliances on the way'],p:['Większy ClientHello nie mieści się w jednym pakiecie. Zapory, IDS, proxy i load balancery, które czytają tylko pierwszy pakiet, mogą zrywać połączenia. Testuj przed wdrożeniem. Apple ma nawet tymczasowy tryb zgodności do takich testów.','A larger ClientHello no longer fits in one packet. Firewalls, IDS, proxies and load balancers that read only the first packet may drop connections. Test before rollout. Apple even has a temporary compatibility mode for such tests.'],c:'<span class="c"># macOS 26: tymczasowy tryb zgodności (tylko do diagnozy)</span>\ndefaults write com.apple.network.tls \\\n  AllowPQTLSFallback -bool true\n\n<span class="c"># co sprawdzić: SNI w 2. pakiecie, IDS, stare WAF</span>'},
+    {n:['HSM i PKI','HSM & PKI'],ce:'Root CA (RSA-4096)  ──┐\n                      ├─ <span class="c">transition period</span>\nRoot CA (<span class="k">ML-DSA-87</span>) ──┘\n   └─ Intermediate (ML-DSA-65)\n        └─ internal mTLS, code signing',t:['6. HSM, PKI i nowe korzenie','6. HSMs, PKI and new roots'],p:['Firmware HSM z PQC i certyfikatem, ceremonia nowego klucza głównego (ML-DSA) obok starego, podwójne łańcuchy na okres przejściowy. To projekt na lata — dlatego zaczyna się teraz.','HSM firmware with PQC and a certificate, a ceremony for a new root key (ML-DSA) next to the old one, dual chains for the transition. A multi-year project — which is why it starts now.'],c:'Root CA (RSA-4096)  ──┐\n                      ├─ <span class="c">okres przejściowy</span>\nRoot CA (<span class="k">ML-DSA-87</span>) ──┘\n   └─ Intermediate (ML-DSA-65)\n        └─ wewnętrzne mTLS, podpis kodu'},
+    {n:['Dostawcy','Vendors'],ce:'<span class="c"># example procurement clause</span>\nThe supplier shall support ML-KEM (FIPS 203)\nand ML-DSA (FIPS 204) no later than <span class="k">2028-12-31</span>,\nwith FIPS 140-3 validation for crypto modules,\nand algorithm changes without code changes.',t:['7. Dostawcy i umowy','7. Vendors and contracts'],p:['Większość pracy zrobią dostawcy — ale tylko jeśli to zapiszesz. Każdy zakup sprzętu i oprogramowania z kryptografią powinien mieć klauzulę PQC z datami.','Vendors will do most of the work — but only if you write it down. Every purchase of hardware or software with cryptography should have a PQC clause with dates.'],c:'<span class="c"># przykładowa klauzula w zamówieniu</span>\nDostawca zapewni obsługę ML-KEM (FIPS 203)\ni ML-DSA (FIPS 204) najpóźniej do <span class="k">2028-12-31</span>,\nz walidacją FIPS 140-3 dla modułów krypto,\noraz zmianę algorytmu bez zmiany kodu.'},
+    {n:['Pomiar','Measure'],ce:'<span class="c"># nginx: log the negotiated group</span>\nlog_format pq \'$remote_addr $ssl_protocol <span class="k">$ssl_curve</span>\';\n\n<span class="c"># PQ share of traffic</span>\ngrep -c X25519MLKEM768 access.log',t:['8. Mierz i raportuj','8. Measure and report'],p:['Zarząd i nadzór zapytają: „ile już zrobiliśmy?”. Mierz odsetek połączeń z hybrydą i pokrycie spisu. Standardy DORA (RTS, art. 6) i tak wymagają polityki szyfrowania aktualizowanej wraz z rozwojem kryptoanalizy.','The board and the supervisor will ask: “how far are we?”. Measure the share of hybrid connections and inventory coverage. DORA standards (RTS, Art. 6) already require an encryption policy updated as cryptanalysis develops.'],c:'<span class="c"># nginx: zapisuj negocjowaną grupę</span>\nlog_format pq \'$remote_addr $ssl_protocol <span class="k">$ssl_curve</span>\';\n\n<span class="c"># udział PQ w ruchu</span>\ngrep -c X25519MLKEM768 access.log'}
+  ];
+  var cur=0,playing=false,timer=null,jr=$('#journey');
+  function build(){jr.querySelectorAll('.jn').forEach(function(b){b.remove()});
+    jr.insertAdjacentHTML('beforeend',J.map(function(j,i){return '<button class="jn" data-i="'+i+'"><span class="ic">'+(i+1)+'</span><span class="lb">'+S(j.n[0],j.n[1])+'</span></button>'}).join(''));
+    $$('.jn',jr).forEach(function(b){b.addEventListener('click',function(){stop();go(+b.dataset.i)})})}
+  function go(i){cur=i;var j=J[i];$$('.jn',jr).forEach(function(b,k){b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)});
+    $('#jfill').style.width=(100*i/(J.length-1))+'%';
+    $('#jcap').innerHTML='<span class="n">'+(i+1)+' / '+J.length+'</span><h4>'+S(j.t[0],j.t[1])+'</h4><p>'+S(j.p[0],j.p[1])+'</p><pre class="cfg">'+(LANG==='en'&&j.ce?j.ce:j.c)+'</pre>'}
+  function btn(){$('#jPlay').textContent=playing?t('jPause'):t('jPlay')}
+  function stop(){playing=false;clearTimeout(timer);btn()}
+  function tick(){if(!playing)return;if(cur>=J.length-1){stop();return}go(cur+1);timer=setTimeout(tick,6500)}
+  $('#jPlay').addEventListener('click',function(){if(playing){stop();return}playing=true;if(cur===J.length-1)go(0);btn();timer=setTimeout(tick,5000)});
+  $('#jPrev').addEventListener('click',function(){stop();go(Math.max(0,cur-1))});
+  $('#jNext').addEventListener('click',function(){stop();go(Math.min(J.length-1,cur+1))});
+  langHooks.push(function(){build();btn();go(cur)});
+})();
+
+applyLang();
+})();
+</script>
+</body>
+</html>

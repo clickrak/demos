@@ -1,0 +1,12 @@
+{
+  "static": "app.html",
+  "title": "Changing Every Lock (PQC in practice) · v0.1",
+  "ogTitle": "Wymiana wszystkich zamków · Post-quantum cryptography in practice: where it hurts and how to roll it out",
+  "description": "An interactive explainer (PL / EN) of what post-quantum cryptography means in practice: symmetric vs asymmetric keys, key sizes and the TLS handshake, TLS termination chains, data at rest, signatures and trust chains, HSMs, and where it hurts end users, companies and institutions.",
+  "cardText": "Turn on a quantum computer and see which algorithms fall, build a TLS handshake with ML-KEM and ML-DSA and count the packets, upgrade a TLS termination chain hop by hop, check envelope encryption at rest, map pains for users, companies and institutions, and walk an 8-step rollout with real config snippets. Polish and English. v0.1.",
+  "tags": ["Quantum", "Security", "PQC", "PL / EN", "v0.1"],
+  "imageAlt": "Changing every lock: the path of one bank transfer with asymmetric locks turning from orange to green post-quantum",
+  "locale": "pl_PL",
+  "theme": { "background": "#FFFFFF" },
+  "faviconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#05080D\"/><path d=\"M22 28v-6a10 10 0 0 1 20 0v6\" fill=\"none\" stroke=\"#10B981\" stroke-width=\"5\" stroke-linecap=\"round\"/><rect x=\"16\" y=\"28\" width=\"32\" height=\"24\" rx=\"5\" fill=\"#10B981\"/><circle cx=\"32\" cy=\"39\" r=\"3.5\" fill=\"#05080D\"/><rect x=\"30.5\" y=\"40\" width=\"3\" height=\"7\" fill=\"#05080D\"/></svg>"
+}
