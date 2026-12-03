@@ -51,6 +51,7 @@ for (const c of data.opportunities) {
 try {
   const tr = j('../studia/data/db/pl/krakow/transport.json');
   for (const id of new Set(data.offers.map(o => o.campus))) if (!tr.campuses[id]?.fromHub) console.log('warning: no transport data for campus', id);
+  for (const id of new Set(data.offers.map(o => o.campus))) if (tr.campuses[id]?.fromHub && !tr.campuses[id]?.fromRynek) console.log('warning: no fromRynek for campus', id);
 } catch { console.log('warning: transport.json missing'); }
 
 for (const p of j('../studia/data/personas.json')) {
