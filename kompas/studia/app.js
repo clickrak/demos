@@ -1,4 +1,4 @@
-// Kompas Studia v3.8.0. Screens, navigation, results, export.
+// Kompas Studia v3.9.0. Screens, navigation, results, export.
 import { scoreAll, provenStrengths, pathSteps, planFocus, planItems, WHERE, isWhere, proofText, declarationHelp, compareIds, subjectFit, ukraineInResults } from '../core/scoring.js';
 import { buildMarkdown, fileName, parseSaved, payLabel } from '../core/export.js';
 import { icon, scenArt, FORCE_ICON } from './icons.js';
@@ -16,7 +16,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const today = () => new Date().toISOString().slice(0, 10);
 const blank = () => ({ lang: getLang(), name: '', certainty: null, direction: null, rozszerzenia: [], jezyki: { pl: 'bardzo dobry' }, sport: '',
   sort: {}, sortPos: 0, situations: {}, sitPos: 0, sliders: {}, values: [], strengths: [], scenario: null, neededWhere: null, homePlaces: [],
-  studyLength: null, privateOk: null, startMin: 30, doubt: null, doubtStrong: false, reflection: {}, canDo: '', plan: null, checks: {}, stars: [], compare: [] });
+  studyLength: null, privateOk: null, startFrom: 'rynek', doubt: null, doubtStrong: false, reflection: {}, canDo: '', plan: null, checks: {}, stars: [], compare: [] });
 
 async function load() {
   const get = p => fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
@@ -618,17 +618,22 @@ function vReach() {
     <p class="small muted">${t('app.reach.note')}</p>`;
 }
 
-const START_MIN = [10, 20, 30, 45, 60, 90];
+// v3.9 (item 12): travel times are counted from the centre (Rynek Główny or Dworzec Główny), never from home.
+// Old files keep startMin, but it is not used any more; a file with startMin and no startFrom gets a one-time note.
+const START_FROM = ['rynek', 'dworzec'];
+const startFrom = () => (START_FROM.includes(A.startFrom) ? A.startFrom : 'rynek');
+let oldStartNote = null;
 function vLength() {
+  const old = oldStartNote; oldStartNote = null;
   return `${ILLUS.dlugosc}<h1>${t('app.length.title')}</h1>
     <div class="chips stack">${data.questions.studyLength.map(o => chip(`data-set="studyLength" data-val="${o.id}"`, o.label, A.studyLength === o.id)).join('')}</div>
     <p class="explain">${t('app.length.explain')}</p>
     <p>${t('app.length.private_q')}</p>
     <div class="chips">${data.questions.privateOk.map(o => chip(`data-set="privateOk" data-val="${o.id}"`, o.label, A.privateOk === o.id)).join('')}</div>
     <p class="field" id="startq">${t('app.length.start_q')}</p>
-    <div class="chips" role="radiogroup" aria-labelledby="startq">${START_MIN.map(m => chip(`data-set="startMin" data-val="${m}"`, t('app.length.min', { n: m }), Number(A.startMin) === m)).join('')}</div>
-    ${START_MIN.includes(Number(A.startMin)) ? '' : `<p class="small muted">${t('app.length.from_file', { n: esc(A.startMin) })}</p>`}
-    <p class="small muted">${t('app.length.note')}</p>`;
+    <div class="chips" role="radiogroup" aria-labelledby="startq">${START_FROM.map(v => chip(`data-set="startFrom" data-val="${v}"`, (v === 'rynek' ? t('app.length.start_rynek') : t('app.length.start_dworzec')), startFrom() === v)).join('')}</div>
+    ${old != null ? `<p class="small muted">${t('app.length.old_start', { n: esc(old) })}</p>` : ''}
+    <p class="small muted">${t('app.length.start_note')}</p>`;
 }
 
 function vDoubt() {
@@ -687,12 +692,11 @@ const campus = id => data.campuses.find(c => c.id === id);
 
 function commute(c) {
   if (c.outside) return t('app.commute.outside', { city: c.city });
-  const h = c.tr?.fromHub;
+  const rynek = startFrom() === 'rynek', h = rynek ? c.tr?.fromRynek : c.tr?.fromHub;
   if (!h) return t('app.commute.none');
-  const base = Number(A.startMin) || 0;
-  const lo = base + h.min, hi = base + Math.max(h.median, h.min + 5);
-  return t('app.commute.range', { lo: lo, hi: hi });
+  return t(rynek ? 'app.commute.from_rynek' : 'app.commute.from_hub', { lo: h.min, hi: Math.max(h.median, h.min + 5) });
 }
+const transportMethod = () => t(startFrom() === 'rynek' ? 'app.transport.method_rynek' : 'app.transport.method_hub');
 const lineText = st => [st.tram.length ? t('app.transit.tram', { list: st.tram.join(', ') }) : '', st.bus.length ? t('app.transit.bus', { list: st.bus.join(', ') }) : ''].filter(Boolean).join('; ');
 function transit(c) {
   if (c.outside) return '';
@@ -1213,7 +1217,7 @@ function vPartPath() {
     <h2>${t('app.path.where')}</h2>
     <div class="places2">${pins.map(({ cp, l }) => `<div class="place"><span class="tno-b sm" style="background:${l.color}">${l.quick ? 'S' : lines.indexOf(l) + 1}</span><div><b>${esc(cp.name)}</b><br>
       <span class="small">${esc(cp.address)}</span><br><span class="small">${icon('tram', 'ico sm')} ${transit(cp)}</span><br><span class="small">${commute(cp)} · <a href="${routeUrl(cp)}" target="_blank" rel="noopener">${t('app.common.route_plan')}</a></span></div></div>`).join('')}</div>
-    <p class="small muted">${data.transport ? t('app.path.transport', { asof: esc(data.transport.asOf), method: esc(data.transport.method) }) : ''}</p>
+    <p class="small muted">${data.transport ? t('app.path.transport', { asof: esc(data.transport.asOf), method: transportMethod() }) : ''}</p>
     <details class="card"><summary>${t('app.path.all_places', { n: data.campuses.length })}</summary><ul class="places">${[...data.campuses].sort((a, b) => a.name.localeCompare(b.name, 'pl')).map(c => `<li><b>${esc(c.name)}</b><br><span class="small">${esc(c.address)} · ${transit(c)} · ${commute(c)} · <a href="${routeUrl(c)}" target="_blank" rel="noopener">${t('app.common.route_plan')}</a></span></li>`).join('')}</ul></details>
     <div class="card"><h3>${t('app.path.germany_title')}</h3><p class="small">${t('app.path.germany')}</p></div>
     ${nextPart('w-droga')}`;
@@ -1286,7 +1290,7 @@ function makeStoryCtx() {
     declHtml: () => declarationHtml(ctx.r, 'story'),
     cmpHtml: () => compareHtml(),
     candoChips: () => candoChips(),
-    transportNote: () => data.transport ? t('app.path.transport', { asof: esc(data.transport.asOf), method: esc(data.transport.method) }) : '',
+    transportNote: () => data.transport ? t('app.path.transport', { asof: esc(data.transport.asOf), method: transportMethod() }) : '',
     changes: () => changesSince(ctx.r),
     doubtHtml: () => { const d = data.questions.doubts.find(x => x.id === A.doubt);
       return d ? `<div class="pcard"><h3>${t('app.doubt.worry')}</h3><p>${d.card}</p>${A.doubtStrong ? '<p class="small">' + t('app.doubt.help') + '</p>' : ''}</div>` : ''; }
@@ -1425,7 +1429,7 @@ function vResults() {
 
     <h2 id="r-miejsca">${t('app.path.where')}</h2>
     <div class="card"><ul class="places">${pins.map(p => `<li><b>${esc(p.c.name)}</b><br><span class="small">${esc(p.c.address)} · ${transit(p.c)} · ${commute(p.c)} · <a href="${routeUrl(p.c)}" target="_blank" rel="noopener">${t('app.common.route_plan')}</a></span></li>`).join('')}</ul>
-      <p class="small muted">${data.transport ? t('app.results.transport', { asof: esc(data.transport.asOf), method: esc(data.transport.method) }) : t('app.results.no_times')}</p></div>
+      <p class="small muted">${data.transport ? t('app.results.transport', { asof: esc(data.transport.asOf), method: transportMethod() }) : t('app.results.no_times')}</p></div>
     <details class="card allplaces"><summary>${t('app.path.all_places', { n: data.campuses.length })}</summary><ul class="places">${[...data.campuses].sort((a, b) => a.name.localeCompare(b.name, 'pl')).map(c => `<li><b>${esc(c.name)}</b>${c.status === 'do sprawdzenia' ? ' <span class="badge warn">' + t('app.results.addr_check') + '</span>' : ''}<br><span class="small">${esc(c.address)} · ${transit(c)} · ${commute(c)} · <a href="${routeUrl(c)}" target="_blank" rel="noopener">${t('app.common.route_plan')}</a></span></li>`).join('')}</ul></details>
 
     <div class="card"><h3>${t('app.path.germany_title')}</h3>
@@ -1522,8 +1526,8 @@ document.addEventListener('click', e => {
   if (d.cmp) { tapCompare(d.cmp); return; }
   if (d.cando !== undefined) { tapCando(d.cando); return; }
   if (d.flip !== undefined) { t.setAttribute('aria-pressed', String(t.getAttribute('aria-pressed') !== 'true')); return; }
-  if (d.set) { // startMin is a number and is never cleared (an empty base would make the commute times start at 0)
-    if (d.set === 'startMin') { setA('startMin', Number(d.val)); return; }
+  if (d.set) { // the start point is never cleared (a second tap keeps it)
+    if (d.set === 'startFrom') { setA('startFrom', d.val); return; }
     setA(d.set, A[d.set] === d.val && d.set !== 'certainty' && d.set !== 'studyLength' ? null : d.val); return; }
   if (d.sport) { tapSport(d.sport); return; }
   if (d.idea) { tapIdea(d.idea, d.val); return; }
@@ -1540,7 +1544,7 @@ document.addEventListener('click', e => {
   if (d.where) { const [id, w] = d.where.split('|'), s = A.strengths.find(x => x.id === id); if (s) s.proof = s.proof === w ? '' : w; save(); render(); return; }
   if (d.strength) { const i = A.strengths.findIndex(s => s.id === d.strength); if (i >= 0) A.strengths.splice(i, 1); else if (A.strengths.length < 5) A.strengths.push({ id: d.strength, proof: '' }); save(); render(); return; }
   if (d.strong !== undefined) { setA('doubtStrong', d.strong === '1'); return; }
-  if (d.persona) { const p = data.personas.find(x => x.id === d.persona); A = Object.assign(blank(), structuredClone(p.answers), { sortPos: data.questions.activities.length, sitPos: data.questions.situations.length }); furthest = screens.length; save(); location.hash = '#/kompas'; render(); return; }
+  if (d.persona) { const p = data.personas.find(x => x.id === d.persona); oldStartNote = null; A = Object.assign(blank(), structuredClone(p.answers), { sortPos: data.questions.activities.length, sitPos: data.questions.situations.length }); furthest = screens.length; save(); location.hash = '#/kompas'; render(); return; }
   if (d.export) doExport(d.export);
 });
 
@@ -1578,6 +1582,8 @@ function loadFile(text) {
     notice = t('app.file.not_kompas'); render(); return;
   }
   const a = Object.assign(blank(), obj.answers), missing = [];
+  oldStartNote = obj.answers.startFrom == null && obj.answers.startMin != null ? obj.answers.startMin : null; // v3.9: a file from before the start point
+
   if (obj.answers.lang) { setLang(obj.answers.lang); a.lang = getLang(); applyDataLang(); applyStatic(); applyTheme(); applySkin(); } // loading keeps the saved language
   else a.lang = getLang();
   const has = (list, id) => list.some(x => x.id === id);
@@ -1611,7 +1617,7 @@ function loadFile(text) {
 
 document.addEventListener('input', e => {
   const t = e.target, d = t.dataset;
-  if (d.field) { A[d.field] = d.field === 'startMin' ? Number(t.value) : t.value; save(); if (t.id === 'name' || t.id === 'cando') return; }
+  if (d.field) { A[d.field] = t.value; save(); if (t.id === 'name' || t.id === 'cando') return; }
   if (d.slider) { A.sliders[d.slider] = Number(t.value); save(); return; }
   if (d.proof) { const s = A.strengths.find(x => x.id === d.proof); s.proof = t.value; save();
     t.closest('.strength')?.querySelectorAll('[data-where]').forEach(b => b.setAttribute('aria-pressed', 'false'));

@@ -176,6 +176,9 @@ body.story .small { font-size: 14.5px; }
 .krk .kline { stroke-width: 2.5; fill: none; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .7; }
 .krk .kmin { font: 600 12px var(--mono2) !important; fill: var(--muted) !important; opacity: 0; }
 .krk .khub circle { fill: var(--ink); } .krk .khub text { font-weight: 600; font-size: 13px; }
+/* v3.9: the chosen start point (Rynek or Dworzec) is the filled one; the other stays as a quiet landmark. */
+.krk .krynek.kstart { fill: var(--ink); stroke: var(--ink); } .krk .krynekl.kstart { font-weight: 600; font-size: 13px; fill: var(--ink) !important; }
+.krk .khub.dim circle { fill: none; stroke: var(--muted); stroke-width: 1.5; r: 6px; } .krk .khub.dim text { fill: var(--muted) !important; font-weight: 400; font-size: 11.5px; }
 .krk .kpin { cursor: pointer; opacity: 0; } .krk .kpin .kno { fill: var(--on-line) !important; font: 700 12px var(--sans2) !important; }
 .krk .kpin.on circle:last-of-type { stroke: var(--ink); stroke-width: 3; }
 .kmap.in .kline { stroke-dashoffset: 0; transition: stroke-dashoffset 1s ease calc(var(--i) * .15s); }

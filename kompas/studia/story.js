@@ -97,6 +97,8 @@ const WISLA = [[19.870, 50.042], [19.895, 50.048], [19.913, 50.0535], [19.928, 5
 const RYNEK = { lat: 50.0617, lon: 19.9373 };
 function krakowSvg(ctx, pins) {
   const { esc, wrap } = ctx, HUB = { lat: 50.0677, lon: 19.9476 };
+  // v3.9: rings, rays and minutes start at the point the kid picked on the "Długość" screen (Rynek Główny by default).
+  const fromRynek = ctx.A?.startFrom !== 'dworzec';
   const pts = pins.filter(p => p.cp.tr?.lat);
   const all = [...pts.map(p => ({ lat: p.cp.tr.lat, lon: p.cp.tr.lon })), HUB, RYNEK];
   const k = Math.cos(50.06 * Math.PI / 180);
@@ -108,8 +110,8 @@ function krakowSvg(ctx, pins) {
   const W = 760, H = 600, padX = 200, padY = 64, s = Math.min((W - 2 * padX) / (maxX - minX), (H - 2 * padY) / (maxY - minY));
   const P = a => [padX + (a.lon * k - minX) * s + ((W - 2 * padX) - (maxX - minX) * s) / 2, padY + (-a.lat - minY) * s + ((H - 2 * padY) - (maxY - minY) * s) / 2];
   const km = s / 111.32; // pixels per km (one degree of latitude is about 111 km)
-  const [hx, hy] = P(HUB), [rx, ry] = P(RYNEK);
-  let g = `<svg id="krk" class="krk" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t('story.krk.aria')}">
+  const [hx, hy] = P(HUB), [rx, ry] = P(RYNEK), [ox, oy] = fromRynek ? [rx, ry] : [hx, hy];
+  let g = `<svg id="krk" class="krk" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t(fromRynek ? 'story.krk.aria_rynek' : 'story.krk.aria')}">
     <defs><clipPath id="krkclip"><rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="22"/></clipPath></defs>
     <rect class="kframe" x="1" y="1" width="${W - 2}" height="${H - 2}" rx="22"/><g clip-path="url(#krkclip)">`;
   const wp = WISLA.map(([lon, lat]) => P({ lat, lon }));
@@ -119,13 +121,14 @@ function krakowSvg(ctx, pins) {
   g += `<path class="kriver" d="${d}"/>`;
   const wl = wp.filter(([x, y]) => x > 60 && x < W - 90 && y > 30 && y < H - 20).pop();
   if (wl) g += `<text class="kriverl" x="${f1(wl[0] + 8)}" y="${f1(wl[1] + 26)}">${t('story.krk.vistula')}</text>`;
-  for (const m of [2, 4, 6]) g += `<circle class="kring" cx="${f1(hx)}" cy="${f1(hy)}" r="${f1(m * km)}"/><text class="kringl" x="${f1(hx + m * km * .707 + 5)}" y="${f1(hy + m * km * .707 + 12)}">${t('story.krk.km', { m })}</text>`;
+  for (const m of [2, 4, 6]) g += `<circle class="kring" cx="${f1(ox)}" cy="${f1(oy)}" r="${f1(m * km)}"/><text class="kringl" x="${f1(ox + m * km * .707 + 5)}" y="${f1(oy + m * km * .707 + 12)}">${t('story.krk.km', { m })}</text>`;
   const rynekFree = pts.every(p => { const [x, y] = P(p.cp.tr); return Math.hypot(x - rx, y - ry) > 34; });
-  g += `<rect class="krynek" x="${f1(rx - 6)}" y="${f1(ry - 6)}" width="12" height="12" rx="2"/>${rynekFree ? `<text class="krynekl" x="${f1(rx)}" y="${f1(ry + 22)}" text-anchor="middle">${t('story.krk.rynek')}</text>` : ''}`;
+  g += `<rect class="krynek${fromRynek ? ' kstart' : ''}" x="${f1(rx - 6)}" y="${f1(ry - 6)}" width="12" height="12" rx="2"/>${rynekFree ? `<text class="krynekl${fromRynek ? ' kstart' : ''}" x="${f1(rx)}" y="${f1(ry + 22)}" text-anchor="middle">${t('story.krk.rynek')}</text>`
+    : fromRynek ? `<text class="krynekl kstart" x="${f1(rx + 12)}" y="${f1(ry - 10)}">${t('story.krk.rynek')}</text>` : ''}`; // the start keeps its name, beside a nearby pin
   pts.forEach((p, i) => { const [x, y] = P(p.cp.tr);
-    g += `<path class="kline" pathLength="1" style="stroke:${p.color};--i:${i}" d="M${f1(hx)},${f1(hy)} L${f1(x)},${f1(y)}"/>`; });
+    g += `<path class="kline" pathLength="1" style="stroke:${p.color};--i:${i}" d="M${f1(ox)},${f1(oy)} L${f1(x)},${f1(y)}"/>`; });
   g += '</g>';
-  g += `<g class="khub"><circle cx="${f1(hx)}" cy="${f1(hy)}" r="9"/><text x="${f1(hx + 14)}" y="${f1(hy - 10)}">${t('story.krk.hub')}</text></g>`;
+  g += `<g class="khub${fromRynek ? ' dim' : ''}"><circle cx="${f1(hx)}" cy="${f1(hy)}" r="9"/><text x="${f1(hx + 14)}" y="${f1(hy - 10)}">${t('story.krk.hub')}</text></g>`;
   // Labels stand in a column beside the cloud of pins (left of it, or right of it for campuses east of the station),
   // each joined to its pin by a thin leader, so names never cover pins or each other.
   const lab = pts.map((p, i) => { const [x, y] = P(p.cp.tr); return { p, i, x, y, left: x < hx, lines: wrap(p.cp.name, 22).slice(0, 2) }; });
@@ -137,10 +140,10 @@ function krakowSvg(ctx, pins) {
     let y0 = Math.max(20, Math.min(H - 12 - total, col.reduce((t, l) => t + l.y, 0) / col.length - total / 2));
     col.forEach((l, j) => { l.tx = edge; l.ly = y0 + 16; y0 += hs[j]; });
   }
-  lab.forEach(l => { const tm = l.p.cp.tr.fromHub, anchor = l.left ? 'end' : 'start', n = l.lines.length, my = l.ly + (n - 1) * 8 + 2;
+  lab.forEach(l => { const tm = fromRynek ? l.p.cp.tr.fromRynek : l.p.cp.tr.fromHub, anchor = l.left ? 'end' : 'start', n = l.lines.length, my = l.ly + (n - 1) * 8 + 2;
     g += `<g class="klabel" style="--i:${l.i}"><path class="klead" style="stroke:${l.p.color}" d="M${f1(l.x)},${f1(l.y)} L${f1(l.tx + (l.left ? 8 : -8))},${f1(my)}"/>
       <text class="kname" text-anchor="${anchor}">${l.lines.map((ln, j) => `<tspan x="${f1(l.tx)}" y="${f1(l.ly + j * 16)}">${esc(ln)}</tspan>`).join('')}</text>
-      ${tm ? `<text class="kmin" text-anchor="${anchor}" x="${f1(l.tx)}" y="${f1(l.ly + n * 16)}">${t('story.krk.min_from_hub', { min: tm.median })}</text>` : ''}</g>`; });
+      ${tm ? `<text class="kmin" text-anchor="${anchor}" x="${f1(l.tx)}" y="${f1(l.ly + n * 16)}">${t(fromRynek ? 'story.krk.min_from_rynek' : 'story.krk.min_from_hub', { min: tm.median })}</text>` : ''}</g>`; });
   pts.forEach((p, i) => { const [x, y] = P(p.cp.tr);
     g += `<g class="kpin" data-pin="${esc(p.cp.id)}" style="--i:${i}" tabindex="0" role="button" aria-label="${esc(p.cp.name)}"><circle class="kpulse" cx="${f1(x)}" cy="${f1(y)}" r="14" style="fill:${p.color}"/><circle cx="${f1(x)}" cy="${f1(y)}" r="14" style="fill:${p.color}"/>
       <text x="${f1(x)}" y="${f1(y + 4.5)}" text-anchor="middle" class="kno">${esc(p.no)}</text></g>`; });
@@ -244,11 +247,11 @@ export function storyHtml(ctx) {
   <section class="band alt" id="s-krakow">
     <div class="wrap two">
       <div><span class="kicker">${t('story.krakow.kicker')}</span><h2>${t('story.krakow.title')}</h2>
-        <p class="lead">${t('story.krakow.lead')}</p>
+        <p class="lead">${t(ctx.A?.startFrom === 'dworzec' ? 'story.krakow.lead' : 'story.krakow.lead_rynek')}</p>
         <div class="klist">${pins.map(p => `<div class="kitem" data-pinrow="${esc(p.cp.id)}">${badge(p)}<div><b>${esc(p.cp.name)}</b><span class="small">${esc(p.cp.address)}</span>
           <span class="small">${icon('tram', 'ico sm')} ${ctx.transit(p.cp)}</span><span class="small">${ctx.commute(p.cp)} · <a href="${ctx.routeUrl(p.cp)}" target="_blank" rel="noopener">${t('story.krakow.route')}</a></span></div></div>`).join('')}</div>
         <p class="small muted">${ctx.transportNote()}</p></div>
-      <div class="kmap">${krakowSvg(ctx, pins)}<p class="small muted center">${t('story.krakow.caption')}</p></div>
+      <div class="kmap">${krakowSvg(ctx, pins)}<p class="small muted center">${t(ctx.A?.startFrom === 'dworzec' ? 'story.krakow.caption' : 'story.krakow.caption_rynek')}</p></div>
     </div>
   </section>
 

@@ -3,7 +3,7 @@
 Read the right column. Write a better wording in the last column where it sounds wrong, stiff or too Polish.
 HTML tags (`<b>`, `<a ...>`) and `{placeholders}` must stay as they are.
 
-Interface keys: 891, translated: 891. Data texts: 270.
+Interface keys: 899, translated: 899. Data texts: 270.
 
 | key | Polski | English | correction |
 |---|---|---|---|
@@ -190,7 +190,7 @@ Interface keys: 891, translated: 891. Data texts: 270.
 | `foot.privacy` | Odpowiedzi są tylko w tej karcie przeglądarki. Zapisujesz je w pliku, który zostaje u ciebie. | Your answers stay in this browser tab only. You save them in a file that stays with you. |  |
 | `foot.save` | Zapisz postęp do pliku | Save progress to a file |  |
 | `foot.load` | Wczytaj plik | Load a file |  |
-| `foot.month` | listopad 2026 | November 2026 |  |
+| `foot.month` | grudzień 2026 | December 2026 |  |
 | `theme.toLight` | Włącz jasny motyw | Switch to light theme |  |
 | `theme.toDark` | Włącz ciemny motyw | Switch to dark theme |  |
 | `theme.light` | Jasny motyw | Light theme |  |
@@ -219,11 +219,13 @@ Interface keys: 891, translated: 891. Data texts: 270.
 | `story.tram.end` | dyplom, pierwsza praca | degree, first job |  |
 | `story.tram.aria` | Linie w czasie: kroki od dziś do pierwszej pracy dla każdej opcji. | Lines over time: steps from today to the first job for each option. |  |
 | `story.krk.aria` | Schemat Krakowa: uczelnie twoich kierunków, Wisła, Rynek i czas dojazdu z Dworca Głównego. | Map of Kraków: the universities of your programmes, the Vistula, the Main Square and travel time from Kraków Główny station. |  |
+| `story.krk.aria_rynek` | Schemat Krakowa: uczelnie twoich kierunków, Wisła, Rynek i czas dojazdu z Rynku Głównego. | Map of Kraków: the universities of your programmes, the Vistula, the Main Square and travel time from the Main Square. |  |
 | `story.krk.vistula` | Wisła | Vistula |  |
 | `story.krk.km` | {m} km | {m} km |  |
 | `story.krk.rynek` | Rynek | Main Square |  |
 | `story.krk.hub` | Dworzec Główny | Kraków Główny |  |
 | `story.krk.min_from_hub` | {min} min z Dworca | {min} min from the station |  |
+| `story.krk.min_from_rynek` | {min} min z Rynku | {min} min from the Main Square |  |
 | `story.opt.none` | brak kierunku w Krakowie w bazie | no programme in Kraków in the database |  |
 | `story.back_questions` | ← Pytania | ← Questions |  |
 | `story.nav.aria` | Części wyników | Parts of the results |  |
@@ -301,8 +303,10 @@ Interface keys: 891, translated: 891. Data texts: 270.
 | `story.krakow.kicker` | Kraków | Kraków |  |
 | `story.krakow.title` | Gdzie to jest | Where it is |  |
 | `story.krakow.lead` | Uczelnie twoich kierunków i czas dojazdu z Dworca Głównego w zwykły poranek. Dotknij punktu. | The universities of your programmes and the travel time from Kraków Główny station (Dworzec Główny) on an ordinary morning. Tap a point. |  |
+| `story.krakow.lead_rynek` | Uczelnie twoich kierunków i czas dojazdu z Rynku Głównego w zwykły poranek. Dotknij punktu. | The universities of your programmes and the travel time from the Main Square (Rynek Główny) on an ordinary morning. Tap a point. |  |
 | `story.krakow.route` | Zaplanuj dojazd | Plan the journey |  |
 | `story.krakow.caption` | Schemat w skali: Wisła i Rynek dla orientacji, bez ulic. Okręgi co 2 km od Dworca Głównego. | Diagram to scale: the Vistula and the Main Square for orientation, no streets. Circles every 2 km from Kraków Główny station. |  |
+| `story.krakow.caption_rynek` | Schemat w skali: Wisła i Rynek dla orientacji, bez ulic. Okręgi co 2 km od Rynku Głównego. | Diagram to scale: the Vistula and the Main Square for orientation, no streets. Circles every 2 km from the Main Square (Rynek Główny). |  |
 | `story.file.kicker` | Twój plik | Your file |  |
 | `story.file.title` | Zabierz to ze sobą | Take it with you |  |
 | `story.file.lead` | W pliku są twoje odpowiedzi, kierunki i plan. Powstaje na tym urządzeniu i nigdzie nie jest wysyłany. Za pół roku wczytasz go i zobaczysz, co się zmieniło. | The file holds your answers, programmes and plan. It is made on this device and is never sent anywhere. In six months you can load it and see what has changed. |  |
@@ -526,10 +530,11 @@ Interface keys: 891, translated: 891. Data texts: 270.
 | `app.length.title` | Ile chcesz się uczyć? | How long do you want to study? |  |
 | `app.length.explain` | Krótka droga, np. szkoła policealna (1–2,5 roku, bezpłatna, bez matury) albo 3-letni licencjat, to pełnoprawna opcja. Zostawia otwarte dalsze studia. | A short route, e.g. post-secondary school (szkoła policealna: 1–2.5 years, free, no matura needed) or a 3-year bachelor's (licencjat), is a fully valid option. It keeps further study open. |  |
 | `app.length.private_q` | Czy bierzesz pod uwagę uczelnie prywatne? Są płatne. | Are you considering private universities? They charge fees. |  |
-| `app.length.start_q` | Ile minut jedziesz z domu na Dworzec Główny? | How many minutes does it take you to get from home to Kraków Główny station (Dworzec Główny)? |  |
-| `app.length.min` | {n} min | {n} min |  |
-| `app.length.from_file` | Z twojego pliku: {n} min. Dotknij, żeby zmienić. | From your file: {n} min. Tap to change. |  |
-| `app.length.note` | Liczymy z tego czas dojazdu na uczelnię. Zostaje na tym urządzeniu. | We use this to work out your travel time to university. It stays on this device. |  |
+| `app.length.start_q` | Skąd liczyć czas dojazdu? | Where should we count travel time from? |  |
+| `app.length.start_rynek` | Rynek Główny | Main Square (Rynek Główny) |  |
+| `app.length.start_dworzec` | Dworzec Główny | Kraków Główny station |  |
+| `app.length.start_note` | Liczymy od centrum, a nie od twojego domu, żeby nikt nie miał gorzej przez to, gdzie mieszka. | We count from the centre, not from your home, so nobody is worse off because of where they live. |  |
+| `app.length.old_start` | Twój plik miał {n} min z domu. Teraz czas liczymy od centrum. | Your file had {n} min from home. Now we count the time from the centre. |  |
 | `app.doubt.title` | Co cię najbardziej niepokoi w tym wyborze? | What worries you most about this choice? |  |
 | `app.doubt.optional` | Opcjonalnie. Możesz to pominąć. | Optional. You can skip it. |  |
 | `app.doubt.how_much` | Jak mocno to cię męczy? | How much does it bother you? |  |
@@ -545,7 +550,10 @@ Interface keys: 891, translated: 891. Data texts: 270.
 | `app.reflection.placeholder` | albo napisz po swojemu | or write your own |  |
 | `app.commute.outside` | poza Krakowem: {city}, trzeba się przeprowadzić | outside Kraków: {city}, you would need to move |  |
 | `app.commute.none` | czas dojazdu: brak danych | travel time: no data |  |
-| `app.commute.range` | z domu ok. {lo}–{hi} min | about {lo}–{hi} min from home |  |
+| `app.commute.from_rynek` | z Rynku ok. {lo}–{hi} min | about {lo}–{hi} min from the Main Square |  |
+| `app.commute.from_hub` | z Dworca ok. {lo}–{hi} min | about {lo}–{hi} min from the station |  |
+| `app.transport.method_rynek` | z przystanków przy Rynku Głównym (do 600 m pieszo, ten spacer też liczymy), wtorek rano 7:30–8:30, najwyżej jedna przesiadka | from the stops near the Main Square (Rynek Główny), up to 600 m on foot (we count that walk too), on a Tuesday morning 7:30–8:30, with at most one change |  |
+| `app.transport.method_hub` | z przystanków Dworzec Główny, wtorek rano 7:30–8:30, najwyżej jedna przesiadka | from the stops at Kraków Główny station (Dworzec Główny), on a Tuesday morning 7:30–8:30, with at most one change |  |
 | `app.transit.tram` | tramwaje {list} | trams {list} |  |
 | `app.transit.bus` | autobusy {list} | buses {list} |  |
 | `app.transit.stop` | przystanek {name} ({m} m): {lines} | stop {name} ({m} m): {lines} |  |
@@ -739,7 +747,7 @@ Interface keys: 891, translated: 891. Data texts: 270.
 | `app.path.next_steps` | Najbliższe kroki | Next steps |  |
 | `app.path.next_note` | Odhacz, co już zrobione. Zapisuje się tylko w tej karcie. | Tick what you have already done. It is saved only in this browser tab. |  |
 | `app.path.where` | Gdzie to jest | Where it is |  |
-| `app.path.transport` | Przystanki, linie i czasy z oficjalnego rozkładu jazdy Krakowa (rozkład na {asof}): {method}, plus twój dojazd na Dworzec Główny. Przed wyjazdem sprawdź trasę. | Stops, lines and times from the official Kraków timetable (timetable as of {asof}): {method}, plus your trip to Kraków Główny station (Dworzec Główny). Check the route before you leave. |  |
+| `app.path.transport` | Przystanki, linie i czasy z oficjalnego rozkładu jazdy Krakowa (rozkład na {asof}): {method}. Przed wyjazdem sprawdź trasę. | Stops, lines and times from the official Kraków timetable (timetable as of {asof}): {method}. Check the route before you leave. |  |
 | `app.path.all_places` | Wszystkie miejsca w bazie ({n}) | All places in the database ({n}) |  |
 | `app.path.germany_title` | Niemcy i dalej | Germany and beyond |  |
 | `app.path.germany` | Polska matura daje bezpośredni wstęp na niemieckie uczelnie. Większość licencjatów jest po niemiecku (C1), wiele magisterskich po angielsku. Obywatele UE nie płacą czesnego na publicznych uczelniach w Bawarii, tylko opłatę semestralną. Jedna z dróg: licencjat w Krakowie, magisterka w Monachium. | The Polish matura gives direct entry to German universities. Most bachelor's degrees are taught in German (C1), many master's degrees in English. EU citizens do not pay tuition fees at public universities in Bavaria, only a semester fee. One possible route: a bachelor's in Kraków, a master's in Munich. |  |
@@ -824,7 +832,7 @@ Interface keys: 891, translated: 891. Data texts: 270.
 | `app.results.more` | Pokaż więcej ({n}) | Show more ({n}) |  |
 | `app.results.lines` | Twoje linie w czasie | Your lines over time |  |
 | `app.results.lines_note` | Każda opcja to linia tramwajowa, a jej przystanki to kroki z datami. Wspólne przystanki to przesiadki: do jesieni 2027 wszystkie drogi biegną razem, więc zmiana linii jest normalna. Pomarańczowy przystanek oznacza, że przed 7 lutego coś warto zmienić w deklaracji. | Each option is a tram line, and its stops are steps with dates. Shared stops are changes: until autumn 2027 all roads run together, so switching lines is normal. An orange stop means something is worth changing in your declaration before 7 February. |  |
-| `app.results.transport` | Przystanki, linie i czasy policzone z oficjalnego rozkładu jazdy Krakowa (GTFS, rozkład na {asof}): {method}, plus twój dojazd na Dworzec Główny. Linie i objazdy się zmieniają, więc przed wyjazdem sprawdź trasę. | Stops, lines and times calculated from the official Kraków timetable (GTFS, timetable as of {asof}): {method}, plus your trip to Kraków Główny station (Dworzec Główny). Lines and diversions change, so check the route before you leave. |  |
+| `app.results.transport` | Przystanki, linie i czasy policzone z oficjalnego rozkładu jazdy Krakowa (GTFS, rozkład na {asof}): {method}. Linie i objazdy się zmieniają, więc przed wyjazdem sprawdź trasę. | Stops, lines and times calculated from the official Kraków timetable (GTFS, timetable as of {asof}): {method}. Lines and diversions change, so check the route before you leave. |  |
 | `app.results.no_times` | Czasy dojazdu są jeszcze liczone. | Travel times are still being calculated. |  |
 | `app.results.addr_check` | adres do sprawdzenia | address to check |  |
 | `app.results.germany` | Polska matura daje bezpośredni wstęp na niemieckie uczelnie. Większość studiów licencjackich jest po niemiecku (poziom C1), wiele magisterskich po angielsku. Obywatele UE nie płacą czesnego na uczelniach publicznych w Bawarii, tylko opłatę semestralną. Jedna z dróg: licencjat w Krakowie, magisterka w Monachium. Szczegóły pojawią się w kolejnej wersji. | The Polish matura gives direct entry to German universities. Most bachelor's degrees are taught in German (level C1), many master's degrees in English. EU citizens do not pay tuition fees at public universities in Bavaria, only a semester fee. One possible route: a bachelor's in Kraków, a master's in Munich. Details will come in a later version. |  |

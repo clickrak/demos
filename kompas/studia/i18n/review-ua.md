@@ -3,7 +3,7 @@
 Read the right column. Write a better wording in the last column where it sounds wrong, stiff or too Polish.
 HTML tags (`<b>`, `<a ...>`) and `{placeholders}` must stay as they are.
 
-Interface keys: 891, translated: 891. Data texts: 1262.
+Interface keys: 899, translated: 899. Data texts: 1262.
 
 | key | Polski | Українська | correction |
 |---|---|---|---|
@@ -190,7 +190,7 @@ Interface keys: 891, translated: 891. Data texts: 1262.
 | `foot.privacy` | Odpowiedzi są tylko w tej karcie przeglądarki. Zapisujesz je w pliku, który zostaje u ciebie. | Відповіді зберігаються лише в цій вкладці браузера. Ти можеш зберегти їх у файл, який залишається в тебе. |  |
 | `foot.save` | Zapisz postęp do pliku | Зберегти прогрес у файл |  |
 | `foot.load` | Wczytaj plik | Завантажити файл |  |
-| `foot.month` | listopad 2026 | листопад 2026 |  |
+| `foot.month` | grudzień 2026 | грудень 2026 |  |
 | `theme.toLight` | Włącz jasny motyw | Увімкнути світлу тему |  |
 | `theme.toDark` | Włącz ciemny motyw | Увімкнути темну тему |  |
 | `theme.light` | Jasny motyw | Світла тема |  |
@@ -219,11 +219,13 @@ Interface keys: 891, translated: 891. Data texts: 1262.
 | `story.tram.end` | dyplom, pierwsza praca | диплом, перша робота |  |
 | `story.tram.aria` | Linie w czasie: kroki od dziś do pierwszej pracy dla każdej opcji. | Лінії в часі: кроки від сьогодні до першої роботи для кожного варіанта. |  |
 | `story.krk.aria` | Schemat Krakowa: uczelnie twoich kierunków, Wisła, Rynek i czas dojazdu z Dworca Głównego. | Схема Кракова: виші твоїх напрямів, Висла, Ринок і час дороги від Головного вокзалу. |  |
+| `story.krk.aria_rynek` | Schemat Krakowa: uczelnie twoich kierunków, Wisła, Rynek i czas dojazdu z Rynku Głównego. | Схема Кракова: виші твоїх напрямів, Висла, Ринок і час дороги від Ринкової площі. |  |
 | `story.krk.vistula` | Wisła | Висла |  |
 | `story.krk.km` | {m} km | {m} км |  |
 | `story.krk.rynek` | Rynek | Ринок |  |
 | `story.krk.hub` | Dworzec Główny | Головний вокзал |  |
 | `story.krk.min_from_hub` | {min} min z Dworca | {min} хв від вокзалу |  |
+| `story.krk.min_from_rynek` | {min} min z Rynku | {min} хв від Ринку |  |
 | `story.opt.none` | brak kierunku w Krakowie w bazie | у базі немає напряму в Кракові |  |
 | `story.back_questions` | ← Pytania | ← Питання |  |
 | `story.nav.aria` | Części wyników | Частини результатів |  |
@@ -301,8 +303,10 @@ Interface keys: 891, translated: 891. Data texts: 1262.
 | `story.krakow.kicker` | Kraków | Краків |  |
 | `story.krakow.title` | Gdzie to jest | Де це |  |
 | `story.krakow.lead` | Uczelnie twoich kierunków i czas dojazdu z Dworca Głównego w zwykły poranek. Dotknij punktu. | Виші твоїх напрямів і час дороги від Головного вокзалу звичайного ранку. Торкнись точки. |  |
+| `story.krakow.lead_rynek` | Uczelnie twoich kierunków i czas dojazdu z Rynku Głównego w zwykły poranek. Dotknij punktu. | Виші твоїх напрямів і час дороги від Ринкової площі (Rynek Główny) звичайного ранку. Торкнись точки. |  |
 | `story.krakow.route` | Zaplanuj dojazd | Спланувати дорогу |  |
 | `story.krakow.caption` | Schemat w skali: Wisła i Rynek dla orientacji, bez ulic. Okręgi co 2 km od Dworca Głównego. | Схема в масштабі: Висла й Ринок для орієнтиру, без вулиць. Кола кожні 2 км від Головного вокзалу. |  |
+| `story.krakow.caption_rynek` | Schemat w skali: Wisła i Rynek dla orientacji, bez ulic. Okręgi co 2 km od Rynku Głównego. | Схема в масштабі: Висла й Ринок для орієнтиру, без вулиць. Кола кожні 2 км від Ринкової площі (Rynek Główny). |  |
 | `story.file.kicker` | Twój plik | Твій файл |  |
 | `story.file.title` | Zabierz to ze sobą | Забери це із собою |  |
 | `story.file.lead` | W pliku są twoje odpowiedzi, kierunki i plan. Powstaje na tym urządzeniu i nigdzie nie jest wysyłany. Za pół roku wczytasz go i zobaczysz, co się zmieniło. | У файлі твої відповіді, напрями й план. Він створюється на цьому пристрої й нікуди не надсилається. Через пів року завантажиш його й побачиш, що змінилося. |  |
@@ -526,10 +530,11 @@ Interface keys: 891, translated: 891. Data texts: 1262.
 | `app.length.title` | Ile chcesz się uczyć? | Скільки хочеш навчатися? |  |
 | `app.length.explain` | Krótka droga, np. szkoła policealna (1–2,5 roku, bezpłatna, bez matury) albo 3-letni licencjat, to pełnoprawna opcja. Zostawia otwarte dalsze studia. | Короткий шлях, напр. післясередня школа (1–2,5 року, безкоштовна, без матури) або 3-річний ліценціат, — повноцінний варіант. Він залишає відкритим подальше навчання. |  |
 | `app.length.private_q` | Czy bierzesz pod uwagę uczelnie prywatne? Są płatne. | Чи розглядаєш приватні виші? Вони платні. |  |
-| `app.length.start_q` | Ile minut jedziesz z domu na Dworzec Główny? | Скільки хвилин їдеш з дому до Головного вокзалу (Dworzec Główny)? |  |
-| `app.length.min` | {n} min | {n} хв |  |
-| `app.length.from_file` | Z twojego pliku: {n} min. Dotknij, żeby zmienić. | З твого файлу: {n} хв. Торкнись, щоб змінити. |  |
-| `app.length.note` | Liczymy z tego czas dojazdu na uczelnię. Zostaje na tym urządzeniu. | З цього рахуємо час дороги до вишу. Лишається на цьому пристрої. |  |
+| `app.length.start_q` | Skąd liczyć czas dojazdu? | Звідки рахувати час дороги? |  |
+| `app.length.start_rynek` | Rynek Główny | Ринкова площа (Rynek Główny) |  |
+| `app.length.start_dworzec` | Dworzec Główny | Головний вокзал (Dworzec Główny) |  |
+| `app.length.start_note` | Liczymy od centrum, a nie od twojego domu, żeby nikt nie miał gorzej przez to, gdzie mieszka. | Ми рахуємо від центру, а не від твого дому, щоб ніхто не мав гірше через те, де живе. |  |
+| `app.length.old_start` | Twój plik miał {n} min z domu. Teraz czas liczymy od centrum. | У твоєму файлі було {n} хв з дому. Тепер час рахуємо від центру. |  |
 | `app.doubt.title` | Co cię najbardziej niepokoi w tym wyborze? | Що найбільше непокоїть у цьому виборі? |  |
 | `app.doubt.optional` | Opcjonalnie. Możesz to pominąć. | Необовʼязково. Можна пропустити. |  |
 | `app.doubt.how_much` | Jak mocno to cię męczy? | Наскільки це тебе турбує? |  |
@@ -545,7 +550,10 @@ Interface keys: 891, translated: 891. Data texts: 1262.
 | `app.reflection.placeholder` | albo napisz po swojemu | або напиши по-своєму |  |
 | `app.commute.outside` | poza Krakowem: {city}, trzeba się przeprowadzić | поза Краковом: {city}, треба переїжджати |  |
 | `app.commute.none` | czas dojazdu: brak danych | час дороги: немає даних |  |
-| `app.commute.range` | z domu ok. {lo}–{hi} min | з дому бл. {lo}–{hi} хв |  |
+| `app.commute.from_rynek` | z Rynku ok. {lo}–{hi} min | від Ринку бл. {lo}–{hi} хв |  |
+| `app.commute.from_hub` | z Dworca ok. {lo}–{hi} min | від вокзалу бл. {lo}–{hi} хв |  |
+| `app.transport.method_rynek` | z przystanków przy Rynku Głównym (do 600 m pieszo, ten spacer też liczymy), wtorek rano 7:30–8:30, najwyżej jedna przesiadka | від зупинок біля Ринкової площі (Rynek Główny), до 600 м пішки (цю прогулянку теж рахуємо), у вівторок уранці 7:30–8:30, щонайбільше одна пересадка |  |
+| `app.transport.method_hub` | z przystanków Dworzec Główny, wtorek rano 7:30–8:30, najwyżej jedna przesiadka | від зупинок біля Головного вокзалу (Dworzec Główny), у вівторок уранці 7:30–8:30, щонайбільше одна пересадка |  |
 | `app.transit.tram` | tramwaje {list} | трамваї {list} |  |
 | `app.transit.bus` | autobusy {list} | автобуси {list} |  |
 | `app.transit.stop` | przystanek {name} ({m} m): {lines} | зупинка {name} ({m} м): {lines} |  |
@@ -739,7 +747,7 @@ Interface keys: 891, translated: 891. Data texts: 1262.
 | `app.path.next_steps` | Najbliższe kroki | Найближчі кроки |  |
 | `app.path.next_note` | Odhacz, co już zrobione. Zapisuje się tylko w tej karcie. | Познач, що вже зроблено. Зберігається лише в цій вкладці. |  |
 | `app.path.where` | Gdzie to jest | Де це |  |
-| `app.path.transport` | Przystanki, linie i czasy z oficjalnego rozkładu jazdy Krakowa (rozkład na {asof}): {method}, plus twój dojazd na Dworzec Główny. Przed wyjazdem sprawdź trasę. | Зупинки, лінії й час з офіційного розкладу руху Кракова (розклад на {asof}): {method}, плюс твоя дорога до Головного вокзалу (Dworzec Główny). Перед виїздом перевір маршрут. |  |
+| `app.path.transport` | Przystanki, linie i czasy z oficjalnego rozkładu jazdy Krakowa (rozkład na {asof}): {method}. Przed wyjazdem sprawdź trasę. | Зупинки, лінії й час з офіційного розкладу руху Кракова (розклад на {asof}): {method}. Перед виїздом перевір маршрут. |  |
 | `app.path.all_places` | Wszystkie miejsca w bazie ({n}) | Усі місця в базі ({n}) |  |
 | `app.path.germany_title` | Niemcy i dalej | Німеччина й далі |  |
 | `app.path.germany` | Polska matura daje bezpośredni wstęp na niemieckie uczelnie. Większość licencjatów jest po niemiecku (C1), wiele magisterskich po angielsku. Obywatele UE nie płacą czesnego na publicznych uczelniach w Bawarii, tylko opłatę semestralną. Jedna z dróg: licencjat w Krakowie, magisterka w Monachium. | Польська матура дає прямий вступ до німецьких вишів. Більшість програм ліценціата німецькою (C1), багато магістерських — англійською. Громадяни ЄС не платять за навчання в державних вишах Баварії, лише семестровий внесок. Один зі шляхів: ліценціат у Кракові, магістратура в Мюнхені. |  |
@@ -824,7 +832,7 @@ Interface keys: 891, translated: 891. Data texts: 1262.
 | `app.results.more` | Pokaż więcej ({n}) | Покажи ще ({n}) |  |
 | `app.results.lines` | Twoje linie w czasie | Твої лінії в часі |  |
 | `app.results.lines_note` | Każda opcja to linia tramwajowa, a jej przystanki to kroki z datami. Wspólne przystanki to przesiadki: do jesieni 2027 wszystkie drogi biegną razem, więc zmiana linii jest normalna. Pomarańczowy przystanek oznacza, że przed 7 lutego coś warto zmienić w deklaracji. | Кожен варіант — трамвайна лінія, а її зупинки — кроки з датами. Спільні зупинки — це пересадки: до осені 2027 усі шляхи йдуть разом, тож зміна лінії — це нормально. Помаранчева зупинка означає, що до 7 лютого в декларації варто щось змінити. |  |
-| `app.results.transport` | Przystanki, linie i czasy policzone z oficjalnego rozkładu jazdy Krakowa (GTFS, rozkład na {asof}): {method}, plus twój dojazd na Dworzec Główny. Linie i objazdy się zmieniają, więc przed wyjazdem sprawdź trasę. | Зупинки, лінії й час пораховано з офіційного розкладу руху Кракова (GTFS, розклад на {asof}): {method}, плюс твоя дорога до Головного вокзалу (Dworzec Główny). Лінії й об'їзди змінюються, тож перед виїздом перевір маршрут. |  |
+| `app.results.transport` | Przystanki, linie i czasy policzone z oficjalnego rozkładu jazdy Krakowa (GTFS, rozkład na {asof}): {method}. Linie i objazdy się zmieniają, więc przed wyjazdem sprawdź trasę. | Зупинки, лінії й час пораховано з офіційного розкладу руху Кракова (GTFS, розклад на {asof}): {method}. Лінії й об'їзди змінюються, тож перед виїздом перевір маршрут. |  |
 | `app.results.no_times` | Czasy dojazdu są jeszcze liczone. | Час дороги ще рахується. |  |
 | `app.results.addr_check` | adres do sprawdzenia | адресу треба перевірити |  |
 | `app.results.germany` | Polska matura daje bezpośredni wstęp na niemieckie uczelnie. Większość studiów licencjackich jest po niemiecku (poziom C1), wiele magisterskich po angielsku. Obywatele UE nie płacą czesnego na uczelniach publicznych w Bawarii, tylko opłatę semestralną. Jedna z dróg: licencjat w Krakowie, magisterka w Monachium. Szczegóły pojawią się w kolejnej wersji. | Польська матура дає прямий вступ до німецьких вишів. Більшість програм ліценціата німецькою (рівень C1), багато магістерських — англійською. Громадяни ЄС не платять за навчання в державних вишах Баварії, лише семестровий внесок. Один зі шляхів: ліценціат у Кракові, магістратура в Мюнхені. Подробиці з'являться в наступній версії. |  |
