@@ -3,7 +3,7 @@
 Read the right column. Write a better wording in the last column where it sounds wrong, stiff or too Polish.
 HTML tags (`<b>`, `<a ...>`) and `{placeholders}` must stay as they are.
 
-Interface keys: 899, translated: 899. Data texts: 1262.
+Interface keys: 919, translated: 919. Data texts: 1262.
 
 | key | Polski | Українська | correction |
 |---|---|---|---|
@@ -906,6 +906,26 @@ Interface keys: 899, translated: 899. Data texts: 1262.
 | `app.src.page.lead` | Każda informacja w Kompasie ma źródło. Tu jest pełna lista. Źródła: {n}, w tym „do sprawdzenia”: {check}. | Кожен факт у Компасі має джерело. Ось повний список. Джерел: {n}, з них «до перевірки»: {check}. |  |
 | `app.src.page.check` | do sprawdzenia | до перевірки |  |
 | `app.src.page.note` | Kompas nie łączy się z tymi stronami w czasie działania: dane są zapisane w aplikacji, a źródła możesz sprawdzić sam. Data przy źródle to miesiąc, z którego są dane. | Компас не підключається до цих сайтів під час роботи: дані збережені в застосунку, а джерела ти можеш перевірити сам. Дата біля джерела — це місяць, з якого взято дані. |  |
+| `app.psum.open` | Strona dla rodziców | Сторінка для батьків |  |
+| `app.psum.title` | Kompas – podsumowanie dla rodziny | Компас – підсумок для родини |  |
+| `app.psum.date` | {date} · Kompas Studia v{v} | {date} · Kompas Studia v{v} |  |
+| `app.psum.lead` | To kierunki do sprawdzenia, nie ocena. Wybór należy do ciebie. | Це напрями, які варто перевірити, а не оцінка. Вибір за тобою. |  |
+| `app.psum.print` | Drukuj / zapisz PDF | Друк / зберегти PDF |  |
+| `app.psum.back` | Wróć do kompasu | Повернутися до компаса |  |
+| `app.psum.strengths` | Mocne strony | Сильні сторони |  |
+| `app.psum.directions` | Kierunki do sprawdzenia | Напрями для перевірки |  |
+| `app.psum.band.0` | mocne dopasowanie | сильний збіг |  |
+| `app.psum.band.1` | dobre dopasowanie | добрий збіг |  |
+| `app.psum.band.2` | warte sprawdzenia | варто перевірити |  |
+| `app.psum.studies` | Studia do sprawdzenia | Навчання у вишах для перевірки |  |
+| `app.psum.no_stars` | Nic nie oznaczono gwiazdką – to pierwsze opcje z każdego kierunku. | Зірочкою нічого не позначено – це перші варіанти з кожного напряму. |  |
+| `app.psum.decl_title` | Deklaracja maturalna | Декларація про матуру (deklaracja maturalna) |  |
+| `app.psum.decl_best` | Jedno rozszerzenie więcej, które daje najwięcej: <b>{subject}</b> – lepiej pasuje do {n} z {m} studiów z listy. | Ще один розширений рівень, який дає найбільше: <b>{subject}</b> – краще підходить для {n} із {m} програм навчання зі списку. |  |
+| `app.psum.decl_none` | Obecne rozszerzenia już pasują; jedno więcej niewiele zmienia. | Теперішні розширені рівні вже підходять; ще один майже нічого не змінить. |  |
+| `app.psum.decl_noext` | Rozszerzenia nie są jeszcze zaznaczone w aplikacji. | Розширені рівні в застосунку ще не позначено. |  |
+| `app.psum.decl_date` | Deklarację maturalną składa się do {date}. | Декларацію про матуру подають до {date}. |  |
+| `app.psum.steps` | Kolejne małe kroki | Наступні маленькі кроки |  |
+| `app.psum.foot` | Kompas Studia v{v} · źródło każdej informacji: {addr} | Kompas Studia v{v} · джерело кожної інформації: {addr} |  |
 | `questions.activities[a1].text` | Znaleźć błąd w programie albo w arkuszu kalkulacyjnym. | Знайти помилку в програмі чи в електронній таблиці. |  |
 | `questions.activities[a2].text` | Wytłumaczyć koledze trudny temat tak, żeby zrozumiał. | Пояснити другові складну тему так, щоб він зрозумів. |  |
 | `questions.activities[a3].text` | Zaopiekować się kimś po kontuzji. | Доглянути когось після травми. |  |

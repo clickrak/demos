@@ -193,11 +193,13 @@ function railHtml(s) {
 const glossaryScreen = { id: 'slownik', ch: null, view: vGlossary };
 const ukrScreen = { id: 'ukraina', ch: null, view: vUkraine }; // v3.7: information page for a holder of a Ukrainian school certificate
 const srcScreen = { id: 'zrodla', ch: null, view: vSources }; // v3.8: every source of the app on one page
+const parentScreen = { id: 'rodzic', ch: null, view: vParent }; // v3.10: one printable A4 page for the family table
 function current() {
   const id = (location.hash.match(/^#\/([\w-]+)/) || [])[1] || 'start';
   if (id === 'slownik') return glossaryScreen;
   if (id === 'ukraina') return ukrScreen;
   if (id === 'zrodla') return srcScreen;
+  if (id === 'rodzic') return parentScreen;
   return screens.find(s => s.id === id) || screens[0];
 }
 
@@ -229,6 +231,7 @@ function render() {
   notice = '';
   if (s.id !== 'start') A.lastScreen = s.id;
   document.body.classList.remove('has-tabs');
+  document.documentElement.classList.toggle('printing-parent', s.id === 'rodzic'); // print rules of the parent page apply only here
   document.body.classList.toggle('in-q', inQ);
   document.body.classList.toggle('story', s.id === 'kompas' && !needResults());
   if (storyCleanup) { storyCleanup(); storyCleanup = null; }
@@ -305,6 +308,52 @@ function vSources() {
     <div class="card"><ul class="srclist">${all.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a> <span class="small muted">· ${esc(x.asOf || '')}</span>${x.status !== 'sourced' ? ` <span class="badge warn">${t('app.src.page.check')}</span>` : ''}</li>`).join('')}</ul>
     <p class="small muted">${t('app.src.page.note')}</p></div>
     <div class="nav"><button class="btn ghost" data-go="start">${t('gloss.back')}</button></div>`;
+}
+
+// v3.10: "Strona dla rodziców", one A4 page for the family table. Only what the app already shows (no new facts),
+// no percentages, points or thresholds. The kid's doubt, reflection and typed proofs stay off this page.
+const hostOf = u => { try { return new URL(u).host.replace(/^www\./, ''); } catch { return ''; } };
+const bandText = c => { const i = data.config.bands.findIndex(b => b.label === c.band); return i >= 0 ? t('app.psum.band.' + i) : c.band; };
+function parentOffers(r) {
+  const s = r.slots, all = r.cards.flatMap(c => c.offers);
+  const hit = id => (s.quick && s.quick.o.offer.id === id ? s.quick.o : null) || all.find(x => x.offer.id === id);
+  const stars = (A.stars || []).map(hit).filter(Boolean);
+  if (stars.length) return { list: stars.slice(0, 4), stars: true };
+  const firsts = s.best.map(c => c.offers.find(x => x.check.reachable) || c.offers.find(x => !x.check.hidden)).filter(Boolean); // same rule as planFocus
+  return { list: [...new Map(firsts.map(x => [x.offer.id, x])).values()].slice(0, 4), stars: false };
+}
+function vParent() {
+  if (needResults()) return vResults();
+  const r = scoreAll(A, data), s = r.slots;
+  const date = new Date().toLocaleDateString(LOCALE[getLang()], { day: 'numeric', month: 'long', year: 'numeric' });
+  const strengths = provenStrengths(A).map(x => `<span class="ps-chip">${esc(nameOf(x.id))}</span>`).join('');
+  const dirs = [...s.best, s.surprise].filter(Boolean).map((c, i) => `<li class="${i === 3 ? 'ps-cut1' : ''}"><span class="ps-ico">${icon(c.card.cluster)}</span><span><b>${esc(c.card.name)}</b>
+    <span class="small ps-band">${i === s.best.length ? t('app.slot.surprise') + ' · ' : ''}${esc(bandText(c))}</span>${c.reasons[0] ? `<span class="small ps-why">${esc(c.reasons[0])}</span>` : ''}</span></li>`).join('');
+  const po = parentOffers(r);
+  const offs = po.list.map(({ offer: o, check: chk }, i) => { const cp = campus(o.campus), host = /^https?:\/\//.test(o.url || '') ? hostOf(o.url) : '';
+    const req = [...chk.ok.map(x => esc(x)), ...chk.blocked.map(x => `<span class="ps-warn">! ${esc(x)}</span>`), ...chk.flags.map(x => `<span class="ps-warn">! ${esc(x)}</span>`)].join('; ');
+    return `<li class="${i === 3 ? 'ps-cut2' : ''}"><b>${esc(o.name)}</b>${plName(o)}<br><span class="small">${esc(o.institution)}${cp?.city && cp.city !== 'Kraków' ? ', ' + esc(cp.city) : ', Kraków'} · ${esc(nm('level', o.level))} · ${plural(o.durationYears, 'app.years', { n: num(o.durationYears) })}</span>
+      ${req ? `<br><span class="small">${req}</span>` : ''}<br><span class="small muted">${cp ? commute(cp) : ''}${host ? ` · ${esc(host)}` : ''}</span></li>`; }).join('');
+  const h = declarationHelp(r, A, data), g = h.gains[0], dep = h.full.length + h.part.length + h.weak.length + h.closed.length;
+  const decl = !(A.rozszerzenia || []).length ? t('app.psum.decl_noext') : g ? t('app.psum.decl_best', { subject: esc(nm('subject', g.subject)), n: g.opens.length + g.better.length, m: dep }) : t('app.psum.decl_none');
+  const steps = planItems(planFocus(s, A), data).map(it => `<li><span class="ps-box" aria-hidden="true"></span><span><span class="when">${esc(it.when)}</span> ${esc(it.text)}</span></li>`).join('');
+  const ukr = ukraineInResults(s);
+  const addr = (location.host + location.pathname).replace(/index\.html$/, '') + '#/zrodla';
+  return `<div class="parent">
+    <header class="ps-head"><h1>${t('app.psum.title')}</h1><p class="small muted">${t('app.psum.date', { date: esc(date), v: esc(data.config.appVersion) })}</p>
+      <p class="lead">${t('app.psum.lead')}</p></header>
+    <div class="actions noprint"><button class="btn" data-pprint>${t('app.psum.print')}</button><button class="btn ghost" data-go="kompas">${t('app.psum.back')}</button></div>
+    <div class="ps-cols"><div class="ps-col">
+      <section><h2>${t('app.psum.strengths')}</h2><div class="ps-chips">${strengths}</div></section>
+      <section><h2>${t('app.psum.directions')}</h2><ul class="ps-dirs">${dirs}</ul></section>
+      <section><h2>${t('app.psum.decl_title')}</h2><p class="small">${decl}</p><p class="small muted">${t('app.psum.decl_date', { date: esc(data.config.declarationDeadline) })}</p></section>
+      ${ukr.length ? `<section class="ps-cut3"><p class="small"><b>${t('app.ukr.report_title')}:</b> ${esc(ukr.map(o => `${o.name} (${shortInst(o.institution)})`).join(', '))}</p></section>` : ''}
+    </div><div class="ps-col">
+      <section><h2>${t('app.psum.studies')}</h2>${po.stars ? '' : `<p class="small muted">${t('app.psum.no_stars')}</p>`}${offs ? `<ul class="ps-offs">${offs}</ul>` : `<p class="small muted">${t('app.results.no_study')}</p>`}</section>
+      <section><h2>${t('app.psum.steps')}</h2><ul class="ps-steps">${steps}</ul></section>
+    </div></div>
+    <p class="small muted ps-foot">${t('app.psum.foot', { v: esc(data.config.appVersion), addr: esc(addr) })}</p>
+  </div>`;
 }
 
 function vStart() {
@@ -1256,7 +1305,7 @@ function vPartFile() {
   return `${partHead(PARTS[4], t('app.file.lead'))}
     ${changesSince(r)}
     <div class="actions"><button class="btn" data-export="download">${t('app.file.download')}</button><button class="btn ghost" data-export="copy">${t('app.file.copy')}</button>
-      <button class="btn ghost" data-export="print">${t('app.file.print')}</button><button class="btn ghost" data-go="wyniki">${t('app.file.full_report')}</button></div>
+      <button class="btn ghost" data-export="print">${t('app.file.print')}</button><button class="btn ghost" data-go="wyniki">${t('app.file.full_report')}</button><button class="btn ghost" data-go="rodzic">${t('app.psum.open')}</button></div>
     <p id="msg" class="small muted" role="status"></p>
     <div class="card loadcard"><h3>${t('app.file.older')}</h3><label class="btn ghost filebtn">${t('app.file.load_md')}<input type="file" accept=".md,text/markdown,text/plain" data-load></label></div>
     ${doubt ? `<div class="card"><h3>${t('app.doubt.worry')}</h3><p>${doubt.card}</p>${A.doubtStrong ? '<p class="notice">' + t('app.doubt.help') + '</p>' : ''}</div>` : ''}
@@ -1399,7 +1448,7 @@ function vResults() {
   return `
     <h1>${t('app.results.title')}</h1><p class="small muted noprint">${t('app.results.intro')}</p>
     ${changesSince(r)}
-    <nav class="rmenu noprint" aria-label="${t('app.tabs.label')}"><button data-go="kompas">${t('app.tab.compass')}</button>${[['r-mocne', t('app.rmenu.strengths')], ['r-drogi', t('app.rmenu.roads')], ['r-opcje', t('app.rmenu.options')], ['porownanie', t('app.rmenu.compare')], ['deklaracja', t('app.rmenu.declaration')], ['r-linie', t('app.rmenu.lines')], ['r-miejsca', t('app.rmenu.places')], ['r-plik', t('app.rmenu.file')]].map(([id, t]) => `<button data-scroll="${id}">${t}</button>`).join('')}</nav>
+    <nav class="rmenu noprint" aria-label="${t('app.tabs.label')}"><button data-go="kompas">${t('app.tab.compass')}</button>${[['r-mocne', t('app.rmenu.strengths')], ['r-drogi', t('app.rmenu.roads')], ['r-opcje', t('app.rmenu.options')], ['porownanie', t('app.rmenu.compare')], ['deklaracja', t('app.rmenu.declaration')], ['r-linie', t('app.rmenu.lines')], ['r-miejsca', t('app.rmenu.places')], ['r-plik', t('app.rmenu.file')]].map(([id, t]) => `<button data-scroll="${id}">${t}</button>`).join('')}<button data-go="rodzic">${t('app.psum.open')}</button></nav>
     <h2 id="r-mocne">${t('app.results.strengths')}</h2><div class="card reveal screen-only"><ul>${proven}</ul></div>
     <section class="print-only cutouts"><p class="small">${t('app.results.cutouts')}</p><div class="cut">${provenStrengths(A).map(x => `<div class="cutcard"><b>${esc(data.strengths.find(y => y.id === x.id).name)}</b><span>${esc(proofText(x.proof))}</span></div>`).join('')}</div></section>
     <h2 id="r-drogi">${t('app.results.roads')}</h2>
@@ -1505,6 +1554,7 @@ document.addEventListener('click', e => {
   if (!t) return;
   const d = t.dataset;
   if (d.uilang !== undefined) { switchLang(d.uilang); return; }
+  if (d.pprint !== undefined) { window.print(); return; }
   if (d.skintoggle !== undefined) { skin = SKINS[(SKINS.indexOf(skin) + 1) % SKINS.length]; applySkin(true); return; }
   if (d.skinpick !== undefined) { skin = d.skinpick || null; applySkin(true); return; }
   const tk = ['set', 'toggle', 'value', 'strength', 'lang', 'sector', 'sport', 'idea'].find(k => d[k] !== undefined);

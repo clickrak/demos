@@ -233,3 +233,46 @@ html[data-skin="pop"] .force .tag-s.on, html[data-skin="pop"] .sector:hover .sec
 html[data-skin="pop"] .sec-go { color: #111; border-color: #111; background: #fff; }
 html[data-skin="pop"] .sec-more { border-color: #111; }
 .cmp-table thead td { width: 170px; }
+
+/* ---- v3.10: "Strona dla rodziców" (#/rodzic), one A4 page for the family table ---- */
+.parent h1 { margin: 0 0 4px; font-size: clamp(1.4rem, 4.5vw, 2rem); }
+.parent h2 { font-size: 1.05rem; margin: 18px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+.parent .lead { margin: 6px 0 0; }
+.ps-cols { display: grid; gap: 0 28px; }
+@media (min-width: 900px) { .ps-cols { grid-template-columns: 1fr 1.15fr; } }
+.ps-col { min-width: 0; }
+.ps-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ps-chip { border: 1.5px solid var(--line); border-radius: 99px; padding: 3px 11px; font-weight: 600; font-size: .92rem; background: var(--card); }
+.ps-dirs, .ps-offs, .ps-steps { list-style: none; margin: 0; padding: 0; }
+.ps-dirs li { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 10px; }
+.ps-dirs li > span:last-child { display: flex; flex-direction: column; min-width: 0; }
+.ps-ico { flex: none; width: 30px; height: 30px; color: var(--muted); }
+.ps-ico svg { width: 100%; height: 100%; }
+.ps-band { color: var(--accent); font-weight: 600; }
+.ps-why { color: var(--muted); }
+.ps-offs li { margin: 0 0 10px; padding-left: 10px; border-left: 3px solid var(--line); overflow-wrap: anywhere; }
+.ps-warn { color: var(--warn, #9a5b00); font-weight: 600; }
+.ps-steps li { display: flex; gap: 8px; margin: 0 0 7px; font-size: .92rem; }
+.ps-steps .when { font-weight: 600; }
+.ps-box { flex: none; width: 13px; height: 13px; margin-top: 4px; border: 1.5px solid currentColor; border-radius: 2px; }
+.ps-foot { margin-top: 18px; padding-top: 8px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+@page parentpage { size: A4; margin: 12mm; }
+@media print {
+  html.printing-parent main { max-width: none; padding: 0; margin: 0; }
+  html.printing-parent .parent { page: parentpage; font-size: 10.5pt; line-height: 1.35; color: #000; }
+  html.printing-parent .parent h1 { font-size: 17pt; }
+  html.printing-parent .parent h2 { font-size: 11.5pt; margin: 9px 0 5px; border-color: #999; }
+  html.printing-parent .parent .lead { font-size: 10.5pt; }
+  html.printing-parent .parent .small { font-size: 9.5pt; }
+  html.printing-parent .ps-cols { grid-template-columns: 1fr 1.2fr; gap: 0 7mm; }
+  html.printing-parent .ps-chip { border-color: #777; background: #fff; padding: 1px 8px; font-size: 10pt; }
+  html.printing-parent .ps-ico { width: 22px; height: 22px; color: #666; }
+  html.printing-parent .ps-band { color: #000; }
+  html.printing-parent .ps-why, html.printing-parent .parent .muted { color: #444; }
+  html.printing-parent .ps-offs li { border-color: #999; margin-bottom: 6px; }
+  html.printing-parent .ps-dirs li { margin-bottom: 6px; }
+  html.printing-parent .ps-steps li { font-size: 10pt; margin-bottom: 4px; }
+  html.printing-parent .ps-foot { margin-top: 8px; border-color: #999; }
+  html.printing-parent .parent * { text-shadow: none !important; }
+  html.printing-parent .ps-warn, html.printing-parent .ps-steps .when, html.printing-parent .parent b { color: #000 !important; }
+}

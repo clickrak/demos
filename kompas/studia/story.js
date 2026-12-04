@@ -265,7 +265,7 @@ export function storyHtml(ctx) {
         <p class="lead">${t('story.file.lead')}</p>
         <label class="field" for="cando">${t('story.file.cando')}</label>
         ${ctx.candoChips()}<input id="cando" type="text" data-field="canDo" value="${esc(ctx.A.canDo)}">
-        <div class="sactions"><button class="sbtn" data-export="download">${t('story.file.download')}</button><button class="sbtn ghost" data-export="print">${t('story.file.print')}</button><button class="sbtn ghost" data-export="copy">${t('story.file.copy')}</button>
+        <div class="sactions"><button class="sbtn" data-export="download">${t('story.file.download')}</button><button class="sbtn ghost" data-export="print">${t('story.file.print')}</button><button class="sbtn ghost" data-export="copy">${t('story.file.copy')}</button><button class="sbtn ghost" data-go="rodzic">${t('app.psum.open')}</button>
           <label class="sbtn ghost filebtn">${t('story.file.load')}<input type="file" accept=".md,text/markdown,text/plain" data-load></label></div>
         <p id="msg" class="small muted" role="status"></p>
         ${ctx.changes()}</div>

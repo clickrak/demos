@@ -3,7 +3,7 @@
 Read the right column. Write a better wording in the last column where it sounds wrong, stiff or too Polish.
 HTML tags (`<b>`, `<a ...>`) and `{placeholders}` must stay as they are.
 
-Interface keys: 899, translated: 899. Data texts: 270.
+Interface keys: 919, translated: 919. Data texts: 270.
 
 | key | Polski | English | correction |
 |---|---|---|---|
@@ -906,6 +906,26 @@ Interface keys: 899, translated: 899. Data texts: 270.
 | `app.src.page.lead` | Każda informacja w Kompasie ma źródło. Tu jest pełna lista. Źródła: {n}, w tym „do sprawdzenia”: {check}. | Every fact in Kompas has a source. Here is the full list. Sources: {n}, marked “to check”: {check}. |  |
 | `app.src.page.check` | do sprawdzenia | to check |  |
 | `app.src.page.note` | Kompas nie łączy się z tymi stronami w czasie działania: dane są zapisane w aplikacji, a źródła możesz sprawdzić sam. Data przy źródle to miesiąc, z którego są dane. | Kompas does not connect to these sites while you use it: the data is saved in the app, and you can check the sources yourself. The date next to a source is the month the data is from. |  |
+| `app.psum.open` | Strona dla rodziców | Page for parents |  |
+| `app.psum.title` | Kompas – podsumowanie dla rodziny | Compass – summary for the family |  |
+| `app.psum.date` | {date} · Kompas Studia v{v} | {date} · Kompas Studia v{v} |  |
+| `app.psum.lead` | To kierunki do sprawdzenia, nie ocena. Wybór należy do ciebie. | These are directions to check, not a grade. The choice is yours. |  |
+| `app.psum.print` | Drukuj / zapisz PDF | Print / save PDF |  |
+| `app.psum.back` | Wróć do kompasu | Back to the compass |  |
+| `app.psum.strengths` | Mocne strony | Strengths |  |
+| `app.psum.directions` | Kierunki do sprawdzenia | Directions to check |  |
+| `app.psum.band.0` | mocne dopasowanie | strong fit |  |
+| `app.psum.band.1` | dobre dopasowanie | good fit |  |
+| `app.psum.band.2` | warte sprawdzenia | worth checking |  |
+| `app.psum.studies` | Studia do sprawdzenia | University programmes to check |  |
+| `app.psum.no_stars` | Nic nie oznaczono gwiazdką – to pierwsze opcje z każdego kierunku. | Nothing is starred – these are the first options for each direction. |  |
+| `app.psum.decl_title` | Deklaracja maturalna | Matura declaration (deklaracja maturalna) |  |
+| `app.psum.decl_best` | Jedno rozszerzenie więcej, które daje najwięcej: <b>{subject}</b> – lepiej pasuje do {n} z {m} studiów z listy. | The one extra extended level that helps most: <b>{subject}</b> – it fits {n} of the {m} programmes on the list better. |  |
+| `app.psum.decl_none` | Obecne rozszerzenia już pasują; jedno więcej niewiele zmienia. | Your current extended levels already fit; one more changes little. |  |
+| `app.psum.decl_noext` | Rozszerzenia nie są jeszcze zaznaczone w aplikacji. | Extended levels (rozszerzenie) are not marked in the app yet. |  |
+| `app.psum.decl_date` | Deklarację maturalną składa się do {date}. | The matura declaration is due by {date}. |  |
+| `app.psum.steps` | Kolejne małe kroki | Next small steps |  |
+| `app.psum.foot` | Kompas Studia v{v} · źródło każdej informacji: {addr} | Kompas Studia v{v} · source of every piece of information: {addr} |  |
 | `questions.activities[a1].text` | Znaleźć błąd w programie albo w arkuszu kalkulacyjnym. | Find a bug in a program or a spreadsheet. |  |
 | `questions.activities[a2].text` | Wytłumaczyć koledze trudny temat tak, żeby zrozumiał. | Explain a hard topic to a friend so that they understand it. |  |
 | `questions.activities[a3].text` | Zaopiekować się kimś po kontuzji. | Look after someone who has an injury. |  |
