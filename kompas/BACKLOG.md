@@ -1579,7 +1579,7 @@ fits the focus, take the first "next week" item that does.
 | v3.7 | Ukrainian 4: Ukraine data stream | Research and tags for Ukraine-related education and dedicated diplomas, filter and badges, certificate route page | Opus + Sonnet | **done 26 Nov 2026 (3.7.0)**; trimmed (7 big Kraków universities, no new card); moved items in X6 |
 | v3.8 | UI/UX (was v3.1) | Links in Kierunki with an official `url` per offer (11), strengths as the foundation (10), sources page (7) | Opus + Sonnet | **done 27 Nov 2026 (3.8.0)**; url for UJ, UJ CM, AGH, UEK, UKEN (58); 27 offers without url moved (Y-cut) |
 | v3.9 | Functionality (was v3.2) | Travel time from Rynek or Dworzec (12) | Opus | **done 3 Dec 2026 (3.9.0)**; nothing moved |
-| v3.10 | UI/UX (was v3.3) | Parent summary (9) | Opus | after v3.8 |
+| v3.10 | UI/UX (was v3.3) | Parent summary (9) | Opus + Sonnet (strings) | **planned 4 Dec 2026** (one session, not split) |
 | v4.0 | Major | Exact thresholds (UJ and UJ CM, SD5), GUS 2024 pay (6, ST5), points estimate (8) | Opus + Sonnet | Szymon 24 Nov 2026: "can wait for 4.0" |
 
 ### v2.0 tasks (Data, planned 19 Nov 2026)
@@ -2734,3 +2734,81 @@ weekend times; travel for offers outside Kraków; the Y-cut `url` work from v3.8
 points estimate (v4.0).
 **Safest readings used (Szymon can change them before 22:45):** start chip default **Rynek Główny**; the home-minutes question is removed
 (not kept as a third option); Rynek origin = stops within 600 m of the square, walking time counted.
+
+### v3.10 tasks (UI/UX: one-page parent summary, item 9; planned 4 Dec 2026)
+
+**Planner, 4 Dec 2026. Set `3.10.0`.** State before: 3.9.0 pushed 3 Dec; `appVersion` 3.9.0. Tests on 4 Dec: `snapshot.mjs` (30 kids,
+unchanged), `syntax.mjs` (46 data files; "studia offers without url: 27", the v3.8 Y-cut), `run.mjs` (42 of 42 cards in a top 3),
+`liceum.mjs`, `ui_text.py` (54 screens, Polish unchanged), `UI_LANG=en ui_text.py` all pass; radar unchanged (every Studia field at level 3 or 4).
+
+**Goal (item 9).** One printable A4 page for the family table, made from the kid's answers in the browser (print or "save as PDF").
+Calm, a compass and not a grade: no percentages, no ranking words beyond the existing bands, no points or thresholds (v4.0).
+No sharing, no accounts, no new network calls, **no new facts** (everything comes from data already in the app, so no new sources).
+
+**What is there today.** "Drukuj" (`data-export="print"`, `doExport` in `studia/app.js` about line 1644) jumps to `#/wyniki` and prints the
+full results page (many pages). Helpers to reuse: `scoreAll`, `r.slots` (best 3, most, surprise), `provenStrengths(A)`, `A.stars`,
+`declarationHelp` and `planFocus` / `planItems` (`core/scoring.js`), `commute(cp)`, `campus(id)`, `shortInst`, `plName` (UK-B),
+`ukraineInResults`. Extra pages are routed like `srcScreen` (`{ id: 'zrodla', ch: null, view: vSources }`, line 195).
+Print CSS: `style.css` lines 100 and 179 (`.noprint`, `.print-only`), skins have their own `@media print`.
+
+**Size.** About 1.5 h of agent work, mostly Opus, one Sonnet call for strings; no web research, no data change. Not split.
+Order: PS1 → PS2 → PS3 → PS4 → layout check → SR3.10. One task = one commit; `git pull --rebase` before every push (Liceum may push the same night).
+**The Polish app changes on purpose, but only by adding:** one new screen `#/rodzic` and one new button. Existing screens must keep the same
+Polish text. Before any `ui_text.py --update`, diff the old and new dumps: only the new button line, the new screen and the footer version
+may differ; write that in the commit message. Scoring of all 30 kids unchanged (`snapshot.mjs`). Every new text through `t()` with strings in
+`pl.json`, `ua.json` **and** `en.json` (UK-G, key-parity test). University names stay Polish in every language (UK-B).
+
+- [ ] **PS1 (Opus, 40 min) The page `#/rodzic` (screen).** New `parentScreen = { id: 'rodzic', ch: null, view: vParent }` next to
+  `srcScreen`; if the kid has no results yet, show `vResults()` like the other parts (`needResults()`). Content, top to bottom, in this order
+  (cut from the bottom if it does not fit one A4 page):
+  1. Title `app.parent.title` (pl "Kompas – podsumowanie dla rodziny"), date of today and app version, one line
+     `app.parent.lead` (pl about: "To kierunki do sprawdzenia, nie ocena. Wybór należy do ciebie.").
+  2. **Strengths:** the 5 proven strengths as a row of short chips (names only, no proofs; proofs are the kid's own words).
+  3. **Directions:** the best 3 cards (plus "surprise" if there is room) with their pictogram/icon, name and the existing band label
+     (`config.bands`, e.g. "mocne dopasowanie"); one short "why" line from `reasonsFor` (first reason only).
+  4. **Studies to check:** the starred offers (`A.stars`, at most 4, in star order). If none are starred: the first reachable offer of each
+     best card (same rule as `planFocus`), with a small line `app.parent.no_stars` (pl "Nic nie oznaczono gwiazdką – to pierwsze opcje z
+     każdego kierunku."). Per offer: study name (ua: translated name, `plName` rule), university (Polish), city, length, rozszerzenia from
+     `requires` with the existing reachable/soft/blocked check text, commute from the chosen start (`commute(cp)`), and the official `url`
+     printed as its short host (e.g. `uj.edu.pl`) because a printed link cannot be tapped; no thresholds, no points.
+  5. **Declaration:** one line from `declarationHelp` (best extra subject and how many liked offers it opens) with the deadline
+     `config.declarationDeadline` (already sourced, `otou-matura`).
+  6. **Next steps to May 2027:** the `planItems(planFocus(...))` list (experiment, declaration, open days, matura) as short dated lines with
+     empty check boxes for paper.
+  7. Ukraine line only if `ukraineInResults` is not empty (existing `app.ukr.*` texts, one line).
+  8. Footer line `app.parent.foot` (pl about: "Kompas Studia vX · źródła: kompas/studia/#/zrodla · wszystkie dane z oficjalnych stron
+     uczelni"), using the app's real address path, not a new link.
+  **Not on the page (safest reading, kid's privacy at the family table):** the doubt (`A.doubt`), the reflection answers, the "Mogę to
+  zrobić, bo…" proofs and anything typed by the kid. Buttons on the screen (all `.noprint`): `app.parent.print` (pl "Drukuj / zapisz PDF",
+  calls `window.print()` directly, no jump to `#/wyniki`) and `app.parent.back`. Entry points: a new button `app.file.parent` (pl "Strona dla
+  rodziców") in the "Twój plik" actions (`vPartFile`, line ~1259) and the same item in the results menu (`rmenu`, line ~1402). Files:
+  `studia/app.js`, `studia/i18n/pl.json` (+ placeholder keys in `ua.json`/`en.json` with the Polish text only until PS3, so parity holds).
+  One commit. Check: `?test`, kids A, C and one with stars (star 3 offers by hand): page shows, no script errors, `run.mjs`, `syntax.mjs`.
+- [ ] **PS2 (Opus, 20 min) One A4 page in print (CSS).** In `v11.css` (shared look file) a `.parent` block: `@page { size: A4; margin: 12mm; }`
+  only when the parent page is shown (put a class `printing-parent` on `<html>` while on `#/rodzic`, and scope the rules to it, so the full
+  results print keeps its current layout); two columns on paper (left: strengths, directions, declaration; right: studies, steps), body
+  10.5–11 pt, black on white in all three looks (the skins' `@media print` already reset colours; check `neon`), pictograms in grey line.
+  On screen: one column at 375 px, two at 1280 px. New test `kompas/tests/parent_print.py` (Playwright, like `ui_text.py`: load kids A, C
+  and the most-starred persona through the file input, open `#/rodzic`, `page.pdf(format='A4')`, count pages): **every kid in pl, ua and en
+  = exactly 1 page**; also fail on script errors. If a language needs 2 pages, cut in this order: surprise card, 4th offer, Ukraine line,
+  "why" lines (do not shrink type below 10 pt). One commit with PS1 or alone.
+- [ ] **PS3 (Sonnet, one call, after PS1–PS2 keys exist) Strings ua and en.** Brief: `studia/i18n/glossary.json`, the Polish strings of
+  the new `app.parent.*` keys and `app.file.parent`, rules UK-B/E/F, "simple words, calm, no grading tone; the reader is a parent". Opus
+  reviews against the glossary (terms: deklaracja maturalna, rozszerzenie, dni otwarte). `tools/i18n_review.py` picks up the new keys;
+  `REVIEWED.md`: new strings "written by AI, not yet read". One commit.
+- [ ] **PS4 (Opus, 10 min) Tests.** Add `rodzic` to `ROUTES` in `tests/ui_text.py`; run, diff old and new dumps (only the new screen, the new
+  button on "Twój plik"/results menu and the version may change), then `--update` and say so in the commit. `UI_LANG=en` run too.
+- [ ] **Layout check (Opus, 10 min).** `?lang=pl|ua|en`, 375 and 1280 px, three looks (none, `?skin=pop`, `?skin=neon`), kids A and C:
+  `#/rodzic` on screen (nothing wider than the screen), print preview via `parent_print.py`, and the old "Drukuj" of the full results
+  still works as before (spot check one kid).
+- [ ] **SR3.10 (Opus) Review and release 3.10.0.** All tests (`snapshot.mjs`, `syntax.mjs`, `run.mjs`, `liceum.mjs`, `ui_text.py`,
+  `UI_LANG=en python3 kompas/tests/ui_text.py`, `parent_print.py`); radar re-run (must not move). Version 3.10.0 in the four places
+  (search "3.9.0" in `kompas/studia`). Release table row v3.10 → done; short "Kompas Studia v3.10.0" section in the spec doc
+  ("Kompas – study & school choice app (spec)", Claude Docs). Push to main.
+
+**Not in v3.10:** thresholds, points estimate and GUS pay on the page (v4.0; leave room for one "próg 2026" column later); a QR code (would
+need a library or a new script; links are printed as short hosts instead); sending or sharing the page; the Liceum parent page (Liceum roadmap);
+the 27 offers without `url` (Y-cut, weekend review picks the slot).
+**Safest readings used (Szymon can change them before 22:45):** the page follows the app language (a Ukrainian-speaking family gets it in
+Ukrainian, university names Polish); the kid's doubt, reflection and typed proofs are **not** on the parent page; starred offers first,
+otherwise the first reachable offer of each best card; at most 4 offers.
