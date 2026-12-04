@@ -1510,7 +1510,7 @@ Set by the weekend review task (it writes this list; planners keep it and plan m
 6. GUS 2024 pay for the last 22 cards, then delete `gus-2020` (v2.0 ST3 rest) — Data · S · Sonnet
 7. Sources page (all sources with `asOf`, like Liceum v2.7.1) + "Mogę to zrobić, bo…" chips (U3) — UI/UX · S · Sonnet
 8. Points estimate: tap expected matura % → his points per offer next to the 2026 threshold — Functionality · L · Opus
-9. Parent summary: one printable page for the family table — UI/UX · M · Opus (if no room, moves to v4.0)
+9. [x] Parent summary: one printable page for the family table — UI/UX · M · Opus — **done in 3.10.0** (`#/rodzic`)
 
 **Added by Szymon, 21 Nov 14:43 (plan for v3.0):**
 10. **Strengths as the foundation of the compass** — UI/UX · M · Opus. On the story's compass (`#s-kompas`, `sceneSvg` in
@@ -1579,7 +1579,7 @@ fits the focus, take the first "next week" item that does.
 | v3.7 | Ukrainian 4: Ukraine data stream | Research and tags for Ukraine-related education and dedicated diplomas, filter and badges, certificate route page | Opus + Sonnet | **done 26 Nov 2026 (3.7.0)**; trimmed (7 big Kraków universities, no new card); moved items in X6 |
 | v3.8 | UI/UX (was v3.1) | Links in Kierunki with an official `url` per offer (11), strengths as the foundation (10), sources page (7) | Opus + Sonnet | **done 27 Nov 2026 (3.8.0)**; url for UJ, UJ CM, AGH, UEK, UKEN (58); 27 offers without url moved (Y-cut) |
 | v3.9 | Functionality (was v3.2) | Travel time from Rynek or Dworzec (12) | Opus | **done 3 Dec 2026 (3.9.0)**; nothing moved |
-| v3.10 | UI/UX (was v3.3) | Parent summary (9) | Opus + Sonnet (strings) | **planned 4 Dec 2026** (one session, not split) |
+| v3.10 | UI/UX (was v3.3) | Parent summary (9) | Opus + Sonnet (strings) | **done 4 Dec 2026 (3.10.0)**; nothing moved |
 | v4.0 | Major | Exact thresholds (UJ and UJ CM, SD5), GUS 2024 pay (6, ST5), points estimate (8) | Opus + Sonnet | Szymon 24 Nov 2026: "can wait for 4.0" |
 
 ### v2.0 tasks (Data, planned 19 Nov 2026)
@@ -2758,7 +2758,7 @@ Polish text. Before any `ui_text.py --update`, diff the old and new dumps: only 
 may differ; write that in the commit message. Scoring of all 30 kids unchanged (`snapshot.mjs`). Every new text through `t()` with strings in
 `pl.json`, `ua.json` **and** `en.json` (UK-G, key-parity test). University names stay Polish in every language (UK-B).
 
-- [ ] **PS1 (Opus, 40 min) The page `#/rodzic` (screen).** New `parentScreen = { id: 'rodzic', ch: null, view: vParent }` next to
+- [x] **PS1 (Opus, 40 min) The page `#/rodzic` (screen).** New `parentScreen = { id: 'rodzic', ch: null, view: vParent }` next to
   `srcScreen`; if the kid has no results yet, show `vResults()` like the other parts (`needResults()`). Content, top to bottom, in this order
   (cut from the bottom if it does not fit one A4 page):
   1. Title `app.parent.title` (pl "Kompas – podsumowanie dla rodziny"), date of today and app version, one line
@@ -2784,7 +2784,7 @@ may differ; write that in the commit message. Scoring of all 30 kids unchanged (
   rodziców") in the "Twój plik" actions (`vPartFile`, line ~1259) and the same item in the results menu (`rmenu`, line ~1402). Files:
   `studia/app.js`, `studia/i18n/pl.json` (+ placeholder keys in `ua.json`/`en.json` with the Polish text only until PS3, so parity holds).
   One commit. Check: `?test`, kids A, C and one with stars (star 3 offers by hand): page shows, no script errors, `run.mjs`, `syntax.mjs`.
-- [ ] **PS2 (Opus, 20 min) One A4 page in print (CSS).** In `v11.css` (shared look file) a `.parent` block: `@page { size: A4; margin: 12mm; }`
+- [x] **PS2 (Opus, 20 min) One A4 page in print (CSS).** In `v11.css` (shared look file) a `.parent` block: `@page { size: A4; margin: 12mm; }`
   only when the parent page is shown (put a class `printing-parent` on `<html>` while on `#/rodzic`, and scope the rules to it, so the full
   results print keeps its current layout); two columns on paper (left: strengths, directions, declaration; right: studies, steps), body
   10.5–11 pt, black on white in all three looks (the skins' `@media print` already reset colours; check `neon`), pictograms in grey line.
@@ -2792,19 +2792,38 @@ may differ; write that in the commit message. Scoring of all 30 kids unchanged (
   and the most-starred persona through the file input, open `#/rodzic`, `page.pdf(format='A4')`, count pages): **every kid in pl, ua and en
   = exactly 1 page**; also fail on script errors. If a language needs 2 pages, cut in this order: surprise card, 4th offer, Ukraine line,
   "why" lines (do not shrink type below 10 pt). One commit with PS1 or alone.
-- [ ] **PS3 (Sonnet, one call, after PS1–PS2 keys exist) Strings ua and en.** Brief: `studia/i18n/glossary.json`, the Polish strings of
+- [x] **PS3 (Sonnet, one call, after PS1–PS2 keys exist) Strings ua and en.** Brief: `studia/i18n/glossary.json`, the Polish strings of
   the new `app.parent.*` keys and `app.file.parent`, rules UK-B/E/F, "simple words, calm, no grading tone; the reader is a parent". Opus
   reviews against the glossary (terms: deklaracja maturalna, rozszerzenie, dni otwarte). `tools/i18n_review.py` picks up the new keys;
   `REVIEWED.md`: new strings "written by AI, not yet read". One commit.
-- [ ] **PS4 (Opus, 10 min) Tests.** Add `rodzic` to `ROUTES` in `tests/ui_text.py`; run, diff old and new dumps (only the new screen, the new
+- [x] **PS4 (Opus, 10 min) Tests.** Add `rodzic` to `ROUTES` in `tests/ui_text.py`; run, diff old and new dumps (only the new screen, the new
   button on "Twój plik"/results menu and the version may change), then `--update` and say so in the commit. `UI_LANG=en` run too.
-- [ ] **Layout check (Opus, 10 min).** `?lang=pl|ua|en`, 375 and 1280 px, three looks (none, `?skin=pop`, `?skin=neon`), kids A and C:
+- [x] **Layout check (Opus, 10 min).** `?lang=pl|ua|en`, 375 and 1280 px, three looks (none, `?skin=pop`, `?skin=neon`), kids A and C:
   `#/rodzic` on screen (nothing wider than the screen), print preview via `parent_print.py`, and the old "Drukuj" of the full results
   still works as before (spot check one kid).
-- [ ] **SR3.10 (Opus) Review and release 3.10.0.** All tests (`snapshot.mjs`, `syntax.mjs`, `run.mjs`, `liceum.mjs`, `ui_text.py`,
+- [x] **SR3.10 (Opus) Review and release 3.10.0.** All tests (`snapshot.mjs`, `syntax.mjs`, `run.mjs`, `liceum.mjs`, `ui_text.py`,
   `UI_LANG=en python3 kompas/tests/ui_text.py`, `parent_print.py`); radar re-run (must not move). Version 3.10.0 in the four places
   (search "3.9.0" in `kompas/studia`). Release table row v3.10 → done; short "Kompas Studia v3.10.0" section in the spec doc
   ("Kompas – study & school choice app (spec)", Claude Docs). Push to main.
+
+**v3.10: DONE 4 Dec 2026 (3.10.0).** New screen `#/rodzic` "Strona dla rodziców", reached from the story's "Twój plik" section and the
+results menu (`rmenu`). Content as planned (strengths as chips, best 3 + surprise with band and first reason, starred offers or the first
+reachable offer of each best card, declaration line, small steps with paper check boxes, Ukraine line, footer with the real address of
+`#/zrodla`); not on the page: doubt, reflection, typed proofs. Notes for later runs:
+- **Keys are `app.psum.*`, not `app.parent.*`**: `app.parent.title` ("Dla rodzica") and four tips already used that name; changing them would
+  have changed Polish text. The band labels on this page come from `app.psum.band.0–2` (by index of `config.bands`), so they are
+  translated; elsewhere the band label is still Polish in ua/en (old gap, not touched).
+- `vPartFile` (the old "Twój plik" part screen) is not routed any more; the live entry is the story section `#s-plik` in `story.js`.
+  The button was added to both.
+- Layout: two columns (strengths, directions, declaration | studies), then the steps as a two-column list across the page. Print rules are
+  scoped to `html.printing-parent` and a named `@page parentpage` (A4, 12 mm), so the full results print is unchanged (13 pages for kid A, before and after).
+- One sheet: `fitParent()` measures a hidden 186 mm copy with the paper sizes (`.parent.paper` in `v11.css`, same numbers as the print
+  rules) and adds `fit-1…4` (surprise card, 4th offer, Ukraine line, why lines). Type stays 9.5–10.5 pt. Today no kid needs a cut
+  (tallest: en kid Q, about 1007 of 1026 px).
+- Tests: `kompas/tests/parent_print.py` (kids A, C and C with 4 stars; `--all` = all 30 + the starred one) × pl/ua/en must be 1 A4 page
+  with no script errors. `ui_text.py` now has route `rodzic` (57 screens) and replaces `127.0.0.1:<port>` with `HOST`.
+- Strings: 20 `app.psum.*` keys in pl/ua/en, ua and en by a Sonnet helper, reviewed (en: "directions" for cards, not "programmes";
+  glossary terms kept); `REVIEWED.md` notes them as not yet read by a native speaker.
 
 **Not in v3.10:** thresholds, points estimate and GUS pay on the page (v4.0; leave room for one "próg 2026" column later); a QR code (would
 need a library or a new script; links are printed as short hosts instead); sending or sharing the page; the Liceum parent page (Liceum roadmap);
