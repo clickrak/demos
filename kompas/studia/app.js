@@ -1,4 +1,4 @@
-// Kompas Studia v3.9.0. Screens, navigation, results, export.
+// Kompas Studia v3.10.0. Screens, navigation, results, export.
 import { scoreAll, provenStrengths, pathSteps, planFocus, planItems, WHERE, isWhere, proofText, declarationHelp, compareIds, subjectFit, ukraineInResults } from '../core/scoring.js';
 import { buildMarkdown, fileName, parseSaved, payLabel } from '../core/export.js';
 import { icon, scenArt, FORCE_ICON } from './icons.js';
@@ -244,6 +244,7 @@ function render() {
   if (changed) { const b = document.querySelector('.brand'); if (b) { b.classList.remove('spin'); void b.offsetWidth; b.classList.add('spin'); } }
   applySkin();
   if (s.id === 'kompas' && !needResults()) { applyTheme(); applySkin(); storyCleanup = storyInit($app, storyCtx); }
+  if (s.id === 'rodzic') fitParent();
   if (s.id === 'wyniki' && pendingOpen) {
     const el = $app.querySelector(`[data-card="${pendingOpen}"]`); pendingOpen = null;
     if (el) { if (el.tagName === 'DETAILS') el.open = true; setTimeout(() => el.scrollIntoView({ block: 'start' }), 30); }
@@ -322,13 +323,27 @@ function parentOffers(r) {
   const firsts = s.best.map(c => c.offers.find(x => x.check.reachable) || c.offers.find(x => !x.check.hidden)).filter(Boolean); // same rule as planFocus
   return { list: [...new Map(firsts.map(x => [x.offer.id, x])).values()].slice(0, 4), stars: false };
 }
+// One A4 sheet: a hidden copy with the paper sizes (v11.css, .parent.paper) is measured, and the page cuts from the bottom of
+// the list (surprise card, 4th offer, Ukraine line, why lines) until it fits. Type never goes below 9.5 pt.
+function fitParent() {
+  const real = $app.querySelector('.parent');
+  if (!real) return;
+  const probe = real.cloneNode(true), mm = 96 / 25.4, maxH = 273 * mm - 6; // A4 297 mm minus 2 x 12 mm margins, a little room to spare
+  probe.classList.add('paper'); probe.setAttribute('aria-hidden', 'true');
+  Object.assign(probe.style, { position: 'absolute', left: '-10000px', top: '0', width: 186 * mm + 'px', visibility: 'hidden' });
+  document.body.appendChild(probe);
+  let n = 0;
+  while (n < 4 && probe.getBoundingClientRect().height > maxH) { probe.classList.remove('fit-' + n); n++; probe.classList.add('fit-' + n); }
+  probe.remove();
+  for (let k = 1; k <= 4; k++) real.classList.toggle('fit-' + k, k === n);
+}
 function vParent() {
   if (needResults()) return vResults();
   const r = scoreAll(A, data), s = r.slots;
   const date = new Date().toLocaleDateString(LOCALE[getLang()], { day: 'numeric', month: 'long', year: 'numeric' });
   const strengths = provenStrengths(A).map(x => `<span class="ps-chip">${esc(nameOf(x.id))}</span>`).join('');
-  const dirs = [...s.best, s.surprise].filter(Boolean).map((c, i) => `<li class="${i === 3 ? 'ps-cut1' : ''}"><span class="ps-ico">${icon(c.card.cluster)}</span><span><b>${esc(c.card.name)}</b>
-    <span class="small ps-band">${i === s.best.length ? t('app.slot.surprise') + ' · ' : ''}${esc(bandText(c))}</span>${c.reasons[0] ? `<span class="small ps-why">${esc(c.reasons[0])}</span>` : ''}</span></li>`).join('');
+  const dirs = [...s.best, s.surprise].filter(Boolean).map((c, i) => `<li class="${c === s.surprise ? 'ps-cut1' : ''}"><span class="ps-ico">${icon(c.card.cluster)}</span><span><b>${esc(c.card.name)}</b>
+    <span class="small ps-band">${c === s.surprise ? t('app.slot.surprise') + ' · ' : ''}${esc(bandText(c))}</span>${c.reasons[0] ? `<span class="small ps-why">${esc(c.reasons[0])}</span>` : ''}</span></li>`).join('');
   const po = parentOffers(r);
   const offs = po.list.map(({ offer: o, check: chk }, i) => { const cp = campus(o.campus), host = /^https?:\/\//.test(o.url || '') ? hostOf(o.url) : '';
     const req = [...chk.ok.map(x => esc(x)), ...chk.blocked.map(x => `<span class="ps-warn">! ${esc(x)}</span>`), ...chk.flags.map(x => `<span class="ps-warn">! ${esc(x)}</span>`)].join('; ');
@@ -350,8 +365,8 @@ function vParent() {
       ${ukr.length ? `<section class="ps-cut3"><p class="small"><b>${t('app.ukr.report_title')}:</b> ${esc(ukr.map(o => `${o.name} (${shortInst(o.institution)})`).join(', '))}</p></section>` : ''}
     </div><div class="ps-col">
       <section><h2>${t('app.psum.studies')}</h2>${po.stars ? '' : `<p class="small muted">${t('app.psum.no_stars')}</p>`}${offs ? `<ul class="ps-offs">${offs}</ul>` : `<p class="small muted">${t('app.results.no_study')}</p>`}</section>
-      <section><h2>${t('app.psum.steps')}</h2><ul class="ps-steps">${steps}</ul></section>
     </div></div>
+    <section class="ps-stepsec"><h2>${t('app.psum.steps')}</h2><ul class="ps-steps">${steps}</ul></section>
     <p class="small muted ps-foot">${t('app.psum.foot', { v: esc(data.config.appVersion), addr: esc(addr) })}</p>
   </div>`;
 }

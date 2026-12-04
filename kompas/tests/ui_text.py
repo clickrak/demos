@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 SNAP = ROOT / 'tests/snapshots/pl-ui.json'
 KIDS = [0, 7, 21]  # indexes into personas.json
-ROUTES = ['start','pewnosc','matura','jezyki','zajecia','sytuacje','styl','wartosci','mocne','odbicie','sily','karty','dlugosc','zasieg','niepokoj','refleksja','kompas','wyniki']
+ROUTES = ['start','pewnosc','matura','jezyki','zajecia','sytuacje','styl','wartosci','mocne','odbicie','sily','karty','dlugosc','zasieg','niepokoj','refleksja','kompas','wyniki','rodzic']
 JS = """import {readFileSync} from 'node:fs';import {scoreAll} from '%s/core/scoring.js';import {buildMarkdown} from '%s/core/export.js';
 const j=p=>JSON.parse(readFileSync('%s/'+p));
 const data={dimensions:j('core/dimensions.json'),strengths:j('core/strengths.json'),config:j('studia/data/config.json'),questions:j('studia/data/questions.json'),opportunities:j('studia/data/opportunities.json'),offers:j('studia/data/db/pl/krakow/offers.json'),campuses:j('studia/data/db/pl/krakow/campuses.json'),sources:j('studia/data/sources.json'),scenarios:j('studia/data/scenarios.json')};
@@ -35,6 +35,7 @@ with sync_playwright() as p:
             pg.evaluate(f"location.hash='#/{r}'"); pg.wait_for_timeout(350)
             t = pg.evaluate("(()=>{const hid=[...document.querySelectorAll('[data-onlylang][hidden]')].map(e=>[e,e.parentNode,e.nextSibling]);hid.forEach(([e])=>e.remove());const out=[...document.querySelectorAll('header.top, main, footer.foot')].map(e=>e.innerText).join('\\n');hid.forEach(([e,p,n])=>p.insertBefore(e,n));return out})()")
             t = '\n'.join(l.strip() for l in t.split('\n') if l.strip())  # ignore blank lines and indentation
+            t = re.sub(r'127\.0\.0\.1:\d+', 'HOST', t)  # the parent page prints the address; the test server port changes (v3.10)
             out[f'{ki}/{r}'] = h(re.sub(r'v\d+\.\d+\.\d+', 'vX.Y.Z', t)); texts[f'{ki}/{r}'] = t  # the version number does not count (v3.5)
         if errs: print('JS errors', ki, errs[:2])
     b.close()

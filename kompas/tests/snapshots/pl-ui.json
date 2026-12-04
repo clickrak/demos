@@ -15,8 +15,9 @@
  "0/zasieg": "1f891d71718c",
  "0/niepokoj": "8753567e51c5",
  "0/refleksja": "05130bc14cb0",
- "0/kompas": "5c6b32e2b971",
- "0/wyniki": "346ab42de7c1",
+ "0/kompas": "961ee7049c92",
+ "0/wyniki": "6816f4970e6f",
+ "0/rodzic": "20513e1d477f",
  "7/start": "865f8f31daca",
  "7/pewnosc": "9403cf7d362c",
  "7/matura": "7bc17b00a1f6",
@@ -33,8 +34,9 @@
  "7/zasieg": "1f891d71718c",
  "7/niepokoj": "82d380aecc5b",
  "7/refleksja": "05130bc14cb0",
- "7/kompas": "1cb6df0d8286",
- "7/wyniki": "b104cb6dadb4",
+ "7/kompas": "ded0806d01ea",
+ "7/wyniki": "1f93b353ae70",
+ "7/rodzic": "33081ad265e3",
  "21/start": "5d8ab24b34e3",
  "21/pewnosc": "10421485a05f",
  "21/matura": "d82919be6ca7",
@@ -51,6 +53,7 @@
  "21/zasieg": "3d86a005e458",
  "21/niepokoj": "011aef84333d",
  "21/refleksja": "92dd5d6eecee",
- "21/kompas": "70164b6a6d10",
- "21/wyniki": "3c313bbbde7c"
+ "21/kompas": "f8191e3a9c28",
+ "21/wyniki": "d0ec5878a578",
+ "21/rodzic": "ee1ce88e5397"
 }
