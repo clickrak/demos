@@ -165,5 +165,15 @@
  "core.export.parent_text": "Pytaj, nie mów. Reaguj na dowody, nie na opcję. Bez porównań między braćmi. Jeden mały krok w tym miesiącu.",
  "core.export.h_ukr": "## Ukraina: co jest w Krakowie",
  "core.export.ukr_line": "- {name}, {institution}: {note} ({url})",
- "core.export.ukr_info": "To informacja, nie część wyniku."
+ "core.export.ukr_info": "To informacja, nie część wyniku.",
+ "core.export.points_h": "## Moje punkty (szacunek)",
+ "core.export.points_expected": "Mój spodziewany wynik matury: {list}.",
+ "core.export.points_subject": "{subject} ({level}) {pct}%",
+ "core.export.points_level_p": "podstawa",
+ "core.export.points_level_r": "rozszerzenie",
+ "core.export.points_line": "- {name}: ok. {p} z {max} pkt{th}",
+ "core.export.points_threshold": " · próg 2026: {th} ({round})",
+ "core.export.points_missing_line": "- {name}: brak wyniku: {list}",
+ "core.export.points_note": "To szacunek: progi co roku są inne, a matura dopiero w maju 2027. Bez dodatkowych punktów za olimpiady.",
+ "core.export.points_missing_group": "{list} ({level})"
 }

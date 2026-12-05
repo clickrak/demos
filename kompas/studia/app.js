@@ -1,5 +1,5 @@
-// Kompas Studia v3.10.0. Screens, navigation, results, export.
-import { scoreAll, provenStrengths, pathSteps, planFocus, planItems, WHERE, isWhere, proofText, declarationHelp, compareIds, subjectFit, ukraineInResults } from '../core/scoring.js';
+// Kompas Studia v4.0.0. Screens, navigation, results, export.
+import { scoreAll, provenStrengths, pathSteps, planFocus, planItems, WHERE, isWhere, proofText, declarationHelp, compareIds, subjectFit, ukraineInResults, estimatePoints, pointOffers, pointSubjects } from '../core/scoring.js';
 import { buildMarkdown, fileName, parseSaved, payLabel } from '../core/export.js';
 import { icon, scenArt, FORCE_ICON } from './icons.js';
 import { storyHtml, storyInit, storyClick } from './story.js';
@@ -793,6 +793,7 @@ function toggleStar(id) {
   save();
   const w = document.getElementById('declwrap');
   if (w) w.innerHTML = declarationHtml(scoreAll(A, data));
+  refreshPoints();
   refreshCompare();
 }
 // v3.8: the official course page of an offer, opened in a new tab; nothing when the offer has no url (no dead link).
@@ -1222,14 +1223,62 @@ function declarationHtml(r, where = declWhere) {
     </div>`;
 }
 
-// ---- Porównanie: 2–3 starred offers side by side (v2.4). A table on wide screens, swipe cards on phones.
-function compareRows() {
+// ---- Ile mogę mieć punktów? (v4.0): taps for the matura % he expects, a rough estimate per offer with a points rule (AGH).
+// Closed until he opens it. Information only: it never changes the scoring or the order of the options.
+let ptsOpen = false;
+const PCTS = [30, 40, 50, 60, 70, 80, 90, 100];
+const expOf = (s, l) => A.expected?.[s]?.[l];
+const lvlName = l => (l === 'p' ? t('app.points.level_p') : t('app.points.level_r'));
+function pointsLine(o) {
+  const e = estimatePoints(o, A.expected, data.config);
+  if (!e) return '';
+  if (e.points === null) return `<span class="small muted">${t('app.points.missing', { list: esc(e.missing.map(g => t('app.points.missing_group', { list: g.subjects.map(x => nm('subject', x)).join(' / '), level: lvlName(g.level) })).join('; ')) })}</span>`;
+  const th = o.threshold;
+  const gap = th ? (e.points >= th.points ? `<span class="badge">${t('app.points.above')}</span>` : `<span class="badge warn">${t('app.points.below', { n: th.points - e.points })}</span>`) : '';
+  return `<span>${th ? t('app.points.line', { p: e.points, max: e.max, th: th.points, round: esc(th.round || '') }) : t('app.points.line_nothr', { p: e.points, max: e.max })}</span> ${gap}`;
+}
+function pointsHtml(r) {
+  const offs = pointOffers(r, A, data);
+  if (!offs.length) return '';
+  const btn = `<button class="btn ghost ptsbtn" data-ptsopen aria-expanded="${ptsOpen}">${t('app.points.open')}</button>`;
+  if (!ptsOpen) return `<div class="card pts">${btn}</div>`;
   const ext = A.rozszerzenia || [];
+  const subs = [...new Set(offs.flatMap(o => [...pointSubjects(o.points.p1, data.config), ...pointSubjects(o.points.p2, data.config)]))];
+  const order = (data.questions.subjects || []);
+  subs.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+  const mine = subs.filter(s => ext.includes(s) || expOf(s, 'r') != null), rest = subs.filter(s => !mine.includes(s));
+  const row = (s, l) => `<div class="ptrow"><span class="ptlab"><b>${esc(nm('subject', s))}</b> <span class="small muted">${lvlName(l)}</span></span>
+    <div class="chips" role="group" aria-label="${esc(nm('subject', s))}, ${lvlName(l)}">${PCTS.map(p => chip(`data-ptsub="${esc(s)}" data-ptlvl="${l}" data-ptpct="${p}"`, p + '%', expOf(s, l) === p)).join('')}</div></div>`;
+  const rule = data.config.pointRules[offs[0].points.rule];
+  return `<div class="card pts">${btn}
+    <p class="small">${t('app.points.lead')}</p>
+    ${row('matematyka', 'p')}${mine.map(s => row(s, 'r')).join('')}
+    ${rest.length ? `<details class="ptmore"${rest.some(s => expOf(s, 'r') != null) ? ' open' : ''}><summary>${t('app.points.more_subjects', { n: rest.length })}</summary>${rest.map(s => row(s, 'r')).join('')}</details>` : ''}
+    <ul class="ptlist">${offs.map(o => `<li>${starBtn(o)}<span><b>${esc(o.name)}</b>, ${esc(shortInst(o.institution))}<br>${pointsLine(o)}</span></li>`).join('')}</ul>
+    <p class="small muted">${t('app.points.howto', { m: rule.M.weight, p1: rule.P1.weight, p2: rule.P2.weight, max: rule.max })} ${t('app.points.note')}</p>
+    <p class="small muted">${t('app.points.parent')}</p>
+  </div>`;
+}
+function refreshPoints(r) { document.querySelectorAll('#ptswrap').forEach(w => { w.innerHTML = pointsHtml(r || scoreAll(A, data)); }); }
+function tapPoints(sub, lvl, pct) {
+  A.expected = A.expected || {};
+  const cur = A.expected[sub] || {};
+  if (cur[lvl] === pct) delete cur[lvl]; else cur[lvl] = pct;
+  if (Object.keys(cur).length) A.expected[sub] = cur; else delete A.expected[sub];
+  save(); refreshPoints(); refreshCompare();
+  document.querySelector(`#ptswrap [data-ptsub="${CSS.escape(sub)}"][data-ptlvl="${lvl}"][data-ptpct="${pct}"]`)?.focus({ preventScroll: true });
+}
+
+// ---- Porównanie: 2–3 starred offers side by side (v2.4). A table on wide screens, swipe cards on phones.
+function compareRows(offs = []) {
+  const ext = A.rozszerzenia || [];
+  const pts = offs.some(o => estimatePoints(o, A.expected, data.config)?.points != null);
   return [
     [t('app.compare.row_inst'), o => { const c = campus(o.campus); return `${esc(o.institution)}${c ? `<br><span class="small muted">${esc(c.name)}, ${esc(c.address)}</span>` : ''}`; }],
     [t('app.compare.row_length'), o => `${plural(o.durationYears, 'app.years', { n: num(o.durationYears) })} · ${esc(nm('level', o.level))}`],
     [t('app.compare.row_subjects'), o => { const f = subjectFit(o, ext); return `<b>${f === null ? (o.requires?.noMatura ? t('app.decl.no_matura') : o.requires?.exam ? t('app.compare.exam') : t('app.compare.indep')) : t(FIT_TXT[f])}</b><br><span class="small muted">${esc(o.requires?.note || '')}</span>`; }],
     [t('app.compare.row_threshold'), o => o.threshold ? `${t('app.compare.points', { p: o.threshold.points, m: o.threshold.max })}${o.threshold.round ? ` <span class="small muted">(${esc(o.threshold.round)})</span>` : ''}` : o.requires?.exam ? '<span class="badge warn">' + t('app.compare.exam_audition') + '</span>' : '<span class="muted">' + t('app.compare.no_data') + '</span>'],
+    ...(pts ? [[t('app.compare.row_points'), o => { const e = estimatePoints(o, A.expected, data.config); return e?.points != null ? pointsLine(o) : '–'; }]] : []),
     [t('app.compare.row_commute'), o => { const c = campus(o.campus); return c ? esc(commute(c)) : '-'; }],
     [t('app.compare.row_type'), o => o.private ? `${t('app.compare.private')}${o.cost ? `<br><span class="small muted">${esc(o.cost)}</span>` : ''}` : t('app.compare.public')],
     [t('app.compare.row_next'), o => esc(o.next || '-')],
@@ -1240,7 +1289,7 @@ function compareHtml() {
   const stars = (A.stars || []).filter(id => data.offers.some(o => o.id === id));
   const head = '<h2 id="porownanie">' + t('app.compare.title') + '</h2>';
   if (stars.length < 2) return `${head}<div class="card cmp"><p class="small muted">${stars.length ? t('app.compare.one_more') : t('app.compare.none')}</p></div>`;
-  const ids = compareIds(A, data), offs = ids.map(id => data.offers.find(o => o.id === id)), rows = compareRows();
+  const ids = compareIds(A, data), offs = ids.map(id => data.offers.find(o => o.id === id)), rows = compareRows(offs);
   const pick = stars.length > 2 ? `<p class="small muted">${t('app.compare.pick')}</p><div class="chips" role="group" aria-label="${t('app.compare.pick_aria')}">${stars.map(id => { const o = data.offers.find(x => x.id === id), on = ids.includes(id);
     return `<button class="chip" data-cmp="${esc(id)}" aria-pressed="${on}" ${!on && ids.length >= 3 ? 'disabled' : ''}>${esc(o.name)} <span class="muted">${esc(shortInst(o.institution))}</span></button>`; }).join('')}</div>` : '';
   const table = `<div class="cmp-table"><table><thead><tr><td></td>${offs.map(o => `<th scope="col">${esc(o.name)}${plName(o)}<br><span class="small muted">${esc(shortInst(o.institution))}</span></th>`).join('')}</tr></thead>
@@ -1276,6 +1325,7 @@ function vPartPath() {
   return `${partHead(PARTS[2], t('app.path.lead'))}
     <div class="card trammap">${tramMapSvg(lines)}${tramLegend(lines)}</div>
     <div id="declwrap">${declarationHtml(r, 'report')}</div>
+    <div id="ptswrap">${pointsHtml(r)}</div>
     <h2>${t('app.path.next_steps')}</h2><p class="small muted">${t('app.path.next_note')}</p>
     <ul class="checks">${steps.map(([k, d, t]) => `<li><label><input type="checkbox" data-check="${k}" ${A.checks[k] ? 'checked' : ''}><span><b>${d}</b> ${esc(t)}</span></label></li>`).join('')}</ul>
     <h2>${t('app.path.where')}</h2>
@@ -1352,6 +1402,7 @@ function makeStoryCtx() {
     touch: () => save(),
     studyHtml: id => studyHtml(id),
     declHtml: () => declarationHtml(ctx.r, 'story'),
+    ptsHtml: () => pointsHtml(ctx.r),
     cmpHtml: () => compareHtml(),
     candoChips: () => candoChips(),
     transportNote: () => data.transport ? t('app.path.transport', { asof: esc(data.transport.asOf), method: transportMethod() }) : '',
@@ -1487,6 +1538,7 @@ function vResults() {
     ${(u => u.length ? `<div class="card ukrbox"><h3>${t('app.ukr.report_title')}</h3>${ukrList(u)}<p class="small muted">${t('app.ukr.info')}</p></div>` : '')(ukraineInResults(s))}
     <div id="cmpwrap">${compareHtml()}</div>
     <div id="declwrap">${declarationHtml(r, 'report')}</div>
+    <div id="ptswrap">${pointsHtml(r)}</div>
     <h2 id="r-linie">${t('app.results.lines')}</h2>
     <p class="muted small">${t('app.results.lines_note')}</p>
     <div class="card trammap">${tramMapSvg(tramLines(r))}${tramLegend(tramLines(r))}</div>
@@ -1589,6 +1641,8 @@ document.addEventListener('click', e => {
     const w = document.getElementById('ukrwrap'); if (w) w.innerHTML = ukrFilter(storyCtx?.r || scoreAll(A, data)); else render(); return; }
   if (d.star) { toggleStar(d.star); return; }
   if (d.cmp) { tapCompare(d.cmp); return; }
+  if (d.ptsopen !== undefined) { ptsOpen = !ptsOpen; refreshPoints(); document.querySelector('#ptswrap [data-ptsopen]')?.focus({ preventScroll: true }); return; }
+  if (d.ptsub) { tapPoints(d.ptsub, d.ptlvl, Number(d.ptpct)); return; }
   if (d.cando !== undefined) { tapCando(d.cando); return; }
   if (d.flip !== undefined) { t.setAttribute('aria-pressed', String(t.getAttribute('aria-pressed') !== 'true')); return; }
   if (d.set) { // the start point is never cleared (a second tap keeps it)
@@ -1658,6 +1712,13 @@ function loadFile(text) {
   for (const k of Object.keys(a.situations || {})) if (!has(data.questions.situations, k)) { delete a.situations[k]; missing.push(t('app.file.missing_situation', { id: k })); }
   a.stars = (Array.isArray(a.stars) ? a.stars : []).filter(id => has(data.offers, id) || (missing.push(t('app.file.missing_star', { id: id })), false));
   a.compare = (Array.isArray(a.compare) ? a.compare : []).filter(id => a.stars.includes(id));
+  // v4.0: expected matura % (only known subjects, levels p/r, whole numbers 0–100); old files have none.
+  if (a.expected && typeof a.expected === 'object') {
+    const ex = {};
+    for (const [k, v] of Object.entries(a.expected)) if ((data.questions.subjects || []).includes(k) && v && typeof v === 'object')
+      for (const l of ['p', 'r']) if (Number.isInteger(v[l]) && v[l] >= 0 && v[l] <= 100) (ex[k] = ex[k] || {})[l] = v[l];
+    if (Object.keys(ex).length) a.expected = ex; else delete a.expected;
+  } else delete a.expected;
   if (a.direction && !has(data.opportunities, a.direction)) { missing.push(t('app.file.missing_direction', { id: a.direction })); a.direction = null; }
   const snap = obj.snapshot || null;
   if (snap) for (const id of [...(snap.best || []), snap.most, snap.surprise].filter(Boolean)) if (!has(data.opportunities, id)) missing.push(t('app.file.missing_option', { id: id }));

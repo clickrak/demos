@@ -165,5 +165,15 @@
  "core.export.parent_text": "Ask, don’t tell. React to the evidence, not to the option. No comparing siblings. One small step this month.",
  "core.export.h_ukr": "## Ukraine: what Kraków offers",
  "core.export.ukr_line": "- {name}, {institution}: {note} ({url})",
- "core.export.ukr_info": "This is information, not part of your result."
+ "core.export.ukr_info": "This is information, not part of your result.",
+ "core.export.points_h": "## My points (estimate)",
+ "core.export.points_expected": "My expected matura results: {list}.",
+ "core.export.points_subject": "{subject} ({level}) {pct}%",
+ "core.export.points_level_p": "basic level",
+ "core.export.points_level_r": "extended level",
+ "core.export.points_line": "- {name}: about {p} of {max} pts{th}",
+ "core.export.points_threshold": " · 2026 threshold: {th} ({round})",
+ "core.export.points_missing_line": "- {name}: no result: {list}",
+ "core.export.points_note": "This is only an estimate: thresholds change every year, and the matura is not until May 2027. Olympiad points are not included.",
+ "core.export.points_missing_group": "{list} ({level})"
 }

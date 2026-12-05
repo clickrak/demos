@@ -166,5 +166,15 @@
  "core.export.parent_text": "Став запитання, не давай порад. Реагуй на докази, а не на варіант. Без порівнянь між братами й сестрами. Один маленький крок цього місяця.",
  "core.export.h_ukr": "## Україна: що є в Кракові",
  "core.export.ukr_line": "- {name}, {institution}: {note} ({url})",
- "core.export.ukr_info": "Це довідка, а не частина результату."
+ "core.export.ukr_info": "Це довідка, а не частина результату.",
+ "core.export.points_h": "## Мої бали (приблизно)",
+ "core.export.points_expected": "Мій очікуваний результат матури: {list}.",
+ "core.export.points_subject": "{subject} ({level}) {pct}%",
+ "core.export.points_level_p": "базовий рівень",
+ "core.export.points_level_r": "розширений рівень",
+ "core.export.points_line": "- {name}: прибл. {p} з {max} б.{th}",
+ "core.export.points_threshold": " · прохідний бал 2026: {th} ({round})",
+ "core.export.points_missing_line": "- {name}: немає результату: {list}",
+ "core.export.points_note": "Це лише приблизна оцінка: прохідні бали щороку різні, а матура буде тільки в травні 2027. Без додаткових балів за олімпіади.",
+ "core.export.points_missing_group": "{list} ({level})"
 }

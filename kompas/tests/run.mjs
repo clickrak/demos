@@ -1,7 +1,7 @@
 // Runs the test personas through the scoring: node kompas/tests/run.mjs
 import './_i18n.mjs';
 import { readFileSync } from 'node:fs';
-import { scoreAll, subjectFit, declarationHelp, compareIds } from '../core/scoring.js';
+import { scoreAll, subjectFit, declarationHelp, compareIds, estimatePoints, pointOffers } from '../core/scoring.js';
 import { buildMarkdown, parseSaved } from '../core/export.js';
 import { PICTO_IDS } from '../studia/pictos.js';
 
@@ -105,6 +105,25 @@ const mdC = buildMarkdown(aC, scoreAll(aC, data), sc, '2026-11-21');
 const head = mdC.split('\n').find(l => l.startsWith('| | '));
 ok(mdC.includes('## Porównanie') && head && head.split('|').length - 3 === 2, 'export compare table has one column per compared offer');
 ok(JSON.stringify(parseSaved(mdC).answers.compare) === JSON.stringify(aC.compare), 'compare pick survives save and load');
+// Points estimate (v4.0): AGH WR = 2·M + 6·P1 + 2·P2 (M = maths, basic level; P1, P2 = extended, not the same subject).
+const est = (id, e) => estimatePoints(off(id), e, data.config);
+const e1 = est('agh-informatyka', { matematyka: { p: 90, r: 80 }, fizyka: { r: 70 } });
+ok(e1?.points === 800 && e1.p1 === 'matematyka' && e1.p2 === 'fizyka', 'AGH informatyka: 2·90 + 6·80 + 2·70 = 800');
+const e2 = est('agh-inz-biomed', { matematyka: { p: 70 }, biologia: { r: 90 }, chemia: { r: 60 } });
+ok(e2?.points === 800 && e2.p1 === 'biologia', 'AGH biomedical: biology as the main subject, 2·70 + 6·90 + 2·60 = 800');
+const e3 = est('agh-inz-biomed', { matematyka: { p: 70 }, biologia: { r: 90 } });
+ok(e3?.points === null && e3.missing.length === 1 && e3.missing[0].level === 'r' && !e3.missing[0].subjects.includes('biologia'), 'one extended subject: P2 missing, never guessed');
+const e4 = est('agh-elektrotechnika', { matematyka: { p: 100, r: 100 }, angielski: { r: 100 } });
+ok(e4?.points === 1000, 'foreign language counts on Elektrotechnika and the maximum is 1000');
+ok(est('agh-cyber', { matematyka: { p: 80, r: 60 }, chemia: { r: 100 } })?.points === null, 'Cyberbezpieczeństwo: chemistry is not on its lists');
+ok(est('uj-psychologia', { matematyka: { p: 80 } }) === null, 'no rule: no estimate');
+ok(est('agh-informatyka', { matematyka: { p: 90 }, fizyka: { p: 90 } })?.points === null, 'a basic-level result does not count for P1/P2');
+const aX = { ...structuredClone(pB.answers), stars: ['agh-informatyka', 'agh-cyber'], expected: { matematyka: { p: 90, r: 80 }, fizyka: { r: 70 } } };
+ok(pointOffers(scoreAll(aX, data), aX, data).some(o => o.id === 'agh-cyber'), 'starred AGH offers are in the estimate');
+const mdX = buildMarkdown(aX, scoreAll(aX, data), sc, '2026-11-21');
+ok(mdX.includes('## Moje punkty (szacunek)') && mdX.includes('800'), 'export has the points section with the estimate');
+ok(JSON.stringify(parseSaved(mdX).answers.expected) === JSON.stringify(aX.expected), 'expected % survive save and load');
+ok(!md.includes('## Moje punkty'), 'export without expected % has no points section');
 // Coverage waves (v2.8+): each new card is in the top 3 of its own test kid, and no card is in the top 3 of more than half of the kids.
 const OWN = { U: 'dane-medyczne', V: 'energetyka', W: 'jezyki', X: 'medycyna', Y: 'obronnosc', Z: 'pielegniarstwo', AA: 'psychologia', AB: 'sluzby', AC: 'sport', AD: 'woda', R: 'zywienie', S: 'weterynaria', T: 'geografia', N: 'spoleczenstwo', O: 'nauka', P: 'sztuka-scena', Q: 'historia', J: 'prawo', K: 'architektura', L: 'mechanika', M: 'edukacja', G: 'morze', H: 'lotnictwo', I: 'historia-sztuki', F: 'media-cyfrowe' };
 const personas = j('../studia/data/personas.json'), topCount = {};

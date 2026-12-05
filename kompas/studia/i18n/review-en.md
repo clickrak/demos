@@ -3,7 +3,7 @@
 Read the right column. Write a better wording in the last column where it sounds wrong, stiff or too Polish.
 HTML tags (`<b>`, `<a ...>`) and `{placeholders}` must stay as they are.
 
-Interface keys: 919, translated: 919. Data texts: 270.
+Interface keys: 944, translated: 944. Data texts: 270.
 
 | key | Polski | English | correction |
 |---|---|---|---|
@@ -174,6 +174,16 @@ Interface keys: 919, translated: 919. Data texts: 270.
 | `core.export.h_ukr` | ## Ukraina: co jest w Krakowie | ## Ukraine: what Kraków offers |  |
 | `core.export.ukr_line` | - {name}, {institution}: {note} ({url}) | - {name}, {institution}: {note} ({url}) |  |
 | `core.export.ukr_info` | To informacja, nie część wyniku. | This is information, not part of your result. |  |
+| `core.export.points_h` | ## Moje punkty (szacunek) | ## My points (estimate) |  |
+| `core.export.points_expected` | Mój spodziewany wynik matury: {list}. | My expected matura results: {list}. |  |
+| `core.export.points_subject` | {subject} ({level}) {pct}% | {subject} ({level}) {pct}% |  |
+| `core.export.points_level_p` | podstawa | basic level |  |
+| `core.export.points_level_r` | rozszerzenie | extended level |  |
+| `core.export.points_line` | - {name}: ok. {p} z {max} pkt{th} | - {name}: about {p} of {max} pts{th} |  |
+| `core.export.points_threshold` |  · próg 2026: {th} ({round}) |  · 2026 threshold: {th} ({round}) |  |
+| `core.export.points_missing_line` | - {name}: brak wyniku: {list} | - {name}: no result: {list} |  |
+| `core.export.points_note` | To szacunek: progi co roku są inne, a matura dopiero w maju 2027. Bez dodatkowych punktów za olimpiady. | This is only an estimate: thresholds change every year, and the matura is not until May 2027. Olympiad points are not included. |  |
+| `core.export.points_missing_group` | {list} ({level}) | {list} ({level}) |  |
 | `meta.title` | Kompas Studia | Kompas Studia |  |
 | `meta.desc` | Od tego, w czym jesteś dobry, do konkretnych kierunków w Krakowie. Wersja {v}. | From what you are good at to real study programmes in Kraków. Version {v}. |  |
 | `nav.chapters` | Rozdziały | Chapters |  |
@@ -926,6 +936,21 @@ Interface keys: 919, translated: 919. Data texts: 270.
 | `app.psum.decl_date` | Deklarację maturalną składa się do {date}. | The matura declaration is due by {date}. |  |
 | `app.psum.steps` | Kolejne małe kroki | Next small steps |  |
 | `app.psum.foot` | Kompas Studia v{v} · źródło każdej informacji: {addr} | Kompas Studia v{v} · source of every piece of information: {addr} |  |
+| `app.points.open` | Ile mogę mieć punktów? (szacunek) | How many points could I get? (estimate) |  |
+| `app.points.lead` | Dotknij, ile procent myślisz, że zdobędziesz na maturze. Wystarczy z grubsza. | Tap the percent you expect to get on the matura. A rough guess is enough. |  |
+| `app.points.level_p` | poziom podstawowy | basic level |  |
+| `app.points.level_r` | rozszerzenie | extended level |  |
+| `app.points.more_subjects` | Inne przedmioty rozszerzone ({n}) | Other extended-level subjects ({n}) |  |
+| `app.points.line` | ok. {p} z {max} pkt · próg 2026: {th} ({round}) | about {p} of {max} pts · 2026 threshold: {th} ({round}) |  |
+| `app.points.line_nothr` | ok. {p} z {max} pkt | about {p} of {max} pts |  |
+| `app.points.below` | brakuje ok. {n} pkt | about {n} pts short |  |
+| `app.points.above` | powyżej progu z 2026 | above the 2026 threshold |  |
+| `app.points.missing` | Brak: {list} – dotknij %, żeby policzyć | Missing: {list} – tap a % to count it |  |
+| `app.points.missing_group` | {list} ({level}) | {list} ({level}) |  |
+| `app.points.howto` | AGH liczy: {m} × matematyka (poziom podstawowy) + {p1} × przedmiot główny + {p2} × drugi przedmiot (oba z rozszerzenia), najwyżej {max} pkt. Kompas pomija punkty za olimpiady. | AGH counts it like this: {m} × maths (basic level) + {p1} × main subject + {p2} × second subject (both at extended level), up to {max} pts. Kompas leaves out points for olympiads. |  |
+| `app.points.note` | To szacunek: progi co roku są inne, a matura dopiero w maju 2027. | This is only an estimate: thresholds change every year, and the matura is not until May 2027. |  |
+| `app.points.parent` | Dla rodzica: szacunek punktów służy do planowania, nie do presji. | For parents: the points estimate is for planning, not for pressure. |  |
+| `app.compare.row_points` | Twoje punkty (szacunek) | Your points (estimate) |  |
 | `questions.activities[a1].text` | Znaleźć błąd w programie albo w arkuszu kalkulacyjnym. | Find a bug in a program or a spreadsheet. |  |
 | `questions.activities[a2].text` | Wytłumaczyć koledze trudny temat tak, żeby zrozumiał. | Explain a hard topic to a friend so that they understand it. |  |
 | `questions.activities[a3].text` | Zaopiekować się kimś po kontuzji. | Look after someone who has an injury. |  |

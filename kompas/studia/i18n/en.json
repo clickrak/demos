@@ -750,5 +750,20 @@
  "app.psum.decl_noext": "Extended levels (rozszerzenie) are not marked in the app yet.",
  "app.psum.decl_date": "The matura declaration is due by {date}.",
  "app.psum.steps": "Next small steps",
- "app.psum.foot": "Kompas Studia v{v} · source of every piece of information: {addr}"
+ "app.psum.foot": "Kompas Studia v{v} · source of every piece of information: {addr}",
+ "app.points.open": "How many points could I get? (estimate)",
+ "app.points.lead": "Tap the percent you expect to get on the matura. A rough guess is enough.",
+ "app.points.level_p": "basic level",
+ "app.points.level_r": "extended level",
+ "app.points.more_subjects": "Other extended-level subjects ({n})",
+ "app.points.line": "about {p} of {max} pts · 2026 threshold: {th} ({round})",
+ "app.points.line_nothr": "about {p} of {max} pts",
+ "app.points.below": "about {n} pts short",
+ "app.points.above": "above the 2026 threshold",
+ "app.points.missing": "Missing: {list} – tap a % to count it",
+ "app.points.missing_group": "{list} ({level})",
+ "app.points.howto": "AGH counts it like this: {m} × maths (basic level) + {p1} × main subject + {p2} × second subject (both at extended level), up to {max} pts. Kompas leaves out points for olympiads.",
+ "app.points.note": "This is only an estimate: thresholds change every year, and the matura is not until May 2027.",
+ "app.points.parent": "For parents: the points estimate is for planning, not for pressure.",
+ "app.compare.row_points": "Your points (estimate)"
 }

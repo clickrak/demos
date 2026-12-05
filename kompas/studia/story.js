@@ -242,7 +242,7 @@ export function storyHtml(ctx) {
     </div>
   </section>
 
-  <section class="band" id="s-deklaracja"><div class="wrap" id="declwrap">${ctx.declHtml()}</div></section>
+  <section class="band" id="s-deklaracja"><div class="wrap" id="declwrap">${ctx.declHtml()}</div><div class="wrap" id="ptswrap">${ctx.ptsHtml()}</div></section>
 
   <section class="band alt" id="s-krakow">
     <div class="wrap two">

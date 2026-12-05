@@ -750,5 +750,20 @@
  "app.psum.decl_noext": "Rozszerzenia nie są jeszcze zaznaczone w aplikacji.",
  "app.psum.decl_date": "Deklarację maturalną składa się do {date}.",
  "app.psum.steps": "Kolejne małe kroki",
- "app.psum.foot": "Kompas Studia v{v} · źródło każdej informacji: {addr}"
+ "app.psum.foot": "Kompas Studia v{v} · źródło każdej informacji: {addr}",
+ "app.points.open": "Ile mogę mieć punktów? (szacunek)",
+ "app.points.lead": "Dotknij, ile procent myślisz, że zdobędziesz na maturze. Wystarczy z grubsza.",
+ "app.points.level_p": "poziom podstawowy",
+ "app.points.level_r": "rozszerzenie",
+ "app.points.more_subjects": "Inne przedmioty rozszerzone ({n})",
+ "app.points.line": "ok. {p} z {max} pkt · próg 2026: {th} ({round})",
+ "app.points.line_nothr": "ok. {p} z {max} pkt",
+ "app.points.below": "brakuje ok. {n} pkt",
+ "app.points.above": "powyżej progu z 2026",
+ "app.points.missing": "Brak: {list} – dotknij %, żeby policzyć",
+ "app.points.missing_group": "{list} ({level})",
+ "app.points.howto": "AGH liczy: {m} × matematyka (poziom podstawowy) + {p1} × przedmiot główny + {p2} × drugi przedmiot (oba z rozszerzenia), najwyżej {max} pkt. Kompas pomija punkty za olimpiady.",
+ "app.points.note": "To szacunek: progi co roku są inne, a matura dopiero w maju 2027.",
+ "app.points.parent": "Dla rodzica: szacunek punktów służy do planowania, nie do presji.",
+ "app.compare.row_points": "Twoje punkty (szacunek)"
 }

@@ -300,3 +300,17 @@ html[data-skin="pop"] .sec-more { border-color: #111; }
   html.printing-parent .parent * { text-shadow: none !important; }
   html.printing-parent .ps-warn, html.printing-parent .ps-steps .when, html.printing-parent .parent b { color: #000 !important; }
 }
+
+/* v4.0: "Ile mogę mieć punktów?" (points estimate, closed by default) */
+.pts .ptsbtn { white-space: normal; text-align: left; }
+.ptrow { margin: 10px 0; }
+.ptrow .ptlab { display: block; margin-bottom: 4px; }
+.ptrow .chips { gap: 6px; }
+.ptrow .chip { min-width: 3.4em; padding-left: 8px; padding-right: 8px; }
+.ptmore { margin: 8px 0; }
+.ptmore summary { cursor: pointer; }
+.ptlist { list-style: none; padding: 0; margin: 14px 0 8px; }
+.ptlist li { display: flex; gap: 8px; align-items: flex-start; margin: 8px 0; }
+.ptlist li > span { min-width: 0; overflow-wrap: anywhere; }
+.ptlist li .starbtn { position: static; flex: 0 0 44px; }
+@media print { .pts .chips, .pts .ptsbtn { display: none !important; } }

@@ -3,7 +3,7 @@
 Read the right column. Write a better wording in the last column where it sounds wrong, stiff or too Polish.
 HTML tags (`<b>`, `<a ...>`) and `{placeholders}` must stay as they are.
 
-Interface keys: 919, translated: 919. Data texts: 1262.
+Interface keys: 944, translated: 944. Data texts: 1262.
 
 | key | Polski | Українська | correction |
 |---|---|---|---|
@@ -174,6 +174,16 @@ Interface keys: 919, translated: 919. Data texts: 1262.
 | `core.export.h_ukr` | ## Ukraina: co jest w Krakowie | ## Україна: що є в Кракові |  |
 | `core.export.ukr_line` | - {name}, {institution}: {note} ({url}) | - {name}, {institution}: {note} ({url}) |  |
 | `core.export.ukr_info` | To informacja, nie część wyniku. | Це довідка, а не частина результату. |  |
+| `core.export.points_h` | ## Moje punkty (szacunek) | ## Мої бали (приблизно) |  |
+| `core.export.points_expected` | Mój spodziewany wynik matury: {list}. | Мій очікуваний результат матури: {list}. |  |
+| `core.export.points_subject` | {subject} ({level}) {pct}% | {subject} ({level}) {pct}% |  |
+| `core.export.points_level_p` | podstawa | базовий рівень |  |
+| `core.export.points_level_r` | rozszerzenie | розширений рівень |  |
+| `core.export.points_line` | - {name}: ok. {p} z {max} pkt{th} | - {name}: прибл. {p} з {max} б.{th} |  |
+| `core.export.points_threshold` |  · próg 2026: {th} ({round}) |  · прохідний бал 2026: {th} ({round}) |  |
+| `core.export.points_missing_line` | - {name}: brak wyniku: {list} | - {name}: немає результату: {list} |  |
+| `core.export.points_note` | To szacunek: progi co roku są inne, a matura dopiero w maju 2027. Bez dodatkowych punktów za olimpiady. | Це лише приблизна оцінка: прохідні бали щороку різні, а матура буде тільки в травні 2027. Без додаткових балів за олімпіади. |  |
+| `core.export.points_missing_group` | {list} ({level}) | {list} ({level}) |  |
 | `meta.title` | Kompas Studia | Kompas Studia |  |
 | `meta.desc` | Od tego, w czym jesteś dobry, do konkretnych kierunków w Krakowie. Wersja {v}. | Від твоїх сильних сторін до конкретних напрямів навчання в Кракові. Версія {v}. |  |
 | `nav.chapters` | Rozdziały | Розділи |  |
@@ -926,6 +936,21 @@ Interface keys: 919, translated: 919. Data texts: 1262.
 | `app.psum.decl_date` | Deklarację maturalną składa się do {date}. | Декларацію про матуру подають до {date}. |  |
 | `app.psum.steps` | Kolejne małe kroki | Наступні маленькі кроки |  |
 | `app.psum.foot` | Kompas Studia v{v} · źródło każdej informacji: {addr} | Kompas Studia v{v} · джерело кожної інформації: {addr} |  |
+| `app.points.open` | Ile mogę mieć punktów? (szacunek) | Скільки балів я можу набрати? (приблизно) |  |
+| `app.points.lead` | Dotknij, ile procent myślisz, że zdobędziesz na maturze. Wystarczy z grubsza. | Торкнись і вибери, скільки відсотків, на твою думку, ти отримаєш на матурі. Достатньо приблизно. |  |
+| `app.points.level_p` | poziom podstawowy | базовий рівень |  |
+| `app.points.level_r` | rozszerzenie | розширений рівень |  |
+| `app.points.more_subjects` | Inne przedmioty rozszerzone ({n}) | Інші предмети на розширеному рівні ({n}) |  |
+| `app.points.line` | ok. {p} z {max} pkt · próg 2026: {th} ({round}) | прибл. {p} з {max} б. · прохідний бал 2026: {th} ({round}) |  |
+| `app.points.line_nothr` | ok. {p} z {max} pkt | прибл. {p} з {max} б. |  |
+| `app.points.below` | brakuje ok. {n} pkt | не вистачає прибл. {n} б. |  |
+| `app.points.above` | powyżej progu z 2026 | вище за прохідний бал 2026 року |  |
+| `app.points.missing` | Brak: {list} – dotknij %, żeby policzyć | Немає: {list} – торкнись %, щоб порахувати |  |
+| `app.points.missing_group` | {list} ({level}) | {list} ({level}) |  |
+| `app.points.howto` | AGH liczy: {m} × matematyka (poziom podstawowy) + {p1} × przedmiot główny + {p2} × drugi przedmiot (oba z rozszerzenia), najwyżej {max} pkt. Kompas pomija punkty za olimpiady. | AGH рахує так: {m} × математика (базовий рівень) + {p1} × основний предмет + {p2} × другий предмет (обидва на розширеному рівні), щонайбільше {max} б. Kompas не враховує бали за олімпіади. |  |
+| `app.points.note` | To szacunek: progi co roku są inne, a matura dopiero w maju 2027. | Це лише приблизна оцінка: прохідні бали щороку різні, а матура буде тільки в травні 2027. |  |
+| `app.points.parent` | Dla rodzica: szacunek punktów służy do planowania, nie do presji. | Для батьків: приблизні бали потрібні для планування, а не для тиску. |  |
+| `app.compare.row_points` | Twoje punkty (szacunek) | Твої бали (приблизно) |  |
 | `questions.activities[a1].text` | Znaleźć błąd w programie albo w arkuszu kalkulacyjnym. | Знайти помилку в програмі чи в електронній таблиці. |  |
 | `questions.activities[a2].text` | Wytłumaczyć koledze trudny temat tak, żeby zrozumiał. | Пояснити другові складну тему так, щоб він зрозумів. |  |
 | `questions.activities[a3].text` | Zaopiekować się kimś po kontuzji. | Доглянути когось після травми. |  |
@@ -1864,7 +1889,7 @@ Interface keys: 919, translated: 919. Data texts: 1262.
 | `offers[agh-energetyka].requires.note` | AGH: matematyka zawsze się liczy, do tego jeden przedmiot z listy z największą wagą i drugi z mniejszą: matematyka, fizyka, chemia albo informatyka | AGH: математика враховується завжди, а до неї ще один предмет зі списку з найбільшою вагою і другий з меншою: математика, фізика, хімія або інформатика |  |
 | `offers[agh-energetyka].next` | praca w elektrowniach, sieciach i OZE albo 1,5-roczne magisterskie | робота на електростанціях, в електромережах і відновлюваній енергетиці (OZE) або 1,5-річна магістратура (studia magisterskie) |  |
 | `offers[agh-elektrotechnika].name` | Elektrotechnika | Електротехніка |  |
-| `offers[agh-elektrotechnika].requires.note` | AGH: matematyka zawsze się liczy, do tego jeden przedmiot z listy z największą wagą i drugi z mniejszą (lista do sprawdzenia w tabeli) | AGH: математика враховується завжди, а до неї ще один предмет зі списку з найбільшою вагою і другий з меншою (список перевір у таблиці) |  |
+| `offers[agh-elektrotechnika].requires.note` | AGH: matematyka zawsze się liczy, do tego jeden przedmiot z listy z największą wagą i drugi z mniejszą: matematyka, fizyka, informatyka albo język obcy | AGH: математика враховується завжди, а до неї ще один предмет зі списку з найбільшою вагою і другий з меншою: математика, фізика, інформатика або іноземна мова |  |
 | `offers[agh-elektrotechnika].next` | praca przy sieciach i urządzeniach elektrycznych albo 1,5-roczne magisterskie | робота з електромережами та електричними пристроями або 1,5-річна магістратура (studia magisterskie) |  |
 | `offers[agh-inz-biomed].name` | Inżynieria biomedyczna | Біомедична інженерія |  |
 | `offers[agh-inz-biomed].requires.note` | AGH: matematyka zawsze się liczy, do tego jeden przedmiot z listy z największą wagą i drugi z mniejszą; biologia może być przedmiotem z największą wagą | AGH: математика враховується завжди, а до неї ще один предмет зі списку з найбільшою вагою і другий з меншою; біологія може бути предметом з найбільшою вагою |  |

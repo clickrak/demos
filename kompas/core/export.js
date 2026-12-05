@@ -1,5 +1,5 @@
 // Builds the markdown export. Everything happens in the browser; nothing is uploaded.
-import { provenStrengths, proofText, pathSteps, planFocus, planItems, declarationHelp, subjectFit, compareIds, ukraineInResults } from './scoring.js';
+import { provenStrengths, proofText, pathSteps, planFocus, planItems, declarationHelp, subjectFit, compareIds, ukraineInResults, estimatePoints, pointOffers } from './scoring.js';
 import { t, plural, nm } from './i18n.js';
 
 // "GUS, październik 2024" from a source's asOf ("2024-10"), so the words always match the data.
@@ -119,6 +119,20 @@ export function buildMarkdown(answers, result, data, today) {
     if (!h.gains.length) L.push(t('core.export.gain_none'));
     if (h.keep.length) L.push(t('core.export.keep_line', { list: h.keep.map(k => t('core.export.keep_item', { subject: nm('subject', k.subject), n: k.needed.length })).join(', ') }));
     L.push(t('core.export.decl_note', { deadline: data.config.declarationDeadline }), '');
+  }
+
+  // v4.0: his expected matura % and a rough points estimate per offer with a points rule (only when he tapped some %).
+  const exp = answers.expected || {}, expSubj = Object.keys(exp).filter(k => ['p', 'r'].some(l => typeof exp[k]?.[l] === 'number'));
+  if (expSubj.length) {
+    L.push(t('core.export.points_h'));
+    L.push(t('core.export.points_expected', { list: expSubj.map(k => ['p', 'r'].filter(l => typeof exp[k][l] === 'number').map(l => t('core.export.points_subject', { subject: nm('subject', k), level: (l === 'p' ? t('core.export.points_level_p') : t('core.export.points_level_r')), pct: exp[k][l] })).join(', ')).join(', ') }));
+    for (const o of pointOffers(result, answers, data)) {
+      const e = estimatePoints(o, exp, data.config), name = t('core.export.offer_label', { name: o.name, institution: o.institution });
+      const th = o.threshold ? t('core.export.points_threshold', { th: o.threshold.points, round: o.threshold.round || '' }) : '';
+      L.push(e.points === null ? t('core.export.points_missing_line', { name, list: e.missing.map(g => t('core.export.points_missing_group', { list: g.subjects.map(x => nm('subject', x)).join(' / '), level: (g.level === 'p' ? t('core.export.points_level_p') : t('core.export.points_level_r')) })).join('; ') })
+        : t('core.export.points_line', { name, p: e.points, max: e.max, th }));
+    }
+    L.push(t('core.export.points_note'), '');
   }
 
   L.push(t('core.export.h_reflections'));
