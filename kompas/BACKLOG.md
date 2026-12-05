@@ -1472,6 +1472,7 @@ Liceum has its own roadmap (Part 1); do not touch Liceum work here, but reuse sh
 ### Major goals
 
 Set by the weekend review task (it writes this list; planners keep it and plan minors toward the current goal).
+- **v4.0 part 1 (points estimate for AGH) done 5 Dec 2026 (4.0.0); next: v4.1 (GUS 2024 pay, UJ and UJ CM thresholds).**
 - **Current goal (Szymon, 24 Nov 2026, 15:45): the Ukrainian version of Studia, top priority.** Order he gave: (1) the main UI, (2) the questions,
   (3) courses (directions) and university descriptions, (4) a data stream that finds universities with a Ukraine-related education or a
   dedicated diploma. Releases v3.1–v3.6, see "Ukrainian version" below. The UI/UX items 10, 7, 11 move behind it (v3.7), travel from the
@@ -1602,7 +1603,7 @@ fits the focus, take the first "next week" item that does.
 | v3.8 | UI/UX (was v3.1) | Links in Kierunki with an official `url` per offer (11), strengths as the foundation (10), sources page (7) | Opus + Sonnet | **done 27 Nov 2026 (3.8.0)**; url for UJ, UJ CM, AGH, UEK, UKEN (58); 27 offers without url moved (Y-cut) |
 | v3.9 | Functionality (was v3.2) | Travel time from Rynek or Dworzec (12) | Opus | **done 3 Dec 2026 (3.9.0)**; nothing moved |
 | v3.10 | UI/UX (was v3.3) | Parent summary (9) | Opus + Sonnet (strings) | **done 4 Dec 2026 (3.10.0)**; nothing moved |
-| v4.0 | Major, part 1: points estimate (8) | Points estimate for the 11 AGH offers that already have a sourced 2026 threshold: AGH formula as data, taps for the expected matura %, line per offer, compare row, export (split 5 Dec 2026, see "v4.0 tasks") | Opus + Sonnet (strings) | planned 5 Dec 2026 |
+| v4.0 | Major, part 1: points estimate (8) | Points estimate for the 11 AGH offers that already have a sourced 2026 threshold: AGH formula as data, taps for the expected matura %, line per offer, compare row, export (split 5 Dec 2026, see "v4.0 tasks") | Opus + Sonnet (strings) | **done 5 Dec 2026 (4.0.0)**; parent tip inside the open block (not in "Dla rodzica"); Fizyka techniczna P1/P2 from a page still dated 2026/2027 (source `check`) |
 | v4.1 | Major, part 2: data (6, 5) | GUS 2024 pay for the 25 cards on `gus-2020` and the 12 without pay, then delete `gus-2020` (ST5); UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable | Sonnet + Opus | split from v4.0 on 5 Dec 2026 |
 
 ### v2.0 tasks (Data, planned 19 Nov 2026)
@@ -2881,7 +2882,7 @@ the new compare row (only if a test kid has expected %; today none, so it should
 commit. Scoring of all 30 kids unchanged (`snapshot.mjs`). Every new text through `t()` with strings in `pl.json`, `ua.json` **and**
 `en.json` (UK-G, key-parity test). University names stay Polish (UK-B). No new network calls at runtime. Nothing about the kids in the repo.
 
-- [ ] **P1 (Opus, 35 min) AGH formula as data + `estimatePoints`.** Read the AGH 2027/28 rules (`agh-2027`, uchwała Senatu: the
+- [x] **P1 (Opus, 35 min) AGH formula as data + `estimatePoints`.** Read the AGH 2027/28 rules (`agh-2027`, uchwała Senatu: the
   "wskaźnik rekrutacyjny" paragraph and Table 1). Write the exact formula: weights of the subject with the biggest weight and the one with
   the smaller weight, how basic and extended levels convert, the maths term, the cap at 1000, what counts when a subject is missing.
   Store it once in `studia/data/config.json` as `pointRules.agh` `{ "sourceId": "agh-2027", "max": 1000, … }` and per AGH offer
@@ -2894,7 +2895,7 @@ commit. Scoring of all 30 kids unchanged (`snapshot.mjs`). Every new text throug
   biology as the main subject for `agh-inz-biomed`; one with a missing subject); `syntax.mjs`: every `points.rule` exists in `pointRules`,
   every offer with a `threshold` from AGH has `points`, every `pointRules.*.sourceId` is in `sources.json`. Files: `config.json`,
   `db/pl/krakow/offers.json`, `core/scoring.js`, tests. One commit (worked example in the message).
-- [ ] **P2 (Opus, 40 min) "Ile mogę mieć punktów?" taps and the line per offer.** Under the declaration helper (`declwrap`, `app.js` ~794,
+- [x] **P2 (Opus, 40 min) "Ile mogę mieć punktów?" taps and the line per offer.** Under the declaration helper (`declwrap`, `app.js` ~794,
   1278, 1489 and `story.js` 245 `#s-deklaracja`): a closed button `app.points.open` (pl "Ile mogę mieć punktów? (szacunek)"). Shown only
   when he has an AGH offer starred or among his options. Opened: for maths (basic and extended) and each subject that appears in the `g1`/`g2`
   of his AGH offers, chips 30 / 40 / 50 / 60 / 70 / 80 / 90 / 100 % and a level chip (podstawa / rozszerzenie) — taps only, no typing.
@@ -2906,21 +2907,35 @@ commit. Scoring of all 30 kids unchanged (`snapshot.mjs`). Every new text throug
   only when at least one compared offer has an estimate. One line in "Dla rodzica" tips: `app.points.parent` (pl "Szacunek punktów służy do
   planowania, nie do presji."). **Not** on `#/rodzic` (safest reading: the family page stays without points; can be added later).
   Check: `?test`, kid B with maths 80 % ext and physics 70 % ext shows the P1 example numbers; a chip change updates the line; an old file loads.
-- [ ] **P3 (Sonnet, one call, after P2 keys exist) Strings ua and en.** Brief: `studia/i18n/glossary.json` (terms: próg punktowy,
+- [x] **P3 (Sonnet, one call, after P2 keys exist) Strings ua and en.** Brief: `studia/i18n/glossary.json` (terms: próg punktowy,
   rozszerzenie, poziom podstawowy, matura), the Polish strings of the new `app.points.*` and `app.compare.row_points` keys, rules UK-B/E/F,
   "simple words for a 14–18-year-old, calm, an estimate not a grade, keep {placeholders}". Opus reviews against the glossary.
   `tools/i18n_review.py` picks up the new keys; `REVIEWED.md`: "written by AI, not yet read". One commit.
-- [ ] **P4 (Opus, 15 min) Export and file.** `core/export.js`: section "## Moje punkty (szacunek)" (key `core.export.points_*`, pl/ua/en):
+- [x] **P4 (Opus, 15 min) Export and file.** `core/export.js`: section "## Moje punkty (szacunek)" (key `core.export.points_*`, pl/ua/en):
   his expected % per subject and, per AGH offer, estimate vs 2026 threshold, with the "szacunek" note. Only when `A.expected` has values.
   Test in `tests/run.mjs`: `A.expected` survives save and load; export of a kid without it has no such section (Polish export snapshot
   unchanged).
-- [ ] **P5 (Opus, 10 min) Tests and layout.** `ui_text.py` diff as above, then `--update` (say so in the commit); `UI_LANG=en` run;
+- [x] **P5 (Opus, 10 min) Tests and layout.** `ui_text.py` diff as above, then `--update` (say so in the commit); `UI_LANG=en` run;
   `parent_print.py` (still 1 page, nothing new there). `?lang=pl|ua|en`, 375 and 1280 px, three looks (none, `?skin=pop`, `?skin=neon`),
   kid B with % tapped: block open and closed, compare with 2 AGH stars: nothing wider than the screen, no script errors.
-- [ ] **SR4.0 (Opus) Review and release 4.0.0.** Check the formula against the source once more; all tests (`snapshot.mjs`, `syntax.mjs`,
+- [x] **SR4.0 (Opus) Review and release 4.0.0.** Check the formula against the source once more; all tests (`snapshot.mjs`, `syntax.mjs`,
   `run.mjs`, `liceum.mjs`, `ui_text.py`, `UI_LANG=en … ui_text.py`, `parent_print.py`); radar (must not move). Version 4.0.0 in the four
   places (search "3.10.0" in `kompas/studia`). Release table row v4.0 → done; "Major goals": v4.0 part 1 done, next v4.1; short
   "Kompas Studia v4.0.0" section in the spec doc ("Kompas – study & school choice app (spec)", Claude Docs). Push to main.
+
+**Done 5 Dec 2026 (4.0.0).** P1: the AGH rule is `WR = 2·M + 6·P1 + 2·P2 + D`, max 1000 (`agh-warunki-www`, AGH resolution `agh-2027` §5):
+M = maths at basic level, P1/P2 = extended results from the offer's columns, not the same subject, best choice for the kid; D (olympiads,
+achievements) is left out. The PDF text could be read only in part (Tabela 1 broken by the extraction), so the P1/P2 lists come from the
+11 official course pages (`agh-p-*` sources; "język obcy" = angielski or niemiecki via `config.languageSubjects`). `agh-fizyka-techniczna`'s
+page still says 2026/2027 (source `status: check`). Elektrotechnika fixed: foreign language is on its list (pl + ua note). A basic-level
+result never counts for P1/P2; a missing subject is listed, never guessed. P2: the block "Ile mogę mieć punktów? (szacunek)" under the
+declaration helper (story and both report pages), closed by default, shown only when an AGH offer with a rule is starred or among his
+options; taps 30–100 % for maths (basic) and each extended subject; one line per offer with the 2026 threshold and the gap; compare row
+only when a compared offer has an estimate. Changed from the plan: no level chip (AGH counts only the extended level for P1/P2, so the
+rows are "maths, basic" and "<subject>, extended"); the parent tip is a line inside the open block, so other screens stay unchanged.
+P3: 25 strings ua/en (Sonnet, reviewed). P4: export section "## Moje punkty (szacunek)" only with expected %. Polish UI diff before
+`--update`: the closed button on 4 screens (kids 7 and 21) and the Elektrotechnika note; scoring and order of all 30 kids unchanged
+(only the `points` field and the Elektrotechnika badge in the result/decl hashes; snapshot updated).
 
 **Not in v4.0 (→ v4.1, Data):** GUS 2024 pay (25 cards on `gus-2020`, 12 without pay), UJ and UJ CM thresholds (SD5), UJ/UJ CM/UEK in
 the estimate (needs their thresholds and formulas). v4.1 needs pages that the night runs could not open so far: its planner should first
