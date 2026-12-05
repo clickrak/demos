@@ -691,5 +691,89 @@
   "title": "CKE: informator o egzaminie maturalnym z języka ukraińskiego od roku szkolnego 2025/2026",
   "asOf": "2026-11",
   "status": "sourced"
+ },
+ {
+  "id": "agh-p-informatyka",
+  "url": "https://rekrutacja.agh.edu.pl/kierunki-studiow/informatyka/",
+  "title": "AGH: Informatyka, przedmioty P1 i P2 (rekrutacja 2027/2028, strona kierunku)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "agh-p-cyber",
+  "url": "https://rekrutacja.agh.edu.pl/kierunki-studiow/cyberbezpieczenstwo/",
+  "title": "AGH: Cyberbezpieczeństwo, przedmioty P1 i P2 (rekrutacja 2027/2028, strona kierunku)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "agh-p-automatyka",
+  "url": "https://rekrutacja.agh.edu.pl/kierunki-studiow/automatyka-i-robotyka/",
+  "title": "AGH: Automatyka i robotyka, przedmioty P1 i P2 (rekrutacja 2027/2028, strona kierunku)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "agh-p-energetyka",
+  "url": "https://rekrutacja.agh.edu.pl/kierunki-studiow/energetyka/",
+  "title": "AGH: Energetyka, przedmioty P1 i P2 (rekrutacja 2027/2028, strona kierunku)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "agh-p-elektrotechnika",
+  "url": "https://rekrutacja.agh.edu.pl/kierunki-studiow/elektrotechnika/",
+  "title": "AGH: Elektrotechnika, przedmioty P1 i P2 (rekrutacja 2027/2028, strona kierunku)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "agh-p-inz-biomed",
+  "url": "https://rekrutacja.agh.edu.pl/kierunki-studiow/inzynieria-biomedyczna/",
+  "title": "AGH: Inżynieria biomedyczna, przedmioty P1 i P2 (rekrutacja 2027/2028, strona kierunku)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "agh-p-fizyka-medyczna",
+  "url": "https://rekrutacja.agh.edu.pl/kierunki-studiow/fizyka-medyczna/",
+  "title": "AGH: Fizyka medyczna, przedmioty P1 i P2 (rekrutacja 2027/2028, strona kierunku)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "agh-p-fizyka-techniczna",
+  "url": "https://rekrutacja.agh.edu.pl/kierunki-studiow/fizyka-techniczna/",
+  "title": "AGH: Fizyka techniczna, przedmioty P1 i P2 (rekrutacja 2027/2028, strona kierunku) – strona podaje jeszcze rok 2026/2027",
+  "asOf": "2026-12",
+  "status": "check"
+ },
+ {
+  "id": "agh-p-iiad",
+  "url": "https://rekrutacja.agh.edu.pl/kierunki-studiow/inzynieria-i-analiza-danych/",
+  "title": "AGH: Inżynieria i analiza danych, przedmioty P1 i P2 (rekrutacja 2027/2028, strona kierunku)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "agh-p-iios",
+  "url": "https://rekrutacja.agh.edu.pl/kierunki-studiow/inzynieria-i-ochrona-srodowiska/",
+  "title": "AGH: Inżynieria i ochrona środowiska, przedmioty P1 i P2 (rekrutacja 2027/2028, strona kierunku)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "agh-p-ekonometria",
+  "url": "https://rekrutacja.agh.edu.pl/kierunki-studiow/informatyka-i-ekonometria/",
+  "title": "AGH: Informatyka i ekonometria, przedmioty P1 i P2 (rekrutacja 2027/2028, strona kierunku)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "agh-warunki-www",
+  "url": "https://rekrutacja.agh.edu.pl/warunki-rekrutacji/",
+  "title": "AGH: warunki rekrutacji, studia I stopnia: WR = 2·M + 6·P1 + 2·P2 + D, maks. 1000 pkt (rok 2027/2028)",
+  "asOf": "2026-12",
+  "status": "sourced"
  }
 ]

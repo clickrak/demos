@@ -35,6 +35,21 @@ const refs = (what, wanted, known) => { for (const id of wanted) if (id && !know
   const offers = json['studia/data/db/pl/krakow/offers.json'] || [];
   refs('studia offer source', offers.map(o => o.sourceId), src);
   for (const o of offers) if (o.url !== undefined && !/^https?:\/\//.test(o.url)) fail(`studia offer "${o.id}": url must be http(s)`); // v2.7: official page per offer
+  { // v4.0: points estimate rules. Every points.rule exists, every AGH offer with a threshold has points, rule sources are known.
+    const cfg = json['studia/data/config.json'] || {}, rules = cfg.pointRules || {}, subj = new Set([...(json['studia/data/questions.json']?.subjects || []), 'język obcy']);
+    for (const [k, r] of Object.entries(rules)) {
+      refs(`studia pointRules.${k} source`, [r.sourceId, r.formulaSourceId].filter(Boolean), src);
+      if (!(r.max > 0) || !r.M || !r.P1 || !r.P2) fail(`studia pointRules.${k}: needs max, M, P1, P2`);
+      else if (r.M.weight * 100 + r.P1.weight * 100 + r.P2.weight * 100 !== r.max) fail(`studia pointRules.${k}: weights x 100 must add up to max`);
+    }
+    for (const o of offers.filter(o => o.points)) {
+      if (!rules[o.points.rule]) fail(`studia offer "${o.id}": unknown points.rule "${o.points.rule}"`);
+      if (!o.points.p1?.length || !o.points.p2?.length) fail(`studia offer "${o.id}": points needs p1 and p2`);
+      for (const s of [...(o.points.p1 || []), ...(o.points.p2 || [])]) if (!subj.has(s)) fail(`studia offer "${o.id}": points subject "${s}" is not a matura subject`);
+      refs(`studia offer ${o.id} points source`, [o.points.sourceId], src);
+    }
+    for (const o of offers) if (o.threshold?.sourceId === 'otou-agh-progi-2026' && !o.points) fail(`studia offer "${o.id}": AGH threshold without points rule`);
+  }
   { const noUrl = offers.filter(o => !o.url); console.log(`studia offers without url: ${noUrl.length}${noUrl.length ? ' (' + noUrl.map(o => o.id).join(', ') + ')' : ''}`); } // v3.8: printed count, strict when 0
   for (const o of offers) if (o.ukraine !== undefined) { // v3.7: Ukraine-linked offer (A philology, B joint diploma, C taught in Ukrainian/English, F reconstruction)
     const u = o.ukraine, keys = ['type', 'note', 'sourceId', 'url', 'partner'];

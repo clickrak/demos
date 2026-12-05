@@ -507,7 +507,23 @@
   "status": "sourced",
   "sourceId": "agh-2027",
   "url": "https://rekrutacja.agh.edu.pl/kierunki-studiow/informatyka/",
-  "next": "praca programisty albo 1,5-roczne magisterskie"
+  "next": "praca programisty albo 1,5-roczne magisterskie",
+  "points": {
+   "rule": "agh",
+   "p1": [
+    "matematyka",
+    "fizyka",
+    "informatyka"
+   ],
+   "p2": [
+    "matematyka",
+    "fizyka",
+    "informatyka",
+    "chemia",
+    "język obcy"
+   ],
+   "sourceId": "agh-p-informatyka"
+  }
  },
  {
   "id": "agh-cyber",
@@ -540,7 +556,21 @@
   "status": "sourced",
   "sourceId": "agh-2027",
   "url": "https://rekrutacja.agh.edu.pl/kierunki-studiow/cyberbezpieczenstwo/",
-  "next": "praca w zespole bezpieczeństwa IT albo 1,5-roczne magisterskie"
+  "next": "praca w zespole bezpieczeństwa IT albo 1,5-roczne magisterskie",
+  "points": {
+   "rule": "agh",
+   "p1": [
+    "matematyka",
+    "fizyka"
+   ],
+   "p2": [
+    "matematyka",
+    "fizyka",
+    "informatyka",
+    "język obcy"
+   ],
+   "sourceId": "agh-p-cyber"
+  }
  },
  {
   "id": "agh-automatyka",
@@ -574,7 +604,22 @@
   "status": "sourced",
   "sourceId": "agh-2027",
   "url": "https://rekrutacja.agh.edu.pl/kierunki-studiow/automatyka-i-robotyka/",
-  "next": "praca przy automatyzacji produkcji i robotach albo 1,5-roczne magisterskie"
+  "next": "praca przy automatyzacji produkcji i robotach albo 1,5-roczne magisterskie",
+  "points": {
+   "rule": "agh",
+   "p1": [
+    "matematyka",
+    "fizyka",
+    "informatyka"
+   ],
+   "p2": [
+    "matematyka",
+    "fizyka",
+    "informatyka",
+    "język obcy"
+   ],
+   "sourceId": "agh-p-automatyka"
+  }
  },
  {
   "id": "agh-energetyka",
@@ -608,7 +653,24 @@
   "status": "sourced",
   "sourceId": "agh-2027",
   "url": "https://rekrutacja.agh.edu.pl/kierunki-studiow/energetyka/",
-  "next": "praca w elektrowniach, sieciach i OZE albo 1,5-roczne magisterskie"
+  "next": "praca w elektrowniach, sieciach i OZE albo 1,5-roczne magisterskie",
+  "points": {
+   "rule": "agh",
+   "p1": [
+    "matematyka",
+    "fizyka",
+    "chemia",
+    "informatyka"
+   ],
+   "p2": [
+    "matematyka",
+    "fizyka",
+    "chemia",
+    "informatyka",
+    "język obcy"
+   ],
+   "sourceId": "agh-p-energetyka"
+  }
  },
  {
   "id": "agh-elektrotechnika",
@@ -625,10 +687,12 @@
    "countFrom": [
     "matematyka",
     "fizyka",
-    "informatyka"
+    "informatyka",
+    "angielski",
+    "niemiecki"
    ],
    "count": 1,
-   "note": "AGH: matematyka zawsze się liczy, do tego jeden przedmiot z listy z największą wagą i drugi z mniejszą (lista do sprawdzenia w tabeli)"
+   "note": "AGH: matematyka zawsze się liczy, do tego jeden przedmiot z listy z największą wagą i drugi z mniejszą: matematyka, fizyka, informatyka albo język obcy"
   },
   "threshold": {
    "year": 2026,
@@ -640,7 +704,23 @@
   "status": "sourced",
   "sourceId": "agh-2027",
   "url": "https://rekrutacja.agh.edu.pl/kierunki-studiow/elektrotechnika/",
-  "next": "praca przy sieciach i urządzeniach elektrycznych albo 1,5-roczne magisterskie"
+  "next": "praca przy sieciach i urządzeniach elektrycznych albo 1,5-roczne magisterskie",
+  "points": {
+   "rule": "agh",
+   "p1": [
+    "matematyka",
+    "fizyka",
+    "informatyka",
+    "język obcy"
+   ],
+   "p2": [
+    "matematyka",
+    "fizyka",
+    "informatyka",
+    "język obcy"
+   ],
+   "sourceId": "agh-p-elektrotechnika"
+  }
  },
  {
   "id": "agh-inz-biomed",
@@ -675,7 +755,27 @@
   "status": "sourced",
   "sourceId": "agh-2027",
   "url": "https://rekrutacja.agh.edu.pl/kierunki-studiow/inzynieria-biomedyczna/",
-  "next": "praca przy sprzęcie medycznym i w firmach medycznych albo 1,5-roczne magisterskie"
+  "next": "praca przy sprzęcie medycznym i w firmach medycznych albo 1,5-roczne magisterskie",
+  "points": {
+   "rule": "agh",
+   "p1": [
+    "matematyka",
+    "fizyka",
+    "chemia",
+    "informatyka",
+    "biologia",
+    "język obcy"
+   ],
+   "p2": [
+    "matematyka",
+    "fizyka",
+    "chemia",
+    "informatyka",
+    "biologia",
+    "język obcy"
+   ],
+   "sourceId": "agh-p-inz-biomed"
+  }
  },
  {
   "id": "agh-fizyka-medyczna",
@@ -710,7 +810,22 @@
   "status": "sourced",
   "sourceId": "agh-2027",
   "url": "https://rekrutacja.agh.edu.pl/kierunki-studiow/fizyka-medyczna/",
-  "next": "praca przy aparaturze w szpitalach, np. w radioterapii, albo magisterskie"
+  "next": "praca przy aparaturze w szpitalach, np. w radioterapii, albo magisterskie",
+  "points": {
+   "rule": "agh",
+   "p1": [
+    "matematyka",
+    "fizyka",
+    "chemia",
+    "informatyka",
+    "biologia"
+   ],
+   "p2": [
+    "matematyka",
+    "fizyka"
+   ],
+   "sourceId": "agh-p-fizyka-medyczna"
+  }
  },
  {
   "id": "agh-fizyka-techniczna",
@@ -743,7 +858,21 @@
   "status": "sourced",
   "sourceId": "agh-2027",
   "url": "https://rekrutacja.agh.edu.pl/kierunki-studiow/fizyka-techniczna/",
-  "next": "praca w laboratoriach i przemyśle albo 1,5-roczne magisterskie"
+  "next": "praca w laboratoriach i przemyśle albo 1,5-roczne magisterskie",
+  "points": {
+   "rule": "agh",
+   "p1": [
+    "matematyka",
+    "fizyka",
+    "chemia",
+    "informatyka"
+   ],
+   "p2": [
+    "matematyka",
+    "fizyka"
+   ],
+   "sourceId": "agh-p-fizyka-techniczna"
+  }
  },
  {
   "id": "agh-iiad",
@@ -780,7 +909,28 @@
   "status": "sourced",
   "sourceId": "otou-agh-iiad",
   "url": "https://rekrutacja.agh.edu.pl/kierunki-studiow/inzynieria-i-analiza-danych/",
-  "next": "praca analityka danych albo 1,5-roczne magisterskie"
+  "next": "praca analityka danych albo 1,5-roczne magisterskie",
+  "points": {
+   "rule": "agh",
+   "p1": [
+    "matematyka",
+    "fizyka",
+    "chemia",
+    "informatyka",
+    "biologia",
+    "geografia"
+   ],
+   "p2": [
+    "matematyka",
+    "fizyka",
+    "chemia",
+    "informatyka",
+    "biologia",
+    "geografia",
+    "język obcy"
+   ],
+   "sourceId": "agh-p-iiad"
+  }
  },
  {
   "id": "agh-iios",
@@ -815,7 +965,28 @@
   "status": "sourced",
   "sourceId": "agh-2027",
   "url": "https://rekrutacja.agh.edu.pl/kierunki-studiow/inzynieria-i-ochrona-srodowiska/",
-  "next": "praca przy wodzie, powietrzu i odpadach w firmach i urzędach albo magisterskie"
+  "next": "praca przy wodzie, powietrzu i odpadach w firmach i urzędach albo magisterskie",
+  "points": {
+   "rule": "agh",
+   "p1": [
+    "matematyka",
+    "fizyka",
+    "chemia",
+    "informatyka",
+    "biologia",
+    "geografia"
+   ],
+   "p2": [
+    "matematyka",
+    "fizyka",
+    "chemia",
+    "informatyka",
+    "biologia",
+    "geografia",
+    "język obcy"
+   ],
+   "sourceId": "agh-p-iios"
+  }
  },
  {
   "id": "agh-ekonometria",
@@ -848,7 +1019,24 @@
   "status": "sourced",
   "sourceId": "agh-2027",
   "url": "https://rekrutacja.agh.edu.pl/kierunki-studiow/informatyka-i-ekonometria/",
-  "next": "praca analityka w banku albo firmie, albo 2-letnie magisterskie"
+  "next": "praca analityka w banku albo firmie, albo 2-letnie magisterskie",
+  "points": {
+   "rule": "agh",
+   "p1": [
+    "matematyka",
+    "fizyka",
+    "chemia",
+    "informatyka"
+   ],
+   "p2": [
+    "matematyka",
+    "fizyka",
+    "chemia",
+    "informatyka",
+    "język obcy"
+   ],
+   "sourceId": "agh-p-ekonometria"
+  }
  },
  {
   "id": "pk-informatyka",

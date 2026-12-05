@@ -404,3 +404,54 @@ export function compareIds(answers, data) {
   if (ids.length < 2) ids = [...new Set([...ids, ...stars])];
   return stars.length >= 2 ? ids.slice(0, 3) : [];
 }
+
+// ---- Points estimate (Studia v4.0) --------------------------------------------
+// A rough estimate of his recruitment points for one offer, from the matura % he expects (taps only).
+// expected = { subject: { p: % at basic level, r: % at extended level } }. The rule lives in config.pointRules (e.g. AGH:
+// WR = 2·M + 6·P1 + 2·P2, M = maths at basic level, P1/P2 = extended results from the offer's lists, not the same subject,
+// best choice for him). Olympiad and other extra points (D) are left out. Nothing here changes the scoring or the order of options.
+// Returns null when the offer has no rule; else { points (null while something is missing), max, missing: [{ level, subjects }], p1, p2 }.
+export function pointSubjects(list, config) {
+  const lang = config.languageSubjects || [];
+  return [...new Set((list || []).flatMap(s => (s === 'język obcy' ? lang : [s])))];
+}
+export function estimatePoints(offer, expected, config) {
+  const rule = offer?.points && config.pointRules?.[offer.points.rule];
+  if (!rule) return null;
+  expected = expected || {};
+  const val = (s, lvl) => { const v = expected[s]?.[lvl]; return typeof v === 'number' && v >= 0 && v <= 100 ? v : null; };
+  const missing = [];
+  const m = val(rule.M.subject, rule.M.level);
+  if (m === null) missing.push({ level: rule.M.level, subjects: [rule.M.subject] });
+  const l1 = pointSubjects(offer.points.p1, config), l2 = pointSubjects(offer.points.p2, config);
+  let best = null;
+  for (const a of l1) {
+    const va = val(a, rule.P1.level);
+    if (va === null) continue;
+    for (const b of l2) {
+      const vb = val(b, rule.P2.level);
+      if (vb === null || (rule.distinct && a === b)) continue;
+      const sc = rule.P1.weight * va + rule.P2.weight * vb;
+      if (!best || sc > best.sc) best = { sc, p1: a, p2: b };
+    }
+  }
+  if (!best) {
+    const has1 = l1.filter(s => val(s, rule.P1.level) !== null);
+    if (!has1.length) missing.push({ level: rule.P1.level, subjects: l1 });
+    // He has a P1 subject but nothing different for P2: name the P2 subjects other than the one P1 would use.
+    else missing.push({ level: rule.P2.level, subjects: l2.filter(s => !(has1.length === 1 && s === has1[0])) });
+  }
+  if (missing.length) return { points: null, max: rule.max, missing, p1: best?.p1 || null, p2: best?.p2 || null };
+  const points = Math.min(rule.max, Math.round(rule.M.weight * m + best.sc));
+  return { points, max: rule.max, missing: [], p1: best.p1, p2: best.p2 };
+}
+// The offers the estimate is about: his starred offers and the offers of the options he was shown, only those with a points rule.
+export function pointOffers(result, answers, data) {
+  const s = result.slots || {};
+  const cards = [...(s.best || []), s.most, s.surprise].filter(Boolean);
+  const fromOpts = [...cards.flatMap(c => c.offers.map(x => x.offer)), ...(s.quick ? [s.quick.o.offer] : [])];
+  const stars = (answers.stars || []).map(id => data.offers.find(o => o.id === id)).filter(Boolean);
+  const seen = new Map();
+  for (const o of [...stars, ...fromOpts]) if (o.points && data.config.pointRules?.[o.points.rule] && !seen.has(o.id)) seen.set(o.id, o);
+  return [...seen.values()];
+}

@@ -32,6 +32,33 @@
  "situationWeight": 0.3,
  "languageBoost": 3,
  "languageBoostCap": 6,
- "appVersion": "3.10.0",
- "dataVersion": "2026-12-03"
+ "appVersion": "4.0.0",
+ "dataVersion": "2026-12-05",
+ "pointRules": {
+  "agh": {
+   "sourceId": "agh-2027",
+   "formulaSourceId": "agh-warunki-www",
+   "max": 1000,
+   "formula": "WR = 2·M + 6·P1 + 2·P2 + D",
+   "M": {
+    "subject": "matematyka",
+    "level": "p",
+    "weight": 2
+   },
+   "P1": {
+    "level": "r",
+    "weight": 6
+   },
+   "P2": {
+    "level": "r",
+    "weight": 2
+   },
+   "distinct": true,
+   "note": "M: matematyka, poziom podstawowy (%). P1, P2: wynik z poziomu rozszerzonego (%) z przedmiotu z kolumny P1 i P2 Tabeli 1; P1 i P2 nie mogą być tym samym przedmiotem; wybierany wynik najkorzystniejszy. D (olimpiady, osiągnięcia) Kompas pomija. Język obcy: angielski albo niemiecki."
+  }
+ },
+ "languageSubjects": [
+  "angielski",
+  "niemiecki"
+ ]
 }
