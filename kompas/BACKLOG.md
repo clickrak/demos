@@ -1530,6 +1530,28 @@ Set by the weekend review task (it writes this list; planners keep it and plan m
     nearest stops). Also in the compare table, "Kraków" map section and export.
 
 **For v4.0 (set by Szymon 24 Nov 2026):** exact thresholds (item 5, SD5 UJ and UJ CM), GUS 2024 pay (item 6 and ST5), the points estimate (item 8).
+
+#### v4.0 main improvements: weekend review 5 Dec 2026 (PROPOSAL, NOT YET AGREED)
+
+> **Proposal, not yet agreed.** Sent to Szymon on 5 Dec 2026, with no answer so far. Planners keep the agreed v4.0 core above
+> (thresholds, pay, points estimate) as the active goal. They may use the order below for those three items only. Items 4–10 wait
+> for Szymon's yes.
+
+State at review: `appVersion` 3.10.0. The translation track v3.1–v3.7 is all live. No native reader yet (`studia/i18n/REVIEWED.md`).
+11 of 126 offers have a 2026 threshold (AGH only). 25 of 42 cards still use `gus-2020` pay. 27 offers have no official `url`.
+
+1. Exact 2026 thresholds: UJ and UJ CM, then UEK, PK and UKEN where they publish them (item 5, SD5). Data · L · Opus + Sonnet
+2. GUS 2024 pay for the 25 cards still on `gus-2020`, then delete `gus-2020` (item 6, ST5). Data · S · Sonnet
+3. Points estimate: taps for the expected matura %, per offer "ok. X z 1000 · próg 2026: Y". AGH first (plan "Points estimate" above), then UJ (item 8). Functionality · L · Opus
+4. Official `url` for the 27 offers cut from v3.8. Data · S · Sonnet
+5. Open days 2027 per university, a short "coming up" list, also on `#/rodzic`. Data + UI · M · Sonnet + Opus
+6. Recruitment calendar 2027 (declaration 7 Feb, matura May, sign-ups June–July) as a simple timeline. UI · S · Sonnet
+7. Translation check: a native reader goes through `review-ua.md` and `review-en.md`, the fixes are applied and the AI notice is removed. M · Sonnet (needs a person)
+8. More cities: Katowice and Warsaw offers for the top cards. Data · L · Opus + Sonnet
+9. Ukraine stream for every university (v3.7 covered 7), plus the 3 open questions of "Ukrainian version". M · Opus
+10. French interface (`?lang=fr`, as v3.4 English). M · Sonnet + Opus
+
+Proposed split. **This week (6–12 Dec):** 2 → 1 → 3 → 4. **Next week (13–19 Dec):** 5, 6, 7, 8. **v5.0:** 9, 10.
 Also later: open days 2027 (dropped from v3.0 by Szymon); more Kraków offers beyond item 1; other cities
 (Katowice, Warsaw; Munich/Augsburg phase 2); U7 tone read; URK check if still open.
 
