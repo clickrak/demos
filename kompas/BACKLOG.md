@@ -1472,7 +1472,7 @@ Liceum has its own roadmap (Part 1); do not touch Liceum work here, but reuse sh
 ### Major goals
 
 Set by the weekend review task (it writes this list; planners keep it and plan minors toward the current goal).
-- **v4.0 part 1 (points estimate for AGH) done 5 Dec 2026 (4.0.0); next: v4.1 (GUS 2024 pay, planned 6 Dec), then v4.2 (UJ and UJ CM thresholds).**
+- **v4.0 part 1 (points estimate for AGH) done 5 Dec 2026 (4.0.0); v4.1 (official `url` for the 27 offers, Plan B) done 6 Dec 2026 (4.1.0); next: v4.2 (GUS 2024 pay, needs the GUS XLSX in `kompas/tools/`), then v4.3 (UJ and UJ CM thresholds).**
 - **Current goal (Szymon, 24 Nov 2026, 15:45): the Ukrainian version of Studia, top priority.** Order he gave: (1) the main UI, (2) the questions,
   (3) courses (directions) and university descriptions, (4) a data stream that finds universities with a Ukraine-related education or a
   dedicated diploma. Releases v3.1–v3.6, see "Ukrainian version" below. The UI/UX items 10, 7, 11 move behind it (v3.7), travel from the
@@ -1604,8 +1604,9 @@ fits the focus, take the first "next week" item that does.
 | v3.9 | Functionality (was v3.2) | Travel time from Rynek or Dworzec (12) | Opus | **done 3 Dec 2026 (3.9.0)**; nothing moved |
 | v3.10 | UI/UX (was v3.3) | Parent summary (9) | Opus + Sonnet (strings) | **done 4 Dec 2026 (3.10.0)**; nothing moved |
 | v4.0 | Major, part 1: points estimate (8) | Points estimate for the 11 AGH offers that already have a sourced 2026 threshold: AGH formula as data, taps for the expected matura %, line per offer, compare row, export (split 5 Dec 2026, see "v4.0 tasks") | Opus + Sonnet (strings) | **done 5 Dec 2026 (4.0.0)**; parent tip inside the open block (not in "Dla rodzica"); Fizyka techniczna P1/P2 from a page still dated 2026/2027 (source `check`) |
-| v4.1 | Major, part 2: GUS pay (6) | GUS 2024 pay for the 25 cards on `gus-2020` and the 12 without pay, then delete `gus-2020` (ST5). Needs the GUS XLSX in `kompas/tools/`; without it the coder does Plan B (27 offer urls) and pay moves to v4.2 | Sonnet + Opus | split from v4.0 on 5 Dec 2026; planned 6 Dec 2026 (UJ thresholds split off to v4.2) |
-| v4.2 | Major, part 3: UJ thresholds (5) | UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable. Needs the official UJ results saved in `kompas/tools/` | Opus + Sonnet | split from v4.1 on 6 Dec 2026 (UJ pages do not open for the night runs) |
+| v4.1 | Major, part 2: offer urls (item 11 rest) | Official `url` for the 27 offers cut from v3.8 (Plan B: the GUS XLSX was not in the repo on 6 Dec); strict url test with an allow-list | Sonnet + Opus | **done 6 Dec 2026 (4.1.0)**; 25 of 27; `awf-wf` and `zse1-administracja` have no official course page (allow-list) |
+| v4.2 | Major, part 3: GUS pay (6) | GUS 2024 pay for the 25 cards on `gus-2020` and the 12 without pay, then delete `gus-2020` (ST5); Plan A text in "v4.1 tasks", unchanged. Needs the GUS XLSX in `kompas/tools/` (Szymon) | Sonnet + Opus | moved from v4.1 on 6 Dec 2026 (gate G0: no XLSX) |
+| v4.3 | Major, part 4: UJ thresholds (5) | UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable. Needs the official UJ results saved in `kompas/tools/` | Opus + Sonnet | split from v4.1 on 6 Dec 2026; renumbered v4.2 → v4.3 the same night (Plan B) (UJ pages do not open for the night runs) |
 
 ### v2.0 tasks (Data, planned 19 Nov 2026)
 
@@ -3020,16 +3021,34 @@ Order: PA1 → PA2 → PA3 → PA4 → PA5 → SR4.1.
 This is the rest of item 11 (agreed 21 Nov: an official page `url` for every offer), cut from v3.8 (Y-cut). No new UI text: the existing
 "strona kierunku ↗" link shows by itself once an offer has `url`.
 
-- [ ] **PB1 (Sonnet, time box 45 min, two batches) urls.** Batch 1: pk-informatyka, pk-inz-srodowiska, pk-energetyka, pk-transport,
+- [x] **PB1 (Sonnet, time box 45 min, two batches) urls.** Batch 1: pk-informatyka, pk-inz-srodowiska, pk-energetyka, pk-transport,
   pk-automatyka, pk-architektura, awf-fizjoterapia, awf-wf, awf-sport, ur-biotechnologia, ur-woda, uafm-fizjoterapia, uafm-lekarski,
   uafm-pielegniarstwo, uafm-ratownictwo. Batch 2: ksm-technik-farmaceutyczny, ksm-elektroradiolog, ksm-dentystyczny, ksm-higienistka,
   ksm-asystentka, zse1-administracja, sapsp-pozarnictwo, ignatianum-dziennikarstwo, asp-architektura-wnetrz, asp-wzornictwo,
   ug-oceanografia, prz-lotnictwo. Rule as in v3.8 ST1: the school's own course or recruitment page (not otouczelnie), https, opened
   tonight; if only a faculty page exists, use it and say so; if nothing official opens, leave the offer without `url` and list it.
   File: `studia/data/db/pl/krakow/offers.json`. Opus checks 5 links by opening them.
-- [ ] **PB2 (Opus, 10 min) Test and release 4.1.0.** `syntax.mjs`: make the url check strict (fail on a missing `url`), with an explicit
+- [x] **PB2 (Opus, 10 min) Test and release 4.1.0.** `syntax.mjs`: make the url check strict (fail on a missing `url`), with an explicit
   allow-list for any offer PB1 could not do. `snapshot.mjs` unchanged; `ui_text.py`: only the new links may appear — diff, `--update`,
   say so. Version 4.1.0, release table (v4.1 = 27 urls done; v4.2 = GUS pay Plan A; v4.3 = UJ thresholds), Major goals, spec doc, push.
+
+**DONE 6 Dec 2026 (4.1.0, night run, Plan B).** Gate G0: no `*.xlsx` under `kompas/tools/`; the coder also tried to fetch the GUS XLSX
+directly (the web reader's permission request timed out), so Plan A (GUS pay) is now **v4.2** and UJ thresholds **v4.3**.
+- PB1: 25 of 27 offers got an official `url`. Opened by the helpers: PK (5, rekrutacja.pk.edu.pl), KSM (5 per-profession pages,
+  ksm.krakow.pl/index.php/rekrutacjaa/…), Ignatianum (IRK 2026/27 list), ASP (2 faculty pages), UG (faculty page), PRz (IRK page).
+  Seen tonight in a search limited to the official domain, exact course title (the page itself blocked the reader by robots.txt or a
+  permission time-out): `pk-transport`, AKF (2), URK (2), UAFM (4). `sapsp-pozarnictwo` uses the gov.pl page already in `sapsp-rek`.
+- Without `url` (allow-list in `syntax.mjs`): `awf-wf` (AKF lists no plain "Wychowanie fizyczne" I stopień page, only WF w służbach
+  mundurowych, Sport w szkolnym WF, Trener zdrowia; check whether the offer still exists) and `zse1-administracja` (zse1.edu.pl lists no
+  Szkoła Policealna nr 2 or Technik administracji in its offer; check whether the school still runs it).
+- PB2: `syntax.mjs` url check strict (fails on a missing `url` outside the allow-list, and when an allow-listed offer gets one).
+  `snapshot.mjs` updated: checked that with the 25 new `url` removed the 30 kids give the old hashes. `ui_text.py` updated: the old/new
+  dump diff shows only "· strona kierunku ↗" links (6 screens) and two domain lines on `#/rodzic`. `liceum_ui.py`, `liceum.mjs`,
+  `parent_print.py` (1 page), radar unchanged. Click-through pl/ua/en × 3 looks × 375/1280 px on `#/wyniki`, `#/kompas`, `#/rodzic`: no
+  overflow, links open in a new tab, no console errors except the GoatCounter call that the sandbox blocks.
+- Notes for later (not changed tonight): AWF Kraków is now **Akademia Kultury Fizycznej** (akf.krakow.pl), the offers still say "AWF
+  Kraków"; PK pages show the 2027/2028 cycle (start 1 Oct 2027); `pk-architektura` page says "I stopień, 4 lata", not "inżynierskie";
+  PRz "Lotnictwo i kosmonautyka" I stopień recruitment is planned from 2027/2028.
 
 **Not in v4.1:** UJ and UJ CM 2026 thresholds and UJ in the estimate (v4.2, or v4.3 after Plan B) — needs the official UJ results
 (https://rekrutacja.uj.edu.pl/statystyki or the faculty PDFs) saved in `kompas/tools/` by Szymon, because the night runs cannot open them;

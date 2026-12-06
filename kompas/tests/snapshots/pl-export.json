@@ -1,152 +1,152 @@
 {
  "Persona A: języki i ludzie, niepewny": {
   "md": "61b397b09892",
-  "result": "e8c8b7ac8cf4",
-  "decl": "e17fc507992e"
+  "result": "2877ce2f912e",
+  "decl": "a9c353d8921d"
  },
  "Persona B: matematyka i fizyka, woli sam": {
   "md": "3742ab810a54",
-  "result": "5e85dfe9cfdc",
-  "decl": "72a80faf9be2"
+  "result": "d1e630a20e9a",
+  "decl": "c5c3c914452a"
  },
  "Persona C: lubi wszystko, niepewny": {
   "md": "301b20d45580",
-  "result": "dda91f22cf60",
-  "decl": "67a18e0d370e"
+  "result": "9bf7b4073152",
+  "decl": "28131b798507"
  },
  "Persona D: rysuje i urządza wnętrza": {
   "md": "0d1312ed519f",
-  "result": "36bd063d81ec",
-  "decl": "68169f003192"
+  "result": "6b1c9a8bff0a",
+  "decl": "e7d2218f7aa0"
  },
  "Persona E: sprzedaje i organizuje": {
   "md": "5e0367abb976",
-  "result": "a7a24ef6e10e",
-  "decl": "eb0d3d632773"
+  "result": "8109370f1362",
+  "decl": "e1405c515d24"
  },
  "Persona F: gra i projektuje gry": {
   "md": "26197247b955",
-  "result": "69190ca2438d",
-  "decl": "7ccd76a8ffc0"
+  "result": "5db89d9a1901",
+  "decl": "29a39d8ba7aa"
  },
  "Persona G: morze, nurkowanie i biologia": {
   "md": "445a9f9335a2",
-  "result": "ac4d84d3d44e",
-  "decl": "fa603a1aa07d"
+  "result": "4f68f7bd5178",
+  "decl": "84f0bc0f1557"
  },
  "Persona H: latanie, samoloty i podróże": {
   "md": "2a8207719462",
-  "result": "3625a435095b",
-  "decl": "650586c39053"
+  "result": "16f344e8bc4e",
+  "decl": "13d45503f1c9"
  },
  "Persona I: muzea, zabytki i historia sztuki": {
   "md": "16d6f733d699",
-  "result": "2e0c899d021f",
-  "decl": "1ca2ffc0cc74"
+  "result": "c357978feb07",
+  "decl": "845d88c11feb"
  },
  "Persona J: przepisy, debaty i sprawiedliwość": {
   "md": "84c0b73bf99d",
-  "result": "2987aa74d42d",
-  "decl": "6495bcfea2e7"
+  "result": "2e3833ff8466",
+  "decl": "8844f9e1ea24"
  },
  "Persona K: rysuje domy i chodzi po budowach": {
   "md": "99f0e12b8522",
-  "result": "d60f81df64b2",
-  "decl": "d61ec474511a"
+  "result": "c17f24179d42",
+  "decl": "950a919e48c9"
  },
  "Persona L: maszyny, druk 3D i warsztat": {
   "md": "f3c5dd9d61bf",
-  "result": "c434beb93463",
-  "decl": "bc24b80f25d2"
+  "result": "eec74f6ccc0e",
+  "decl": "e06c766c1a12"
  },
  "Persona M: uczy młodszych i lubi dzieci": {
   "md": "3097223256c4",
-  "result": "f443dd3f1125",
-  "decl": "5b24a7034a96"
+  "result": "dddd7a646957",
+  "decl": "90ef0306d938"
  },
  "Persona N: ludzie, ankiety i sprawy społeczne": {
   "md": "76271493cc61",
-  "result": "f70ae36622cf",
+  "result": "fe91273e92a1",
   "decl": "009b97824755"
  },
  "Persona O: dowody, wzory i olimpiady": {
   "md": "105c707b0127",
-  "result": "78ae6365e375",
-  "decl": "ef794883c10a"
+  "result": "6d868c0085bc",
+  "decl": "fb8e3c5869bb"
  },
  "Persona P: scena, muzyka i występy": {
   "md": "7ce11dc8fbfe",
-  "result": "47e645de8dde",
-  "decl": "3c2c9260ecdb"
+  "result": "9f912d848587",
+  "decl": "bbaa39183988"
  },
  "Persona Q: stare dokumenty, archiwa i historia": {
   "md": "0137699f3f2d",
-  "result": "60160a792e5f",
-  "decl": "aa55b237e785"
+  "result": "656a40547f66",
+  "decl": "400580bd91d4"
  },
  "Persona R: gotowanie, zdrowe jedzenie i ludzie": {
   "md": "669a5ed838ee",
-  "result": "aaa39bad255f",
-  "decl": "e6488a3d7151"
+  "result": "aa800caa9e6b",
+  "decl": "950fa0ab2fd3"
  },
  "Persona S: zwierzęta, konie i gospodarstwo": {
   "md": "240f34310ca3",
-  "result": "cbce2bb3599a",
-  "decl": "8cd068927813"
+  "result": "7859603e91ce",
+  "decl": "26a7c3c8ccd5"
  },
  "Persona T: mapy, miasta i klimat": {
   "md": "bbb461d240c0",
-  "result": "0a8b6e7928b2",
-  "decl": "5e9837512958"
+  "result": "25c1e8d409bd",
+  "decl": "44d6e7ebcdf0"
  },
  "Persona U: dane, programy i zdrowie": {
   "md": "ee177e96a4f4",
-  "result": "98fbe7e27267",
-  "decl": "e44feee16f87"
+  "result": "f7ca17e2e2d3",
+  "decl": "8275a3060331"
  },
  "Persona V: prąd, urządzenia i sieci": {
   "md": "db1a95cc78d7",
-  "result": "c32d606aeb2e",
-  "decl": "7aa6dd215a3a"
+  "result": "3fbc90c6f528",
+  "decl": "5acd061bb54b"
  },
  "Persona W: języki, tłumaczenie i podróże": {
   "md": "a1586cdfad60",
-  "result": "06bdfc211098",
-  "decl": "fc6fc0c90fd5"
+  "result": "55b90700b7e4",
+  "decl": "ce0682b0cab6"
  },
  "Persona X: ciało, laboratorium i pomaganie chorym": {
   "md": "a928e3364c43",
-  "result": "b9eb9f9afef1",
-  "decl": "512014418717"
+  "result": "1349e79469c0",
+  "decl": "0e65f1a50802"
  },
  "Persona Y: technika, dyscyplina i bezpieczeństwo kraju": {
   "md": "a0315cd67be1",
-  "result": "49b7679a2762",
-  "decl": "8d02004d1f8e"
+  "result": "06c34e447d52",
+  "decl": "0c8b47f5c835"
  },
  "Persona Z: lubi pomagać chorym": {
   "md": "7c54741ee59a",
-  "result": "9d0612729473",
-  "decl": "1c9d7643478d"
+  "result": "6eba3b3de355",
+  "decl": "0c7b3c862753"
  },
  "Persona AA: rozmowy, emocje i jak działa mózg": {
   "md": "966b941e8bbd",
-  "result": "dc7b23855fbd",
-  "decl": "2e352b50b8f3"
+  "result": "7a1663301651",
+  "decl": "d2c55b927363"
  },
  "Persona AB: ratowanie, kondycja i spokój w trudnych chwilach": {
   "md": "af8397a55c6b",
-  "result": "306368522eb0",
-  "decl": "d98300c3f615"
+  "result": "0c5f2edf7eb3",
+  "decl": "d748add3d72f"
  },
  "Persona AC: trening, ruch i prowadzenie rozgrzewki": {
   "md": "f8e8cb9b42f0",
-  "result": "6ace3b0516e2",
-  "decl": "dda47a90045e"
+  "result": "4b8189eb4dc6",
+  "decl": "92c8094e38c3"
  },
  "Persona AD: rzeki, pogoda i praca w terenie": {
   "md": "b34222358ccf",
-  "result": "09f072df9a59",
-  "decl": "6e1b788cd92c"
+  "result": "460457383937",
+  "decl": "12c1f8041723"
  }
 }

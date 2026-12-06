@@ -50,7 +50,13 @@ const refs = (what, wanted, known) => { for (const id of wanted) if (id && !know
     }
     for (const o of offers) if (o.threshold?.sourceId === 'otou-agh-progi-2026' && !o.points) fail(`studia offer "${o.id}": AGH threshold without points rule`);
   }
-  { const noUrl = offers.filter(o => !o.url); console.log(`studia offers without url: ${noUrl.length}${noUrl.length ? ' (' + noUrl.map(o => o.id).join(', ') + ')' : ''}`); } // v3.8: printed count, strict when 0
+  { // v4.1: strict. Every offer needs an official url, except this allow-list (no official course page found on 6 Dec 2026)
+    const noUrlAllowed = new Set(['awf-wf', 'zse1-administracja']);
+    const noUrl = offers.filter(o => !o.url);
+    console.log(`studia offers without url: ${noUrl.length}${noUrl.length ? ' (' + noUrl.map(o => o.id).join(', ') + ')' : ''}`);
+    for (const o of noUrl) if (!noUrlAllowed.has(o.id)) fail(`studia offer "${o.id}": needs an official url`);
+    for (const id of noUrlAllowed) { const o = offers.find(x => x.id === id); if (o?.url) fail(`studia offer "${id}": has a url now, remove it from the allow-list`); }
+  }
   for (const o of offers) if (o.ukraine !== undefined) { // v3.7: Ukraine-linked offer (A philology, B joint diploma, C taught in Ukrainian/English, F reconstruction)
     const u = o.ukraine, keys = ['type', 'note', 'sourceId', 'url', 'partner'];
     if (!u || typeof u !== 'object') { fail(`studia offer "${o.id}": ukraine must be an object`); continue; }
