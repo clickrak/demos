@@ -1472,7 +1472,7 @@ Liceum has its own roadmap (Part 1); do not touch Liceum work here, but reuse sh
 ### Major goals
 
 Set by the weekend review task (it writes this list; planners keep it and plan minors toward the current goal).
-- **v4.0 part 1 (points estimate for AGH) done 5 Dec 2026 (4.0.0); next: v4.1 (GUS 2024 pay, UJ and UJ CM thresholds).**
+- **v4.0 part 1 (points estimate for AGH) done 5 Dec 2026 (4.0.0); next: v4.1 (GUS 2024 pay, planned 6 Dec), then v4.2 (UJ and UJ CM thresholds).**
 - **Current goal (Szymon, 24 Nov 2026, 15:45): the Ukrainian version of Studia, top priority.** Order he gave: (1) the main UI, (2) the questions,
   (3) courses (directions) and university descriptions, (4) a data stream that finds universities with a Ukraine-related education or a
   dedicated diploma. Releases v3.1–v3.6, see "Ukrainian version" below. The UI/UX items 10, 7, 11 move behind it (v3.7), travel from the
@@ -1604,7 +1604,8 @@ fits the focus, take the first "next week" item that does.
 | v3.9 | Functionality (was v3.2) | Travel time from Rynek or Dworzec (12) | Opus | **done 3 Dec 2026 (3.9.0)**; nothing moved |
 | v3.10 | UI/UX (was v3.3) | Parent summary (9) | Opus + Sonnet (strings) | **done 4 Dec 2026 (3.10.0)**; nothing moved |
 | v4.0 | Major, part 1: points estimate (8) | Points estimate for the 11 AGH offers that already have a sourced 2026 threshold: AGH formula as data, taps for the expected matura %, line per offer, compare row, export (split 5 Dec 2026, see "v4.0 tasks") | Opus + Sonnet (strings) | **done 5 Dec 2026 (4.0.0)**; parent tip inside the open block (not in "Dla rodzica"); Fizyka techniczna P1/P2 from a page still dated 2026/2027 (source `check`) |
-| v4.1 | Major, part 2: data (6, 5) | GUS 2024 pay for the 25 cards on `gus-2020` and the 12 without pay, then delete `gus-2020` (ST5); UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable | Sonnet + Opus | split from v4.0 on 5 Dec 2026 |
+| v4.1 | Major, part 2: GUS pay (6) | GUS 2024 pay for the 25 cards on `gus-2020` and the 12 without pay, then delete `gus-2020` (ST5). Needs the GUS XLSX in `kompas/tools/`; without it the coder does Plan B (27 offer urls) and pay moves to v4.2 | Sonnet + Opus | split from v4.0 on 5 Dec 2026; planned 6 Dec 2026 (UJ thresholds split off to v4.2) |
+| v4.2 | Major, part 3: UJ thresholds (5) | UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable. Needs the official UJ results saved in `kompas/tools/` | Opus + Sonnet | split from v4.1 on 6 Dec 2026 (UJ pages do not open for the night runs) |
 
 ### v2.0 tasks (Data, planned 19 Nov 2026)
 
@@ -2944,3 +2945,98 @@ check, in 5 minutes, that the GUS xlsx and one UJ results page open; if not, ask
 Also later: points on `#/rodzic`, the 27 offers without `url`, the weekend proposal items 5–10 (wait for Szymon's yes).
 **Safest readings used (Szymon can change them before 22:45):** points estimate first, data second; the estimate block is closed by default
 and not on the parent page; only AGH tonight; no guessed formula (P1 stops the release if the rules cannot be read).
+
+### v4.1 tasks (Major part 2: GUS 2024 pay, item 6 / ST5; planned 6 Dec 2026)
+
+**Planner, 6 Dec 2026. Set `4.1.0`.** State before: 4.0.0 pushed 5 Dec; `appVersion` 4.0.0. Tests on 6 Dec: `snapshot.mjs` (30 kids,
+unchanged), `syntax.mjs` (46 data files; "offers without url: 27"), `run.mjs` (42 of 42 cards in a top 3), `liceum.mjs`, `ui_text.py`
+(57 screens, Polish unchanged) all pass; radar unchanged (every Studia field at level 3 or 4). Pay today: 5 cards on `gus-2024`,
+25 on `gus-2020`, 12 without `pay`. Pay is not used in scoring (`core/scoring.js` has no `pay`), so the 30 kids must stay unchanged.
+
+**The 5-minute check asked by the v4.0 planner (done tonight, 6 Dec).**
+- GUS: the publication page opens (`gus-2024`, "Structure of wages and salaries by occupations for October 2024", version 10 Feb 2026).
+  Table 5 ("Przeciętne wynagrodzenia brutto … grup zawodów: wielkich, dużych i średnich") is **only in the XLSX**
+  (https://publikacje.new.stat.gov.pl/en/file/198244/download?token=E0qARKYz, 665 KB). The web reader gets it only as "[binary data]";
+  the shell cannot reach stat.gov.pl (allowlist). The PDF (…/file/198243/…) gives only totals (mean 8 944,79 zł, median 7 404,69 zł).
+  **So the night run cannot read the pay table by itself. Szymon must put the XLSX in the repo.**
+- UJ: no 2026/2027 thresholds found. otouczelnie's UJ "progi" page has none; opinieouczelniach lists "previous recruitment" thresholds
+  with no year (not a valid source); the official https://rekrutacja.uj.edu.pl/statystyki did not open for the web reader.
+  **So UJ and UJ CM thresholds (SD5) and UJ in the estimate move to v4.2** (written into the release table). v4.1 = pay only.
+
+**Gate G0 (coder, first 2 minutes).** `git pull --rebase`, then look for `kompas/tools/gus_2024_tablice.xlsx` (any `*.xlsx` Szymon
+added under `kompas/tools/` with "2024" in the name counts).
+- **File there → Plan A** (GUS pay, below).
+- **File not there → Plan B** (the 27 offer urls, rest of the agreed item 11). Then rename in the release table: v4.1 = "27 offer urls",
+  v4.2 = GUS pay (Plan A text, unchanged), v4.3 = UJ thresholds. Say so in the release commit.
+- If Szymon wrote "stop" in this file or the spec doc: no release tonight, note it here, push only BACKLOG.md.
+
+**Rules for both plans.** One task = one commit; `git pull --rebase` before every push (Liceum may push the same night). No new network
+calls at runtime; the XLSX is read only by a tool, offline. Nothing about the kids in the repo. Every new user-facing text through `t()`
+with `pl.json`, `ua.json` and `en.json` (UK-G) — **neither plan should need new UI text**; if one turns up, add all three. University names
+stay Polish (UK-B). Cards and offers stay Polish in English (Szymon, 24 Nov). Scoring of all 30 kids unchanged (`snapshot.mjs`).
+
+#### Plan A: GUS 2024 pay (about 1–1.5 h)
+
+Order: PA1 → PA2 → PA3 → PA4 → PA5 → SR4.1.
+
+- [ ] **PA1 (Opus, 20 min) Read Table 5 offline.** `pip install --break-system-packages openpyxl` if missing. New `kompas/tools/gus_pay.py`:
+  opens the XLSX, finds Table 5 (sheet name or title "Tabl. 5"), prints `code | group name | average gross pay, total` for every
+  major, sub-major and minor group (KZiS 2-digit and 3-digit codes), and the all-jobs average (must be 8 944,79 zł; if not, stop and note it).
+  Write `kompas/tools/gus_pay_2024.tsv` (code, name, pay) so the next tasks and later checks need no xlsx parsing. Keep the XLSX in
+  `kompas/tools/` (it is the source file). Check: the 4 numbers already in `gus-2024`'s title come out the same (lekarze 17 440,10;
+  analitycy systemów i programiści 15 629,51; specjaliści ds. baz danych i sieci 13 934,67; specjaliści z dziedziny prawa 15 876,14).
+  If they differ, stop and note it. Files: `tools/gus_pay.py`, `tools/gus_pay_2024.tsv`, the XLSX. One commit.
+- [ ] **PA2 (Opus, 15 min) Groups for the 12 cards without pay.** media-cyfrowe, morze, lotnictwo, turystyka, historia-sztuki,
+  spoleczenstwo, nauka, sztuka-scena, historia, zywienie, weterynaria, geografia. For each, pick the one KZiS group (3-digit if it exists
+  in Table 5, else 2-digit) that best matches the jobs listed in the card's `jobs`/`whoYouHelp`, using the exact group name from the TSV.
+  Write the list (card → code → name, one line why) into this section before PA3. Also list the 25 `gus-2020` cards with their current
+  `group` and the matching 2024 code (most names are the same; if a name changed in KZiS, use the new name).
+- [ ] **PA3 (Sonnet, one call, 20 min) Fill `pay` for 37 cards.** Brief: the PA2 list, the TSV, the band rule from D7 written as numbers
+  — band 1 = below 85 % of the all-jobs average (< 7 603 zł), band 2 = 85–115 % (7 603–10 287 zł), band 3 = above 115 % (> 10 287 zł);
+  for the 25 old cards **keep the current band if the 2024 pay is within ±5 % of a line** (D7: "keep the band unless the table clearly
+  moves it"). Set `pay: { band, group, sourceId: "gus-2024" }`. Then update `gus-2024`'s `title` in `sources.json`: keep it short —
+  "GUS: Struktura wynagrodzeń według zawodów za październik 2024 r. (luty 2026), Tabl. 5; średnio 8944,79 zł" (the per-group numbers are
+  in `tools/gus_pay_2024.tsv`). Delete `gus-2020` from `sources.json` (the "every source used" check must still pass).
+  Opus reviews: 5 random cards against the TSV, and every band change on an old card is listed in the commit message
+  (card, old → new band, pay). Files: `studia/data/opportunities.json`, `studia/data/sources.json`.
+- [ ] **PA4 (Sonnet, same call or a second short one) `pay.group` in Ukrainian.** `syntax.mjs` checks that each card's `pay.group` has a
+  Ukrainian text in `studia/i18n/ua/opportunities.json` (it does today for 30 cards). Add or update the group names for the 12 new and any
+  renamed groups. Brief: `studia/i18n/glossary.json`, the Polish group names, "official-sounding occupation names, as in the Ukrainian
+  classifier where a clear match exists; simple words". English: nothing (cards stay Polish). Opus reviews. `tools/i18n_review.py`
+  picks them up; `REVIEWED.md` stays "written by AI, not yet read".
+- [ ] **PA5 (Opus, 10 min) Tests and look.** `syntax.mjs`: add a strict check — no card uses `gus-2020`, every card has `pay`, every
+  `pay.sourceId` exists, `band` is 1–3. `snapshot.mjs` unchanged (pay is not scored; if the export snapshot holds pay lines, only those may
+  change — check the diff, then update and say so). `ui_text.py`: diff old and new dumps first; only `$`-bands, the group names and the
+  source date ("październik 2020" → "październik 2024") on card screens may change; then `--update` and say so in the commit.
+  `UI_LANG=en … ui_text.py`, `parent_print.py` (still 1 page). `?lang=pl|ua`, 375 and 1280 px, one look: a card with new pay
+  (e.g. `lotnictwo`) shows `$$`/`$$$`, the group and "GUS, październik 2024"; the source link opens the GUS page.
+- [ ] **SR4.1 (Opus) Review and release 4.1.0.** All tests (`snapshot.mjs`, `syntax.mjs`, `run.mjs`, `liceum.mjs`, `ui_text.py`,
+  `UI_LANG=en … ui_text.py`, `parent_print.py`); radar (must not move). Version 4.1.0 in the four places (search "4.0.0" in
+  `kompas/studia`). D7 → done. Release table row v4.1 → done; "Major goals": next v4.2 (UJ thresholds). Short "Kompas Studia v4.1.0"
+  section in the spec doc ("Kompas – study & school choice app (spec)", Claude Docs). Push to main.
+
+#### Plan B: official `url` for the 27 offers (only if the XLSX is not there; about 1 h)
+
+This is the rest of item 11 (agreed 21 Nov: an official page `url` for every offer), cut from v3.8 (Y-cut). No new UI text: the existing
+"strona kierunku ↗" link shows by itself once an offer has `url`.
+
+- [ ] **PB1 (Sonnet, time box 45 min, two batches) urls.** Batch 1: pk-informatyka, pk-inz-srodowiska, pk-energetyka, pk-transport,
+  pk-automatyka, pk-architektura, awf-fizjoterapia, awf-wf, awf-sport, ur-biotechnologia, ur-woda, uafm-fizjoterapia, uafm-lekarski,
+  uafm-pielegniarstwo, uafm-ratownictwo. Batch 2: ksm-technik-farmaceutyczny, ksm-elektroradiolog, ksm-dentystyczny, ksm-higienistka,
+  ksm-asystentka, zse1-administracja, sapsp-pozarnictwo, ignatianum-dziennikarstwo, asp-architektura-wnetrz, asp-wzornictwo,
+  ug-oceanografia, prz-lotnictwo. Rule as in v3.8 ST1: the school's own course or recruitment page (not otouczelnie), https, opened
+  tonight; if only a faculty page exists, use it and say so; if nothing official opens, leave the offer without `url` and list it.
+  File: `studia/data/db/pl/krakow/offers.json`. Opus checks 5 links by opening them.
+- [ ] **PB2 (Opus, 10 min) Test and release 4.1.0.** `syntax.mjs`: make the url check strict (fail on a missing `url`), with an explicit
+  allow-list for any offer PB1 could not do. `snapshot.mjs` unchanged; `ui_text.py`: only the new links may appear — diff, `--update`,
+  say so. Version 4.1.0, release table (v4.1 = 27 urls done; v4.2 = GUS pay Plan A; v4.3 = UJ thresholds), Major goals, spec doc, push.
+
+**Not in v4.1:** UJ and UJ CM 2026 thresholds and UJ in the estimate (v4.2, or v4.3 after Plan B) — needs the official UJ results
+(https://rekrutacja.uj.edu.pl/statystyki or the faculty PDFs) saved in `kompas/tools/` by Szymon, because the night runs cannot open them;
+points on `#/rodzic`; the weekend proposal items 5–10 (wait for Szymon's yes).
+**Safest readings used (Szymon can change them before 22:45):** pay only tonight; band lines at 85 % / 115 % of the all-jobs average with
+a ±5 % "keep" margin for old cards; without the XLSX the coder does Plan B (an agreed item) instead of stopping; English cards stay Polish.
+
+Sources for this plan's checks: https://publikacje.new.stat.gov.pl/en/publications-portal/structure-wages-and-salaries-occupations-october-2024 ;
+https://stat.gov.pl/obszary-tematyczne/rynek-pracy/pracujacy-zatrudnieni-wynagrodzenia-koszty-pracy/struktura-wynagrodzen-wedlug-zawodow-za-pazdziernik-2024-r-,5,9.html ;
+https://www.otouczelnie.pl/uczelnia_dzial/4297/progi/specjalnosci ; https://opinieouczelniach.pl/uczelnia/uniwersytet-jagiellonski-w-krakowie/progi-punktowe/
