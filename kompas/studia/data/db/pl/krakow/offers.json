@@ -1060,6 +1060,7 @@
   },
   "status": "sourced",
   "sourceId": "otou-pk-2026",
+  "url": "https://rekrutacja.pk.edu.pl/oferta_dydaktyczna/informatyka/",
   "next": "praca programisty albo 1,5-roczne magisterskie"
  },
  {
@@ -1087,6 +1088,7 @@
   },
   "status": "sourced",
   "sourceId": "otou-pk-2026",
+  "url": "https://rekrutacja.pk.edu.pl/oferta_dydaktyczna/inzynieria-srodowiska/",
   "next": "praca przy wodzie, powietrzu i odpadach w firmach i urzędach albo magisterskie"
  },
  {
@@ -1113,6 +1115,7 @@
   },
   "status": "sourced",
   "sourceId": "otou-pk-2026",
+  "url": "https://rekrutacja.pk.edu.pl/oferta_dydaktyczna/energetyka/",
   "next": "praca w elektrowniach, sieciach i OZE albo 1,5-roczne magisterskie"
  },
  {
@@ -1138,6 +1141,7 @@
   },
   "status": "sourced",
   "sourceId": "otou-pk-2026",
+  "url": "https://rekrutacja.pk.edu.pl/oferta_dydaktyczna/transport/",
   "next": "praca w firmach transportowych i logistycznych albo 1,5-roczne magisterskie"
  },
  {
@@ -1375,6 +1379,7 @@
   },
   "status": "sourced",
   "sourceId": "otou-fizjo-pub",
+  "url": "https://esr.akf.krakow.pl/wydzial-rehabilitacji-ruchowej-licencjaty/fizjoterapia-5-letnie-jednolite-studia-magisterskie",
   "next": "po dyplomie egzamin państwowy i praca fizjoterapeuty w szpitalu, przychodni albo klubie"
  },
  {
@@ -1436,6 +1441,7 @@
   },
   "status": "sourced",
   "sourceId": "otou-awf-2027",
+  "url": "https://esr.akf.krakow.pl/wydzial-wychowania-fizycznego-i-sportu-licencjaty/sport-studia-1-stopnia-licencjackie",
   "next": "trener albo przygotowanie motoryczne"
  },
  {
@@ -1463,6 +1469,7 @@
   },
   "status": "sourced",
   "sourceId": "otou-biotech-krk",
+  "url": "https://oferta.urk.edu.pl/studia-i-stopnia/wydzial-biotechnologii-i-ogrodnictwa/kierunek-biotechnologia",
   "next": "praca w laboratorium lub firmie biotechnologicznej albo magisterskie"
  },
  {
@@ -1489,6 +1496,7 @@
   },
   "status": "sourced",
   "sourceId": "otou-urk-igw",
+  "url": "https://oferta.urk.edu.pl/studia-i-stopnia/wydzial-inzynierii-srodowiska-i-geodezji/kierunek-inzynieria-i-gospodarka-wodna",
   "next": "praca przy gospodarce wodnej i ochronie przed powodzią albo magisterskie"
  },
  {
@@ -1507,6 +1515,7 @@
   },
   "status": "sourced",
   "sourceId": "otou-fizjo-priv",
+  "url": "https://studia.uafm.edu.pl/specjalizacja/fizjoterapia/",
   "private": true,
   "cost": "płatne",
   "next": "po dyplomie egzamin państwowy i praca fizjoterapeuty w szpitalu, przychodni albo klubie"
@@ -1527,6 +1536,7 @@
   },
   "status": "sourced",
   "sourceId": "otou-lekarski",
+  "url": "https://studia.uafm.edu.pl/specjalizacja/kierunek-lekarski/",
   "private": true,
   "cost": "od ok. 60 tys. zł za rok",
   "next": "po dyplomie staż i egzamin państwowy, potem kilka lat specjalizacji"
@@ -1547,6 +1557,7 @@
   },
   "status": "sourced",
   "sourceId": "otou-pielegniarstwo",
+  "url": "https://studia.uafm.edu.pl/specjalizacja/pielegniarstwo/",
   "private": true,
   "cost": "płatne",
   "firstJob": true,
@@ -1568,6 +1579,7 @@
   },
   "status": "sourced",
   "sourceId": "otou-ratownictwo",
+  "url": "https://studia.uafm.edu.pl/specjalizacja/ratownictwo-medyczne/",
   "private": true,
   "cost": "płatne",
   "firstJob": true,
@@ -1590,6 +1602,7 @@
   },
   "status": "sourced",
   "sourceId": "ksm",
+  "url": "https://www.ksm.krakow.pl/index.php/rekrutacjaa/technik-farmaceutyczny",
   "next": "praca w aptece; później można iść na farmację",
   "firstJob": true
  },
@@ -1611,6 +1624,7 @@
   },
   "status": "sourced",
   "sourceId": "pkt-ksm",
+  "url": "https://www.ksm.krakow.pl/index.php/rekrutacjaa/technik-elektroradiolog",
   "next": "badania RTG i inne badania obrazowe w szpitalach",
   "firstJob": true
  },
@@ -1631,6 +1645,7 @@
   },
   "status": "sourced",
   "sourceId": "ksm-info",
+  "url": "https://www.ksm.krakow.pl/index.php/rekrutacjaa/technik-dentystyczny",
   "next": "praca w pracowni protetycznej: precyzyjna praca rękami",
   "firstJob": true
  },
@@ -1651,6 +1666,7 @@
   },
   "status": "sourced",
   "sourceId": "ksm-info",
+  "url": "https://www.ksm.krakow.pl/index.php/rekrutacjaa/higienistka-stomatologiczna",
   "next": "profilaktyka w gabinetach stomatologicznych",
   "firstJob": true
  },
@@ -1690,6 +1706,7 @@
   },
   "status": "sourced",
   "sourceId": "sapsp-rek",
+  "url": "https://www.gov.pl/web/sapsp-krakow/rekrutacja-szkola-policealna-technik-pozarnictwa",
   "next": "strażak w PSP; dalej oficerska szkoła pożarnicza",
   "firstJob": true
  },
@@ -1715,6 +1732,7 @@
   },
   "status": "sourced",
   "sourceId": "otou-pk-air",
+  "url": "https://rekrutacja.pk.edu.pl/oferta_dydaktyczna/automatyka-i-robotyka/",
   "next": "praca przy automatyzacji produkcji i robotach albo 1,5-roczne magisterskie"
  },
  {
@@ -1955,6 +1973,7 @@
   },
   "status": "sourced",
   "sourceId": "ksm-wniosek",
+  "url": "https://www.ksm.krakow.pl/index.php/rekrutacjaa/asystentka-stomatologiczna",
   "next": "praca przy fotelu u boku dentysty; potem np. higienistka stomatologiczna",
   "firstJob": true
  },
@@ -2013,6 +2032,7 @@
   },
   "status": "sourced",
   "sourceId": "otou-ignatianum-dz",
+  "url": "https://usos-irk.ignatianum.edu.pl/pl/offer/A_26_27/registration/",
   "next": "redakcja, dziennikarstwo audiowizualne, komunikacja; albo magisterskie"
  },
  {
@@ -2149,6 +2169,7 @@
   },
   "status": "sourced",
   "sourceId": "asp-inf-2026",
+  "url": "https://waw.asp.krakow.pl/Rekrutacja-2026-2027",
   "next": "architekt wnętrz w pracowni albo własna pracownia"
  },
  {
@@ -2168,6 +2189,7 @@
   },
   "status": "sourced",
   "sourceId": "asp-inf-2026",
+  "url": "https://www.asp.krakow.pl/formy-przemyslowe/",
   "next": "projektant mebli, sprzętu i przedmiotów w firmie albo studiu"
  },
  {
@@ -2235,6 +2257,7 @@
   },
   "status": "sourced",
   "sourceId": "otou-pk-arch",
+  "url": "https://rekrutacja.pk.edu.pl/oferta_dydaktyczna/architektura-i-stopnia/",
   "next": "magisterskie, potem praktyka i egzamin na uprawnienia architekta"
  },
  {
@@ -2481,6 +2504,7 @@
   },
   "status": "sourced",
   "sourceId": "otou-ug-oceanografia",
+  "url": "https://oig.ug.edu.pl/node/88538",
   "next": "instytuty morskie, ochrona środowiska, energetyka na morzu; albo magisterskie",
   "outside": "Gdańsk"
  },
@@ -2511,6 +2535,7 @@
   },
   "status": "sourced",
   "sourceId": "otou-prz-lotnictwo",
+  "url": "https://rekrutacja.prz.edu.pl/kierunek/MLD/lotnictwo-i-kosmonautyka-stacjonarne-i-stopnia",
   "next": "przemysł lotniczy (Dolina Lotnicza wokół Rzeszowa), obsługa samolotów, drony; albo magisterskie",
   "outside": "Rzeszów"
  },
