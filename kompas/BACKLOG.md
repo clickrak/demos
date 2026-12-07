@@ -1605,7 +1605,7 @@ fits the focus, take the first "next week" item that does.
 | v3.10 | UI/UX (was v3.3) | Parent summary (9) | Opus + Sonnet (strings) | **done 4 Dec 2026 (3.10.0)**; nothing moved |
 | v4.0 | Major, part 1: points estimate (8) | Points estimate for the 11 AGH offers that already have a sourced 2026 threshold: AGH formula as data, taps for the expected matura %, line per offer, compare row, export (split 5 Dec 2026, see "v4.0 tasks") | Opus + Sonnet (strings) | **done 5 Dec 2026 (4.0.0)**; parent tip inside the open block (not in "Dla rodzica"); Fizyka techniczna P1/P2 from a page still dated 2026/2027 (source `check`) |
 | v4.1 | Major, part 2: offer urls (item 11 rest) | Official `url` for the 27 offers cut from v3.8 (Plan B: the GUS XLSX was not in the repo on 6 Dec); strict url test with an allow-list | Sonnet + Opus | **done 6 Dec 2026 (4.1.0)**; 25 of 27; `awf-wf` and `zse1-administracja` have no official course page (allow-list) |
-| v4.2 | Major, part 3: GUS pay (6) | GUS 2024 pay for the 25 cards on `gus-2020` and the 12 without pay, then delete `gus-2020` (ST5); Plan A text in "v4.1 tasks", unchanged. Needs the GUS XLSX in `kompas/tools/` (Szymon) | Sonnet + Opus | moved from v4.1 on 6 Dec 2026 (gate G0: no XLSX) |
+| v4.2 | Major, part 3: GUS pay (6) | GUS 2024 pay for the 25 cards on `gus-2020` and the 12 without pay, then delete `gus-2020` (ST5); Plan A text in "v4.1 tasks", unchanged. Needs the GUS XLSX in `kompas/tools/` (Szymon) | Sonnet + Opus | moved from v4.1 on 6 Dec 2026 (gate G0: no XLSX); re-checked 7 Dec: still no XLSX, tonight's fallback is fix 4.1.1 (see "v4.2 tasks") |
 | v4.3 | Major, part 4: UJ thresholds (5) | UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable. Needs the official UJ results saved in `kompas/tools/` | Opus + Sonnet | split from v4.1 on 6 Dec 2026; renumbered v4.2 → v4.3 the same night (Plan B) (UJ pages do not open for the night runs) |
 
 ### v2.0 tasks (Data, planned 19 Nov 2026)
@@ -3059,3 +3059,53 @@ a ±5 % "keep" margin for old cards; without the XLSX the coder does Plan B (an 
 Sources for this plan's checks: https://publikacje.new.stat.gov.pl/en/publications-portal/structure-wages-and-salaries-occupations-october-2024 ;
 https://stat.gov.pl/obszary-tematyczne/rynek-pracy/pracujacy-zatrudnieni-wynagrodzenia-koszty-pracy/struktura-wynagrodzen-wedlug-zawodow-za-pazdziernik-2024-r-,5,9.html ;
 https://www.otouczelnie.pl/uczelnia_dzial/4297/progi/specjalnosci ; https://opinieouczelniach.pl/uczelnia/uniwersytet-jagiellonski-w-krakowie/progi-punktowe/
+
+### v4.2 tasks (Major part 3: GUS 2024 pay, item 6 / ST5; re-checked 7 Dec 2026)
+
+**Planner, 7 Dec 2026.** State: 4.1.0 pushed 6 Dec; `appVersion` 4.1.0. Tests tonight: `snapshot.mjs` (30 kids unchanged),
+`syntax.mjs` (46 data files; "offers without url: 2" = the allow-list), `run.mjs` (42 of 42 cards in a top 3), `liceum.mjs`,
+`ui_text.py` (57 screens, Polish unchanged) all pass; radar unchanged (every Studia field at level 3 or 4).
+The translation track (v3.1–v3.7) is all done; the next release in the table is **v4.2 (GUS pay)**. Its plan is ready and the right
+size: **Plan A in "v4.1 tasks" above, unchanged** (PA1 → PA5, then SR4.2 = SR4.1 with "4.2.0"; in PA5/SR read "4.1.0" as "4.2.0").
+No new UI text is needed (UK-G still applies if one turns up).
+
+**Still blocked tonight:** there is no `*.xlsx` under `kompas/tools/`. The planner tried the GUS XLSX link once more through the web
+reader (https://publikacje.new.stat.gov.pl/en/file/198244/download?token=E0qARKYz): HTTP 200, but the body comes back only as
+"[binary data]" and no file is saved, so a night run **cannot** get Table 5 by itself. v4.3 (UJ thresholds) is blocked the same way
+(needs the UJ results saved in `kompas/tools/`). The weekend proposal items 4–10 still wait for Szymon's yes. So tonight:
+
+**Gate G0 (coder, first 2 minutes).** `git pull --rebase`; look for `kompas/tools/*2024*.xlsx`.
+- **File there → v4.2 = Plan A** (about 1–1.5 h). Release 4.2.0.
+- **File not there → fix release 4.1.1 (below, about 40 min).** Do not renumber v4.2/v4.3 (a fix inside v4.1 only raises the last
+  number). Do not try to fetch the XLSX again.
+- If Szymon wrote "stop" in this file or the spec doc: no release, note it here, push only BACKLOG.md.
+
+#### Fix 4.1.1: clean-up of the v4.1 notes (only if no XLSX; about 40 min, light on usage)
+
+All Data, Sonnet for the checks (one call), Opus reviews. Every change needs a source opened tonight (official page, https). University
+names stay Polish in every language (UK-B). No new UI text, no new network calls at runtime, nothing about the kids.
+
+- [ ] **F1 (Sonnet, 15 min) AKF name.** AWF Kraków is now Akademia Kultury Fizycznej (source `akf-zasady-2026` already in `sources.json`,
+  title "AKF (dawniej AWF) Kraków: Uchwała 22/VI/2025 …"; also open https://akf.krakow.pl). Set `institution` to
+  "Akademia Kultury Fizycznej (dawniej AWF)" on the 3 offers that still say "AWF Kraków" (`awf-fizjoterapia`, `awf-wf`, `awf-sport`;
+  check with `grep -n '"AWF Kraków"' kompas/studia/data/db/pl/krakow/offers.json`). Keep ids and the `awf` campus id. If the Ukrainian
+  or English files hold a copy of the institution name, keep it Polish (UK-B) and the same. File: `studia/data/db/pl/krakow/offers.json`.
+- [ ] **F2 (Sonnet, same call, 15 min) The two allow-listed offers.** `awf-wf`: on akf.krakow.pl, does a plain "Wychowanie fizyczne"
+  I stopień run in 2026/27 or 2027/28? `zse1-administracja`: on zse1.edu.pl (or the Kraków school offer page), does Szkoła Policealna
+  nr 2 still run "Technik administracji"? For each: **page found → add `url`** and remove it from the allow-list in `syntax.mjs`;
+  **clearly gone → set `"status": "check"`** (the field other offers already use) and write the finding here (no new field). If `snapshot.mjs` moves
+  because of it, undo the status and only write the finding here. **Do not delete offers** (that
+  changes the 30 kids). Unclear → leave as is and note it.
+- [ ] **F3 (Opus, 10 min) Review and release 4.1.1.** Open 2 of the sources yourself. Tests: `snapshot.mjs` must stay unchanged (names
+  and urls are not scored; if the export holds the institution name, check the diff shows only the name, then update and say so),
+  `syntax.mjs`, `run.mjs`, `liceum.mjs`, `ui_text.py` (diff first: only "AWF Kraków" → "Akademia Kultury Fizycznej (dawniej AWF)"
+  and any new "strona kierunku ↗" link may change; then `--update`), `UI_LANG=en … ui_text.py`, `parent_print.py` (1 page), radar.
+  Version 4.1.1 in the four places (search "4.1.0" in `kompas/studia`). Release table row v4.1: add "fix 4.1.1 (AKF name, 2 offers
+  checked)". Short note in the spec doc. Push to main.
+
+**Not tonight:** the pay (v4.2) and UJ thresholds (v4.3) without the files; anything from the weekend proposal; any Liceum work.
+**Safest readings used (Szymon can change them before 22:45):** without the XLSX the coder does the 4.1.1 clean-up, not a new
+version; offers are never deleted, only marked; university names stay Polish in ua and en.
+
+Sources for this plan's checks: https://publikacje.new.stat.gov.pl/en/publications-portal/structure-wages-and-salaries-occupations-october-2024 ;
+https://akf.krakow.pl ; the v4.1 "DONE" notes above.
