@@ -1359,7 +1359,7 @@
  {
   "id": "awf-fizjoterapia",
   "name": "Fizjoterapia",
-  "institution": "AWF Kraków",
+  "institution": "Akademia Kultury Fizycznej (dawniej AWF)",
   "kind": "programme",
   "level": "jednolite magisterskie",
   "durationYears": 5,
@@ -1385,7 +1385,7 @@
  {
   "id": "awf-wf",
   "name": "Wychowanie fizyczne",
-  "institution": "AWF Kraków",
+  "institution": "Akademia Kultury Fizycznej (dawniej AWF)",
   "kind": "programme",
   "level": "licencjat",
   "durationYears": 3,
@@ -1416,7 +1416,7 @@
  {
   "id": "awf-sport",
   "name": "Sport w szkolnym wychowaniu fizycznym",
-  "institution": "AWF Kraków",
+  "institution": "Akademia Kultury Fizycznej (dawniej AWF)",
   "kind": "programme",
   "level": "licencjat",
   "durationYears": 3,
@@ -3613,7 +3613,7 @@
  {
   "id": "awf-turystyka",
   "name": "Turystyka i rekreacja",
-  "institution": "Akademia Wychowania Fizycznego, Wydział Turystyki i Rekreacji",
+  "institution": "Akademia Kultury Fizycznej (dawniej AWF), Wydział Turystyki i Rekreacji",
   "kind": "programme",
   "level": "licencjat",
   "durationYears": 3,

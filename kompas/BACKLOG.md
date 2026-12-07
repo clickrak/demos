@@ -1604,7 +1604,7 @@ fits the focus, take the first "next week" item that does.
 | v3.9 | Functionality (was v3.2) | Travel time from Rynek or Dworzec (12) | Opus | **done 3 Dec 2026 (3.9.0)**; nothing moved |
 | v3.10 | UI/UX (was v3.3) | Parent summary (9) | Opus + Sonnet (strings) | **done 4 Dec 2026 (3.10.0)**; nothing moved |
 | v4.0 | Major, part 1: points estimate (8) | Points estimate for the 11 AGH offers that already have a sourced 2026 threshold: AGH formula as data, taps for the expected matura %, line per offer, compare row, export (split 5 Dec 2026, see "v4.0 tasks") | Opus + Sonnet (strings) | **done 5 Dec 2026 (4.0.0)**; parent tip inside the open block (not in "Dla rodzica"); Fizyka techniczna P1/P2 from a page still dated 2026/2027 (source `check`) |
-| v4.1 | Major, part 2: offer urls (item 11 rest) | Official `url` for the 27 offers cut from v3.8 (Plan B: the GUS XLSX was not in the repo on 6 Dec); strict url test with an allow-list | Sonnet + Opus | **done 6 Dec 2026 (4.1.0)**; 25 of 27; `awf-wf` and `zse1-administracja` have no official course page (allow-list) |
+| v4.1 | Major, part 2: offer urls (item 11 rest) | Official `url` for the 27 offers cut from v3.8 (Plan B: the GUS XLSX was not in the repo on 6 Dec); strict url test with an allow-list | Sonnet + Opus | **done 6 Dec 2026 (4.1.0)**; 25 of 27; `awf-wf` and `zse1-administracja` have no official course page (allow-list); **fix 4.1.1 (7 Dec 2026): AKF name, 2 offers checked** (`awf-wf` not in the 2026/27 I stopień offer, needs Szymon's decision; `zse1-administracja` unclear) |
 | v4.2 | Major, part 3: GUS pay (6) | GUS 2024 pay for the 25 cards on `gus-2020` and the 12 without pay, then delete `gus-2020` (ST5); Plan A text in "v4.1 tasks", unchanged. Needs the GUS XLSX in `kompas/tools/` (Szymon) | Sonnet + Opus | moved from v4.1 on 6 Dec 2026 (gate G0: no XLSX); re-checked 7 Dec: still no XLSX, tonight's fallback is fix 4.1.1 (see "v4.2 tasks") |
 | v4.3 | Major, part 4: UJ thresholds (5) | UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable. Needs the official UJ results saved in `kompas/tools/` | Opus + Sonnet | split from v4.1 on 6 Dec 2026; renumbered v4.2 → v4.3 the same night (Plan B) (UJ pages do not open for the night runs) |
 
@@ -3085,23 +3085,49 @@ reader (https://publikacje.new.stat.gov.pl/en/file/198244/download?token=E0qARKY
 All Data, Sonnet for the checks (one call), Opus reviews. Every change needs a source opened tonight (official page, https). University
 names stay Polish in every language (UK-B). No new UI text, no new network calls at runtime, nothing about the kids.
 
-- [ ] **F1 (Sonnet, 15 min) AKF name.** AWF Kraków is now Akademia Kultury Fizycznej (source `akf-zasady-2026` already in `sources.json`,
+- [x] **F1 (Sonnet, 15 min) AKF name.** AWF Kraków is now Akademia Kultury Fizycznej (source `akf-zasady-2026` already in `sources.json`,
   title "AKF (dawniej AWF) Kraków: Uchwała 22/VI/2025 …"; also open https://akf.krakow.pl). Set `institution` to
   "Akademia Kultury Fizycznej (dawniej AWF)" on the 3 offers that still say "AWF Kraków" (`awf-fizjoterapia`, `awf-wf`, `awf-sport`;
   check with `grep -n '"AWF Kraków"' kompas/studia/data/db/pl/krakow/offers.json`). Keep ids and the `awf` campus id. If the Ukrainian
   or English files hold a copy of the institution name, keep it Polish (UK-B) and the same. File: `studia/data/db/pl/krakow/offers.json`.
-- [ ] **F2 (Sonnet, same call, 15 min) The two allow-listed offers.** `awf-wf`: on akf.krakow.pl, does a plain "Wychowanie fizyczne"
+- [x] **F2 (Sonnet, same call, 15 min) The two allow-listed offers.** `awf-wf`: on akf.krakow.pl, does a plain "Wychowanie fizyczne"
   I stopień run in 2026/27 or 2027/28? `zse1-administracja`: on zse1.edu.pl (or the Kraków school offer page), does Szkoła Policealna
   nr 2 still run "Technik administracji"? For each: **page found → add `url`** and remove it from the allow-list in `syntax.mjs`;
   **clearly gone → set `"status": "check"`** (the field other offers already use) and write the finding here (no new field). If `snapshot.mjs` moves
   because of it, undo the status and only write the finding here. **Do not delete offers** (that
   changes the 30 kids). Unclear → leave as is and note it.
-- [ ] **F3 (Opus, 10 min) Review and release 4.1.1.** Open 2 of the sources yourself. Tests: `snapshot.mjs` must stay unchanged (names
+- [x] **F3 (Opus, 10 min) Review and release 4.1.1.** Open 2 of the sources yourself. Tests: `snapshot.mjs` must stay unchanged (names
   and urls are not scored; if the export holds the institution name, check the diff shows only the name, then update and say so),
   `syntax.mjs`, `run.mjs`, `liceum.mjs`, `ui_text.py` (diff first: only "AWF Kraków" → "Akademia Kultury Fizycznej (dawniej AWF)"
   and any new "strona kierunku ↗" link may change; then `--update`), `UI_LANG=en … ui_text.py`, `parent_print.py` (1 page), radar.
   Version 4.1.1 in the four places (search "4.1.0" in `kompas/studia`). Release table row v4.1: add "fix 4.1.1 (AKF name, 2 offers
   checked)". Short note in the spec doc. Push to main.
+
+**DONE 7 Dec 2026 (4.1.1, night run, fix).** Gate G0: no `*.xlsx` under `kompas/tools/`, so no v4.2; no "stop" and no answer from Szymon found.
+- F1: `institution` → "Akademia Kultury Fizycznej (dawniej AWF)" on `awf-fizjoterapia`, `awf-wf`, `awf-sport`; also the campus `awf`
+  name (shown on the map and in travel lines) and `awf-turystyka`, which still said "Akademia Wychowania Fizycznego, Wydział Turystyki
+  i Rekreacji" (now "Akademia Kultury Fizycznej (dawniej AWF), Wydział …", like its sister offers). Source: `akf-zasady-2026` (AKF's own
+  Senate resolution 22/VI/2025, opened tonight). ids and the `awf` campus id unchanged. No copy of these names in `studia/i18n/ua|en`
+  (names stay Polish, UK-B). Not done: akf.krakow.pl itself (and its "Zmiana nazwy Uczelni" page) blocks the web reader (robots.txt);
+  a search on that domain shows the full name "Akademia Kultury Fizycznej im. Bronisława Czecha w Krakowie".
+- F2 `awf-wf`: **plain "Wychowanie fizyczne" I stopień is not in the 2026/2027 offer.** AKF's IRK list
+  (https://irk.akf.krakow.pl/pl/offer/R2026/registration/, opened tonight) has "Wychowanie Fizyczne" only as jednolite magisterskie and
+  II stopnia (stacjonarne, zaoczne); I stopień only "WF w Służbach Mundurowych", "Sport w szkolnym WF", "Trener Zdrowia i Sprawności
+  Fizycznej" and others. The Senate resolution (`akf-zasady-2026`) agrees. Setting `"status": "check"` **moved the snapshot** (the
+  offer is then handled differently in the results and the declaration helper for many kids), so per the plan it was undone; the offer
+  stays as it was and on the url allow-list. **Decision for Szymon:** replace `awf-wf` by the 5-year "Wychowanie fizyczne" jednolite
+  magisterskie (url on IRK), or remove it (both change the 30 kids, so they need a planned task). An old esr.akf.krakow.pl page
+  "405-wf-studia-licencjackie-i-stopnia" shows in search but did not open (robots.txt).
+- F2 `zse1-administracja`: **unclear, left as is.** The city BIP page "Struktura organizacyjna Zespołu Szkół Ekonomicznych nr 1"
+  (https://www.bip.krakow.pl/?id=5238, no date) still lists "Szkoła Policealna nr 2: technik administracji"; the school's own offer page
+  (https://zse1.edu.pl/dla-kantydatow/oferta-edukacyjna/, changed 31 Jan 2026) lists only four technikum courses. Not opened: the
+  "Planowane oddziały" page and the recruitment PDF. Stays on the allow-list.
+- F3: snapshot checked by diffing the full old and new outputs: with the names made equal, all 30 kids give exactly the old output
+  (result, declaration helper and export); then `snapshot.mjs --update`. `syntax.mjs`, `run.mjs` (42 of 42), `liceum.mjs`,
+  `ui_text.py` (57 screens, Polish unchanged: the three UI-test kids do not show AWF), `UI_LANG=en|ua ui_text.py`, `parent_print.py`
+  (1 page), `liceum_ui.py` (unchanged), radar unchanged. Click-through with kid AC (sport) on `#/wyniki`, `#/kompas`, `#/rodzic`,
+  pl/ua/en × 3 looks × 375/1280 px: new name everywhere, no "AWF Kraków" left, nothing wider than the screen, no console errors except
+  the GoatCounter call blocked by the sandbox. `appVersion` 4.1.1, `dataVersion` 2026-12-07.
 
 **Not tonight:** the pay (v4.2) and UJ thresholds (v4.3) without the files; anything from the weekend proposal; any Liceum work.
 **Safest readings used (Szymon can change them before 22:45):** without the XLSX the coder does the 4.1.1 clean-up, not a new
