@@ -3157,6 +3157,8 @@ earlier tries gave only "[binary data]").
    Add one line "8 Dec: nothing to do (no XLSX, no decision)" under this section and push only BACKLOG.md.
 - Szymon wrote "stop" → no release, note it here, push only BACKLOG.md.
 
+**8 Dec: nothing to do (no XLSX, no decision).** 22:45 coder: no `*.xlsx` under `kompas/tools/`; no `awf-wf` answer and no "stop" in this file, the spec doc (text and comments) or memory. No release; 4.1.1 stays live.
+
 #### Fix 4.1.2: `awf-wf` per Szymon's decision (only if gate 2; about 30 min, light on usage)
 
 Background: F2 of 4.1.1 found that plain "Wychowanie fizyczne" I stopień (licencjat, 3 years) is not in AKF's 2026/2027 offer; only the
