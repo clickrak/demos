@@ -1605,7 +1605,7 @@ fits the focus, take the first "next week" item that does.
 | v3.10 | UI/UX (was v3.3) | Parent summary (9) | Opus + Sonnet (strings) | **done 4 Dec 2026 (3.10.0)**; nothing moved |
 | v4.0 | Major, part 1: points estimate (8) | Points estimate for the 11 AGH offers that already have a sourced 2026 threshold: AGH formula as data, taps for the expected matura %, line per offer, compare row, export (split 5 Dec 2026, see "v4.0 tasks") | Opus + Sonnet (strings) | **done 5 Dec 2026 (4.0.0)**; parent tip inside the open block (not in "Dla rodzica"); Fizyka techniczna P1/P2 from a page still dated 2026/2027 (source `check`) |
 | v4.1 | Major, part 2: offer urls (item 11 rest) | Official `url` for the 27 offers cut from v3.8 (Plan B: the GUS XLSX was not in the repo on 6 Dec); strict url test with an allow-list | Sonnet + Opus | **done 6 Dec 2026 (4.1.0)**; 25 of 27; `awf-wf` and `zse1-administracja` have no official course page (allow-list); **fix 4.1.1 (7 Dec 2026): AKF name, 2 offers checked** (`awf-wf` not in the 2026/27 I stopień offer, needs Szymon's decision; `zse1-administracja` unclear) |
-| v4.2 | Major, part 3: GUS pay (6) | GUS 2024 pay for the 25 cards on `gus-2020` and the 12 without pay, then delete `gus-2020` (ST5); Plan A text in "v4.1 tasks", unchanged. Needs the GUS XLSX in `kompas/tools/` (Szymon) | Sonnet + Opus | moved from v4.1 on 6 Dec 2026 (gate G0: no XLSX); re-checked 7 Dec: still no XLSX, tonight's fallback is fix 4.1.1 (see "v4.2 tasks") |
+| v4.2 | Major, part 3: GUS pay (6) | GUS 2024 pay for the 25 cards on `gus-2020` and the 12 without pay, then delete `gus-2020` (ST5); Plan A text in "v4.1 tasks", unchanged. Needs the GUS XLSX in `kompas/tools/` (Szymon) | Sonnet + Opus | moved from v4.1 on 6 Dec 2026 (gate G0: no XLSX); re-checked 7 Dec: still no XLSX, tonight's fallback is fix 4.1.1 (see "v4.2 tasks"); re-checked 8 Dec: still no XLSX, waiting (fix 4.1.2 only if Szymon decides on `awf-wf`) |
 | v4.3 | Major, part 4: UJ thresholds (5) | UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable. Needs the official UJ results saved in `kompas/tools/` | Opus + Sonnet | split from v4.1 on 6 Dec 2026; renumbered v4.2 → v4.3 the same night (Plan B) (UJ pages do not open for the night runs) |
 
 ### v2.0 tasks (Data, planned 19 Nov 2026)
@@ -3135,3 +3135,57 @@ version; offers are never deleted, only marked; university names stay Polish in 
 
 Sources for this plan's checks: https://publikacje.new.stat.gov.pl/en/publications-portal/structure-wages-and-salaries-occupations-october-2024 ;
 https://akf.krakow.pl ; the v4.1 "DONE" notes above.
+
+#### Re-check 8 Dec 2026 (planner): v4.2 still waiting, no new release planned
+
+**State.** `appVersion` 4.1.1 (pushed 7 Dec). Tests tonight all pass: `snapshot.mjs` (30 kids unchanged), `syntax.mjs` (46 data files;
+"offers without url: 2" = `awf-wf`, `zse1-administracja`), `run.mjs` (42 of 42 cards in a top 3), `liceum.mjs`, `ui_text.py`
+(57 screens, Polish unchanged); radar unchanged (every Studia field at level 3 or 4). No `*.xlsx` and no UJ results under
+`kompas/tools/`. No "stop", no comment and no answer from Szymon in the spec doc or in this file. The weekend proposal (5 Dec) is still
+not agreed.
+
+**Why no new plan.** The next release in the table is v4.2 (GUS pay). Its plan is ready and the right size (Plan A in "v4.1 tasks",
+read "4.1.0" as "4.2.0"), but it is blocked by the missing GUS XLSX. v4.3 (UJ thresholds) is blocked the same way. Fix 4.1.1 is done.
+By the release rules the planner does not plan past a release that is not pushed. The planner did not try the GUS link again (two
+earlier tries gave only "[binary data]").
+
+**Gate G0 for the 22:45 coder (8 Dec).** `git pull --rebase` first.
+1. **`kompas/tools/*2024*.xlsx` there → v4.2 = Plan A** (PA1 → PA5, then SR4.2 = SR4.1 with "4.2.0"). About 1–1.5 h.
+2. **No XLSX, but Szymon wrote his `awf-wf` decision** (in this file, the spec doc, or a comment: "replace" or "remove") →
+   **fix 4.1.2 below** (about 30 min).
+3. **Neither → no release tonight.** Do not redo 4.1.1, do not fetch the XLSX, do not start anything from the weekend proposal.
+   Add one line "8 Dec: nothing to do (no XLSX, no decision)" under this section and push only BACKLOG.md.
+- Szymon wrote "stop" → no release, note it here, push only BACKLOG.md.
+
+#### Fix 4.1.2: `awf-wf` per Szymon's decision (only if gate 2; about 30 min, light on usage)
+
+Background: F2 of 4.1.1 found that plain "Wychowanie fizyczne" I stopień (licencjat, 3 years) is not in AKF's 2026/2027 offer; only the
+5-year jednolite magisterskie and II stopnia run (https://irk.akf.krakow.pl/pl/offer/R2026/registration/; Senate resolution
+`akf-zasady-2026`). Both options change the 30 kids, so the snapshot update is expected and must be explained.
+
+- [ ] **G1 (Opus, 15 min) Data.** File `kompas/studia/data/db/pl/krakow/offers.json`.
+  - **"replace"**: keep id `awf-wf` (saved files and stars keep working). Set `level` to the value other 5-year offers use (check
+    e.g. `uafm-lekarski` or a UJ jednolite magisterskie offer), `durationYears` 5, `url` = the AKF IRK page of the 5-year course
+    (open it tonight; if it does not open, use the IRK list above and say so), `sourceId` `akf-zasady-2026`; check `requires` against
+    the AKF rules (keep it if the rules say the same three subjects; else fix it with the rule's own words). `next`: shorten to what
+    the 5-year course gives ("nauczyciel WF, trener, instruktor"). Remove `awf-wf` from the url allow-list in `syntax.mjs`.
+    Update the Ukrainian text of this offer in `studia/i18n/ua/offers.json` (name stays the same meaning; `next` and level words via
+    the glossary; Opus writes it, it is 1–2 lines, no Sonnet call needed). English: nothing (offers stay Polish).
+  - **"remove"**: delete the offer, its entry in `studia/i18n/ua/offers.json`, the allow-list line in `syntax.mjs`, and any mention in
+    `tools/coverage_radar.py` (check the `sport` card still has at least one Kraków offer: `awf-sport`, `awf-fizjoterapia`). A saved
+    file with a star on `awf-wf` must still load: the app lists unknown ids, never drops them silently (check with one test file).
+- [ ] **G2 (Opus, 15 min) Tests, review and release 4.1.2.** `syntax.mjs`, `run.mjs` (still 42 of 42), `liceum.mjs`, radar (Sport
+  must stay at level 3 or more). `snapshot.mjs`: diff old and new output first; only kids who had `awf-wf` in results, the declaration
+  helper or the export may change, and only on that offer; list them in the commit, then `--update`. `ui_text.py`: diff first (only the
+  AWF offer lines may change), then `--update`; `UI_LANG=en|ua ui_text.py`, `parent_print.py` (1 page). Version 4.1.2 in the four
+  places (search "4.1.1" in `kompas/studia`), `dataVersion` 2026-12-08. Release table row v4.1: add "fix 4.1.2 (awf-wf <replaced|removed>)".
+  Short note in the spec doc. Push to main.
+
+**Questions for Szymon (open):** (1) put the GUS XLSX in `kompas/tools/` (Table 5, from
+https://publikacje.new.stat.gov.pl/en/publications-portal/structure-wages-and-salaries-occupations-october-2024) to unblock v4.2;
+(2) save the official UJ 2026 results in `kompas/tools/` for v4.3; (3) `awf-wf`: "replace" (5-year course) or "remove";
+(4) yes or no on the weekend proposal of 5 Dec (items 4–10), so planners have unblocked work.
+**Safest reading if no answer:** no release tonight; offers are not changed without his decision.
+
+Sources for this re-check: https://irk.akf.krakow.pl/pl/offer/R2026/registration/ (as read by the 4.1.1 run on 7 Dec);
+the GUS publication page above; the v4.1 and 4.1.1 "DONE" notes above.
