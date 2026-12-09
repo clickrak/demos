@@ -3172,7 +3172,7 @@ No `*.xlsx` and no UJ results in the repo; nothing about `awf-wf` in the spec do
 R04 illustrations wait for Szymon's go (`studia/art/TASK_FOR_GEMINI.md`): not for the night run.
 
 **For the 22:45 coder (9 Dec).** `git pull --rebase`, then:
-- [ ] **N1 (Opus, 5 min, always) Refresh the old Polish UI snapshot.** File: `kompas/tests/snapshots/pl-ui.json` only. Run
+- [x] **N1 (Opus, 5 min, always) Refresh the old Polish UI snapshot.** File: `kompas/tests/snapshots/pl-ui.json` only. Run
   `python3 kompas/tests/ui_text.py`; it must name only the three `start` screens. Then compare the start text with 6f4f768 (a git
   worktree, as above): only the "N" line (and the version number) may differ → `ui_text.py --update`, run again, commit. Anything else
   differs → do not update, write it here. Test file only: no version change, no spec note.
@@ -3181,6 +3181,11 @@ R04 illustrations wait for Szymon's go (`studia/art/TASK_FOR_GEMINI.md`): not fo
   (3) Neither → only N1, plus one line here. "stop" from Szymon → nothing.
 
 The four questions for Szymon at the end of this section are all still open.
+
+**9 Dec: no release (no XLSX, no decision).** 22:45 coder: N1 done. Compared with 6f4f768, only the "N" line on the three `start` screens
+and the version number differ, so `pl-ui.json` was updated and `ui_text.py` passes again. The other tests pass too (`snapshot.mjs`,
+`syntax.mjs`, `run.mjs`, `liceum.mjs`, `liceum_ui.py`, `parent_print.py`). No `*.xlsx` in the repo; no `awf-wf` answer in this file,
+the spec doc (text and comments of the main tab) or memory; past chats could not be searched from this run. 4.1.3 stays live.
 
 #### Fix 4.1.2: `awf-wf` per Szymon's decision (only if gate 2; about 30 min, light on usage)
 
