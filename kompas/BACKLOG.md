@@ -1607,7 +1607,7 @@ fits the focus, take the first "next week" item that does.
 | v4.1 | Major, part 2: offer urls (item 11 rest) | Official `url` for the 27 offers cut from v3.8 (Plan B: the GUS XLSX was not in the repo on 6 Dec); strict url test with an allow-list | Sonnet + Opus | **done 6 Dec 2026 (4.1.0)**; 25 of 27; `awf-wf` and `zse1-administracja` have no official course page (allow-list); **fix 4.1.1 (7 Dec 2026): AKF name, 2 offers checked** (`awf-wf` not in the 2026/27 I stopień offer, needs Szymon's decision; `zse1-administracja` unclear) |
 | 4.1.2 | Art: start page hero | Painted hero illustration from Gemini (round R01b, variant B) on the start page, calm light theme only; dark theme and neon/pop skins keep the line drawing. Illustration rounds run by mail with Gemini, task and Style Book in `studia/art/TASK_FOR_GEMINI.md` | Opus (Claude) + Gemini | **done 9 Dec 2026 (4.1.2)**, interactive session with Szymon |
 | 4.1.3 | Art: emblem + dark hero | Gemini R02 emblem redrawn as SVG: header logo, browser tab icon (`studia/art/emblem.svg`, light/dark), faint eight-point star inside the results compass (story and print compass); Gemini R03 dark hero on the start page in the calm dark theme | Opus (Claude) + Gemini | **done 9 Dec 2026 (4.1.3)**, interactive session with Szymon |
-| v4.2 | Major, part 3: GUS pay (6) | GUS 2024 pay for the 25 cards on `gus-2020` and the 12 without pay, then delete `gus-2020` (ST5); Plan A text in "v4.1 tasks", unchanged. Needs the GUS XLSX in `kompas/tools/` (Szymon) | Sonnet + Opus | moved from v4.1 on 6 Dec 2026 (gate G0: no XLSX); re-checked 7 Dec: still no XLSX, tonight's fallback is fix 4.1.1 (see "v4.2 tasks"); re-checked 8 Dec: still no XLSX, waiting (fix 4.1.4 only if Szymon decides on `awf-wf`; 4.1.2 and 4.1.3 were taken by the art rounds on 9 Dec) |
+| v4.2 | Major, part 3: GUS pay (6) | GUS 2024 pay for the 25 cards on `gus-2020` and the 12 without pay, then delete `gus-2020` (ST5); Plan A text in "v4.1 tasks", unchanged. Needs the GUS XLSX in `kompas/tools/` (Szymon) | Sonnet + Opus | moved from v4.1 on 6 Dec 2026 (gate G0: no XLSX); re-checked 7 Dec: still no XLSX, tonight's fallback is fix 4.1.1 (see "v4.2 tasks"); re-checked 8 Dec: still no XLSX, waiting (fix 4.1.4 only if Szymon decides on `awf-wf`; 4.1.2 and 4.1.3 were taken by the art rounds on 9 Dec; re-checked 9 Dec: still waiting) |
 | v4.3 | Major, part 4: UJ thresholds (5) | UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable. Needs the official UJ results saved in `kompas/tools/` | Opus + Sonnet | split from v4.1 on 6 Dec 2026; renumbered v4.2 → v4.3 the same night (Plan B) (UJ pages do not open for the night runs) |
 
 ### v2.0 tasks (Data, planned 19 Nov 2026)
@@ -3160,6 +3160,27 @@ earlier tries gave only "[binary data]").
 - Szymon wrote "stop" → no release, note it here, push only BACKLOG.md.
 
 **8 Dec: nothing to do (no XLSX, no decision).** 22:45 coder: no `*.xlsx` under `kompas/tools/`; no `awf-wf` answer and no "stop" in this file, the spec doc (text and comments) or memory. No release; 4.1.1 stays live.
+
+#### Re-check 9 Dec 2026 (planner): v4.2 still waiting, no new release planned
+
+**State.** `appVersion` 4.1.3: 4.1.2 and 4.1.3 (painted start page, emblem) were made today with Szymon, outside the night runs.
+Passing: `snapshot.mjs` (30 kids unchanged), `syntax.mjs` ("offers without url: 2" = the allow-list), `run.mjs` (42 of 42 cards in a
+top 3), `liceum.mjs`; radar unchanged. **Not passing: `ui_text.py`**, on `0/start`, `7/start`, `21/start`. Cause checked by comparing
+with the 8 Dec commit (6f4f768): the only change is one "N" gone from the start page. It was the letter on the line-drawn compass,
+which the painted hero now covers in the calm theme. So it comes from the wanted art change; only the saved snapshot is old.
+No `*.xlsx` and no UJ results in the repo; nothing about `awf-wf` in the spec doc, no open comments there, nothing in memory.
+R04 illustrations wait for Szymon's go (`studia/art/TASK_FOR_GEMINI.md`): not for the night run.
+
+**For the 22:45 coder (9 Dec).** `git pull --rebase`, then:
+- [ ] **N1 (Opus, 5 min, always) Refresh the old Polish UI snapshot.** File: `kompas/tests/snapshots/pl-ui.json` only. Run
+  `python3 kompas/tests/ui_text.py`; it must name only the three `start` screens. Then compare the start text with 6f4f768 (a git
+  worktree, as above): only the "N" line (and the version number) may differ → `ui_text.py --update`, run again, commit. Anything else
+  differs → do not update, write it here. Test file only: no version change, no spec note.
+- **Gate:** (1) `kompas/tools/*2024*.xlsx` there → v4.2 = Plan A, 4.2.0. (2) Szymon wrote "replace" or "remove" for `awf-wf` →
+  the fix below, **now numbered 4.1.4** (its "4.1.2" reads 4.1.4, its "search 4.1.1" reads 4.1.3, `dataVersion` = today).
+  (3) Neither → only N1, plus one line here. "stop" from Szymon → nothing.
+
+The four questions for Szymon at the end of this section are all still open.
 
 #### Fix 4.1.2: `awf-wf` per Szymon's decision (only if gate 2; about 30 min, light on usage)
 
