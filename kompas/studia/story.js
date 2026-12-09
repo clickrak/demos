@@ -38,6 +38,9 @@ function sceneSvg(ctx) {
   }
   // rose
   g += `<circle class="ring" cx="${C.x}" cy="${C.y}" r="${R}" pathLength="1"/><circle class="ring2" cx="${C.x}" cy="${C.y}" r="${R - 26}"/>`;
+  // faint eight-point star from the Kompas emblem (E1, Gemini R02)
+  const star8 = (off, rl, rw) => 'M' + [0, 1, 2, 3].flatMap(k => [[off + k * 90, rl], [off + k * 90 + 45, rw]]).map(([d, r]) => `${f1(C.x + r * Math.cos(rad(d)))},${f1(C.y + r * Math.sin(rad(d)))}`).join(' L') + 'Z';
+  g += `<path class="rose8" d="${star8(45, R * .44, R * .11)}"/><path class="rose8" d="${star8(0, R * .64, R * .11)}"/>`;
   for (let t = 0; t < 32; t++) { const a = rad(t * 11.25), L = t % 8 === 0 ? 16 : t % 4 === 0 ? 10 : 5;
     g += `<line class="tick${t % 8 === 0 ? ' long' : ''}" x1="${f1(C.x + (R - L) * Math.cos(a))}" y1="${f1(C.y + (R - L) * Math.sin(a))}" x2="${f1(C.x + (R - 1) * Math.cos(a))}" y2="${f1(C.y + (R - 1) * Math.sin(a))}"/>`; }
   for (const [deg, t] of [[0, 'N'], [90, 'E'], [180, 'S'], [270, 'W']]) { const a = rad(deg); g += `<text class="card-pt" x="${f1(C.x + (R - 34) * Math.cos(a))}" y="${f1(C.y + (R - 34) * Math.sin(a) + 6)}" text-anchor="middle">${t}</text>`; }

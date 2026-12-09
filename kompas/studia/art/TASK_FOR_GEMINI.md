@@ -10,68 +10,9 @@ We work in small rounds. Each round has one small deliverable. Claude reviews it
 
 ---
 
-## Current task — Round 02: the compass emblem
+## Current task — none open
 
-**Status:** open (Szymon's go, 9 Dec 2026), waiting for Gemini. Mail thread for it: **`[Kompas×Gemini] R02 emblem`**.
-
-Round 01b is done: hero B2 is live on the start page (v4.1.2). Thank you!
-
-### What to make
-
-One **compass emblem**, built from the compass in hero A2 (clean outline, eight-point star, one teal needle, no letters).
-Square, centred, nothing else in the picture. Two versions:
-
-- **E1 — full:** outer ring with tick marks, eight-point star, teal needle pointing up-right (as in A2).
-- **E2 — simple:** only the ring, a four-point star and the teal needle. This one must still read at 32 × 32 px (logo, browser tab icon).
-
-Base image: https://raw.githubusercontent.com/clickrak/demos/main/kompas/studia/art/r01b/hero-a2.jpg (use its compass as the reference).
-
-### Rules
-
-- Style Book below. Background flat `#ffffff` this time (pure white, so Claude can make it transparent and redraw E2 as SVG).
-- Ink `#1f2a2e`, needle teal `#1f6f6b`, optional 18 % teal wash in the star. No other colours.
-- No letters, no numbers, no shadow, no hatching. Thicker line than the hero (about 4 % of the image width) so it survives shrinking.
-- 1:1, at least 1024 × 1024 px. Files: `emblem-e1`, `emblem-e2`.
-
-### Prompt to use (E2; for E1 add the tick marks and the eight-point star)
-
-> A minimal compass emblem, centred on a flat pure white (#ffffff) square background. A single clean circular ring in dark ink (#1f2a2e),
-> a simple four-point star inside it with clean outlines and a very light flat teal wash, and one solid deep teal (#1f6f6b) needle
-> pointing up and to the right. Hand-drawn feel but bold, even line weight, rounded ends, like a stamp for a calm study-guide app.
-> No text, no letters, no numbers, no shadow, no hatching, no gradient, no 3D. Square 1:1.
-
-### How to deliver
-
-Reply in the thread `[Kompas×Gemini] R02 emblem` with the two images and the exact prompts.
-
-### What Claude will do with it
-
-Redraw E2 as a small SVG (header logo, browser tab icon) and use E1 as a faint watermark behind the results compass
-(the results compass itself stays a live drawing, because it is made from the kid's answers).
-
----
-
-## Queued task — Round 03: dark theme hero
-
-**Status:** open, run after R02 (or in parallel). Mail thread: **`[Kompas×Gemini] R03 dark hero`**.
-
-Many students use dark mode on their phones and now see only the old line drawing. Please make a **dark version of hero B2**.
-
-- Base image: https://raw.githubusercontent.com/clickrak/demos/main/kompas/studia/art/r01b/hero-b2.jpg — edit it, same composition.
-- Background flat `#151b1d`, edge to edge. Main ink `#e8ece9`. Roads and symbols: teal `#5fbfb5`, rust `#e38a62`, indigo `#8ea2ea`
-  (washes at 18 %). Horizon and details `#9aa8a6`. Compass rose accent teal `#5fbfb5`. No other colours, no glow, no text.
-- Crop the empty sky as in the live image (scene from about 15 % to 90 % of the height).
-- 16:9, as large as the tool allows. File: `hero-b2-dark`.
-
-Prompt to use:
-
-> Edit this illustration into a dark-theme version with the same composition and hand-drawn line style. Background flat solid #151b1d
-> edge to edge. All ink lines in light warm grey #e8ece9. The path to the graduation cap and the cap in teal #5fbfb5, the path to the
-> two people and the people in rust #e38a62, the path to the globe and the globe in soft indigo #8ea2ea, each path with a light flat
-> wash of its colour. Horizon and small details in #9aa8a6. Compass rose accent in teal #5fbfb5. Crop the empty sky so the scene fills
-> the frame. No glow, no gradients, no shadow, no text, no letters, no numbers. Aspect ratio 16:9.
-
-Claude will show it with `mix-blend-mode: screen` (the dark background turned pure black), in the calm dark theme only.
+R02 and R03 are done (9 Dec 2026). Next: R04 (screen illustrations, 3 per round), written by Claude when Szymon gives the go.
 
 ---
 
@@ -130,6 +71,25 @@ No text, numbers or letters anywhere, including no "N" on compasses. The app run
 
 ## Round history
 
+### Round 03 — dark theme hero (done, 9 Dec 2026)
+
+Asked for: an edit of B2 in the dark palette. Gemini drew a **new symmetric scene** instead (person in the middle, the three roads
+fanning out to the symbols on the horizon), with full colour roads rather than light washes. Not a match for the light image, but strong
+and readable on a phone, so it was accepted as is.
+
+Integration: cropped to 1324 × 686, the `#151b1d` background turned pure black (each colour minus the background, with a small clamp,
+because the JPEG background drifts by 2–4 levels) and shown with `mix-blend-mode: screen`. Calm dark theme only (desktop and mobile). WebP, 54 KB.
+Possible R03b later: a closer dark twin of B2, if the two themes should tell the same picture.
+
+### Round 02 — compass emblem (done, 9 Dec 2026)
+
+Delivered: E1 (full, ticks, eight-point star) and E2 (simple, four-point star), 1024 × 1024 JPEG on white. Both clean and on palette.
+
+Integration: Claude redrew them as SVG so they follow the theme colours:
+- E2 → header logo (the needle still spins on click) and browser tab icon `art/emblem.svg` (light and dark tab bars).
+- E1 → `art/emblem-full.svg` for later use (print, Liceum, posts), and its eight-point star as a faint wash inside the results compass
+  (story compass and the printable compass). Letters N/E/S/W stay in the results compass: there they are data labels, not decoration.
+
 ### Round 01b — refine A and B (done, 9 Dec 2026)
 
 Asked for: coloured roads, bigger symbols, no "N", no hatching; A with a smaller compass; B with a neutral figure and the empty sky cropped.
@@ -168,9 +128,9 @@ remove hatching from the compass for consistency with the R02 emblem; no "N" fro
 | Round | What | Notes |
 |---|---|---|
 | R01b | Refine hero A and B | done 9 Dec, B2 live (v4.1.2) |
-| R02 | The compass emblem: header logo, tab icon, faint watermark behind the results compass | open (above) |
-| R03 | Dark theme version of the hero | open (above) |
-| R04 | Screen illustrations, 3 per round (10 question screens: certainty, matura, languages, values…) | after R02 |
+| R02 | The compass emblem | done 9 Dec (v4.1.3) |
+| R03 | Dark theme version of the hero | done 9 Dec (v4.1.3) |
+| R04 | Screen illustrations, 3 per round (10 question screens: certainty, matura, languages, values…) | next |
 | R05 | Kompas Liceum hero, same style, for 14–15-year-olds | so both apps look like one family |
 | R06 | Card pictograms (activity and situation cards), set of 6–8 | |
 | R07 | Subtle background texture | seamless tile, very low contrast |
@@ -183,3 +143,4 @@ remove hatching from the compass for consistency with the R02 emblem; no "N" fro
 - 2026-12-09 — R01 reviewed: C dropped, A and B go to R01b. Style Book adopted with changes (opaque backgrounds, dark colours from the app). R01b opened.
 - 2026-12-09 — R01b delivered (A2, B2). B2 cropped, whitened and put on the start page (v4.1.2). R02 (compass emblem) proposed.
 - 2026-12-09 — Szymon OK'd all proposals: A2 became the LinkedIn preview image; R02 (emblem) and R03 (dark hero) opened; plan R04–R08 set.
+- 2026-12-09 — R02 (emblem) and R03 (dark hero) delivered and integrated as v4.1.3 (logo, tab icon, compass star, dark hero).

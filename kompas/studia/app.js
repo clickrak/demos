@@ -1,4 +1,4 @@
-// Kompas Studia v4.1.2. Screens, navigation, results, export.
+// Kompas Studia v4.1.3. Screens, navigation, results, export.
 import { scoreAll, provenStrengths, pathSteps, planFocus, planItems, WHERE, isWhere, proofText, declarationHelp, compareIds, subjectFit, ukraineInResults, estimatePoints, pointOffers, pointSubjects } from '../core/scoring.js';
 import { buildMarkdown, fileName, parseSaved, payLabel } from '../core/export.js';
 import { icon, scenArt, FORCE_ICON } from './icons.js';
@@ -654,11 +654,14 @@ function vCompass() {
   let rose = '';
   for (let t = 0; t < 32; t++) { const deg = t * 11.25, long = t % 8 === 0, mid = t % 4 === 0, [x1, y1] = pt(deg, R - (long ? 16 : mid ? 11 : 6)), [x2, y2] = pt(deg, R - 1);
     rose += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" class="tick${long ? ' long' : ''}"/>`; }
+  // Faint eight-point star from the Kompas emblem (E1, Gemini R02), drawn behind the needle.
+  const star = (off, rl, rw) => 'M' + [0, 1, 2, 3].flatMap(k => [pt(off + k * 90, rl), pt(off + k * 90 + 45, rw)]).map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L') + 'Z';
+  const rose8 = `<path class="rose8" d="${star(45, 58, 14)}"/><path class="rose8" d="${star(0, 82, 14)}"/>`;
   const L = (deg, t) => { const [x, y] = pt(deg, R - 32); return `<text x="${x.toFixed(1)}" y="${(y + 6).toFixed(1)}" text-anchor="middle" class="cardinal">${t}</text>`; };
   const svg = `<svg class="bigcompass" viewBox="0 0 360 360" role="img" aria-label="${t('app.compass.aria', { a: esc(b1.card.name), b: esc(b2?.card.name || ''), c: esc(b3?.card.name || '') })}">
     ${mark(0, 'main', [180, 0])}${b2 ? mark(22.5, 'main', [300, 0]) : ''}${b3 ? mark(-22.5, 'main', [60, 0]) : ''}
     ${s.surprise ? mark(-90, 'side', [60, 360]) : ''}${s.quick ? mark(180, 'side', [180, 360]) : ''}${s.most ? mark(90, 'side', [300, 360]) : ''}
-    <circle cx="${C}" cy="${C}" r="${R}" class="ring"/><circle cx="${C}" cy="${C}" r="${R - 24}" class="ring2"/>${rose}
+    <circle cx="${C}" cy="${C}" r="${R}" class="ring"/><circle cx="${C}" cy="${C}" r="${R - 24}" class="ring2"/>${rose8}${rose}
     ${L(0, 'N')}${L(90, 'E')}${L(180, 'S')}${L(270, 'W')}
     <g class="needle-big${compassSel ? ' fixed' : ''}" ${compassSel ? `style="transform:rotate(${selAngle(s)}deg)"` : ''}><polygon points="${C},${C - R + 30} ${C + 11},${C} ${C},${C + 8} ${C - 11},${C}" class="n-head"/><polygon points="${C},${C + R - 38} ${C + 9},${C} ${C},${C - 6} ${C - 9},${C}" class="n-tail"/></g>
     <circle cx="${C}" cy="${C}" r="6" class="hub"/></svg>`;

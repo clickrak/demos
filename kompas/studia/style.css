@@ -246,6 +246,7 @@ fieldset.langcard { margin: 12px 0; min-width: 0; }
 .bigcompass { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; overflow: visible; }
 .bigcompass .ring { fill: var(--card); stroke: var(--ink); stroke-width: 2; }
 .bigcompass .ring2 { fill: none; stroke: var(--line); stroke-width: 1.5; }
+.bigcompass .rose8 { fill: var(--accent-soft); stroke: var(--line); stroke-width: 1.5; stroke-linejoin: round; opacity: .7; } /* emblem E1 (Gemini R02), faint */
 .bigcompass .tick { stroke: var(--muted); stroke-width: 1.2; } .bigcompass .tick.long { stroke: var(--ink); stroke-width: 2; }
 .bigcompass .cardinal { fill: var(--muted); font: 600 15px var(--serif); }
 .bigcompass .lead { stroke-width: 1.5; fill: none; stroke-dasharray: 2 5; }
@@ -424,19 +425,22 @@ body { font-family: 'Inter', system-ui, -apple-system, "Segoe UI", sans-serif; }
 .illus svg { display: block; width: 100%; max-width: 380px; height: auto; margin: 0 auto; }
 .illus text { font-family: 'Inter', system-ui, sans-serif; font-weight: 600; }
 .hero .illus svg { max-width: 520px; }
-/* Hero art (painted illustration, Gemini R01b): calm light theme only. The image background is pure white,
-   so multiply leaves exactly the page colour around the drawing. Dark theme and skins keep the line drawing. */
-.hero-art { display: block; width: 100%; max-width: 600px; height: auto; margin: 0 auto; mix-blend-mode: multiply; }
-.hero-illus .hero-art + svg { display: none; }
-.hero-illus { background: var(--bg); } /* sticky makes its own layer: multiply needs the page colour inside it */
-:root:is([data-theme="dark"], [data-skin]) .hero-illus .hero-art { display: none; }
-:root:is([data-theme="dark"], [data-skin]) .hero-illus .hero-art + svg { display: block; }
+/* Hero art (painted illustrations by Gemini): calm skin only, in both themes; the neon/pop skins keep the line drawing.
+   Light image has a pure white background (multiply), dark image a pure black one (screen), so the page colour shows through exactly. */
+.hero-illus img { display: block; width: 100%; max-width: 600px; height: auto; margin: 0 auto; }
+.hero-art { mix-blend-mode: multiply; } .hero-art-dark { mix-blend-mode: screen; display: none !important; }
+.hero-illus svg { display: none; }
+.hero-illus { background: var(--bg); } /* sticky makes its own layer: blending needs the page colour inside it */
+:root[data-theme="dark"]:not([data-skin]) .hero-illus .hero-art { display: none; }
+:root[data-theme="dark"]:not([data-skin]) .hero-illus .hero-art-dark { display: block !important; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .hero-illus .hero-art { display: none; }
-  :root:not([data-theme="light"]) .hero-illus .hero-art + svg { display: block; }
+  :root:not([data-theme="light"]):not([data-skin]) .hero-illus .hero-art { display: none; }
+  :root:not([data-theme="light"]):not([data-skin]) .hero-illus .hero-art-dark { display: block !important; }
 }
+:root[data-skin] .hero-illus img { display: none !important; }
+:root[data-skin] .hero-illus svg { display: block; }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-art { animation: heroin .8s ease-out both; }
+  .hero-illus img { animation: heroin .8s ease-out both; }
   @keyframes heroin { from { opacity: 0; transform: translateY(6px); } }
 }
 @media (min-width: 980px) {
@@ -463,7 +467,9 @@ body { -webkit-font-smoothing: antialiased; }
 .brand { display: inline-flex; align-items: center; gap: 7px; }
 .bcomp { width: 22px; height: 22px; flex: none; overflow: visible; }
 .bcomp circle { fill: none; stroke: var(--ink); stroke-width: 1.6; }
-.bcomp .bn-n { fill: var(--accent); } .bcomp .bn-s { fill: var(--check); }
+.bcomp .bn-n, .bcomp .bn-s { fill: var(--accent); } /* emblem E2 (Gemini R02): ring, four-point star, one teal needle */
+.bcomp .bstar { fill: var(--accent-soft); stroke: var(--ink); stroke-width: 1.1; stroke-linejoin: round; }
+.bcomp circle.bhub { fill: var(--ink); stroke: none; }
 .bneedle { transform-box: view-box; transform-origin: 12px 12px; }
 
 /* Buttons and chips answer the finger. */

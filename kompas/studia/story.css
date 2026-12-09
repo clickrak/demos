@@ -84,12 +84,14 @@ body.story .small { font-size: 14.5px; }
 .scene text { font-family: var(--sans2); fill: var(--ink); }
 .scene .ring { fill: var(--card); stroke: var(--ink); stroke-width: 2.2; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s ease; }
 .scene .ring2 { fill: none; stroke: var(--line); stroke-width: 1.5; opacity: 0; transition: opacity .8s .6s; }
+.scene .rose8 { fill: var(--accent-soft); stroke: var(--line); stroke-width: 1.5; stroke-linejoin: round; opacity: 0; transition: opacity .8s .9s; }
 .scene .tick { stroke: var(--muted); stroke-width: 1.3; opacity: 0; transition: opacity .8s .8s; } .scene .tick.long { stroke: var(--ink); stroke-width: 2.2; }
 .scene .card-pt { font: 600 17px var(--serif2) !important; fill: var(--muted) !important; opacity: 0; transition: opacity .8s 1s; }
 .scene .needle, .scene .hub { opacity: 0; transition: opacity .6s 1s; }
 .scene .n-head { fill: var(--l0); } .scene .n-tail { fill: var(--check); } .scene .hub { fill: var(--ink); }
 .scene:is(.st0,.st1,.st2,.st3,.st4,.st5,.st6) .ring { stroke-dashoffset: 0; }
 .scene:is(.st0,.st1,.st2,.st3,.st4,.st5,.st6) :is(.ring2,.tick,.card-pt,.needle,.hub) { opacity: 1; }
+.scene:is(.st0,.st1,.st2,.st3,.st4,.st5,.st6) .rose8 { opacity: .7; }
 .scene .needle { transform-box: view-box; transition: opacity .6s 1s, transform 1s cubic-bezier(.3,1.4,.5,1); }
 .scene .in { fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s ease, opacity .4s, stroke .4s; }
 .scene .spill { opacity: 0; transform: translateY(16px); transition: opacity .5s calc(var(--i) * .12s), transform .5s calc(var(--i) * .12s); }
