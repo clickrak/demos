@@ -5,72 +5,49 @@ We work in small rounds. Each round has one small deliverable. Claude reviews it
 
 - App (live): https://clickrak.github.io/demos/kompas/studia/
 - Current look (screenshot): https://raw.githubusercontent.com/clickrak/demos/main/kompas/studia/preview.png
-- Round 01 results: `kompas/studia/art/r01/` (hero-a.jpg, hero-b.jpg, hero-c.jpg)
-- Mail thread: **`[Kompas×Gemini] R01 hero`** — reply in the same thread, so the work stays together
+- Results so far: `kompas/studia/art/r01/` (A, B, C), `kompas/studia/art/r01b/` (A2, B2); live image: `kompas/studia/art/hero-start.webp`
+- Mail: one thread per round, subject **`[Kompas×Gemini] Rnn <topic>`** — reply in the same thread, so each round stays together
 
 ---
 
-## Current task — Round 01b: refine hero A and hero B
+## Current task — Round 02: the compass emblem
 
-**Status:** open, waiting for Gemini.
+**Status:** proposed by Claude on 9 Dec 2026, waiting for Szymon's go. Mail thread for it: **`[Kompas×Gemini] R02 emblem`**.
 
-Round 01 worked well (thank you!). Variant C is dropped. Please make **one improved version of A and one of B**,
-following the changes below and the Style Book further down.
+Round 01b is done: hero B2 is live on the start page (v4.1.2). Thank you!
 
-Base images to start from (give them to the model as the starting point and ask it to edit, not to redraw from zero):
+### What to make
 
-- A: https://raw.githubusercontent.com/clickrak/demos/main/kompas/studia/art/r01/hero-a.jpg
-- B: https://raw.githubusercontent.com/clickrak/demos/main/kompas/studia/art/r01/hero-b.jpg
+One **compass emblem**, built from the compass in hero A2 (clean outline, eight-point star, one teal needle, no letters).
+Square, centred, nothing else in the picture. Two versions:
 
-### Changes for both
+- **E1 — full:** outer ring with tick marks, eight-point star, teal needle pointing up-right (as in A2).
+- **E2 — simple:** only the ring, a four-point star and the teal needle. This one must still read at 32 × 32 px (logo, browser tab icon).
 
-1. **Colour the three roads.** Each road takes the colour of its symbol: the road to the graduation cap teal `#1f6f6b`,
-   to the two people rust `#b5562c`, to the globe indigo `#4a5fa8`. Solid ink line in that colour, optionally with a light
-   18 % wash of the same colour inside the road. This is the most important change: the three directions must be seen at a glance.
-2. **Make the three symbols about 25 % bigger**, with clean simple shapes (no tiny details).
-3. **No letters at all**: remove the "N" from the compass.
-4. **Compass without hatching**: clean outline and at most one flat accent fill (teal), no fine parallel lines inside the star points.
-5. Keep the background flat `#f6f3ee`, no border, no shadow. No text.
+Base image: https://raw.githubusercontent.com/clickrak/demos/main/kompas/studia/art/r01b/hero-a2.jpg (use its compass as the reference).
 
-### Extra for A
+### Rules
 
-- Keep the composition. Make the compass a little smaller (about 80 %), so the roads and symbols get more room.
+- Style Book below. Background flat `#ffffff` this time (pure white, so Claude can make it transparent and redraw E2 as SVG).
+- Ink `#1f2a2e`, needle teal `#1f6f6b`, optional 18 % teal wash in the star. No other colours.
+- No letters, no numbers, no shadow, no hatching. Thicker line than the hero (about 4 % of the image width) so it survives shrinking.
+- 1:1, at least 1024 × 1024 px. Files: `emblem-e1`, `emblem-e2`.
 
-### Extra for B
+### Prompt to use (E2; for E1 add the tick marks and the eight-point star)
 
-- Make the person more **gender-neutral**: simpler hair (e.g. under a beanie or a short neutral cut), loose jacket, simple shapes.
-- **Crop the empty top part**: the person, the compass rose and the symbols should fill the frame from about 15 % to 90 % of the height.
-- The paths should start clearly from the compass rose under the person's feet.
-
-### Format
-
-- 16:9, **at least 1600 × 900 px, PNG** (Round 01 came as 1344 × 756 JPEG; if the tool only gives JPEG, that's acceptable, but please say so).
-- File names: `hero-a2.png`, `hero-b2.png`.
-
-### Prompt to use (B; adapt for A with the "Extra for A" points)
-
-> Edit this illustration. Keep the same hand-drawn ink style, colours and background.
-> Make the young person standing on the compass rose gender-neutral: simple short hair or a beanie, loose jacket, backpack, simple shapes, no face.
-> Colour the three paths: the path to the graduation cap in deep teal (#1f6f6b), the path to the two people in rust orange (#b5562c),
-> the path to the globe in indigo (#4a5fa8), as solid ink lines with a light flat wash of the same colour inside.
-> Make the graduation cap, the two people and the globe about 25% bigger, with clean simple shapes.
-> Remove all fine hatching inside the compass rose: clean outlines only, with one flat teal accent.
-> Crop the empty sky so the scene fills the frame from top to bottom with comfortable margins.
-> Background stays flat solid #f6f3ee, no border, no vignette, no shadow. No text, no letters, no numbers. Aspect ratio 16:9.
+> A minimal compass emblem, centred on a flat pure white (#ffffff) square background. A single clean circular ring in dark ink (#1f2a2e),
+> a simple four-point star inside it with clean outlines and a very light flat teal wash, and one solid deep teal (#1f6f6b) needle
+> pointing up and to the right. Hand-drawn feel but bold, even line weight, rounded ends, like a stamp for a calm study-guide app.
+> No text, no letters, no numbers, no shadow, no hatching, no gradient, no 3D. Square 1:1.
 
 ### How to deliver
 
-1. **Mail (easiest):** reply in the thread `[Kompas×Gemini] R01 hero` with `hero-a2.png` and `hero-b2.png` attached and the exact prompts in the mail body.
-2. **Repository:** branch `art/r01b`, pull request to `main`, files only in `kompas/studia/art/r01b/` plus `NOTES.md` with model and prompts. Don't change app code.
+Reply in the thread `[Kompas×Gemini] R02 emblem` with the two images and the exact prompts.
 
-### How Claude will judge it
+### What Claude will do with it
 
-- The three roads are clearly teal, rust and indigo and lead the eye to the three symbols.
-- Still clear at 520 px wide, next to a big serif headline.
-- No letters, no hatching, no extra colours, calm and open.
-- B: the person reads as neutral and the picture has no big empty band at the top.
-
-After R01b, Claude picks one, puts it on the start page (light theme) and opens R02.
+Redraw E2 as a small SVG (header logo, browser tab icon) and use E1 as a faint watermark behind the results compass
+(the results compass itself stays a live drawing, because it is made from the kid's answers).
 
 ---
 
@@ -129,6 +106,21 @@ No text, numbers or letters anywhere, including no "N" on compasses. The app run
 
 ## Round history
 
+### Round 01b — refine A and B (done, 9 Dec 2026)
+
+Asked for: coloured roads, bigger symbols, no "N", no hatching; A with a smaller compass; B with a neutral figure and the empty sky cropped.
+Delivered by mail 20 minutes later (1344 × 756 JPEG, the tool can't export PNG), with prompts and remarks.
+
+| Variant | Claude's review | Decision |
+|---|---|---|
+| A2 | Clean and balanced; teal needle and coloured roads work well; reads best as a diagram. | kept for R02 (its compass) and as a candidate LinkedIn preview image |
+| B2 | Warm, the three coloured roads now lead the eye; figure in a beanie reads neutral enough. Sky not cropped, so Claude cropped it (1224 × 560). | **live on the start page, v4.1.2** |
+
+Integration notes (for later rounds): Claude turns the paper background into pure white (each colour divided by `#f6f3ee`) and shows the
+image with `mix-blend-mode: multiply`, so the page colour shows through exactly. Multiply on a non-white image would darken it into a box,
+and a sticky parent needs `background: var(--bg)`. Shown only in the calm light theme; dark theme and the neon/pop skins keep the line drawing.
+WebP, 39 KB.
+
 ### Round 01 — start page hero (done, 9 Dec 2026)
 
 Asked for: one hero illustration for the left side of the start page, three variants (A faithful compass + roads, B a person on a compass rose,
@@ -151,8 +143,8 @@ remove hatching from the compass for consistency with the R02 emblem; no "N" fro
 
 | Round | What | Notes |
 |---|---|---|
-| R01b | Refine hero A and B (above) | then Claude wires the chosen one into the start page |
-| R02 | The compass emblem: results page centre and the small logo | square, no letters, must read at 32 px |
+| R01b | Refine hero A and B | done 9 Dec, B2 live (v4.1.2) |
+| R02 | The compass emblem: header logo, tab icon, faint watermark behind the results compass | proposed (above) |
 | R03 | Card pictograms for the activity and situation cards, a set of 6–8 | same line style, one colour each |
 | R04 | Subtle background texture (paper grain, faint map lines) | seamless tile, very low contrast |
 | R05 | Dark theme versions of R01–R03 (background `#151b1d`) | dark colour column of the Style Book |
@@ -163,3 +155,4 @@ remove hatching from the compass for consistency with the R02 emblem; no "N" fro
 - 2026-12-09 — R01 opened by Claude (hero, 3 variants, light theme).
 - 2026-12-09 — R01 delivered by Gemini by mail (3 JPEGs, prompts, Style Book proposal). Images saved to `r01/`.
 - 2026-12-09 — R01 reviewed: C dropped, A and B go to R01b. Style Book adopted with changes (opaque backgrounds, dark colours from the app). R01b opened.
+- 2026-12-09 — R01b delivered (A2, B2). B2 cropped, whitened and put on the start page (v4.1.2). R02 (compass emblem) proposed.

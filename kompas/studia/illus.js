@@ -8,6 +8,8 @@ const T = (x, y, t, c, i = 0, size = 13) => `<text class="dt" style="--i:${i};fi
 // Getters, so t() runs at render time (after the dictionary is loaded), not at import time.
 export const ILLUS = {
   // Start: a compass with three roads leaving it towards a school, people and the world.
+  // Calm light theme shows the painted hero (art/hero-start.webp, Gemini R01b, background whitened for multiply blending);
+  // dark theme and the neon/pop skins keep this line drawing (CSS in style.css, "hero art").
   get start() { return draw('0 0 520 300', `
     ${P('M30 262 H490', 'var(--line)', 2, 0)}
     ${P('M88 190 a62 62 0 1 0 124 0 a62 62 0 1 0 -124 0', 'var(--ink)', 3, 0)}
@@ -19,7 +21,8 @@ export const ILLUS = {
     ${P('M362 70 l30 -14 l30 14 l-30 14 z M374 76 v16 c10 8 26 8 36 0 v-16', 'var(--l0)', 3, 6)}
     ${P('M401 140 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 M425 144 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 M396 172 c2 -12 26 -12 28 0 M424 172 c2 -9 18 -9 20 0', 'var(--l1)', 3, 7)}
     ${P('M414 236 a26 26 0 1 0 52 0 a26 26 0 1 0 -52 0 M414 236 H466 M440 210 c-12 14 -12 38 0 52 M440 210 c12 14 12 38 0 52', 'var(--l2)', 3, 8)}
-    ${T(140, 95, 'N', 'var(--muted)', 2, 16)}`) },
+    ${T(140, 95, 'N', 'var(--muted)', 2, 16)}`).replace('<div class="illus" aria-hidden="true">',
+    '<div class="illus hero-illus" aria-hidden="true"><img class="hero-art" src="art/hero-start.webp" width="1224" height="560" alt="" decoding="async" fetchpriority="high">') },
   // Certainty: a signpost with three arms, one still a question.
   get pewnosc() { return draw('0 0 360 150', `
     ${P('M20 140 H340', 'var(--line)', 2)}

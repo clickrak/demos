@@ -424,6 +424,21 @@ body { font-family: 'Inter', system-ui, -apple-system, "Segoe UI", sans-serif; }
 .illus svg { display: block; width: 100%; max-width: 380px; height: auto; margin: 0 auto; }
 .illus text { font-family: 'Inter', system-ui, sans-serif; font-weight: 600; }
 .hero .illus svg { max-width: 520px; }
+/* Hero art (painted illustration, Gemini R01b): calm light theme only. The image background is pure white,
+   so multiply leaves exactly the page colour around the drawing. Dark theme and skins keep the line drawing. */
+.hero-art { display: block; width: 100%; max-width: 600px; height: auto; margin: 0 auto; mix-blend-mode: multiply; }
+.hero-illus .hero-art + svg { display: none; }
+.hero-illus { background: var(--bg); } /* sticky makes its own layer: multiply needs the page colour inside it */
+:root:is([data-theme="dark"], [data-skin]) .hero-illus .hero-art { display: none; }
+:root:is([data-theme="dark"], [data-skin]) .hero-illus .hero-art + svg { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero-illus .hero-art { display: none; }
+  :root:not([data-theme="light"]) .hero-illus .hero-art + svg { display: block; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-art { animation: heroin .8s ease-out both; }
+  @keyframes heroin { from { opacity: 0; transform: translateY(6px); } }
+}
 @media (min-width: 980px) {
   main:has(.hero) { max-width: 1120px; }
   .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: start; padding-top: 20px; }
