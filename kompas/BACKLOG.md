@@ -1609,7 +1609,7 @@ fits the focus, take the first "next week" item that does.
 | v4.1 | Major, part 2: offer urls (item 11 rest) | Official `url` for the 27 offers cut from v3.8 (Plan B: the GUS XLSX was not in the repo on 6 Dec); strict url test with an allow-list | Sonnet + Opus | **done 6 Dec 2026 (4.1.0)**; 25 of 27; `awf-wf` and `zse1-administracja` have no official course page (allow-list); **fix 4.1.1 (7 Dec 2026): AKF name, 2 offers checked** (`awf-wf` not in the 2026/27 I stopień offer, needs Szymon's decision; `zse1-administracja` unclear) |
 | 4.1.2 | Art: start page hero | Painted hero illustration from Gemini (round R01b, variant B) on the start page, calm light theme only; dark theme and neon/pop skins keep the line drawing. Illustration rounds run by mail with Gemini, task and Style Book in `studia/art/TASK_FOR_GEMINI.md` | Opus (Claude) + Gemini | **done 9 Dec 2026 (4.1.2)**, interactive session with Szymon |
 | 4.1.3 | Art: emblem + dark hero | Gemini R02 emblem redrawn as SVG: header logo, browser tab icon (`studia/art/emblem.svg`, light/dark), faint eight-point star inside the results compass (story and print compass); Gemini R03 dark hero on the start page in the calm dark theme | Opus (Claude) + Gemini | **done 9 Dec 2026 (4.1.3)**, interactive session with Szymon |
-| **v4.2** | Languages, European studies, wider "Gdzie" screen | More language and European studies offers in Kraków; the place screen gets Germany and Great Britain, with a short "how to study there" card (set by Szymon 9 Dec 2026, see "v4.2 tasks (Languages and places)") | Sonnet + Opus | **planned 9 Dec 2026, next** |
+| **v4.2** | Languages, European studies, wider "Gdzie" screen | More language and European studies offers in Kraków; the place screen gets Germany and Great Britain, with a short "how to study there" card (set by Szymon 9 Dec 2026, see "v4.2 tasks (Languages and places)") | Sonnet + Opus | **planned 9 Dec 2026, trimmed 10 Dec, next** |
 | **v4.3** | Studying in Germany and Great Britain | First real study offers in both countries, for the most common directions (set by Szymon 9 Dec 2026) | Opus + Sonnet | goal set; concrete plan to write once v4.2 is pushed |
 | v4.4 (was v4.2) | Major, part 3: GUS pay (6) | GUS 2024 pay for the 25 cards on `gus-2020` and the 12 without pay, then delete `gus-2020` (ST5); Plan A text in "v4.1 tasks", unchanged. Needs the GUS XLSX in `kompas/tools/` (Szymon) | Sonnet + Opus | moved from v4.1 on 6 Dec 2026 (gate G0: no XLSX); re-checked 7 Dec: still no XLSX, tonight's fallback is fix 4.1.1 (see "v4.2 tasks"); re-checked 8 Dec: still no XLSX, waiting (fix 4.1.4 only if Szymon decides on `awf-wf`; 4.1.2 and 4.1.3 were taken by the art rounds on 9 Dec; re-checked 9 Dec: still waiting) |
 | v4.5 (was v4.3) | Major, part 4: UJ thresholds (5) | UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable. Needs the official UJ results saved in `kompas/tools/` | Opus + Sonnet | split from v4.1 on 6 Dec 2026; renumbered v4.2 → v4.3 the same night (Plan B) (UJ pages do not open for the night runs) |
@@ -3103,6 +3103,52 @@ Rzeszów are in). Offers: English at UJ and UKEN, German at UJ only, European st
 universities per country, for the most common cards, with official `url`, language, cost and matura conditions. Earlier idea: Munich and
 Augsburg. Offers from abroad show only to a kid who tapped that country (or "Europa i świat"), so nothing changes for the others.
 **Question for Szymon:** which cities first? Safest reading if no answer: Munich and Augsburg in Germany, London and Edinburgh in the UK.
+
+#### Plan for tonight, 10 Dec 2026 (planner): v4.2 trimmed to one session (about 1.5 h)
+
+**State.** `appVersion` 4.1.3; v4.2 was planned on 9 Dec after that night's coder run, so it is not coded yet. All tests pass (`snapshot.mjs`,
+`syntax.mjs`, `run.mjs` 42 of 42, `liceum.mjs`, `ui_text.py` 57 screens); radar: no field below level 3. No new plan made, only this trim.
+**Where this section and the tasks above differ, this section wins.** Old gates (GUS XLSX, `awf-wf`) do not hold up v4.2.
+Szymon writes "stop" → no release, note it here.
+
+**Order: P1 → P3 → P2 → SR** (P1 and P3 are the part he asked about on the screen). If usage gets tight, drop P2b, then P3's UK cost line;
+never ship half a task. One Sonnet call for P2, one for the ua/en strings (glossary + Polish original), not more.
+
+- **P1**, with these details. Final lists: `neededWhere` = moje miasto, cała Polska, Niemcy, Ukraina, Wielka Brytania, Europa i świat;
+  `homePlaces` = Kraków, Małopolska, Polska, Niemcy, Ukraina, Wielka Brytania, Europa, Europa i świat, trudno powiedzieć. (Two places
+  with close names, "Europa" and "Europa i świat": if that looks confusing at 375 px, leave "Europa i świat" out of `homePlaces`.)
+  `syntax.mjs` already fails when a place has no ua or en name. `core/export.js` (line 145) prints them through `nm('place', …)`, so no
+  change there. `app.reach.note` is in `studia/i18n/{pl,ua,en}.json`.
+- **P3 (Opus; Sonnet for strings)** Card shows for Niemcy / Wielka Brytania tapped in either list. At most 3 short lines and 2 links per
+  country. These pages were read tonight by the planner; the coder opens them again and adds them to `sources.json`:
+  - Germany, https://bot.daad.de/en/studying-in-germany/requirements/overview/ : an EU school certificate that lets you study at home
+    "usually" lets you study there, but the university decides; German-taught courses mostly want "at least B2". Say "zwykle" (usually),
+    never "na pewno".
+  - Germany, https://education.ec.europa.eu/study-in-europe/countries/germany (last updated 19 June 2025): "Most state universities in
+    Germany don't charge tuition fees for Bachelor's"; many courses are fully in English; some have numerus clausus.
+  - UK, https://study-uk.britishcouncil.org/planning/eu-students : EU students pay "the same fees as international students"; "Most EU
+    students now need a student visa"; stays over six months also pay the health surcharge. Give no amounts. The page says nothing on
+    whether the matura counts: use a UCAS or university page the coder opens, or leave that line out.
+- **P2 trimmed** (Sonnet, 30 min; Opus reviews). Cut: the `teachLang` field and badge (one offer would use it now; goes to v4.3, where
+  it is needed), applied linguistics and other Kraków European studies (not in the UKEN booklet). Hold to these:
+  - **P2a Split** `uj-europeistyka` (keep id = Studia europejskie; new `uj-stosunki-miedzynarodowe`, campus `uj-wsmip`). The UJ site may not open
+    at night: the existing `sourceId` `otou-uj-2026` (otouczelnie.pl) is the source already used for the other UJ offers. For international
+    relations it says one foreign language plus one of: filozofia, geografia, historia, polski, matematyka, WOS
+    (https://www.otouczelnie.pl/uczelnia_dzial/2487/Stosunki-miedzynarodowe-Uniwersytet-Jagiellonski-w-Krakowie). `requires` holds one
+    list only, so look at `checkOffer`/`subjectFit` in `core/scoring.js` first: do not change scoring; what does not fit goes in `note`.
+    `url`: the UJ course page only if it opens; else `https://sylabus.uj.edu.pl/en/6/1/2/8/109` (opened tonight: International Relations, first
+    cycle, in Polish). Also edit the id list in `tools/coverage_radar.py` (line 16) and `name`, `requires.note`, `next` in
+    `studia/i18n/ua/offers.json`.
+  - **P2b UKEN: three offers**, campus `uken`, card `jezyki`, source `uken-inf-2026` (the booklet, opened tonight, updated 27 Jan 2026;
+    P = basic, R = extended): `uken-filologia-germanska` "niemiecki lub inny język obcy (P lub R)", so German at the matura is **not** needed;
+    `uken-filologia-hiszpanska` "hiszpański lub inny język obcy oraz język polski (P lub R)"; `uken-filologia-romanska` (French) "język obcy (P
+    lub R)". `url` = the USOS IRK page if it opens (pattern in `uken-filologia-angielska`), else the booklet PDF. The url test must stay at 2.
+    Stosunki międzynarodowe at UKEN also exists ("polski i język obcy"): add it as a fourth only if time is left.
+- **SR** as above. Expected snapshot change: the split offer's name and the new offers. Any change in a kid's **top cards** (not offers) is a bug:
+  stop and look. Spec doc tab "Tab 1": add the short v4.2.0 section. Tick the tasks and set the release table row.
+
+**Moved to v4.3:** `teachLang` badge. Nothing else is cut.
+**Safest reading for open questions:** only v4.3 needs Szymon (which cities first), so nothing blocks tonight.
 
 ### v4.4 tasks, was v4.2 (Major part 3: GUS 2024 pay, item 6 / ST5; re-checked 7 Dec 2026)
 
