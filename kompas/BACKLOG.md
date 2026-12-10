@@ -1609,7 +1609,7 @@ fits the focus, take the first "next week" item that does.
 | v4.1 | Major, part 2: offer urls (item 11 rest) | Official `url` for the 27 offers cut from v3.8 (Plan B: the GUS XLSX was not in the repo on 6 Dec); strict url test with an allow-list | Sonnet + Opus | **done 6 Dec 2026 (4.1.0)**; 25 of 27; `awf-wf` and `zse1-administracja` have no official course page (allow-list); **fix 4.1.1 (7 Dec 2026): AKF name, 2 offers checked** (`awf-wf` not in the 2026/27 I stopień offer, needs Szymon's decision; `zse1-administracja` unclear) |
 | 4.1.2 | Art: start page hero | Painted hero illustration from Gemini (round R01b, variant B) on the start page, calm light theme only; dark theme and neon/pop skins keep the line drawing. Illustration rounds run by mail with Gemini, task and Style Book in `studia/art/TASK_FOR_GEMINI.md` | Opus (Claude) + Gemini | **done 9 Dec 2026 (4.1.2)**, interactive session with Szymon |
 | 4.1.3 | Art: emblem + dark hero | Gemini R02 emblem redrawn as SVG: header logo, browser tab icon (`studia/art/emblem.svg`, light/dark), faint eight-point star inside the results compass (story and print compass); Gemini R03 dark hero on the start page in the calm dark theme | Opus (Claude) + Gemini | **done 9 Dec 2026 (4.1.3)**, interactive session with Szymon |
-| **v4.2** | Languages, European studies, wider "Gdzie" screen | More language and European studies offers in Kraków; the place screen gets Germany and Great Britain, with a short "how to study there" card (set by Szymon 9 Dec 2026, see "v4.2 tasks (Languages and places)") | Sonnet + Opus | **planned 9 Dec 2026, trimmed 10 Dec, next** |
+| v4.2 | Languages, European studies, wider "Gdzie" screen | More language and European studies offers in Kraków; the place screen gets Germany and Great Britain, with a short "how to study there" card (set by Szymon 9 Dec 2026, see "v4.2 tasks (Languages and places)") | Sonnet + Opus | **done 10 Dec 2026 (4.2.0)**; `teachLang` badge and UKEN Stosunki międzynarodowe moved to v4.3 |
 | **v4.3** | Studying in Germany and Great Britain | First real study offers in both countries, for the most common directions (set by Szymon 9 Dec 2026) | Opus + Sonnet | goal set; concrete plan to write once v4.2 is pushed |
 | v4.4 (was v4.2) | Major, part 3: GUS pay (6) | GUS 2024 pay for the 25 cards on `gus-2020` and the 12 without pay, then delete `gus-2020` (ST5); Plan A text in "v4.1 tasks", unchanged. Needs the GUS XLSX in `kompas/tools/` (Szymon) | Sonnet + Opus | moved from v4.1 on 6 Dec 2026 (gate G0: no XLSX); re-checked 7 Dec: still no XLSX, tonight's fallback is fix 4.1.1 (see "v4.2 tasks"); re-checked 8 Dec: still no XLSX, waiting (fix 4.1.4 only if Szymon decides on `awf-wf`; 4.1.2 and 4.1.3 were taken by the art rounds on 9 Dec; re-checked 9 Dec: still waiting) |
 | v4.5 (was v4.3) | Major, part 4: UJ thresholds (5) | UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable. Needs the official UJ results saved in `kompas/tools/` | Opus + Sonnet | split from v4.1 on 6 Dec 2026; renumbered v4.2 → v4.3 the same night (Plan B) (UJ pages do not open for the night runs) |
@@ -3080,22 +3080,22 @@ they only go to the saved file and the export. The note `app.reach.note` says on
 Rzeszów are in). Offers: English at UJ and UKEN, German at UJ only, European studies and international relations share one offer
 (`uj-europeistyka`). Size: one session, about 1.5–2 h. If it gets tight, cut P3 first and say so here.
 
-- [ ] **P1 (Opus, 25 min) Wider place screen.** `questions.json`: add "Niemcy" and "Wielka Brytania" (the UK, which covers England) to both
+- [x] **P1 (Opus, 25 min) Wider place screen.** `questions.json`: add "Niemcy" and "Wielka Brytania" (the UK, which covers England) to both
   lists, "Europa i świat" to `homePlaces`. Order: near to far. Keep every old value as it is, so old files still load. Still taps only.
   `placeNames` in ua and en: Німеччина / Germany, Велика Британія / Great Britain. Replace `app.reach.note` (pl, ua, en): most offers are in
   Kraków, other places are being added. `neededWhere` stays one choice. No scoring change. Check: an old file loads; 375 px, three looks.
-- [ ] **P2 (Sonnet, 40 min; Opus reviews) Languages and European studies in Kraków.** `offers.json`, `sources.json`,
+- [x] **P2 (Sonnet, 40 min; Opus reviews) Languages and European studies in Kraków.** *(trimmed, see tonight's plan)* `offers.json`, `sources.json`,
   `studia/i18n/ua/offers.json`. Only from official pages opened that night (`url`, `sourceId`); what cannot be confirmed is left out and noted.
   - Split `uj-europeistyka`: the id stays for Studia europejskie (stars keep working), new id `uj-stosunki-miedzynarodowe`; `requires` for
     each from UJ's own rules. Check cards `ue`, `ukraina` on both.
   - Check and add if real: UKEN German, applied linguistics or translation, Romance languages; other Kraków European studies.
   - Mark courses taught in English or German (one new optional field, e.g. `teachLang`, tested in `syntax.mjs`; shown as a small badge,
     with t() strings in pl, ua, en). Tag existing offers only where the official page says so.
-- [ ] **P3 (Opus, 25 min) Picking a country does something.** When Niemcy or Wielka Brytania is tapped, a short card opens under the
+- [x] **P3 (Opus, 25 min) Picking a country does something.** When Niemcy or Wielka Brytania is tapped, a short card opens under the
   chips: 3 plain facts (does the Polish matura count, language proof, cost) and official links that open only on tap. Find the facts on
   DAAD / uni-assist / anabin (Germany) and UCAS / GOV.UK (UK), with sources and `asOf`. For the UK say clearly what fees and visa a Polish
   citizen faces, as the official page gives it. Nothing about the kids. Strings in pl, ua, en.
-- [ ] **SR (Opus, 20 min) Review and release 4.2.0.** All tests. `snapshot.mjs`: only kids touched by P2 may change; list them in the
+- [x] **SR (Opus, 20 min) Review and release 4.2.0.** All tests. `snapshot.mjs`: only kids touched by P2 may change; list them in the
   commit, then `--update`. `ui_text.py`: only `zasieg` and screens that show a P2 offer may change, then `--update`; also `UI_LANG=ua|en`,
   `parent_print.py` (1 page), radar. Version 4.2.0 in the four places, `dataVersion`. Spec doc note. Push.
 
@@ -3148,6 +3148,39 @@ never ship half a task. One Sonnet call for P2, one for the ua/en strings (gloss
   stop and look. Spec doc tab "Tab 1": add the short v4.2.0 section. Tick the tasks and set the release table row.
 
 **Moved to v4.3:** `teachLang` badge. Nothing else is cut.
+
+**v4.2 DONE 10 Dec 2026 (4.2.0), night coder.** Order P1 → P3 → P2 → SR as planned.
+- **P1** `neededWhere` = moje miasto, cała Polska, Niemcy, Ukraina, Wielka Brytania, Europa i świat; `homePlaces` adds Niemcy and Wielka
+  Brytania (Kraków, Małopolska, Polska, Niemcy, Ukraina, Wielka Brytania, Europa, trudno powiedzieć). "Europa i świat" was **not** added to
+  `homePlaces` (too close to "Europa" at 375 px; the planner's own fallback). Old values kept, so old files load (3 test kids loaded as files).
+  `app.reach.note` now says most offers are in Kraków and other places come one by one (pl, ua, en).
+- **P3** `questions.json` → `abroad` (country → lines with `key` and `sourceId`), `abroadCards()` in `app.js`: a card under the chips for each
+  picked country (either list), 3 lines, each with a "źródło" link that opens only on tap; one "rules can change" line under the cards.
+  Germany: DAAD requirements (`daad-requirements`: EU certificate "usually" enough, German-taught courses "at least B2", English-taught exempt)
+  and the EU country profile (`eu-study-germany`, updated 19 June 2025: most state universities charge no Bachelor fees, many courses in
+  English). UK: British Council (`bc-study-uk-eu`, page now at /moving-uk/eu-student-advice: EU students pay international fees, most need a
+  student visa, IHS over 6 months). No amounts. The UK matura line has **no source** (no official page read on it): it only says the
+  university's page tells you, without a link. Pages were opened from web search results; the direct links from the plan were refused by
+  the fetch tool (it accepts only links found by a search in the same run).
+- **P2a** `uj-europeistyka` is now only "Studia europejskie" (id kept, stars keep working); new `uj-stosunki-miedzynarodowe` (campus
+  `uj-wsmip`, cards `ue`, `ukraina`, source `otou-uj-smi-2026`: one foreign language + one of filozofia, geografia, historia, polski,
+  matematyka, WOS; `requires` = 7 subjects, count 2, the rest in `note`, no scoring change; `url` = the UJ syllabus page, first cycle, in
+  Polish, 6 semesters; the UJ course page link was not found).
+- **P2b** three UKEN offers, card `jezyki`, source `uken-inf-2026` (booklet updated 27 Jan 2026), `url` = the IRK programme pages
+  (FIG-SL, FIH-SL, FIR-SL from the IRK Instytut Neofilologii list): `uken-filologia-germanska`, `uken-filologia-hiszpanska` (the booklet's
+  translation track: Spanish or another language and Polish; the two media tracks seem to count only Polish, so the note names the
+  translation track), `uken-filologia-romanska`. All three take any foreign language at basic level, so `requires` has only a `note`
+  (no extended subject decides). UKEN Stosunki międzynarodowe (polski + język obcy) **not added: moved to v4.3**.
+- ua texts by one Sonnet helper (UI + 5 offers), reviewed: "Європеїстика", "Міжнародні відносини", "Германська філологія",
+  "Іспанська філологія", "Романська філологія"; fixes: shorter UK fees line, ʼ apostrophe, "перекладацька спеціалізація".
+- **Checks.** `syntax.mjs` OK (url allow-list still 2); `run.mjs` 42 of 42; `liceum.mjs`, `liceum_ui.py` unchanged; radar: Języki 10
+  items (level 4), nothing below 3. `snapshot.mjs`: 30 kids changed only because every result lists all cards with their offers; compared
+  with 4.1.3 by a script: card order, fits, reachability and the compass slots are the same for all 30 kids; only the declaration helper
+  lists the new offers (kids A, E, J, M, N, P, W, AA, AC). Then `--update`. `ui_text.py`: changed only `zasieg` (new chips, note),
+  kid 0 `kompas`/`wyniki`/`rodzic` (the split offer and the declaration counts 20 → 24) and the version; then `--update`.
+  `UI_LANG=ua|en` no script errors; `parent_print.py` one page. Browser: `#/zasieg` with Niemcy and Wielka Brytania tapped, pl/ua/en ×
+  three looks × 375/1280 px: 2 cards, 5 source links, untap closes the card, nothing wider than the screen, no script errors.
+
 **Safest reading for open questions:** only v4.3 needs Szymon (which cities first), so nothing blocks tonight.
 
 ### v4.4 tasks, was v4.2 (Major part 3: GUS 2024 pay, item 6 / ST5; re-checked 7 Dec 2026)

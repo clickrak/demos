@@ -775,5 +775,33 @@
   "title": "AGH: warunki rekrutacji, studia I stopnia: WR = 2·M + 6·P1 + 2·P2 + D, maks. 1000 pkt (rok 2027/2028)",
   "asOf": "2026-12",
   "status": "sourced"
+ },
+ {
+  "id": "otou-uj-smi-2026",
+  "url": "https://www.otouczelnie.pl/uczelnia_dzial/2487/Stosunki-miedzynarodowe-Uniwersytet-Jagiellonski-w-Krakowie",
+  "title": "UJ: stosunki międzynarodowe, przedmioty maturalne 2026/2027",
+  "asOf": "2026-04",
+  "status": "sourced"
+ },
+ {
+  "id": "daad-requirements",
+  "url": "https://www.daad.de/en/studying-in-germany/requirements/overview/",
+  "title": "DAAD: requirements for studying in Germany (overview)",
+  "asOf": "2026-10",
+  "status": "sourced"
+ },
+ {
+  "id": "eu-study-germany",
+  "url": "https://education.ec.europa.eu/study-in-europe/countries/germany",
+  "title": "European Education Area: study in Germany (country profile)",
+  "asOf": "2025-06",
+  "status": "sourced"
+ },
+ {
+  "id": "bc-study-uk-eu",
+  "url": "https://study-uk.britishcouncil.org/moving-uk/eu-student-advice",
+  "title": "British Council, Study UK: advice for EU students",
+  "asOf": "2026-12",
+  "status": "sourced"
  }
 ]

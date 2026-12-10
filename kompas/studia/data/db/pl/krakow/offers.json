@@ -143,7 +143,7 @@
  },
  {
   "id": "uj-europeistyka",
-  "name": "Studia europejskie albo stosunki międzynarodowe",
+  "name": "Studia europejskie",
   "institution": "Uniwersytet Jagielloński",
   "kind": "programme",
   "level": "licencjat",
@@ -164,12 +164,42 @@
     "WOS"
    ],
    "count": 2,
-   "note": "kierunek „studia europejskie”: dwa przedmioty z listy (język obcy, polski, historia, WOS, geografia, matematyka). Stosunki międzynarodowe: język obcy plus jeden z listy"
+   "note": "dwa przedmioty z listy: język obcy, polski, historia, WOS, geografia, matematyka"
   },
   "status": "sourced",
   "sourceId": "otou-uj-2026",
   "url": "https://studia.uj.edu.pl/kierunki/wsmip/studia.euro",
   "next": "staż w instytucji albo magisterskie"
+ },
+ {
+  "id": "uj-stosunki-miedzynarodowe",
+  "name": "Stosunki międzynarodowe",
+  "institution": "Uniwersytet Jagielloński",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "uj-wsmip",
+  "cards": [
+   "ue",
+   "ukraina"
+  ],
+  "requires": {
+   "countFrom": [
+    "angielski",
+    "niemiecki",
+    "geografia",
+    "historia",
+    "polski",
+    "matematyka",
+    "WOS"
+   ],
+   "count": 2,
+   "note": "język obcy (np. angielski, niemiecki, francuski, hiszpański) oraz jeden z: filozofia, geografia, historia, polski, matematyka, WOS"
+  },
+  "status": "sourced",
+  "sourceId": "otou-uj-smi-2026",
+  "url": "https://sylabus.uj.edu.pl/en/6/1/2/8/109",
+  "next": "dyplomacja, bezpieczeństwo, instytucje UE; albo magisterskie"
  },
  {
   "id": "uj-studia-polsko-ukrainskie",
@@ -1327,6 +1357,63 @@
   "sourceId": "uken-inf-2026",
   "url": "https://usosirk.uken.krakow.pl/pl/offer/2026_2027_Z_I_1_1/programme/FAN-SL/?from=field:FIA",
   "next": "nauczyciel angielskiego (w Krakowie brakuje) albo tłumacz"
+ },
+ {
+  "id": "uken-filologia-germanska",
+  "name": "Filologia germańska",
+  "institution": "UKEN",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "uken",
+  "cards": [
+   "jezyki"
+  ],
+  "status": "sourced",
+  "sourceId": "uken-inf-2026",
+  "requires": {
+   "note": "niemiecki albo inny język obcy, poziom podstawowy lub rozszerzony: niemiecki z matury nie jest konieczny"
+  },
+  "url": "https://usosirk.uken.krakow.pl/pl/offer/2026_2027_Z_I_1_1/programme/FIG-SL/?from=org-unit:IN",
+  "next": "nauczyciel niemieckiego albo praca z niemieckim w firmie lub w mediach"
+ },
+ {
+  "id": "uken-filologia-hiszpanska",
+  "name": "Filologia hiszpańska",
+  "institution": "UKEN",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "uken",
+  "cards": [
+   "jezyki"
+  ],
+  "status": "sourced",
+  "sourceId": "uken-inf-2026",
+  "requires": {
+   "note": "ścieżka tłumaczeniowa: hiszpański albo inny język obcy oraz polski, poziom podstawowy lub rozszerzony; hiszpański z matury nie jest konieczny"
+  },
+  "url": "https://usosirk.uken.krakow.pl/pl/offer/2026_2027_Z_I_1_1/programme/FIH-SL/?from=org-unit:IN",
+  "next": "tłumaczenia, media i komunikacja; albo magisterskie"
+ },
+ {
+  "id": "uken-filologia-romanska",
+  "name": "Filologia romańska",
+  "institution": "UKEN",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "uken",
+  "cards": [
+   "jezyki"
+  ],
+  "status": "sourced",
+  "sourceId": "uken-inf-2026",
+  "requires": {
+   "note": "jeden język obcy (np. angielski, francuski, hiszpański, niemiecki), poziom podstawowy lub rozszerzony; francuski z matury nie jest konieczny"
+  },
+  "url": "https://usosirk.uken.krakow.pl/pl/offer/2026_2027_Z_I_1_1/programme/FIR-SL/?from=org-unit:IN",
+  "next": "francuski z drugim językiem romańskim w pracy albo nauczyciel francuskiego"
  },
  {
   "id": "uken-bezpieczenstwo",

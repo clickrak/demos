@@ -458,14 +458,18 @@
  "neededWhere": [
   "moje miasto",
   "cała Polska",
+  "Niemcy",
   "Ukraina",
+  "Wielka Brytania",
   "Europa i świat"
  ],
  "homePlaces": [
   "Kraków",
   "Małopolska",
   "Polska",
+  "Niemcy",
   "Ukraina",
+  "Wielka Brytania",
   "Europa",
   "trudno powiedzieć"
  ],
@@ -952,5 +956,34 @@
    "id": "nie",
    "label": "Tylko publiczne, bezpłatne"
   }
- ]
+ ],
+ "abroad": {
+  "Niemcy": [
+   {
+    "key": "de.matura",
+    "sourceId": "daad-requirements"
+   },
+   {
+    "key": "de.lang",
+    "sourceId": "daad-requirements"
+   },
+   {
+    "key": "de.cost",
+    "sourceId": "eu-study-germany"
+   }
+  ],
+  "Wielka Brytania": [
+   {
+    "key": "uk.fees",
+    "sourceId": "bc-study-uk-eu"
+   },
+   {
+    "key": "uk.visa",
+    "sourceId": "bc-study-uk-eu"
+   },
+   {
+    "key": "uk.matura"
+   }
+  ]
+ }
 }

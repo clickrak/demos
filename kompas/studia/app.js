@@ -1,4 +1,4 @@
-// Kompas Studia v4.1.3. Screens, navigation, results, export.
+// Kompas Studia v4.2.0. Screens, navigation, results, export.
 import { scoreAll, provenStrengths, pathSteps, planFocus, planItems, WHERE, isWhere, proofText, declarationHelp, compareIds, subjectFit, ukraineInResults, estimatePoints, pointOffers, pointSubjects } from '../core/scoring.js';
 import { buildMarkdown, fileName, parseSaved, payLabel } from '../core/export.js';
 import { icon, scenArt, FORCE_ICON } from './icons.js';
@@ -682,7 +682,19 @@ function vReach() {
     <div class="chips">${data.questions.neededWhere.map(v => chip(`data-set="neededWhere" data-val="${v}"`, nm('place', v), A.neededWhere === v)).join('')}</div>
     <p>${t('app.reach.home')}</p>
     <div class="chips">${data.questions.homePlaces.map(v => chip(`data-toggle="homePlaces" data-val="${v}"`, nm('place', v), A.homePlaces.includes(v))).join('')}</div>
+    ${abroadCards()}
     <p class="small muted">${t('app.reach.note')}</p>`;
+}
+// v4.2: a country picked in either list (Niemcy, Wielka Brytania) opens a short card: 3 facts, each with its source (opens only on tap).
+// Information only: neither answer changes the results.
+const ABROAD_KEY = { 'Niemcy': 'de', 'Wielka Brytania': 'uk' };
+function abroadCards() {
+  const picked = Object.keys(data.questions.abroad || {}).filter(c => A.neededWhere === c || (A.homePlaces || []).includes(c));
+  return picked.map(c => {
+    const lines = data.questions.abroad[c].map(l => { const s = data.sources.find(x => x.id === l.sourceId);
+      return `<li>${t('app.reach.abroad.' + l.key)}${s ? ` <a href="${esc(s.url)}" target="_blank" rel="noopener">${t('app.common.source')}</a>` : ''}</li>`; }).join('');
+    return `<div class="card fade abroad" data-country="${ABROAD_KEY[c] || ''}"><h3>${t('app.reach.abroad.title', { country: nm('place', c) })}</h3><ul class="ukrfacts">${lines}</ul></div>`;
+  }).join('') + (picked.length ? `<p class="small muted">${t('app.reach.abroad.check')}</p>` : '');
 }
 
 // v3.9 (item 12): travel times are counted from the centre (Rynek Główny or Dworzec Główny), never from home.

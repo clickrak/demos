@@ -13,7 +13,7 @@ S={}
 def put(ids,ax):
     for i in ids.split(): S[i]=ax
 put('ujcm-lekarski ujcm-pielegniarstwo ujcm-ratownictwo ujcm-poloznictwo ujcm-zdrowie-publiczne ujcm-fizjoterapia ujcm-farmacja ujcm-analityka ujcm-elektroradiologia ujcm-lekarsko-dentystyczny awf-fizjoterapia uafm-fizjoterapia uafm-lekarski uafm-pielegniarstwo uafm-ratownictwo ksm-technik-farmaceutyczny ksm-elektroradiolog ksm-dentystyczny ksm-higienistka ksm-asystentka','MED')
-put('uj-psychologia uken-psychologia uj-europeistyka uek-stosunki','PSY')
+put('uj-psychologia uken-psychologia uj-europeistyka uj-stosunki-miedzynarodowe uek-stosunki','PSY')
 put('uj-logopedia uken-logopedia uken-pedagogika uj-polonistyka-nauczycielska uken-pedagogika-przedszkolna uken-pedagogika-specjalna','EDU')
 put('agh-informatyka agh-cyber agh-iiad pk-informatyka uek-informatyka-stosowana uken-cyber uj-informatyka uj-informatyka-analityczna','INF')
 put('agh-automatyka agh-energetyka agh-elektrotechnika agh-inz-biomed pk-energetyka pk-transport pk-automatyka','ENG')
@@ -26,7 +26,7 @@ put('uj-historia-sztuki','HUM')
 put('ur-biotechnologia ur-woda pk-inz-srodowiska agh-iios','BIO')
 put('uek-finanse uek-marketing uek-zarzadzanie uek-msg uken-ekonomia uek-gbs uek-przedsiebiorczosc uek-innowacje-biznes agh-ekonometria','ECO')
 put('zse1-administracja uj-prawo uj-administracja uek-prawo uek-administracja','LAW')
-put('uj-filologia-angielska uj-filologia-germanska uj-filologia-ukrainska uj-studia-polsko-ukrainskie uj-east-european-studies uken-filologia-angielska uj-jpks','LNG')
+put('uj-filologia-angielska uj-filologia-germanska uj-filologia-ukrainska uj-studia-polsko-ukrainskie uj-east-european-studies uken-filologia-angielska uken-filologia-germanska uken-filologia-hiszpanska uken-filologia-romanska uj-jpks','LNG')
 put('uj-dziennikarstwo ignatianum-dziennikarstwo uken-pr uj-film-nowe-media agh-gry agh-informatyka-spoleczna agh-kulturoznawstwo','MEDIA')
 put('asp-architektura-wnetrz asp-wzornictwo uken-design uken-komunikacja-wizualna','ART')
 put('awf-wf awf-sport','SPO')
