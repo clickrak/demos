@@ -3,7 +3,7 @@
 Read the right column. Write a better wording in the last column where it sounds wrong, stiff or too Polish.
 HTML tags (`<b>`, `<a ...>`) and `{placeholders}` must stay as they are.
 
-Interface keys: 944, translated: 944. Data texts: 270.
+Interface keys: 963, translated: 963. Data texts: 272.
 
 | key | Polski | English | correction |
 |---|---|---|---|
@@ -119,6 +119,10 @@ Interface keys: 944, translated: 944. Data texts: 270.
 | `core.export.robust_item` | {name}: {level} | {name}: {level} |  |
 | `core.export.in_krakow` | W Krakowie: {list} | In Kraków: {list} |  |
 | `core.export.offer_label` | {name} ({institution}) | {name} ({institution}) |  |
+| `core.export.abroad` | Za granicą: {list} | Abroad: {list} |  |
+| `core.export.abroad_label` | {name} ({institution}, {city}; {lang}) | {name} ({institution}, {city}; {lang}) |  |
+| `core.export.teach_de` | zajęcia po niemiecku | taught in German |  |
+| `core.export.teach_en` | zajęcia po angielsku | taught in English |  |
 | `core.export.card_most` | Most | Bridge |  |
 | `core.export.card_surprise` | Niespodzianka | Surprise |  |
 | `core.export.quick_head` | ### Szybki start: {name}, {institution} ({years} lat do pierwszej pracy) | ### Quick start: {name}, {institution} ({years} years to the first job) |  |
@@ -146,6 +150,7 @@ Interface keys: 944, translated: 944. Data texts: 270.
 | `core.export.no_data` | brak danych | no data |  |
 | `core.export.cmp_public` | Uczelnia publiczna? | Public university? |  |
 | `core.export.private_paid` | prywatna, płatna | private, paid |  |
+| `core.export.abroad_paid` | za granicą: {cost} | abroad: {cost} |  |
 | `core.export.public` | publiczna | public |  |
 | `core.export.cmp_next` | Co dalej | What next |  |
 | `core.export.h_compare` | ## Porównanie | ## Comparison |  |
@@ -536,7 +541,15 @@ Interface keys: 944, translated: 944. Data texts: 270.
 | `app.reach.title` | Gdzie chcesz być potrzebny? | Where do you want to be needed? |  |
 | `app.reach.q1` | Gdzie chciałbyś być potrzebny za 10 lat? | Where would you like to be needed in 10 years? |  |
 | `app.reach.home` | Gdzie czujesz się u siebie? <span class="muted small">(opcjonalnie, możesz wybrać kilka; nie wpływa na wyniki)</span> | Where do you feel at home? <span class="muted small">(optional, you can choose several; it does not affect the results)</span> |  |
-| `app.reach.note` | W tej wersji pokazujemy uczelnie w Krakowie. Inne miejsca pojawią się później. | In this version we show universities in Kraków. Other places will come later. |  |
+| `app.reach.note` | Najwięcej kierunków pokazujemy w Krakowie. Inne miejsca dodajemy po kolei. | We show the most programmes in Kraków. We add other places one by one. |  |
+| `app.reach.abroad.title` | Studia: {country} | Studies: {country} |  |
+| `app.reach.abroad.check` | To krótka informacja, nie część wyniku. Zasady mogą się zmienić: zawsze sprawdź stronę wybranej uczelni. | This is a short note, not part of your result. Rules can change: always check the website of the university you choose. |  |
+| `app.reach.abroad.de.matura` | Matura, która pozwala studiować w Polsce, zwykle wystarcza też w Niemczech. Ostatnie słowo ma uczelnia. | A matura that lets you study in Poland is usually enough in Germany too. The university has the last word. |  |
+| `app.reach.abroad.de.lang` | Na studia po niemiecku uczelnie zwykle chcą niemieckiego co najmniej na poziomie B2. Studia po angielsku tego nie wymagają. | For studies in German, universities usually want German at B2 level at least. Studies in English do not need it. |  |
+| `app.reach.abroad.de.cost` | Większość uczelni państwowych nie bierze opłat za studia pierwszego stopnia (Bachelor). Wiele kierunków jest w całości po angielsku. | Most state universities do not charge fees for a first degree (Bachelor). Many programmes are fully in English. |  |
+| `app.reach.abroad.uk.fees` | Studenci z Unii Europejskiej płacą za studia tyle co studenci z innych krajów spoza Wielkiej Brytanii. Kwotę podaje każda uczelnia. | Students from the European Union pay the same fees as international students. Each university sets the amount. |  |
+| `app.reach.abroad.uk.visa` | Większość studentów z Unii potrzebuje wizy studenckiej. Przy pobycie dłuższym niż 6 miesięcy płaci się też dopłatę za opiekę zdrowotną (IHS). | Most students from the EU need a student visa. If you stay longer than 6 months, you also pay a health care surcharge (IHS). |  |
+| `app.reach.abroad.uk.matura` | Brytyjskie uczelnie, np. University of Edinburgh, przyjmują polską maturę. Jakich wyników z rozszerzeń wymagają i jaki angielski jest potrzebny, podaje strona wybranej uczelni. | British universities, for example the University of Edinburgh, accept the Polish matura. Which extended-level results they ask for and what level of English you need is on the website of the university you choose. |  |
 | `app.length.title` | Ile chcesz się uczyć? | How long do you want to study? |  |
 | `app.length.explain` | Krótka droga, np. szkoła policealna (1–2,5 roku, bezpłatna, bez matury) albo 3-letni licencjat, to pełnoprawna opcja. Zostawia otwarte dalsze studia. | A short route, e.g. post-secondary school (szkoła policealna: 1–2.5 years, free, no matura needed) or a 3-year bachelor's (licencjat), is a fully valid option. It keeps further study open. |  |
 | `app.length.private_q` | Czy bierzesz pod uwagę uczelnie prywatne? Są płatne. | Are you considering private universities? They charge fees. |  |
@@ -559,6 +572,7 @@ Interface keys: 944, translated: 944. Data texts: 270.
 | `app.reflection.ideas_aria` | Pomysły na odpowiedź | Ideas for an answer |  |
 | `app.reflection.placeholder` | albo napisz po swojemu | or write your own |  |
 | `app.commute.outside` | poza Krakowem: {city}, trzeba się przeprowadzić | outside Kraków: {city}, you would need to move |  |
+| `app.commute.abroad` | za granicą: {city}, {country}, trzeba się przeprowadzić | abroad: {city}, {country}, you would need to move |  |
 | `app.commute.none` | czas dojazdu: brak danych | travel time: no data |  |
 | `app.commute.from_rynek` | z Rynku ok. {lo}–{hi} min | about {lo}–{hi} min from the Main Square |  |
 | `app.commute.from_hub` | z Dworca ok. {lo}–{hi} min | about {lo}–{hi} min from the station |  |
@@ -600,6 +614,7 @@ Interface keys: 944, translated: 944. Data texts: 270.
 | `app.card.need` | Przyszła potrzeba | Future need |  |
 | `app.card.need_note` | (ocena orientacyjna) | (rough estimate) |  |
 | `app.card.in_krakow` | W Krakowie | In Kraków |  |
+| `app.card.abroad` | Za granicą | Abroad |  |
 | `app.card.blocked` | Wymagają zmiany w maturze: | They need a change in your matura choices: |  |
 | `app.card.private` | Uczelnie prywatne ({n}), wybrałeś tylko publiczne | Private universities ({n}); you chose public only |  |
 | `app.card.no_study` | brak kierunku w Krakowie w bazie | no programme in Kraków in the database |  |
@@ -737,6 +752,7 @@ Interface keys: 944, translated: 944. Data texts: 270.
 | `app.compare.row_type` | Uczelnia | Type |  |
 | `app.compare.private` | prywatna, płatna | private, paid |  |
 | `app.compare.public` | publiczna | public |  |
+| `app.compare.abroad` | uczelnia za granicą | university abroad |  |
 | `app.compare.row_next` | Co dalej | What next |  |
 | `app.compare.title` | Porównaj gwiazdki | Compare your stars |  |
 | `app.compare.one_more` | Oznacz jeszcze jedną gwiazdkę ☆ (w „Kierunkach” powyżej dotknij studiów na drodze), żeby porównać je obok siebie. | Mark one more star ☆ (in “Directions” above, tap a study programme on the road) to compare them side by side. |  |
@@ -909,6 +925,9 @@ Interface keys: 944, translated: 944. Data texts: 270.
 | `app.compare.row_ukr` | Ukraina | Ukraine |  |
 | `app.offer.page_link` | strona kierunku ↗ | programme page ↗ |  |
 | `app.offer.page_link_aria` | Strona kierunku {name} ({inst}) na stronie uczelni, otwiera się w nowej karcie | Programme page for {name} ({inst}) on the university website, opens in a new tab |  |
+| `app.offer.teach_de` | zajęcia po niemiecku | taught in German |  |
+| `app.offer.teach_en` | zajęcia po angielsku | taught in English |  |
+| `app.offer.cost` | Opłaty: {cost} | Costs: {cost} |  |
 | `app.compare.row_page` | Strona kierunku | Programme page |  |
 | `foot.sources` | Źródła danych | Data sources |  |
 | `app.src.page.kicker` | Informacja | Information |  |
@@ -1110,6 +1129,8 @@ Interface keys: 944, translated: 944. Data texts: 270.
 | `questions.subjectNames.niemiecki` | (Polish name: niemiecki) | German (niemiecki) |  |
 | `questions.placeNames.moje miasto` | (Polish name: moje miasto) | my city |  |
 | `questions.placeNames.cała Polska` | (Polish name: cała Polska) | all of Poland |  |
+| `questions.placeNames.Niemcy` | (Polish name: Niemcy) | Germany |  |
+| `questions.placeNames.Wielka Brytania` | (Polish name: Wielka Brytania) | Great Britain |  |
 | `questions.placeNames.Ukraina` | (Polish name: Ukraina) | Ukraine |  |
 | `questions.placeNames.Europa i świat` | (Polish name: Europa i świat) | Europe and the world |  |
 | `questions.placeNames.Kraków` | (Polish name: Kraków) | Kraków |  |

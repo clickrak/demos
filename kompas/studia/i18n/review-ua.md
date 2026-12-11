@@ -3,7 +3,7 @@
 Read the right column. Write a better wording in the last column where it sounds wrong, stiff or too Polish.
 HTML tags (`<b>`, `<a ...>`) and `{placeholders}` must stay as they are.
 
-Interface keys: 944, translated: 944. Data texts: 1262.
+Interface keys: 963, translated: 963. Data texts: 1304.
 
 | key | Polski | Українська | correction |
 |---|---|---|---|
@@ -119,6 +119,10 @@ Interface keys: 944, translated: 944. Data texts: 1262.
 | `core.export.robust_item` | {name}: {level} | {name}: {level} |  |
 | `core.export.in_krakow` | W Krakowie: {list} | У Кракові: {list} |  |
 | `core.export.offer_label` | {name} ({institution}) | {name} ({institution}) |  |
+| `core.export.abroad` | Za granicą: {list} | За кордоном: {list} |  |
+| `core.export.abroad_label` | {name} ({institution}, {city}; {lang}) | {name} ({institution}, {city}; {lang}) |  |
+| `core.export.teach_de` | zajęcia po niemiecku | заняття німецькою |  |
+| `core.export.teach_en` | zajęcia po angielsku | заняття англійською |  |
 | `core.export.card_most` | Most | Міст |  |
 | `core.export.card_surprise` | Niespodzianka | Сюрприз |  |
 | `core.export.quick_head` | ### Szybki start: {name}, {institution} ({years} lat do pierwszej pracy) | ### Швидкий старт: {name}, {institution} ({years} р. до першої роботи) |  |
@@ -146,6 +150,7 @@ Interface keys: 944, translated: 944. Data texts: 1262.
 | `core.export.no_data` | brak danych | немає даних |  |
 | `core.export.cmp_public` | Uczelnia publiczna? | Державний виш? |  |
 | `core.export.private_paid` | prywatna, płatna | приватний, платний |  |
+| `core.export.abroad_paid` | za granicą: {cost} | за кордоном: {cost} |  |
 | `core.export.public` | publiczna | державний |  |
 | `core.export.cmp_next` | Co dalej | Що далі |  |
 | `core.export.h_compare` | ## Porównanie | ## Порівняння |  |
@@ -536,7 +541,15 @@ Interface keys: 944, translated: 944. Data texts: 1262.
 | `app.reach.title` | Gdzie chcesz być potrzebny? | Де ти хочеш знадобитися? |  |
 | `app.reach.q1` | Gdzie chciałbyś być potrzebny za 10 lat? | Де ти хочеш знадобитися через 10 років? |  |
 | `app.reach.home` | Gdzie czujesz się u siebie? <span class="muted small">(opcjonalnie, możesz wybrać kilka; nie wpływa na wyniki)</span> | Де почуваєшся як удома? <span class="muted small">(необовʼязково, можна вибрати кілька; на результати не впливає)</span> |  |
-| `app.reach.note` | W tej wersji pokazujemy uczelnie w Krakowie. Inne miejsca pojawią się później. | У цій версії показуємо виші в Кракові. Інші місця зʼявляться пізніше. |  |
+| `app.reach.note` | Najwięcej kierunków pokazujemy w Krakowie. Inne miejsca dodajemy po kolei. | Найбільше напрямів ми показуємо в Кракові. Інші місця додаємо поступово. |  |
+| `app.reach.abroad.title` | Studia: {country} | Навчання: {country} |  |
+| `app.reach.abroad.check` | To krótka informacja, nie część wyniku. Zasady mogą się zmienić: zawsze sprawdź stronę wybranej uczelni. | Це коротка довідка, а не частина результату. Правила можуть змінитися: завжди перевіряй сайт вибраного вишу. |  |
+| `app.reach.abroad.de.matura` | Matura, która pozwala studiować w Polsce, zwykle wystarcza też w Niemczech. Ostatnie słowo ma uczelnia. | Матура (matura), з якою можна вчитися в Польщі, зазвичай достатня і в Німеччині. Останнє слово за вишем. |  |
+| `app.reach.abroad.de.lang` | Na studia po niemiecku uczelnie zwykle chcą niemieckiego co najmniej na poziomie B2. Studia po angielsku tego nie wymagają. | Для навчання німецькою виші зазвичай просять німецьку щонайменше на рівні B2. Для навчання англійською цього не вимагають. |  |
+| `app.reach.abroad.de.cost` | Większość uczelni państwowych nie bierze opłat za studia pierwszego stopnia (Bachelor). Wiele kierunków jest w całości po angielsku. | Більшість державних вишів не беруть плати за навчання першого ступеня (studia pierwszego stopnia, Bachelor). Багато напрямів повністю англійською. |  |
+| `app.reach.abroad.uk.fees` | Studenci z Unii Europejskiej płacą za studia tyle co studenci z innych krajów spoza Wielkiej Brytanii. Kwotę podaje każda uczelnia. | Студенти з Європейського Союзу платять за навчання стільки ж, скільки інші іноземні студенти. Суму вказує кожен виш. |  |
+| `app.reach.abroad.uk.visa` | Większość studentów z Unii potrzebuje wizy studenckiej. Przy pobycie dłuższym niż 6 miesięcy płaci się też dopłatę za opiekę zdrowotną (IHS). | Більшості студентів з ЄС потрібна студентська віза. Якщо ти перебуваєш там довше за 6 місяців, треба ще заплатити збір за медичну допомогу (IHS). |  |
+| `app.reach.abroad.uk.matura` | Brytyjskie uczelnie, np. University of Edinburgh, przyjmują polską maturę. Jakich wyników z rozszerzeń wymagają i jaki angielski jest potrzebny, podaje strona wybranej uczelni. | Британські виші, наприклад University of Edinburgh, приймають польську матуру. Які результати з розширеного рівня (rozszerzenie) і яку англійську вимагає виш, написано на його сайті. |  |
 | `app.length.title` | Ile chcesz się uczyć? | Скільки хочеш навчатися? |  |
 | `app.length.explain` | Krótka droga, np. szkoła policealna (1–2,5 roku, bezpłatna, bez matury) albo 3-letni licencjat, to pełnoprawna opcja. Zostawia otwarte dalsze studia. | Короткий шлях, напр. післясередня школа (1–2,5 року, безкоштовна, без матури) або 3-річний ліценціат, — повноцінний варіант. Він залишає відкритим подальше навчання. |  |
 | `app.length.private_q` | Czy bierzesz pod uwagę uczelnie prywatne? Są płatne. | Чи розглядаєш приватні виші? Вони платні. |  |
@@ -559,6 +572,7 @@ Interface keys: 944, translated: 944. Data texts: 1262.
 | `app.reflection.ideas_aria` | Pomysły na odpowiedź | Ідеї для відповіді |  |
 | `app.reflection.placeholder` | albo napisz po swojemu | або напиши по-своєму |  |
 | `app.commute.outside` | poza Krakowem: {city}, trzeba się przeprowadzić | поза Краковом: {city}, треба переїжджати |  |
+| `app.commute.abroad` | za granicą: {city}, {country}, trzeba się przeprowadzić | за кордоном: {city}, {country}, треба переїжджати |  |
 | `app.commute.none` | czas dojazdu: brak danych | час дороги: немає даних |  |
 | `app.commute.from_rynek` | z Rynku ok. {lo}–{hi} min | від Ринку бл. {lo}–{hi} хв |  |
 | `app.commute.from_hub` | z Dworca ok. {lo}–{hi} min | від вокзалу бл. {lo}–{hi} хв |  |
@@ -600,6 +614,7 @@ Interface keys: 944, translated: 944. Data texts: 1262.
 | `app.card.need` | Przyszła potrzeba | Майбутня потреба |  |
 | `app.card.need_note` | (ocena orientacyjna) | (орієнтовна оцінка) |  |
 | `app.card.in_krakow` | W Krakowie | У Кракові |  |
+| `app.card.abroad` | Za granicą | За кордоном |  |
 | `app.card.blocked` | Wymagają zmiany w maturze: | Потрібні зміни в матурі: |  |
 | `app.card.private` | Uczelnie prywatne ({n}), wybrałeś tylko publiczne | Приватні виші ({n}); у фільтрі лише державні |  |
 | `app.card.no_study` | brak kierunku w Krakowie w bazie | у базі немає напряму в Кракові |  |
@@ -737,6 +752,7 @@ Interface keys: 944, translated: 944. Data texts: 1262.
 | `app.compare.row_type` | Uczelnia | Виш |  |
 | `app.compare.private` | prywatna, płatna | приватний, платний |  |
 | `app.compare.public` | publiczna | державний |  |
+| `app.compare.abroad` | uczelnia za granicą | виш за кордоном |  |
 | `app.compare.row_next` | Co dalej | Що далі |  |
 | `app.compare.title` | Porównaj gwiazdki | Порівняй зірочки |  |
 | `app.compare.one_more` | Oznacz jeszcze jedną gwiazdkę ☆ (w „Kierunkach” powyżej dotknij studiów na drodze), żeby porównać je obok siebie. | Познач ще одну зірочку ☆ (вище в «Напрямах» торкнись навчання на шляху), щоб порівняти їх поруч. |  |
@@ -909,6 +925,9 @@ Interface keys: 944, translated: 944. Data texts: 1262.
 | `app.compare.row_ukr` | Ukraina | Україна |  |
 | `app.offer.page_link` | strona kierunku ↗ | сторінка напряму ↗ |  |
 | `app.offer.page_link_aria` | Strona kierunku {name} ({inst}) na stronie uczelni, otwiera się w nowej karcie | Сторінка напряму {name} ({inst}) на сайті вишу, відкривається в новій вкладці |  |
+| `app.offer.teach_de` | zajęcia po niemiecku | заняття німецькою |  |
+| `app.offer.teach_en` | zajęcia po angielsku | заняття англійською |  |
+| `app.offer.cost` | Opłaty: {cost} | Плата: {cost} |  |
 | `app.compare.row_page` | Strona kierunku | Сторінка напряму |  |
 | `foot.sources` | Źródła danych | Джерела даних |  |
 | `app.src.page.kicker` | Informacja | Довідка |  |
@@ -1110,6 +1129,8 @@ Interface keys: 944, translated: 944. Data texts: 1262.
 | `questions.subjectNames.niemiecki` | (Polish name: niemiecki) | німецька мова |  |
 | `questions.placeNames.moje miasto` | (Polish name: moje miasto) | моє місто |  |
 | `questions.placeNames.cała Polska` | (Polish name: cała Polska) | уся Польща |  |
+| `questions.placeNames.Niemcy` | (Polish name: Niemcy) | Німеччина |  |
+| `questions.placeNames.Wielka Brytania` | (Polish name: Wielka Brytania) | Велика Британія |  |
 | `questions.placeNames.Ukraina` | (Polish name: Ukraina) | Україна |  |
 | `questions.placeNames.Europa i świat` | (Polish name: Europa i świat) | Європа і світ |  |
 | `questions.placeNames.Kraków` | (Polish name: Kraków) | Краків |  |
@@ -1838,9 +1859,12 @@ Interface keys: 944, translated: 944. Data texts: 1262.
 | `offers[uj-filologia-ukrainska].requires.note` | kierunek „filologia ukraińska z drugim językiem obcym”: jeden przedmiot z listy, która obejmuje polski i języki obce | напрям «українська філологія з другою іноземною мовою» (filologia ukraińska z drugim językiem obcym): один предмет зі списку, де є польська мова та іноземні мови |  |
 | `offers[uj-filologia-ukrainska].next` | tłumaczenia, współpraca z Ukrainą albo magisterskie | переклади, співпраця з Україною або магістратура (studia magisterskie) |  |
 | `offers[uj-filologia-ukrainska].ukraine.note` | Nowe studia od roku 2026/27: język ukraiński do poziomu C1 i drugi język obcy. | Новий напрям від 2026/27: українська мова до рівня C1 і друга іноземна мова. |  |
-| `offers[uj-europeistyka].name` | Studia europejskie albo stosunki międzynarodowe | Європеїстика або міжнародні відносини |  |
-| `offers[uj-europeistyka].requires.note` | kierunek „studia europejskie”: dwa przedmioty z listy (język obcy, polski, historia, WOS, geografia, matematyka). Stosunki międzynarodowe: język obcy plus jeden z listy | напрям «studia europejskie» (європейські студії): два предмети зі списку (іноземна мова, польська мова, історія, суспільствознавство (WOS), географія, математика). Міжнародні відносини (stosunki międzynarodowe): іноземна мова плюс один зі списку |  |
+| `offers[uj-europeistyka].name` | Studia europejskie | Європеїстика |  |
+| `offers[uj-europeistyka].requires.note` | dwa przedmioty z listy: język obcy, polski, historia, WOS, geografia, matematyka | два предмети зі списку: іноземна мова, польська мова, історія, суспільствознавство (WOS), географія, математика |  |
 | `offers[uj-europeistyka].next` | staż w instytucji albo magisterskie | стажування в інституції або магістратура (studia magisterskie) |  |
+| `offers[uj-stosunki-miedzynarodowe].name` | Stosunki międzynarodowe | Міжнародні відносини |  |
+| `offers[uj-stosunki-miedzynarodowe].requires.note` | język obcy (np. angielski, niemiecki, francuski, hiszpański) oraz jeden z: filozofia, geografia, historia, polski, matematyka, WOS | іноземна мова (напр. англійська, німецька, французька, іспанська) і один з предметів: філософія, географія, історія, польська мова, математика, суспільствознавство (WOS) |  |
+| `offers[uj-stosunki-miedzynarodowe].next` | dyplomacja, bezpieczeństwo, instytucje UE; albo magisterskie | дипломатія, безпека, інституції ЄС; або магістратура (studia magisterskie) |  |
 | `offers[uj-studia-polsko-ukrainskie].name` | Studia polsko-ukraińskie | Польсько-українські студії |  |
 | `offers[uj-studia-polsko-ukrainskie].requires.note` | studia po polsku; które wyniki matury się liczą, podaje IRK UJ (strona kierunku ich nie wymienia) | навчання польською мовою; які результати матури враховуються, вказує електронна реєстрація (IRK) UJ (на сторінці напряму їх немає) |  |
 | `offers[uj-studia-polsko-ukrainskie].next` | instytucje publiczne, firmy i media polskie albo ukraińskie, albo magisterskie na tym kierunku | державні установи, польські чи українські фірми та медіа, або магістратура на цьому напрямі |  |
@@ -1942,6 +1966,15 @@ Interface keys: 944, translated: 944. Data texts: 1262.
 | `offers[uken-filologia-angielska].name` | Filologia angielska | Англійська філологія |  |
 | `offers[uken-filologia-angielska].requires.note` | angielski na poziomie rozszerzonym | англійська мова на розширеному рівні (rozszerzenie) |  |
 | `offers[uken-filologia-angielska].next` | nauczyciel angielskiego (w Krakowie brakuje) albo tłumacz | вчитель англійської мови (у Кракові бракує) або перекладач |  |
+| `offers[uken-filologia-germanska].name` | Filologia germańska | Германська філологія |  |
+| `offers[uken-filologia-germanska].requires.note` | niemiecki albo inny język obcy, poziom podstawowy lub rozszerzony: niemiecki z matury nie jest konieczny | німецька або інша іноземна мова, базовий (poziom podstawowy) або розширений рівень (rozszerzenie): німецька на матурі не обовʼязкова |  |
+| `offers[uken-filologia-germanska].next` | nauczyciel niemieckiego albo praca z niemieckim w firmie lub w mediach | учитель німецької або робота з німецькою у фірмі чи в медіа |  |
+| `offers[uken-filologia-hiszpanska].name` | Filologia hiszpańska | Іспанська філологія |  |
+| `offers[uken-filologia-hiszpanska].requires.note` | ścieżka tłumaczeniowa: hiszpański albo inny język obcy oraz polski, poziom podstawowy lub rozszerzony; hiszpański z matury nie jest konieczny | перекладацька спеціалізація: іспанська або інша іноземна мова та польська мова, базовий (poziom podstawowy) або розширений рівень (rozszerzenie); іспанська на матурі не обовʼязкова |  |
+| `offers[uken-filologia-hiszpanska].next` | tłumaczenia, media i komunikacja; albo magisterskie | переклади, медіа та комунікація; або магістратура (studia magisterskie) |  |
+| `offers[uken-filologia-romanska].name` | Filologia romańska | Романська філологія |  |
+| `offers[uken-filologia-romanska].requires.note` | jeden język obcy (np. angielski, francuski, hiszpański, niemiecki), poziom podstawowy lub rozszerzony; francuski z matury nie jest konieczny | одна іноземна мова (напр. англійська, французька, іспанська, німецька), базовий (poziom podstawowy) або розширений рівень (rozszerzenie); французька на матурі не обовʼязкова |  |
+| `offers[uken-filologia-romanska].next` | francuski z drugim językiem romańskim w pracy albo nauczyciel francuskiego | французька з другою романською мовою в роботі або учитель французької |  |
 | `offers[uken-bezpieczenstwo].name` | Bezpieczeństwo narodowe | Національна безпека |  |
 | `offers[uken-bezpieczenstwo].requires.note` | polski i język obcy, poziom podstawowy albo rozszerzony | польська мова та іноземна мова, базовий (poziom podstawowy) або розширений рівень (rozszerzenie) |  |
 | `offers[uken-bezpieczenstwo].next` | służby, administracja albo Legia Akademicka i kariera oficerska | служби, адміністрація або Академічний легіон (Legia Akademicka) і офіцерська кар'єра |  |
@@ -2213,3 +2246,31 @@ Interface keys: 944, translated: 944. Data texts: 1262.
 | `offers[uken-praca-socjalna].name` | Praca socjalna | Соціальна робота |  |
 | `offers[uken-praca-socjalna].requires.note` | język polski (poziom podstawowy albo rozszerzony; rozszerzony liczy się razy 1,5) | польська мова: базовий рівень (poziom podstawowy) або розширений (rozszerzenie); розширений рахується з коефіцієнтом 1,5 |  |
 | `offers[uken-praca-socjalna].next` | ośrodki pomocy społecznej, domy dziecka, organizacje pomagające ludziom; albo magisterskie | центри соціальної допомоги, дитячі будинки, організації, що допомагають людям; або магістратура (studia magisterskie) |  |
+| `offers[tum-informatyka].name` | Informatyka | Інформатика |  |
+| `offers[tum-informatyka].requires.note` | trzeba udokumentować znajomość niemieckiego; uczelnia robi postępowanie kwalifikacyjne (Eignungsfeststellung) | треба підтвердити знання німецької; виш проводить відбір (Eignungsfeststellung) |  |
+| `offers[tum-informatyka].next` | praca programisty albo studia magisterskie (Master) | робота програмістом або магістратура (Master) |  |
+| `offers[tum-informatyka].cost` | opłata semestralna 97 €; czesne płacą tylko studenci spoza UE | семестровий внесок 97 €; за навчання платять лише студенти з країн поза ЄС |  |
+| `offers[tum-maschinenwesen].name` | Inżynieria mechaniczna | Механічна інженерія |  |
+| `offers[tum-maschinenwesen].requires.note` | trzeba udokumentować znajomość niemieckiego; uczelnia robi postępowanie kwalifikacyjne (Eignungsfeststellung); start tylko od semestru zimowego, zgłoszenia od 15 maja do 15 lipca | треба підтвердити знання німецької; виш проводить відбір (Eignungsfeststellung); початок лише із зимового семестру, заяви з 15 травня до 15 липня |  |
+| `offers[tum-maschinenwesen].next` | praca inżyniera w przemyśle albo studia magisterskie (Master) | робота інженером на виробництві або магістратура (Master) |  |
+| `offers[tum-maschinenwesen].cost` | opłata semestralna 97 €; czesne płacą tylko studenci spoza UE | семестровий внесок 97 €; за навчання платять лише студенти з країн поза ЄС |  |
+| `offers[uniaugsburg-informatyka].name` | Informatyka | Інформатика |  |
+| `offers[uniaugsburg-informatyka].requires.note` | niemiecki co najmniej na poziomie C1; bez limitu miejsc | німецька щонайменше на рівні C1; без ліміту місць |  |
+| `offers[uniaugsburg-informatyka].next` | praca programisty albo studia magisterskie (Master) | робота програмістом або магістратура (Master) |  |
+| `offers[uniaugsburg-informatyka].cost` | opłata semestralna 185,25 € (semestr letni 2027) | семестровий внесок 185,25 € (літній семестр 2027) |  |
+| `offers[uniaugsburg-bwl].name` | Zarządzanie | Менеджмент |  |
+| `offers[uniaugsburg-bwl].requires.note` | niemiecki co najmniej na poziomie C1; bez limitu miejsc | німецька щонайменше на рівні C1; без ліміту місць |  |
+| `offers[uniaugsburg-bwl].next` | praca w firmie (finanse, marketing, zarządzanie) albo studia magisterskie (Master) | робота в компанії (фінанси, маркетинг, управління) або магістратура (Master) |  |
+| `offers[uniaugsburg-bwl].cost` | opłata semestralna 185,25 € (semestr letni 2027) | семестровий внесок 185,25 € (літній семестр 2027) |  |
+| `offers[ucl-informatyka].name` | Informatyka | Інформатика |  |
+| `offers[ucl-informatyka].requires.note` | UCL przyjmuje maturę: co najmniej trzy przedmioty rozszerzone z bardzo wysokimi wynikami; na ten kierunek próg jest jeszcze wyższy i trzeba mieć bardzo dobry wynik z matematyki | UCL приймає матуру: щонайменше три предмети на розширеному рівні (rozszerzenie) з дуже високими балами; на цей напрям поріг ще вищий, і потрібен дуже добрий результат з математики |  |
+| `offers[ucl-informatyka].next` | praca programisty albo studia magisterskie | робота програмістом або магістратура |  |
+| `offers[ucl-informatyka].cost` | 48 600 £ rocznie dla studentów z zagranicy (rok 2027/28) | 48 600 £ на рік для іноземних студентів (2027/28) |  |
+| `offers[imperial-ekonomia].name` | Ekonomia, finanse i analiza danych | Економіка, фінанси та аналіз даних |  |
+| `offers[imperial-ekonomia].requires.note` | Imperial przyjmuje maturę: 2–3 przedmioty rozszerzone z wynikiem w 8. lub 9. staninie (czyli wśród najlepszych) | Imperial приймає матуру: 2–3 предмети на розширеному рівні (rozszerzenie) з результатом у 8-му або 9-му станіні (stanin), тобто серед найкращих |  |
+| `offers[imperial-ekonomia].next` | praca w banku, firmie albo przy analizie danych; albo studia magisterskie | робота в банку, у компанії або в аналізі даних; або магістратура |  |
+| `offers[imperial-ekonomia].cost` | 44 800 £ dla studentów z zagranicy (rekrutacja 2027) | 44 800 £ для іноземних студентів (вступ 2027) |  |
+| `offers[uoe-informatyka].name` | Informatyka | Інформатика |  |
+| `offers[uoe-informatyka].requires.note` | uczelnia przyjmuje maturę: trzy przedmioty rozszerzone, każdy co najmniej w 70. centylu (lepszy wynik daje większą szansę); trzeba mieć matematykę | виш приймає матуру: три предмети на розширеному рівні (rozszerzenie), кожен щонайменше на 70-му центилі (кращий результат дає більше шансів); потрібна математика |  |
+| `offers[uoe-informatyka].next` | w Szkocji licencjat trwa 4 lata; potem praca programisty albo studia magisterskie | у Шотландії ліценціат триває 4 роки; потім робота програмістом або магістратура |  |
+| `offers[uoe-informatyka].cost` | płatne: stała opłata roczna dla studentów z zagranicy, kwotę podaje strona uczelni | платно: фіксований щорічний внесок для іноземних студентів, суму вказує сайт вишу |  |

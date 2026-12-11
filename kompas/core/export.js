@@ -1,5 +1,5 @@
 // Builds the markdown export. Everything happens in the browser; nothing is uploaded.
-import { provenStrengths, proofText, pathSteps, planFocus, planItems, declarationHelp, subjectFit, compareIds, ukraineInResults, estimatePoints, pointOffers } from './scoring.js';
+import { provenStrengths, proofText, pathSteps, planFocus, planItems, declarationHelp, subjectFit, compareIds, ukraineInResults, estimatePoints, pointOffers, offerCountry } from './scoring.js';
 import { t, plural, nm } from './i18n.js';
 
 // "GUS, październik 2024" from a source's asOf ("2024-10"), so the words always match the data.
@@ -50,8 +50,11 @@ export function buildMarkdown(answers, result, data, today) {
     if (c.strengthsUsed.length) L.push(t('core.export.strengths_work', { list: c.strengthsUsed.map(p => p.label).join(', ') }));
     if (c.reasons.length) L.push(t('core.export.why', { list: c.reasons.join('; ') }));
     L.push(t('core.export.robust', { list: data.scenarios.scenarios.map(x => t('core.export.robust_item', { name: x.name, level: c.card.robustness[x.id] })).join(' · ') }));
-    const reach = c.offers.filter(o => o.check.reachable).map(o => t('core.export.offer_label', { name: o.offer.name, institution: o.offer.institution }));
+    const reach = c.offers.filter(o => o.check.reachable && !offerCountry(o.offer, data)).map(o => t('core.export.offer_label', { name: o.offer.name, institution: o.offer.institution }));
     if (reach.length) L.push(t('core.export.in_krakow', { list: reach.join('; ') }));
+    // v4.3: offers abroad (only when he picked that country) on their own line, with the city and the language of the classes.
+    const abroad = c.offers.filter(o => offerCountry(o.offer, data)).map(o => t('core.export.abroad_label', { name: o.offer.name, institution: o.offer.institution, city: camp(o.offer.campus)?.city || '', lang: ({ de: t('core.export.teach_de'), en: t('core.export.teach_en') })[o.offer.teachLang] || '' }));
+    if (abroad.length) L.push(t('core.export.abroad', { list: abroad.join('; ') }));
     L.push('');
   };
   slots.best.forEach((c, i) => card(`${i + 1}`, c));
@@ -102,7 +105,7 @@ export function buildMarkdown(answers, result, data, today) {
       [t('core.export.cmp_subjects'), o => { const f = subjectFit(o, ext); return f === null ? t('core.export.no_ext_dependence') : FIT[f]; }],
       [t('core.export.cmp_requirements'), o => o.requires?.note],
       [t('core.export.cmp_threshold'), o => o.threshold ? t('core.export.threshold_value', { points: o.threshold.points, max: o.threshold.max }) : t('core.export.no_data')],
-      [t('core.export.cmp_public'), o => o.private ? t('core.export.private_paid') : t('core.export.public')],
+      [t('core.export.cmp_public'), o => o.private ? t('core.export.private_paid') : offerCountry(o, data) ? t('core.export.abroad_paid', { cost: o.cost || '-' }) : t('core.export.public')],
       [t('core.export.cmp_next'), o => o.next]];
     L.push(t('core.export.h_compare'));
     L.push(`| | ${cmp.map(o => cell(o.name)).join(' | ')} |`, `|---|${cmp.map(() => '---').join('|')}|`);

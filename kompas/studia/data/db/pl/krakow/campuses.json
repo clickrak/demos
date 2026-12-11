@@ -273,5 +273,50 @@
   "address": "os. Stalowe 17",
   "sourceId": "uken-izss-adres",
   "status": "address"
+ },
+ {
+  "id": "tum",
+  "name": "Technische Universität München",
+  "address": "München",
+  "city": "München",
+  "outside": true,
+  "status": "outside",
+  "country": "Niemcy"
+ },
+ {
+  "id": "uni-augsburg",
+  "name": "Universität Augsburg",
+  "address": "Augsburg",
+  "city": "Augsburg",
+  "outside": true,
+  "status": "outside",
+  "country": "Niemcy"
+ },
+ {
+  "id": "ucl",
+  "name": "UCL (University College London)",
+  "address": "London",
+  "city": "London",
+  "outside": true,
+  "status": "outside",
+  "country": "Wielka Brytania"
+ },
+ {
+  "id": "imperial",
+  "name": "Imperial College London",
+  "address": "London",
+  "city": "London",
+  "outside": true,
+  "status": "outside",
+  "country": "Wielka Brytania"
+ },
+ {
+  "id": "uoe",
+  "name": "The University of Edinburgh",
+  "address": "Edinburgh",
+  "city": "Edinburgh",
+  "outside": true,
+  "status": "outside",
+  "country": "Wielka Brytania"
  }
 ]

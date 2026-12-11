@@ -3812,5 +3812,159 @@
   "sourceId": "uken-praca-socjalna",
   "url": "https://usosirk.uken.krakow.pl/pl/offer/2026_2027_Z_I_1_1/programme/PSO-SL/?from=field:PRS",
   "next": "ośrodki pomocy społecznej, domy dziecka, organizacje pomagające ludziom; albo magisterskie"
+ },
+ {
+  "id": "tum-informatyka",
+  "name": "Informatyka",
+  "institution": "Technische Universität München",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "tum",
+  "cards": [
+   "software"
+  ],
+  "requires": {
+   "note": "trzeba udokumentować znajomość niemieckiego; uczelnia robi postępowanie kwalifikacyjne (Eignungsfeststellung)"
+  },
+  "status": "sourced",
+  "sourceId": "tum-fees",
+  "url": "https://www.tum.de/studium/studienangebot/detail/informatik-bachelor-of-science-bsc",
+  "next": "praca programisty albo studia magisterskie (Master)",
+  "outside": "München",
+  "teachLang": "de",
+  "cost": "opłata semestralna 97 €; czesne płacą tylko studenci spoza UE"
+ },
+ {
+  "id": "tum-maschinenwesen",
+  "name": "Inżynieria mechaniczna",
+  "institution": "Technische Universität München",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "tum",
+  "cards": [
+   "mechanika"
+  ],
+  "requires": {
+   "note": "trzeba udokumentować znajomość niemieckiego; uczelnia robi postępowanie kwalifikacyjne (Eignungsfeststellung); start tylko od semestru zimowego, zgłoszenia od 15 maja do 15 lipca"
+  },
+  "status": "sourced",
+  "sourceId": "tum-fees",
+  "url": "https://www.tum.de/studium/studienangebot/detail/maschinenwesen-bachelor-of-science-bsc",
+  "next": "praca inżyniera w przemyśle albo studia magisterskie (Master)",
+  "outside": "München",
+  "teachLang": "de",
+  "cost": "opłata semestralna 97 €; czesne płacą tylko studenci spoza UE"
+ },
+ {
+  "id": "uniaugsburg-informatyka",
+  "name": "Informatyka",
+  "institution": "Universität Augsburg",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "uni-augsburg",
+  "cards": [
+   "software"
+  ],
+  "requires": {
+   "note": "niemiecki co najmniej na poziomie C1; bez limitu miejsc"
+  },
+  "status": "sourced",
+  "sourceId": "augsburg-fees",
+  "url": "https://uni-augsburg.de/en/studium/studienangebot/uebersicht/informatik-bsc",
+  "next": "praca programisty albo studia magisterskie (Master)",
+  "outside": "Augsburg",
+  "teachLang": "de",
+  "cost": "opłata semestralna 185,25 € (semestr letni 2027)"
+ },
+ {
+  "id": "uniaugsburg-bwl",
+  "name": "Zarządzanie",
+  "institution": "Universität Augsburg",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "uni-augsburg",
+  "cards": [
+   "finanse"
+  ],
+  "requires": {
+   "note": "niemiecki co najmniej na poziomie C1; bez limitu miejsc"
+  },
+  "status": "sourced",
+  "sourceId": "augsburg-fees",
+  "url": "https://www.uni-augsburg.de/en/studium/studienangebot/uebersicht/business-administration-bsc/",
+  "next": "praca w firmie (finanse, marketing, zarządzanie) albo studia magisterskie (Master)",
+  "outside": "Augsburg",
+  "teachLang": "de",
+  "cost": "opłata semestralna 185,25 € (semestr letni 2027)"
+ },
+ {
+  "id": "ucl-informatyka",
+  "name": "Informatyka",
+  "institution": "UCL",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "ucl",
+  "cards": [
+   "software"
+  ],
+  "requires": {
+   "note": "UCL przyjmuje maturę: co najmniej trzy przedmioty rozszerzone z bardzo wysokimi wynikami; na ten kierunek próg jest jeszcze wyższy i trzeba mieć bardzo dobry wynik z matematyki"
+  },
+  "status": "sourced",
+  "sourceId": "ucl-poland",
+  "url": "https://www.ucl.ac.uk/study/prospective-students/undergraduate/courses/computer-science-bsc",
+  "next": "praca programisty albo studia magisterskie",
+  "outside": "London",
+  "teachLang": "en",
+  "cost": "48 600 £ rocznie dla studentów z zagranicy (rok 2027/28)"
+ },
+ {
+  "id": "imperial-ekonomia",
+  "name": "Ekonomia, finanse i analiza danych",
+  "institution": "Imperial College London",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "imperial",
+  "cards": [
+   "finanse"
+  ],
+  "requires": {
+   "note": "Imperial przyjmuje maturę: 2–3 przedmioty rozszerzone z wynikiem w 8. lub 9. staninie (czyli wśród najlepszych)"
+  },
+  "status": "sourced",
+  "sourceId": "imperial-qualifications",
+  "url": "https://www.imperial.ac.uk/study/courses/undergraduate/economics-finance-data-science/",
+  "next": "praca w banku, firmie albo przy analizie danych; albo studia magisterskie",
+  "outside": "London",
+  "teachLang": "en",
+  "cost": "44 800 £ dla studentów z zagranicy (rekrutacja 2027)"
+ },
+ {
+  "id": "uoe-informatyka",
+  "name": "Informatyka",
+  "institution": "The University of Edinburgh",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 4,
+  "campus": "uoe",
+  "cards": [
+   "software"
+  ],
+  "requires": {
+   "note": "uczelnia przyjmuje maturę: trzy przedmioty rozszerzone, każdy co najmniej w 70. centylu (lepszy wynik daje większą szansę); trzeba mieć matematykę"
+  },
+  "status": "sourced",
+  "sourceId": "uoe-fees",
+  "url": "https://study.ed.ac.uk/programmes/undergraduate/57-computer-science",
+  "next": "w Szkocji licencjat trwa 4 lata; potem praca programisty albo studia magisterskie",
+  "outside": "Edinburgh",
+  "teachLang": "en",
+  "cost": "płatne: stała opłata roczna dla studentów z zagranicy, kwotę podaje strona uczelni"
  }
 ]

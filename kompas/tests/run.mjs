@@ -90,6 +90,18 @@ ok(hS.basis === 'stars' && hS.total === 2, 'stars are the basis and unknown ids 
 ok(hS.needMore.some(o => o.id === 'ujcm-lekarski'), 'medicine needs two new subjects for maths + physics');
 const aP = { ...structuredClone(pB.answers), privateOk: 'nie', stars: ['uafm-lekarski', 'agh-informatyka'] };
 ok(declarationHelp(scoreAll(aP, data), aP, data).total === 1, 'private offers he ruled out are left out');
+{ // v4.3: offers abroad only for a kid who picked that country; card order, fits and slots never change.
+  const pA = j('../studia/data/personas.json').find(p => p.id === 'A');
+  const country = o => data.campuses.find(c => c.id === o.campus)?.country;
+  const listed = r => r.cards.flatMap(c => c.offers.map(x => x.offer)).filter(country);
+  const sig = r => JSON.stringify([r.cards.map(c => [c.card.id, c.fit.toFixed(3), c.reachable]), [...r.slots.best, r.slots.most, r.slots.surprise].map(c => c?.card.id), r.slots.quick?.o.offer.id]);
+  const aNo = structuredClone(pA.answers), aDe = { ...structuredClone(pA.answers), homePlaces: [...(pA.answers.homePlaces || []), 'Niemcy'] };
+  const rNo = scoreAll(aNo, data), rDe = scoreAll(aDe, data);
+  ok(listed(rNo).length === 0, 'abroad: no offer abroad without Niemcy or Wielka Brytania');
+  ok(listed(rDe).length > 0 && listed(rDe).every(o => country(o) === 'Niemcy'), 'abroad: Niemcy in homePlaces lists only the German offers');
+  ok(sig(rNo) === sig(rDe), 'abroad: card order, fits and slots equal with and without Niemcy');
+  ok(declarationHelp(rDe, aDe, data).total === declarationHelp(rNo, aNo, data).total, 'abroad: the declaration helper skips offers abroad');
+}
 const aE = { ...structuredClone(pB.answers), rozszerzenia: [] };
 ok(Array.isArray(declarationHelp(scoreAll(aE, data), aE, data).gains), 'no extended subjects does not crash');
 const md = buildMarkdown(aS, scoreAll(aS, data), { ...data, scenarios: j('../studia/data/scenarios.json') }, '2026-11-21');

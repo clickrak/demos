@@ -67,6 +67,17 @@ const refs = (what, wanted, known) => { for (const id of wanted) if (id && !know
     if (!/^https?:\/\//.test(u.url || '')) fail(`studia offer "${o.id}": ukraine.url must be http(s)`);
     if (u.partner !== undefined && (typeof u.partner !== 'string' || !u.partner.trim())) fail(`studia offer "${o.id}": ukraine.partner must be text`);
   }
+  { // v4.3: offers abroad. A campus `country` is a value of neededWhere; its offers carry teachLang, cost, url, source and a note-only requires.
+    const camps = json['studia/data/db/pl/krakow/campuses.json'] || [], places = json['studia/data/questions.json']?.neededWhere || [];
+    for (const c of camps) if (c.country !== undefined && (!places.includes(c.country) || !c.outside || !c.city)) fail(`studia campus "${c.id}": country must be a neededWhere value, with outside and city`);
+    for (const o of offers) {
+      if (o.teachLang !== undefined && !['de', 'en'].includes(o.teachLang)) fail(`studia offer "${o.id}": teachLang must be de or en`);
+      const c = camps.find(x => x.id === o.campus);
+      if (!c?.country) continue;
+      if (!/^https?:\/\//.test(o.url || '') || !src.has(o.sourceId) || !o.teachLang || typeof o.cost !== 'string' || !o.cost.trim()) fail(`studia offer "${o.id}": an offer abroad needs url, sourceId, teachLang and cost`);
+      if (Object.keys(o.requires || {}).join() !== 'note' || !o.requires.note.trim()) fail(`studia offer "${o.id}": an offer abroad must have requires with only note`);
+    }
+  }
   for (const o of offers) if (o.threshold) { // ST2: last year's threshold, shown as information only
     const t = o.threshold;
     if (!Number.isInteger(t.year) || t.year < 2020) fail(`studia offer "${o.id}": threshold needs a year`);

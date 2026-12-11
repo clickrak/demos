@@ -1,5 +1,5 @@
-// Kompas Studia v4.2.0. Screens, navigation, results, export.
-import { scoreAll, provenStrengths, pathSteps, planFocus, planItems, WHERE, isWhere, proofText, declarationHelp, compareIds, subjectFit, ukraineInResults, estimatePoints, pointOffers, pointSubjects } from '../core/scoring.js';
+// Kompas Studia v4.3.0. Screens, navigation, results, export.
+import { scoreAll, provenStrengths, pathSteps, planFocus, planItems, WHERE, isWhere, proofText, declarationHelp, compareIds, subjectFit, ukraineInResults, estimatePoints, pointOffers, pointSubjects, offerCountry } from '../core/scoring.js';
 import { buildMarkdown, fileName, parseSaved, payLabel } from '../core/export.js';
 import { icon, scenArt, FORCE_ICON } from './icons.js';
 import { storyHtml, storyInit, storyClick } from './story.js';
@@ -768,8 +768,11 @@ function vReflection() {
 
 // ---- results ----------------------------------------------------------------
 const campus = id => data.campuses.find(c => c.id === id);
+// v4.3: the list of all places stays the Polish list; campuses abroad show only on their offers.
+const homeCampuses = () => data.campuses.filter(c => !c.country);
 
 function commute(c) {
+  if (c.country) return t('app.commute.abroad', { city: c.city, country: nm('place', c.country) });
   if (c.outside) return t('app.commute.outside', { city: c.city });
   const rynek = startFrom() === 'rynek', h = rynek ? c.tr?.fromRynek : c.tr?.fromHub;
   if (!h) return t('app.commute.none');
@@ -812,15 +815,18 @@ function toggleStar(id) {
   refreshCompare();
 }
 // v3.8: the official course page of an offer, opened in a new tab; nothing when the offer has no url (no dead link).
+// v4.3: the language of the classes of an offer abroad.
+const teachTxt = o => ({ de: t('app.offer.teach_de'), en: t('app.offer.teach_en') })[o.teachLang] || '';
 const pageLink = o => /^https?:\/\//.test(o.url || '') ? `<a class="plink" href="${esc(o.url)}" target="_blank" rel="noopener">${t('app.offer.page_link')}</a>` : '';
 function offerHtml(o, chk) {
   const c = campus(o.campus);
   const route = routeUrl(c);
   return `<div class="offer">
     ${starBtn(o)}<b>${esc(o.name)}</b>${plName(o)}, ${esc(o.institution)}${pageLink(o) ? ' · ' + pageLink(o) : ''}<br>
-    <span class="muted">${esc(nm('level', o.level))} ${levelTerm(o.level)} · ${plural(o.durationYears, 'app.years', { n: num(o.durationYears) })}</span><br>
+    <span class="muted">${esc(nm('level', o.level))} ${levelTerm(o.level)} · ${plural(o.durationYears, 'app.years', { n: num(o.durationYears) })}</span>${o.teachLang ? ` <span class="badge slot">${teachTxt(o)}</span>` : ''}<br>
     ${chk.ok.map(t => `<span class="badge">${esc(t)}</span>`).join('')}${chk.blocked.map(t => `<span class="badge warn">${esc(t)}</span>`).join('')}${chk.flags.map(t => `<span class="badge warn">${esc(t)}</span>`).join('')}
     <div class="small">${t('app.offer.requires', { note: esc(o.requires.note || '-') })}</div>
+    ${c.country && o.cost ? `<div class="small">${t('app.offer.cost', { cost: esc(o.cost) })}</div>` : ''}
     ${thresholdHtml(o)}
     ${ukrNote(o)}
     ${chk.fix ? `<div class="small fix">${t('app.offer.fix', { fix: esc(chk.fix) })}</div>` : ''}
@@ -841,7 +847,9 @@ function cardHtml(slot, c, open, scenario) {
   const k = c.card;
   const force = data.scenarios.forces.find(f => f.id === k.force);
   const conv = c.paths.length >= 2 ? `<p class="converge">${t('app.card.converge', { n: c.paths.length, list: c.paths.map(p => esc(p.label)).join(', ') })}</p>` : '';
-  const reach = c.offers.filter(o => o.check.reachable), blocked = c.offers.filter(o => !o.check.reachable && !o.check.hidden), hidden = c.offers.filter(o => o.check.hidden);
+  // v4.3: offers abroad (only when he picked that country) get their own heading after the Polish ones.
+  const abroad = c.offers.filter(o => offerCountry(o.offer, data)), home = c.offers.filter(o => !offerCountry(o.offer, data));
+  const reach = home.filter(o => o.check.reachable), blocked = home.filter(o => !o.check.reachable && !o.check.hidden), hidden = home.filter(o => o.check.hidden);
   const first = reach[0]?.offer;
   const my = data.scenarios.scenarios.find(x => x.id === A.scenario);
   const need = my ? t('app.card.need_mine', { name: esc(my.name), value: esc(k.robustness[my.id]), others: data.scenarios.scenarios.filter(x => x !== my).map(x => `${esc(x.name)}: ${esc(k.robustness[x.id])}`).join(' · ') })
@@ -861,7 +869,8 @@ function cardHtml(slot, c, open, scenario) {
     <section class="grp"><h4>${t('app.card.future')}</h4><dl>
       <dt>${t('app.card.why')}</dt><dd>${esc(k.whyNeeded)}${force ? ` <span class="muted small">(${force.name.toLowerCase()})</span>` : ''}${demand}</dd>
       <dt>${t('app.card.need')}</dt><dd>${need}${k.robustnessNote ? ` <span class="muted small">${esc(k.robustnessNote)}</span>` : ''} <span class="muted small">${t('app.card.need_note')}</span></dd></dl></section>
-    <section class="grp"><h4>${t('app.card.in_krakow')}</h4>${reach.map(o => offerHtml(o.offer, o.check)).join('')}${blocked.length ? `<p class="small muted">${t('app.card.blocked')}</p>${blocked.map(o => offerHtml(o.offer, o.check)).join('')}` : ''}${hidden.length ? `<details class="small"><summary>${t('app.card.private', { n: hidden.length })}</summary>${hidden.map(o => offerHtml(o.offer, o.check)).join('')}</details>` : ''}${!c.offers.length ? '<span class="muted">' + t('app.card.no_study') + '</span>' : ''}</section>
+    <section class="grp"><h4>${t('app.card.in_krakow')}</h4>${reach.map(o => offerHtml(o.offer, o.check)).join('')}${blocked.length ? `<p class="small muted">${t('app.card.blocked')}</p>${blocked.map(o => offerHtml(o.offer, o.check)).join('')}` : ''}${hidden.length ? `<details class="small"><summary>${t('app.card.private', { n: hidden.length })}</summary>${hidden.map(o => offerHtml(o.offer, o.check)).join('')}</details>` : ''}${!home.length ? '<span class="muted">' + t('app.card.no_study') + '</span>' : ''}</section>
+    ${abroad.length ? `<section class="grp"><h4>${t('app.card.abroad')}</h4>${abroad.map(o => offerHtml(o.offer, o.check)).join('')}</section>` : ''}
     <section class="grp"><h4>${t('app.card.path')}</h4>${first ? `<ul>${pathSteps(first, campus(first.campus).name).map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
       <p><b>${t('app.card.experiment')}</b> ${esc(k.experiment)}</p></section>
     ${TEST ? `<p class="testv">fit ${c.fit.toFixed(1)} · int ${c.parts.interests.toFixed(2)} · styl ${c.parts.workStyle.toFixed(2)} · wart ${c.parts.values.toFixed(2)}</p>` : ''}`;
@@ -1289,13 +1298,13 @@ function compareRows(offs = []) {
   const ext = A.rozszerzenia || [];
   const pts = offs.some(o => estimatePoints(o, A.expected, data.config)?.points != null);
   return [
-    [t('app.compare.row_inst'), o => { const c = campus(o.campus); return `${esc(o.institution)}${c ? `<br><span class="small muted">${esc(c.name)}, ${esc(c.address)}</span>` : ''}`; }],
+    [t('app.compare.row_inst'), o => { const c = campus(o.campus); return `${esc(o.institution)}${c ? `<br><span class="small muted">${esc(c.name)}, ${esc(c.address)}</span>` : ''}${o.teachLang ? `<br><span class="badge slot">${teachTxt(o)}</span>` : ''}`; }],
     [t('app.compare.row_length'), o => `${plural(o.durationYears, 'app.years', { n: num(o.durationYears) })} · ${esc(nm('level', o.level))}`],
     [t('app.compare.row_subjects'), o => { const f = subjectFit(o, ext); return `<b>${f === null ? (o.requires?.noMatura ? t('app.decl.no_matura') : o.requires?.exam ? t('app.compare.exam') : t('app.compare.indep')) : t(FIT_TXT[f])}</b><br><span class="small muted">${esc(o.requires?.note || '')}</span>`; }],
     [t('app.compare.row_threshold'), o => o.threshold ? `${t('app.compare.points', { p: o.threshold.points, m: o.threshold.max })}${o.threshold.round ? ` <span class="small muted">(${esc(o.threshold.round)})</span>` : ''}` : o.requires?.exam ? '<span class="badge warn">' + t('app.compare.exam_audition') + '</span>' : '<span class="muted">' + t('app.compare.no_data') + '</span>'],
     ...(pts ? [[t('app.compare.row_points'), o => { const e = estimatePoints(o, A.expected, data.config); return e?.points != null ? pointsLine(o) : '–'; }]] : []),
     [t('app.compare.row_commute'), o => { const c = campus(o.campus); return c ? esc(commute(c)) : '-'; }],
-    [t('app.compare.row_type'), o => o.private ? `${t('app.compare.private')}${o.cost ? `<br><span class="small muted">${esc(o.cost)}</span>` : ''}` : t('app.compare.public')],
+    [t('app.compare.row_type'), o => o.private ? `${t('app.compare.private')}${o.cost ? `<br><span class="small muted">${esc(o.cost)}</span>` : ''}` : offerCountry(o, data) ? `${t('app.compare.abroad')}${o.cost ? `<br><span class="small muted">${esc(o.cost)}</span>` : ''}` : t('app.compare.public')],
     [t('app.compare.row_next'), o => esc(o.next || '-')],
     [t('app.compare.row_page'), o => pageLink(o) || '–'],
     [t('app.compare.row_ukr'), o => ukrBadge(o) || '–']];
@@ -1347,7 +1356,7 @@ function vPartPath() {
     <div class="places2">${pins.map(({ cp, l }) => `<div class="place"><span class="tno-b sm" style="background:${l.color}">${l.quick ? 'S' : lines.indexOf(l) + 1}</span><div><b>${esc(cp.name)}</b><br>
       <span class="small">${esc(cp.address)}</span><br><span class="small">${icon('tram', 'ico sm')} ${transit(cp)}</span><br><span class="small">${commute(cp)} · <a href="${routeUrl(cp)}" target="_blank" rel="noopener">${t('app.common.route_plan')}</a></span></div></div>`).join('')}</div>
     <p class="small muted">${data.transport ? t('app.path.transport', { asof: esc(data.transport.asOf), method: transportMethod() }) : ''}</p>
-    <details class="card"><summary>${t('app.path.all_places', { n: data.campuses.length })}</summary><ul class="places">${[...data.campuses].sort((a, b) => a.name.localeCompare(b.name, 'pl')).map(c => `<li><b>${esc(c.name)}</b><br><span class="small">${esc(c.address)} · ${transit(c)} · ${commute(c)} · <a href="${routeUrl(c)}" target="_blank" rel="noopener">${t('app.common.route_plan')}</a></span></li>`).join('')}</ul></details>
+    <details class="card"><summary>${t('app.path.all_places', { n: homeCampuses().length })}</summary><ul class="places">${homeCampuses().sort((a, b) => a.name.localeCompare(b.name, 'pl')).map(c => `<li><b>${esc(c.name)}</b><br><span class="small">${esc(c.address)} · ${transit(c)} · ${commute(c)} · <a href="${routeUrl(c)}" target="_blank" rel="noopener">${t('app.common.route_plan')}</a></span></li>`).join('')}</ul></details>
     <div class="card"><h3>${t('app.path.germany_title')}</h3><p class="small">${t('app.path.germany')}</p></div>
     ${nextPart('w-droga')}`;
 }
@@ -1561,7 +1570,7 @@ function vResults() {
     <h2 id="r-miejsca">${t('app.path.where')}</h2>
     <div class="card"><ul class="places">${pins.map(p => `<li><b>${esc(p.c.name)}</b><br><span class="small">${esc(p.c.address)} · ${transit(p.c)} · ${commute(p.c)} · <a href="${routeUrl(p.c)}" target="_blank" rel="noopener">${t('app.common.route_plan')}</a></span></li>`).join('')}</ul>
       <p class="small muted">${data.transport ? t('app.results.transport', { asof: esc(data.transport.asOf), method: transportMethod() }) : t('app.results.no_times')}</p></div>
-    <details class="card allplaces"><summary>${t('app.path.all_places', { n: data.campuses.length })}</summary><ul class="places">${[...data.campuses].sort((a, b) => a.name.localeCompare(b.name, 'pl')).map(c => `<li><b>${esc(c.name)}</b>${c.status === 'do sprawdzenia' ? ' <span class="badge warn">' + t('app.results.addr_check') + '</span>' : ''}<br><span class="small">${esc(c.address)} · ${transit(c)} · ${commute(c)} · <a href="${routeUrl(c)}" target="_blank" rel="noopener">${t('app.common.route_plan')}</a></span></li>`).join('')}</ul></details>
+    <details class="card allplaces"><summary>${t('app.path.all_places', { n: homeCampuses().length })}</summary><ul class="places">${homeCampuses().sort((a, b) => a.name.localeCompare(b.name, 'pl')).map(c => `<li><b>${esc(c.name)}</b>${c.status === 'do sprawdzenia' ? ' <span class="badge warn">' + t('app.results.addr_check') + '</span>' : ''}<br><span class="small">${esc(c.address)} · ${transit(c)} · ${commute(c)} · <a href="${routeUrl(c)}" target="_blank" rel="noopener">${t('app.common.route_plan')}</a></span></li>`).join('')}</ul></details>
 
     <div class="card"><h3>${t('app.path.germany_title')}</h3>
       <p>${t('app.results.germany')}</p></div>

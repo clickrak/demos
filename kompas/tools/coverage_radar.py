@@ -30,6 +30,9 @@ put('uj-filologia-angielska uj-filologia-germanska uj-filologia-ukrainska uj-stu
 put('uj-dziennikarstwo ignatianum-dziennikarstwo uken-pr uj-film-nowe-media agh-gry agh-informatyka-spoleczna agh-kulturoznawstwo','MEDIA')
 put('asp-architektura-wnetrz asp-wzornictwo uken-design uken-komunikacja-wizualna','ART')
 put('awf-wf awf-sport','SPO')
+put('tum-informatyka uniaugsburg-informatyka ucl-informatyka uoe-informatyka','INF')  # v4.3: offers abroad
+put('tum-maschinenwesen','ENG')
+put('uniaugsburg-bwl imperial-ekonomia','ECO')
 put('uken-bezpieczenstwo uj-bezpieczenstwo sapsp-pozarnictwo','SEC')
 for o in off:
     if o.get('field'): S[o['id']]=o['field']

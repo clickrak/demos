@@ -803,5 +803,47 @@
   "title": "British Council, Study UK: advice for EU students",
   "asOf": "2026-12",
   "status": "sourced"
+ },
+ {
+  "id": "tum-fees",
+  "url": "https://www.tum.de/en/studies/fees",
+  "title": "TUM: Study fees and costs (semester fee on each course page)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "augsburg-fees",
+  "url": "https://www.uni-augsburg.de/en/studium/organisation-beratung/organisation-und-formales/semesterbeitrage/",
+  "title": "Universität Augsburg: Semester fees (summer semester 2027)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "ucl-poland",
+  "url": "https://www.ucl.ac.uk/study/international/region/europe/poland",
+  "title": "UCL: entry requirements for students from Poland (2027 entry)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "imperial-qualifications",
+  "url": "https://www.imperial.ac.uk/study/apply/undergraduate/entry-requirements/accepted-qualifications/",
+  "title": "Imperial College London: accepted qualifications (Poland, Matura)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "uoe-fees",
+  "url": "https://study.ed.ac.uk/programmes/undergraduate-fees?programme_code=UTBSCIS",
+  "title": "The University of Edinburgh: tuition fees, Computer Science (2027 entry)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "uoe-poland",
+  "url": "https://www.ed.ac.uk/studying/international/european-union-undergraduate-entry-requirements/m-s/poland",
+  "title": "The University of Edinburgh: undergraduate entry requirements, Poland",
+  "asOf": "2026-12",
+  "status": "sourced"
  }
 ]

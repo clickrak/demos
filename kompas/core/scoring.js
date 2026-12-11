@@ -213,18 +213,30 @@ export function checkOffer(offer, answers, config) {
   return out;
 }
 
+// v4.3: the country of an offer abroad (from its campus), or null for an offer in Poland.
+export const offerCountry = (offer, data) => (data.campuses || []).find(c => c.id === offer.campus)?.country || null;
+// v4.3: an offer abroad is listed only when he picked that country (where he is needed, or where he wants to live)
+// or "Europa i świat". Offers in Poland always pass.
+export function placeOk(offer, answers, data) {
+  const country = offerCountry(offer, data);
+  if (!country) return true;
+  return answers.neededWhere === country || answers.neededWhere === 'Europa i świat' || (answers.homePlaces || []).includes(country);
+}
+
 export function scoreAll(answers, data) {
   const profile = computeProfile(answers, data);
   const cards = data.opportunities.map(card => {
     const f = fitCard(profile, card, answers, data);
-    const offers = data.offers.filter(o => o.cards.includes(card.id)).map(o => ({ offer: o, check: checkOffer(o, answers, data.config) }));
+    const offers = data.offers.filter(o => o.cards.includes(card.id) && placeOk(o, answers, data)).map(o => ({ offer: o, check: checkOffer(o, answers, data.config) }));
     const paths = pathsTo(card, profile, answers, data);
+    // Offers abroad never change whether a card is reachable, so card order and slots stay the same (v4.3).
+    const home = offers.filter(o => !offerCountry(o.offer, data));
     return {
       card, ...f, band: band(f.fit, data.config), paths,
       strengthsUsed: paths.filter(p => p.kind === 'strength'),
       reasons: reasonsFor(card, profile, answers, data),
       offers,
-      reachable: offers.length === 0 || offers.some(o => o.check.reachable),
+      reachable: home.length === 0 || home.some(o => o.check.reachable),
       // Future need: his chosen main scenario when he picked one, else all three together. Never part of the fit.
       robust: answers.scenario && card.robustness[answers.scenario] ? 3 * (ROBUST[card.robustness[answers.scenario]] || 0) : Object.values(card.robustness).reduce((s, v) => s + (ROBUST[v] || 0), 0)
     };
@@ -372,7 +384,8 @@ export function declarationHelp(result, answers, data) {
     const cards = [...s.best, s.most, s.surprise].filter(Boolean);
     offers = [...new Map([...cards.flatMap(c => c.offers.map(x => x.offer)), ...(s.quick ? [s.quick.o.offer] : [])].map(o => [o.id, o])).values()];
   }
-  offers = offers.filter(o => !(o.private && answers.privateOk === 'nie'));
+  // Polish extended subjects do not open offers abroad (v4.3), so they are left out here.
+  offers = offers.filter(o => !(o.private && answers.privateOk === 'nie') && !offerCountry(o, data));
   const now = offers.map(o => ({ o, fit: subjectFit(o, ext) }));
   const free = now.filter(x => x.fit === null).map(x => x.o);
   const dep = now.filter(x => x.fit !== null);

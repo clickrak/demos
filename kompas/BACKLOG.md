@@ -1610,7 +1610,7 @@ fits the focus, take the first "next week" item that does.
 | 4.1.2 | Art: start page hero | Painted hero illustration from Gemini (round R01b, variant B) on the start page, calm light theme only; dark theme and neon/pop skins keep the line drawing. Illustration rounds run by mail with Gemini, task and Style Book in `studia/art/TASK_FOR_GEMINI.md` | Opus (Claude) + Gemini | **done 9 Dec 2026 (4.1.2)**, interactive session with Szymon |
 | 4.1.3 | Art: emblem + dark hero | Gemini R02 emblem redrawn as SVG: header logo, browser tab icon (`studia/art/emblem.svg`, light/dark), faint eight-point star inside the results compass (story and print compass); Gemini R03 dark hero on the start page in the calm dark theme | Opus (Claude) + Gemini | **done 9 Dec 2026 (4.1.3)**, interactive session with Szymon |
 | v4.2 | Languages, European studies, wider "Gdzie" screen | More language and European studies offers in Kraków; the place screen gets Germany and Great Britain, with a short "how to study there" card (set by Szymon 9 Dec 2026, see "v4.2 tasks (Languages and places)") | Sonnet + Opus | **done 10 Dec 2026 (4.2.0)**; `teachLang` badge and UKEN Stosunki międzynarodowe moved to v4.3 |
-| **v4.3** | Studying in Germany and Great Britain | First real study offers in both countries, for the most common directions (set by Szymon 9 Dec 2026) | Opus + Sonnet | **planned 11 Dec 2026** (see "v4.3 tasks"): 6–8 offers in Munich, Augsburg, London, Edinburgh (safest reading), shown only to a kid who picked that country; `teachLang` badge |
+| **v4.3** | Studying in Germany and Great Britain | First real study offers in both countries, for the most common directions (set by Szymon 9 Dec 2026) | Opus + Sonnet | **done 11 Dec 2026 (4.3.0)**: 7 offers in Munich, Augsburg, London, Edinburgh (safest reading), shown only to a kid who picked that country; `teachLang` badge; A3 (UKEN Stosunki międzynarodowe) moved to a later release |
 | v4.4 (was v4.2) | Major, part 3: GUS pay (6) | GUS 2024 pay for the 25 cards on `gus-2020` and the 12 without pay, then delete `gus-2020` (ST5); Plan A text in "v4.1 tasks", unchanged. Needs the GUS XLSX in `kompas/tools/` (Szymon) | Sonnet + Opus | moved from v4.1 on 6 Dec 2026 (gate G0: no XLSX); re-checked 7 Dec: still no XLSX, tonight's fallback is fix 4.1.1 (see "v4.2 tasks"); re-checked 8 Dec: still no XLSX, waiting (fix 4.1.4 only if Szymon decides on `awf-wf`; 4.1.2 and 4.1.3 were taken by the art rounds on 9 Dec; re-checked 9 Dec: still waiting) |
 | v4.5 (was v4.3) | Major, part 4: UJ thresholds (5) | UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable. Needs the official UJ results saved in `kompas/tools/` | Opus + Sonnet | split from v4.1 on 6 Dec 2026; renumbered v4.2 → v4.3 the same night (Plan B) (UJ pages do not open for the night runs) |
 
@@ -3214,7 +3214,7 @@ At most two Sonnet calls (A2 data, A2 ua texts + new UI strings); Opus reviews b
 - **Snapshot:** persona B has `neededWhere` "Europa i świat", so kid B will list the new offers. That is the only expected change;
   any change in a kid's top cards, fits or slots is a bug: stop and look.
 
-- [ ] **A1 (Opus, 25 min) Structure and screen.** Files: `core/scoring.js` (`placeOk`, line 220, `declarationHelp`), `studia/app.js`,
+- [x] **A1 (Opus, 25 min) Structure and screen.** Files: `core/scoring.js` (`placeOk`, line 220, `declarationHelp`), `studia/app.js`,
   `core/export.js`, `tests/syntax.mjs`, `tests/run.mjs`, `studia/i18n/{pl,ua,en}.json`, `studia/style.css` (badge only if needed).
   - Card detail (`app.js` around line 844–864 and 1487–1499): offers abroad go under their own heading after "W Krakowie":
     new key `app.card.abroad` = "Za granicą" / "За кордоном" / "Abroad". Kraków and Gdańsk/Rzeszów stay where they are.
@@ -3232,7 +3232,7 @@ At most two Sonnet calls (A2 data, A2 ua texts + new UI strings); Opus reviews b
   - New user-facing text only through `t()`, with a string in pl, ua and en (rule UK-G); add the rows to `review-ua.md` / `review-en.md`
     as the earlier releases did.
   - Check: all tests; `#/zasieg` → tap Niemcy → a card that has a German offer shows it under "Za granicą"; untap → gone.
-- [ ] **A2 (Sonnet, 40 min; Opus reviews 10 min) The offers.** Files: `offers.json`, `campuses.json`, `sources.json`,
+- [x] **A2 (Sonnet, 40 min; Opus reviews 10 min) The offers.** Files: `offers.json`, `campuses.json`, `sources.json`,
   `studia/i18n/ua/offers.json`, `tools/coverage_radar.py` (mapping line per new id, same field as the Kraków twin).
   **6 to 8 offers, at least one per city, at most two.** Only from official university pages opened tonight (course page for
   `url`; the university's own fees and entry pages for `cost` and the matura line). What a page does not confirm is left out and
@@ -3253,15 +3253,30 @@ At most two Sonnet calls (A2 data, A2 ua texts + new UI strings); Opus reviews b
   stay as written". English: nothing (offers stay Polish in English).
   **Bonus, only if a UK page confirms it:** the `uk.matura` line of the abroad card (4.2 left it without a source) gets that page as
   `sourceId` and a text like "uczelnie w UK przyjmują maturę; każda podaje swoje wymagania" (pl, ua, en).
-- [ ] **A3 (Sonnet, 10 min; only if time) UKEN Stosunki międzynarodowe** (moved from v4.2): campus `uken`, cards `ue`, source
+- [ ] **A3 (Sonnet, 10 min; only if time) UKEN Stosunki międzynarodowe** (**moved to a later release**, 11 Dec: not done tonight) (moved from v4.2): campus `uken`, cards `ue`, source
   `uken-inf-2026` ("polski i język obcy"), url = IRK page if it opens; ua overlay; radar mapping `PSY` like the UJ twin.
-- [ ] **SR (Opus, 20 min) Review and release 4.3.0.** All tests (`snapshot.mjs`, `syntax.mjs`, `run.mjs` 42 of 42, `liceum.mjs`,
+- [x] **SR (Opus, 20 min) Review and release 4.3.0.** All tests (`snapshot.mjs`, `syntax.mjs`, `run.mjs` 42 of 42, `liceum.mjs`,
   `liceum_ui.py`, `ui_text.py`, `UI_LANG=ua|en ui_text.py`, `parent_print.py` one page, radar). `snapshot.mjs`: only kid B may change
   (offers abroad; A3 may touch kids with `ue` in results or the declaration helper); compare card order, fits and slots by script as
   4.2 did; then `--update`. `ui_text.py`: Polish screens change only where an offer was added or by the version; then `--update`.
   Browser: `#/zasieg` and a card with an offer abroad, pl/ua/en × three looks × 375/1280 px, nothing wider than the screen, no script
   errors. Version 4.3.0 in the four places, `dataVersion` = today. Spec doc "Tab 1": short "Kompas Studia v4.3.0" section. Tick the
   tasks, set the release table row, push to main.
+
+**Done 11 Dec 2026 (4.3.0), coder's notes:**
+- Offers (7): TUM Informatik and Maschinenwesen (München), Universität Augsburg Informatik and Betriebswirtschaftslehre (shown as
+  "Zarządzanie"), UCL Computer Science (London), Imperial College Economics, Finance and Data Science (London), University of Edinburgh
+  Computer Science (4 years). New campuses `tum`, `uni-augsburg`, `ucl`, `imperial`, `uoe` with `country`. Sources: `tum-fees`,
+  `augsburg-fees`, `ucl-poland`, `imperial-qualifications`, `uoe-fees`, `uoe-poland` (the last one also on the `uk.matura` line, bonus done).
+- Not confirmed on the pages, so left out: the exact German level at TUM (the page only says "Sprachnachweis: Deutsch"); whether EU
+  students pay no tuition at TUM (the page says only that students from outside the EU pay); the Edinburgh fee amount (the page shows
+  none: the offer says "kwotę podaje strona uczelni"); the Matura grade for UCL Computer Science (UCL's Poland page gives only the
+  general minimum; the course asks for more, with maths). The Augsburg C1 and "open admission" lines come from a summarised page read:
+  check them on the page when convenient.
+- Scoring: one allowed change: `placeOk` + `offerCountry` in `core/scoring.js`. Offers abroad never change `reachable`, so card order,
+  fits and slots stay the same (checked by script for kid B, plus a new `run.mjs` check). The declaration helper skips offers abroad.
+- The "all places" list on the results stays the Polish list (campuses abroad show only on their offers), so the Polish UI is unchanged.
+- Snapshot: only kid B changed (a "Za granicą" line in the export); updated.
 
 **Not in v4.3:** Kraków offers taught in English (badge on old offers), more countries, more cities. GUS pay (v4.4) and UJ thresholds
 (v4.5) still wait for files from Szymon.
