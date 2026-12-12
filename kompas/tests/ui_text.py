@@ -36,6 +36,7 @@ with sync_playwright() as p:
             t = pg.evaluate("(()=>{const hid=[...document.querySelectorAll('[data-onlylang][hidden]')].map(e=>[e,e.parentNode,e.nextSibling]);hid.forEach(([e])=>e.remove());const out=[...document.querySelectorAll('header.top, main, footer.foot')].map(e=>e.innerText).join('\\n');hid.forEach(([e,p,n])=>p.insertBefore(e,n));return out})()")
             t = '\n'.join(l.strip() for l in t.split('\n') if l.strip())  # ignore blank lines and indentation
             t = re.sub(r'127\.0\.0\.1:\d+', 'HOST', t)  # the parent page prints the address; the test server port changes (v3.10)
+            t = re.sub(r'rozkład na \d{4}-\d{2}-\d{2}', 'rozkład na <data>', t)  # the weekly GTFS bot changes this date (v4.4 N0)
             out[f'{ki}/{r}'] = h(re.sub(r'v\d+\.\d+\.\d+', 'vX.Y.Z', t)); texts[f'{ki}/{r}'] = t  # the version number does not count (v3.5)
         if errs: print('JS errors', ki, errs[:2])
     b.close()
