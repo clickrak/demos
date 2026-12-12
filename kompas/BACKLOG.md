@@ -1641,7 +1641,7 @@ fits the focus, take the first "next week" item that does.
 | 4.1.3 | Art: emblem + dark hero | Gemini R02 emblem redrawn as SVG: header logo, browser tab icon (`studia/art/emblem.svg`, light/dark), faint eight-point star inside the results compass (story and print compass); Gemini R03 dark hero on the start page in the calm dark theme | Opus (Claude) + Gemini | **done 9 Dec 2026 (4.1.3)**, interactive session with Szymon |
 | v4.2 | Languages, European studies, wider "Gdzie" screen | More language and European studies offers in Kraków; the place screen gets Germany and Great Britain, with a short "how to study there" card (set by Szymon 9 Dec 2026, see "v4.2 tasks (Languages and places)") | Sonnet + Opus | **done 10 Dec 2026 (4.2.0)**; `teachLang` badge and UKEN Stosunki międzynarodowe moved to v4.3 |
 | **v4.3** | Studying in Germany and Great Britain | First real study offers in both countries, for the most common directions (set by Szymon 9 Dec 2026) | Opus + Sonnet | **done 11 Dec 2026 (4.3.0)**: 7 offers in Munich, Augsburg, London, Edinburgh (safest reading), shown only to a kid who picked that country; `teachLang` badge; A3 (UKEN Stosunki międzynarodowe) moved to a later release |
-| **v4.4** | Recruitment calendar 2027 + open days (v5.0 proposal item 4) | One timeline page `#/kalendarz`: matura 2027 dates (CKE), declaration deadline, recruitment windows and open days 2027 of the 5 big Kraków universities where officially published; "Najbliższe terminy" (next 3) on `#/rodzic` (planned 12 Dec 2026, see "v4.4 tasks (Calendar 2027)") | Sonnet (data) + Opus | planned 12 Dec 2026 (GUS pay and UJ thresholds blocked; v5.0 proposal item 4, not yet agreed: Szymon can stop it before 22:45) |
+| **v4.4** | Recruitment calendar 2027 + open days (v5.0 proposal item 4) | One timeline page `#/kalendarz`: matura 2027 dates (CKE), declaration deadline, recruitment windows and open days 2027 of the 5 big Kraków universities where officially published; "Najbliższe terminy" (next 3) on `#/rodzic` (planned 12 Dec 2026, see "v4.4 tasks (Calendar 2027)") | Sonnet (data) + Opus | **done 12 Dec 2026 (4.4.0)**: CKE dates, UJ open day 19 Mar 2027, AGH and UKEN recruitment period; other open days and UJ, UJ CM, UEK, PK recruitment not yet published ("nieogloszone"); K3 (open day in "Mój plan") moved to a later release |
 | v4.5 (was v4.4, v4.2) | Major, part 3: GUS pay (6) | GUS 2024 pay for the 25 cards on `gus-2020` and the 12 without pay, then delete `gus-2020` (ST5); Plan A text in "v4.1 tasks", unchanged. Needs the GUS XLSX in `kompas/tools/` (Szymon) | Sonnet + Opus | moved from v4.1 on 6 Dec 2026 (gate G0: no XLSX); re-checked 7 Dec: still no XLSX, tonight's fallback is fix 4.1.1 (see "v4.2 tasks"); re-checked 8 Dec: still no XLSX, waiting (fix 4.1.4 only if Szymon decides on `awf-wf`; 4.1.2 and 4.1.3 were taken by the art rounds on 9 Dec; re-checked 9 Dec: still waiting) |
 | v4.6 (was v4.5, v4.3) | Major, part 4: UJ thresholds (5) | UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable. Needs the official UJ results saved in `kompas/tools/` | Opus + Sonnet | split from v4.1 on 6 Dec 2026; renumbered v4.2 → v4.3 the same night (Plan B) (UJ pages do not open for the night runs) |
 
@@ -3349,11 +3349,11 @@ dates + AGH and UJ only; never ship half a task.**
   the app language code stays `ua`). Past dates are shown muted (the browser's own clock; no network).
 - The Polish flow, scoring and export do not change (rule 4); `snapshot.mjs` must stay unchanged unless K3 runs.
 
-- [ ] **N0 (Opus, 10 min, always first) Make `ui_text.py` stable against the weekly GTFS date.** File `tests/ui_text.py` only. Before
+- [x] **N0 (Opus, 10 min, always first) Make `ui_text.py` stable against the weekly GTFS date.** File `tests/ui_text.py` only. Before
   hashing a screen, replace the date after "rozkład na " (regex `rozkład na \d{4}-\d{2}-\d{2}`) with "rozkład na <data>". Then
   `--update` and run again (must pass). Check first that the only differences are that date (as the planner found). Commit alone:
   "Kompas tests: ui_text ignores the weekly GTFS date". No version change.
-- [ ] **K1 (Sonnet, 35 min; Opus checks 2 sources) The dates.** Files: `studia/data/calendar.json` (new), `studia/data/sources.json`,
+- [x] **K1 (Sonnet, 35 min; Opus checks 2 sources) The dates.** Files: `studia/data/calendar.json` (new), `studia/data/sources.json`,
   `studia/data/config.json` (only the `declarationDeadline` source, see below). Only official pages opened tonight, each as a source
   with `asOf` = today; open them through a web search in the same run (direct links are often refused otherwise).
   - National: CKE "Komunikat o harmonogramie … egzaminu maturalnego w 2027 r." (cke.gov.pl; news sites such as interia.pl and
@@ -3364,7 +3364,7 @@ dates + AGH and UJ only; never ship half a task.**
     and the 2027/28 recruitment window (first round sign-up start and end) **only if** the university's own page or resolution gives it.
     Not published → one `nieogloszone` entry with the official open-day or recruitment page.
   - Give the Sonnet helper this list, the entry format above, and the rule "no date without an official page".
-- [ ] **K2 (Opus, 35 min; ua and en strings by one Sonnet call) The screen.** Files: `studia/app.js`,
+- [x] **K2 (Opus, 35 min; ua and en strings by one Sonnet call) The screen.** Files: `studia/app.js`,
   `studia/style.css` (only if needed), `studia/i18n/{pl,ua,en}.json`, `studia/i18n/review-ua.md`, `review-en.md`, `tests/syntax.mjs`,
   `tests/ui_text.py` (add `kalendarz` to `ROUTES`).
   - New route `#/kalendarz` (like `ukrScreen`, `app.js` lines 194–202): title "Kalendarz 2027", a simple vertical timeline sorted by
@@ -3381,17 +3381,36 @@ dates + AGH and UJ only; never ship half a task.**
   - `syntax.mjs`: `calendar.json` entries have a known `kind`, a valid ISO date (or `dateFrom` ≤ `dateTo`), or `status` `nieogloszone`
     with no date; `campus` resolves; `sourceId` resolves and its source has an http(s) `url`.
   - Check: `#/kalendarz` with kid 0 and kid 7, both chips; `#/rodzic` print preview one page.
-- [ ] **K3 (Opus, 10 min; only if time) Open day date in "Mój plan".** `core/scoring.js` `planItems` (line ~348): the `dni` step uses
+- [ ] **K3 (Opus, 10 min; only if time) → moved to a later release (12 Dec 2026: kept scoring and export unchanged tonight)** Open day date in "Mój plan".** `core/scoring.js` `planItems` (line ~348): the `dni` step uses
   the calendar date of that institution as `when` if there is one (else the old text). `planItems` must get the calendar via `data`
   (`data.calendar`, empty array by default, so Liceum and old tests do not break). This changes the export of some kids: diff old and
   new output, only the `dni` line may change; list the kids in the commit. Drop K3 first if time or usage is tight.
-- [ ] **SR (Opus, 20 min) Review and release 4.4.0.** All tests: `snapshot.mjs` (unchanged, or only the `dni` line with K3, then
+- [x] **SR (Opus, 20 min) Review and release 4.4.0.** All tests: `snapshot.mjs` (unchanged, or only the `dni` line with K3, then
   `--update`), `syntax.mjs`, `run.mjs` 42 of 42, `liceum.mjs`, `liceum_ui.py`, `ui_text.py` (Polish: only the new menu buttons on
   `wyniki`, the new block on `rodzic`, the new `kalendarz` screen and the version; diff first, then `--update`),
   `UI_LANG=ua|en ui_text.py`, `parent_print.py` (1 page), radar. Browser: `#/kalendarz`, `#/rodzic`, pl/ua/en × three looks ×
   375/1280 px, nothing wider than the screen, no script errors (the GoatCounter call blocked by the sandbox is expected). Version 4.4.0
   in the four places (search "4.3.0" in `kompas/studia`), `dataVersion` = today. Spec doc "Tab 1": short "Kompas Studia v4.4.0"
   section. Tick the tasks, set the release table row, push to main (`git pull --rebase` first).
+
+**v4.4 – Calendar 2027: DONE 12 Dec 2026 (4.4.0).** No answer from Szymon by 22:45, so the coder took the safest reading (yes to item 4;
+the 5 big universities). N0: `ui_text.py` hides the weekly GTFS date (only that date differed; checked by a full text diff).
+K1: `studia/data/calendar.json` (16 entries) and 12 sources opened tonight, `asOf` 2026-12. National (CKE, BIP copy of the
+20 Aug 2026 communiqué, read twice): written exams 4–24 May 2027, oral window 6–31 May, results 9 July 2027; the declaration deadline
+7 Feb 2027 is in the separate CKE "Informacja" (footnote: 8 Feb also allowed, 7 Feb is a Sunday; shown as a note). `declarationDeadline`
+now points to `cke-informacja-2027`; `otou-matura` removed (no longer used). Universities: **UJ open day 19 March 2027** (dzien-otwarty.uj.edu.pl);
+**AGH and UKEN: recruitment period 1 June – 30 September 2027** from their senate resolutions (whole period, not the IRK sign-up days;
+the screen says so). Not published yet ("nieogloszone", with the official page): open days of AGH, UEK, PK, UKEN; recruitment of UJ and
+UJ CM (UJ: details "at the beginning of 2027"). **To check by hand:** UEK first-cycle PDF (attachment 8808 on bip.uek.krakow.pl, the
+reader refused the long URL) and PK Uchwała nr 83 of 25 Nov 2026 (bip.malopolska.pl, robots): both may already hold 2027/28 dates.
+K2: `#/kalendarz` (timeline, chips "Wszystkie uczelnie" / "Moje uczelnie", "strona ↗", past dates muted), buttons in the results menu
+and the file block, "Najbliższe terminy" (3) on `#/rodzic` (still one A4 page in pl, ua, en). 27 `app.cal.*` strings in pl/ua/en
+(Sonnet, reviewed: stars are on studies, top 3 are directions). `syntax.mjs` checks the calendar. Review: all tests pass
+(snapshot 30 kids unchanged, run 42 of 42, liceum, liceum_ui, ui_text pl 60 screens, ua, en, parent_print), radar unchanged.
+Browser: pl/ua/en × three looks × 375/1280 px, kid 0 and kid 7, both chips: nothing wider than the screen, no script errors.
+Seen but not changed (older than v4.4): on `#/wyniki` at 375 px the page is 1–3 px wider for about 3 s while the road drawing animates
+(same on 4.3.0); the back button on `#/slownik`, `#/ukraina`, `#/zrodla` shows two arrows ("← ← Wróć", the `.nav` arrow plus the text).
+K3 moved to a later release.
 
 **Not in v4.4:** Polish cities beyond Kraków, other universities (AKF, URK, UR, PK branches), open days of licea (Liceum's roadmap),
 reminders or notifications (would need a network call).
