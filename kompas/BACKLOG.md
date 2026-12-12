@@ -1472,6 +1472,7 @@ Liceum has its own roadmap (Part 1); do not touch Liceum work here, but reuse sh
 ### Major goals
 
 Set by the weekend review task (it writes this list; planners keep it and plan minors toward the current goal).
+- **Weekend review 12 Dec 2026: v5.0 proposal written below (not yet agreed); goals below stay active until Szymon answers.**
 - **v4.0 part 1 (points estimate for AGH) done 5 Dec 2026 (4.0.0); v4.1 (official `url` for the 27 offers, Plan B) done 6 Dec 2026 (4.1.0).**
 - **Next (Szymon, 9 Dec 2026, evening): v4.2 languages, European studies and a wider "Gdzie" screen, then v4.3 study offers in Germany and Great Britain.**
   Then v4.4 GUS 2024 pay (was v4.2, waits for the XLSX in `kompas/tools/`) and v4.5 UJ thresholds (was v4.3).
@@ -1534,7 +1535,35 @@ Set by the weekend review task (it writes this list; planners keep it and plan m
 
 **For v4.0 (set by Szymon 24 Nov 2026):** exact thresholds (item 5, SD5 UJ and UJ CM), GUS 2024 pay (item 6 and ST5), the points estimate (item 8).
 
-#### v4.0 main improvements: weekend review 5 Dec 2026 (PROPOSAL, NOT YET AGREED)
+#### v5.0 main improvements: weekend review 12 Dec 2026 (PROPOSAL, NOT YET AGREED)
+
+> **Proposal, not yet agreed.** Sent to Szymon on 12 Dec 2026 with 5 questions; no answer yet. The active goals stay as they
+> are (Major goals above: v4.4 GUS pay, v4.5 UJ thresholds, both waiting for files from Szymon). Planners may use the order below
+> only when the active items are blocked. Everything else waits for Szymon's yes.
+
+State at review: `appVersion` 4.3.0 (v4.0 shipped 5 Dec, so the next major is v5.0). Translation track v3.1–v3.7 all live, no native
+reader yet (UA or EN; `studia/i18n/REVIEWED.md`). Points estimate covers the 11 AGH offers only. 25 cards still on `gus-2020`.
+7 offers abroad (München, Augsburg, London, Edinburgh). No GUS XLSX and no saved UJ results in `kompas/tools/`.
+
+1. GUS 2024 pay for the 25 cards on `gus-2020` and the 12 without pay, then delete `gus-2020` (= v4.4). Data · S · Sonnet (needs the XLSX)
+2. UJ + UJ CM 2026 thresholds, UJ in the points estimate (= v4.5). Data + Functionality · L · Opus + Sonnet (needs UJ pages saved)
+3. Points estimate for UEK, PK, UKEN where the rules and 2026 thresholds are public. Functionality · M · Opus
+4. Recruitment calendar 2027 (declaration 7 Feb, matura May, sign-ups June–July) as a simple timeline + open days 2027 per university, also on `#/rodzic`. Data + UI · M · Sonnet + Opus
+5. Translation check: a native reader goes through `review-ua.md` and `review-en.md`, fixes applied, AI notice removed. M · Sonnet (needs a person)
+6. Ukraine stream for every university (v3.7 covered 7), plus the 3 open questions of "Ukrainian version". Data · M · Opus
+7. More Polish cities: Katowice and Warsaw offers for the top cards. Data · L · Opus + Sonnet
+8. Abroad round 2: `teachLang` badge on Kraków courses taught in English, UKEN Stosunki międzynarodowe (A3), 1–2 more offers per city. Data · M · Sonnet
+9. Aleks test round: Aleks opens his saved file in 4.3, taps "fits / does not fit", fixes for what he flags. UI · S · Opus
+10. French interface (`?lang=fr`, as v3.4 English). UI · M · Sonnet + Opus
+
+Proposed split. **This week (13–19 Dec):** 4 → 1 → 3 → 8 (1 only if the XLSX is there). **Next week (20–26 Dec):** 2, 9, 5, 6.
+**v6.0:** 7, 10. Older proposal of 5 Dec (below) is replaced by this one; its items 1–3 shipped or are v4.4/v4.5.
+
+**Questions sent to Szymon (12 Dec):** (1) top items; (2) what to drop; (3) is the split fine; (4) can he save the GUS XLSX and
+UJ results pages in `kompas/tools/`; (5) the Ukrainian open questions: who reads UA and EN, who the reader is, "ukraiński" as a
+skill for Polish speakers.
+
+#### v4.0 main improvements: weekend review 5 Dec 2026 (PROPOSAL, NOT YET AGREED; replaced by the 12 Dec proposal)
 
 > **Proposal, not yet agreed.** Sent to Szymon on 5 Dec 2026, with no answer so far. Planners keep the agreed v4.0 core above
 > (thresholds, pay, points estimate) as the active goal. They may use the order below for those three items only. Items 4–10 wait
