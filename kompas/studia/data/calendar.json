@@ -1,0 +1,116 @@
+{
+ "note": "Kompas Studia v4.4: dates for 2027 from official pages only (CKE, universities). Entries with status nieogloszone have no date yet. Labels come from t('app.cal.kind.<kind>'); names stay Polish.",
+ "asOf": "2026-12-12",
+ "entries": [
+  {
+   "id": "deklaracja-2027",
+   "kind": "deklaracja",
+   "date": "2027-02-07",
+   "sourceId": "cke-informacja-2027"
+  },
+  {
+   "id": "matura-2027-start",
+   "kind": "matura-start",
+   "date": "2027-05-04",
+   "sourceId": "cke-harmonogram-2027"
+  },
+  {
+   "id": "matura-2027-ustne",
+   "kind": "matura-ustne",
+   "dateFrom": "2027-05-06",
+   "dateTo": "2027-05-31",
+   "sourceId": "cke-harmonogram-2027"
+  },
+  {
+   "id": "matura-2027-end",
+   "kind": "matura-end",
+   "date": "2027-05-24",
+   "sourceId": "cke-harmonogram-2027"
+  },
+  {
+   "id": "matura-2027-wyniki",
+   "kind": "matura-wyniki",
+   "date": "2027-07-09",
+   "sourceId": "cke-harmonogram-2027"
+  },
+  {
+   "id": "uj-dzien-otwarty-2027",
+   "kind": "dzien-otwarty",
+   "date": "2027-03-19",
+   "campus": "uj-centrum",
+   "sourceId": "uj-dzien-otwarty-2027"
+  },
+  {
+   "id": "uj-rekrutacja-2027",
+   "kind": "rekrutacja",
+   "campus": "uj-centrum",
+   "status": "nieogloszone",
+   "sourceId": "uj-rekrutacja-2027"
+  },
+  {
+   "id": "ujcm-rekrutacja-2027",
+   "kind": "rekrutacja",
+   "campus": "ujcm-lekarski",
+   "status": "nieogloszone",
+   "sourceId": "uj-rekrutacja-2027"
+  },
+  {
+   "id": "agh-rekrutacja-2027",
+   "kind": "rekrutacja",
+   "dateFrom": "2027-06-01",
+   "dateTo": "2027-09-30",
+   "campus": "agh",
+   "sourceId": "agh-uchwala-rekrutacja-2027"
+  },
+  {
+   "id": "agh-dzien-otwarty-2027",
+   "kind": "dzien-otwarty",
+   "campus": "agh",
+   "status": "nieogloszone",
+   "sourceId": "agh-rekrutacja"
+  },
+  {
+   "id": "uken-rekrutacja-2027",
+   "kind": "rekrutacja",
+   "dateFrom": "2027-06-01",
+   "dateTo": "2027-09-30",
+   "campus": "uken",
+   "sourceId": "uken-uchwala-rekrutacja-2027"
+  },
+  {
+   "id": "uken-dzien-otwarty-2027",
+   "kind": "dzien-otwarty",
+   "campus": "uken",
+   "status": "nieogloszone",
+   "sourceId": "uken-dzien-otwarty"
+  },
+  {
+   "id": "uek-dzien-otwarty-2027",
+   "kind": "dzien-otwarty",
+   "campus": "uek",
+   "status": "nieogloszone",
+   "sourceId": "uek-dzien-otwarty"
+  },
+  {
+   "id": "uek-rekrutacja-2027",
+   "kind": "rekrutacja",
+   "campus": "uek",
+   "status": "nieogloszone",
+   "sourceId": "uek-rekrutacja-2027"
+  },
+  {
+   "id": "pk-dzien-otwarty-2027",
+   "kind": "dzien-otwarty",
+   "campus": "pk",
+   "status": "nieogloszone",
+   "sourceId": "pk-rekrutacja"
+  },
+  {
+   "id": "pk-rekrutacja-2027",
+   "kind": "rekrutacja",
+   "campus": "pk",
+   "status": "nieogloszone",
+   "sourceId": "pk-akty-rekrutacja-2027"
+  }
+ ]
+}

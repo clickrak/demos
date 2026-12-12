@@ -1,12 +1,5 @@
 [
  {
-  "id": "otou-matura",
-  "url": "https://www.otouczelnie.pl/matura",
-  "title": "Matura 2027, deklaracje",
-  "asOf": "2026-11",
-  "status": "sourced"
- },
- {
   "id": "otou-psych",
   "url": "https://www.otouczelnie.pl/uczelnia_dzial/837/Psychologia",
   "title": "Psychologia UJ",
@@ -843,6 +836,90 @@
   "id": "uoe-poland",
   "url": "https://www.ed.ac.uk/studying/international/european-union-undergraduate-entry-requirements/m-s/poland",
   "title": "The University of Edinburgh: undergraduate entry requirements, Poland",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "cke-harmonogram-2027",
+  "url": "https://bip.cke.gov.pl/attachments/download/10422",
+  "title": "CKE: Komunikat dyrektora CKE z 20 sierpnia 2026 r. o harmonogramie egzaminu ósmoklasisty i egzaminu maturalnego w 2027 r.",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "cke-informacja-2027",
+  "url": "https://www.gov.pl/attachment/e8395d63-e923-4014-942e-45cecb637f92",
+  "title": "CKE: Informacja o sposobie organizacji i przeprowadzania egzaminu maturalnego (od 2026/2027), deklaracja do 7 lutego 2027",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "uj-dzien-otwarty-2027",
+  "url": "https://dzien-otwarty.uj.edu.pl/",
+  "title": "Uniwersytet Jagielloński: Dzień Otwarty UJ, 19 marca 2027",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "uj-rekrutacja-2027",
+  "url": "https://rekrutacja.uj.edu.pl/rekrutacja/2027-28",
+  "title": "Uniwersytet Jagielloński: Rekrutacja 2027/28",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "agh-uchwala-rekrutacja-2027",
+  "url": "https://rekrutacja.agh.edu.pl/wp-content/uploads/2026/06/uchwala_2027_2028_warunki_rekrutacji.pdf",
+  "title": "AGH: Uchwała nr 82/2026 Senatu AGH z 27 maja 2026 r. (warunki rekrutacji 2027/2028)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "agh-rekrutacja",
+  "url": "https://rekrutacja.agh.edu.pl/",
+  "title": "AGH: Centrum Rekrutacji",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "uek-dzien-otwarty",
+  "url": "https://dzienotwarty.uek.krakow.pl/",
+  "title": "UEK: Dzień Otwarty Uniwersytetu Ekonomicznego w Krakowie",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "uek-rekrutacja-2027",
+  "url": "https://bip.uek.krakow.pl/artykul/warunki-i-tryb-rekrutacji-na-i-rok-stacjonarnych-i-niestacjonarnych-studiow-pierwszego-i-drugiego-stopnia-oraz-jednolitych-studiow-magisterskich-w-roku-akademickim-2027-28",
+  "title": "UEK BIP: Warunki i tryb rekrutacji w roku akademickim 2027/28",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "pk-rekrutacja",
+  "url": "https://rekrutacja.pk.edu.pl/",
+  "title": "Politechnika Krakowska: Portal rekrutacyjny",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "pk-akty-rekrutacja-2027",
+  "url": "https://rekrutacja.pk.edu.pl/akty-prawne/",
+  "title": "Politechnika Krakowska: Akty prawne rekrutacji (2027/28)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "uken-dzien-otwarty",
+  "url": "https://www.uken.krakow.pl/565-dzien-otwarty",
+  "title": "UKEN: Dzień Otwarty",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "uken-uchwala-rekrutacja-2027",
+  "url": "https://bip.uken.krakow.pl/wp-content/uploads/sites/11/2026/04/Uchwa%C5%82a-numer-4.27.04.2026.pdf",
+  "title": "UKEN: Uchwała nr 4.27.04.2026 Senatu UKEN z 27 kwietnia 2026 r. (rekrutacja 2027/2028)",
   "asOf": "2026-12",
   "status": "sourced"
  }
