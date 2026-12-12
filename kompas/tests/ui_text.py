@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 SNAP = ROOT / 'tests/snapshots/pl-ui.json'
 KIDS = [0, 7, 21]  # indexes into personas.json
-ROUTES = ['start','pewnosc','matura','jezyki','zajecia','sytuacje','styl','wartosci','mocne','odbicie','sily','karty','dlugosc','zasieg','niepokoj','refleksja','kompas','wyniki','rodzic']
+ROUTES = ['start','pewnosc','matura','jezyki','zajecia','sytuacje','styl','wartosci','mocne','odbicie','sily','karty','dlugosc','zasieg','niepokoj','refleksja','kompas','wyniki','rodzic','kalendarz']
 JS = """import {readFileSync} from 'node:fs';import {scoreAll} from '%s/core/scoring.js';import {buildMarkdown} from '%s/core/export.js';
 const j=p=>JSON.parse(readFileSync('%s/'+p));
 const data={dimensions:j('core/dimensions.json'),strengths:j('core/strengths.json'),config:j('studia/data/config.json'),questions:j('studia/data/questions.json'),opportunities:j('studia/data/opportunities.json'),offers:j('studia/data/db/pl/krakow/offers.json'),campuses:j('studia/data/db/pl/krakow/campuses.json'),sources:j('studia/data/sources.json'),scenarios:j('studia/data/scenarios.json')};

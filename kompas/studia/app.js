@@ -1,4 +1,4 @@
-// Kompas Studia v4.3.0. Screens, navigation, results, export.
+// Kompas Studia v4.4.0. Screens, navigation, results, export.
 import { scoreAll, provenStrengths, pathSteps, planFocus, planItems, WHERE, isWhere, proofText, declarationHelp, compareIds, subjectFit, ukraineInResults, estimatePoints, pointOffers, pointSubjects, offerCountry } from '../core/scoring.js';
 import { buildMarkdown, fileName, parseSaved, payLabel } from '../core/export.js';
 import { icon, scenArt, FORCE_ICON } from './icons.js';
@@ -10,7 +10,7 @@ import { overlay } from '../core/overlay.js';
 
 const $app = document.getElementById('app');
 const TEST = new URLSearchParams(location.search).has('test');
-let data, A, glossary = [], ukrPage = { lines: [] }, dataPl = null, dataOv = {}; // dataOv[lang][kind] = overlay file
+let data, A, glossary = [], ukrPage = { lines: [] }, calendar = [], calMine = false, dataPl = null, dataOv = {}; // dataOv[lang][kind] = overlay file
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const today = () => new Date().toISOString().slice(0, 10);
@@ -35,6 +35,7 @@ async function load() {
   const [pl, ua, cpl, cua, en, cen] = await Promise.all(['i18n/pl.json', 'i18n/ua.json', '../core/i18n/pl.json', '../core/i18n/ua.json', 'i18n/en.json', '../core/i18n/en.json'].map(f => fetch(f).then(r => (r.ok ? r.json() : {})).catch(() => ({}))));
   loadDict('pl', { ...cpl, ...pl }); loadDict('ua', { ...cua, ...ua }); loadDict('en', { ...cen, ...en });
   glossary = await fetch('i18n/glossary.json').then(r => (r.ok ? r.json() : [])).catch(() => []);
+  calendar = await fetch('data/calendar.json').then(r => (r.ok ? r.json() : { entries: [] })).then(j => j.entries || []).catch(() => []); // v4.4: dates 2027, each with a source
   ukrPage = await fetch('data/ukraina.json').then(r => (r.ok ? r.json() : { lines: [] })).catch(() => ({ lines: [] })); // v3.7: route D facts, each with a source
   setLang(new URLSearchParams(location.search).get('lang'));
   A = blank();
@@ -194,12 +195,14 @@ const glossaryScreen = { id: 'slownik', ch: null, view: vGlossary };
 const ukrScreen = { id: 'ukraina', ch: null, view: vUkraine }; // v3.7: information page for a holder of a Ukrainian school certificate
 const srcScreen = { id: 'zrodla', ch: null, view: vSources }; // v3.8: every source of the app on one page
 const parentScreen = { id: 'rodzic', ch: null, view: vParent }; // v3.10: one printable A4 page for the family table
+const calScreen = { id: 'kalendarz', ch: null, view: vCalendar }; // v4.4: matura and recruitment dates 2027
 function current() {
   const id = (location.hash.match(/^#\/([\w-]+)/) || [])[1] || 'start';
   if (id === 'slownik') return glossaryScreen;
   if (id === 'ukraina') return ukrScreen;
   if (id === 'zrodla') return srcScreen;
   if (id === 'rodzic') return parentScreen;
+  if (id === 'kalendarz') return calScreen;
   return screens.find(s => s.id === id) || screens[0];
 }
 
@@ -300,6 +303,48 @@ function vUkraine() {
     <div class="nav"><button class="btn ghost" data-go="start">${t('gloss.back')}</button></div>`;
 }
 
+// v4.4: "Kalendarz 2027". Static dates from data/calendar.json (CKE and five Kraków universities), each with an official source.
+// Labels come from t('app.cal.kind.*'); institution names stay Polish in every language (UK-B). Past dates use the browser clock.
+const CAL_INST = { uj: 'UJ', ujcm: 'UJ CM', agh: 'AGH', uek: 'UEK', pk: 'PK', uken: 'UKEN' };
+const calInst = e => (e.campus ? e.campus.split('-')[0] : null);
+const calStart = e => e.date || e.dateFrom || '';
+const calEnd = e => e.date || e.dateTo || '';
+function calDate(e) {
+  const f = new Intl.DateTimeFormat(LOCALE[getLang()], { day: 'numeric', month: 'long', timeZone: 'UTC' }), d = x => new Date(x + 'T00:00:00Z');
+  if (e.date) return f.format(d(e.date));
+  try { return f.formatRange(d(e.dateFrom), d(e.dateTo)); } catch { return `${f.format(d(e.dateFrom))} – ${f.format(d(e.dateTo))}`; }
+}
+const calLabel = e => (e.campus ? `${CAL_INST[calInst(e)] || e.campus}: ` : '') + t('app.cal.kind.' + e.kind) + (e.kind === 'rekrutacja' && e.dateFrom ? ' ' + t('app.cal.whole') : '');
+// His universities: of his starred offers, else of the offers in his top 3 directions.
+function calMineSet() {
+  const groups = ids => new Set(ids.map(id => data.offers.find(o => o.id === id)).filter(Boolean).map(o => o.campus.split('-')[0]));
+  const st = (A.stars || []).filter(id => data.offers.some(o => o.id === id));
+  if (st.length) return { set: groups(st), basis: 'stars' };
+  if (needResults()) return { set: new Set(), basis: 'none' };
+  const r = scoreAll(A, data);
+  return { set: groups(r.slots.best.flatMap(c => c.offers.map(x => x.offer.id))), basis: 'top' };
+}
+function calNext(n) {
+  const mine = calMineSet().set, now = today();
+  return calendar.filter(e => calStart(e) && calEnd(e) >= now && (!e.campus || mine.has(calInst(e)))).sort((a, b) => calStart(a).localeCompare(calStart(b))).slice(0, n);
+}
+function vCalendar() {
+  const m = calMineSet(), now = today(), src = id => data.sources.find(s => s.id === id);
+  const shown = calendar.filter(e => !e.campus || !calMine || m.set.has(calInst(e)));
+  const link = e => { const s = src(e.sourceId); return s ? ` <a class="small" href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="${esc(t('app.cal.page_aria', { title: s.title }))}">${t('app.cal.page')}</a>` : ''; };
+  const dated = shown.filter(e => calStart(e)).sort((a, b) => calStart(a).localeCompare(calStart(b)) || calEnd(a).localeCompare(calEnd(b)));
+  const open = shown.filter(e => !calStart(e)).sort((a, b) => calLabel(a).localeCompare(calLabel(b), 'pl'));
+  const row = e => { const past = calEnd(e) < now;
+    return `<li class="${past ? 'past' : ''}"><span class="cal-d">${esc(calDate(e))}${past ? ` <span class="small muted">· ${t('app.cal.past')}</span>` : ''}</span><span class="cal-t">${esc(calLabel(e))}${link(e)}${e.kind === 'deklaracja' ? `<br><span class="small muted">${t('app.cal.decl_note')}</span>` : ''}</span></li>`; };
+  const chips = `<div class="chips" role="group" aria-label="${t('app.cal.chips_aria')}"><button class="chip" data-calmine="0" aria-pressed="${!calMine}">${t('app.cal.chip_all')}</button><button class="chip" data-calmine="1" aria-pressed="${calMine}">${t('app.cal.chip_mine')}</button></div>`;
+  const basis = !calMine ? '' : `<p class="small muted">${m.set.size ? t(m.basis === 'stars' ? 'app.cal.mine_stars' : 'app.cal.mine_top') : t('app.cal.mine_none')}</p>`;
+  return `<span class="kicker2">${t('app.cal.kicker')}</span><h1>${t('app.cal.title')}</h1><p class="lead">${t('app.cal.lead')}</p>
+    ${chips}${basis}
+    <div class="card"><ol class="cal-list">${dated.map(row).join('')}</ol><p class="small muted">${t('app.cal.note')}</p></div>
+    ${open.length ? `<div class="card"><h3>${t('app.cal.unknown_title')}</h3><ul class="cal-open">${open.map(e => `<li>${esc(calLabel(e))} – ${t('app.cal.unknown')}${link(e)}</li>`).join('')}</ul></div>` : ''}
+    <div class="actions"><button class="btn ghost" data-go="${needResults() ? 'start' : 'kompas'}">${t('gloss.back')}</button></div>`;
+}
+
 // v3.8: "Źródła danych", like Liceum's page: every source once, title (Polish), link in a new tab, date of the data.
 function vSources() {
   const all = [...data.sources].sort((a, b) => a.title.localeCompare(b.title, 'pl'));
@@ -362,6 +407,7 @@ function vParent() {
       <section><h2>${t('app.psum.strengths')}</h2><div class="ps-chips">${strengths}</div></section>
       <section><h2>${t('app.psum.directions')}</h2><ul class="ps-dirs">${dirs}</ul></section>
       <section><h2>${t('app.psum.decl_title')}</h2><p class="small">${decl}</p><p class="small muted">${t('app.psum.decl_date', { date: esc(data.config.declarationDeadline) })}</p></section>
+      ${calNext(3).length ? `<section><h2>${t('app.cal.next_title')}</h2><ul class="ps-cal">${calNext(3).map((e, i) => `<li class="${i === 2 ? 'ps-cut2' : ''}"><b>${esc(calDate(e))}</b> ${esc(calLabel(e))}</li>`).join('')}</ul></section>` : ''}
       ${ukr.length ? `<section class="ps-cut3"><p class="small"><b>${t('app.ukr.report_title')}:</b> ${esc(ukr.map(o => `${o.name} (${shortInst(o.institution)})`).join(', '))}</p></section>` : ''}
     </div><div class="ps-col">
       <section><h2>${t('app.psum.studies')}</h2>${po.stars ? '' : `<p class="small muted">${t('app.psum.no_stars')}</p>`}${offs ? `<ul class="ps-offs">${offs}</ul>` : `<p class="small muted">${t('app.results.no_study')}</p>`}</section>
@@ -1394,7 +1440,7 @@ function vPartFile() {
   return `${partHead(PARTS[4], t('app.file.lead'))}
     ${changesSince(r)}
     <div class="actions"><button class="btn" data-export="download">${t('app.file.download')}</button><button class="btn ghost" data-export="copy">${t('app.file.copy')}</button>
-      <button class="btn ghost" data-export="print">${t('app.file.print')}</button><button class="btn ghost" data-go="wyniki">${t('app.file.full_report')}</button><button class="btn ghost" data-go="rodzic">${t('app.psum.open')}</button></div>
+      <button class="btn ghost" data-export="print">${t('app.file.print')}</button><button class="btn ghost" data-go="wyniki">${t('app.file.full_report')}</button><button class="btn ghost" data-go="rodzic">${t('app.psum.open')}</button><button class="btn ghost" data-go="kalendarz">${t('app.cal.open')}</button></div>
     <p id="msg" class="small muted" role="status"></p>
     <div class="card loadcard"><h3>${t('app.file.older')}</h3><label class="btn ghost filebtn">${t('app.file.load_md')}<input type="file" accept=".md,text/markdown,text/plain" data-load></label></div>
     ${doubt ? `<div class="card"><h3>${t('app.doubt.worry')}</h3><p>${doubt.card}</p>${A.doubtStrong ? '<p class="notice">' + t('app.doubt.help') + '</p>' : ''}</div>` : ''}
@@ -1538,7 +1584,7 @@ function vResults() {
   return `
     <h1>${t('app.results.title')}</h1><p class="small muted noprint">${t('app.results.intro')}</p>
     ${changesSince(r)}
-    <nav class="rmenu noprint" aria-label="${t('app.tabs.label')}"><button data-go="kompas">${t('app.tab.compass')}</button>${[['r-mocne', t('app.rmenu.strengths')], ['r-drogi', t('app.rmenu.roads')], ['r-opcje', t('app.rmenu.options')], ['porownanie', t('app.rmenu.compare')], ['deklaracja', t('app.rmenu.declaration')], ['r-linie', t('app.rmenu.lines')], ['r-miejsca', t('app.rmenu.places')], ['r-plik', t('app.rmenu.file')]].map(([id, t]) => `<button data-scroll="${id}">${t}</button>`).join('')}<button data-go="rodzic">${t('app.psum.open')}</button></nav>
+    <nav class="rmenu noprint" aria-label="${t('app.tabs.label')}"><button data-go="kompas">${t('app.tab.compass')}</button>${[['r-mocne', t('app.rmenu.strengths')], ['r-drogi', t('app.rmenu.roads')], ['r-opcje', t('app.rmenu.options')], ['porownanie', t('app.rmenu.compare')], ['deklaracja', t('app.rmenu.declaration')], ['r-linie', t('app.rmenu.lines')], ['r-miejsca', t('app.rmenu.places')], ['r-plik', t('app.rmenu.file')]].map(([id, t]) => `<button data-scroll="${id}">${t}</button>`).join('')}<button data-go="rodzic">${t('app.psum.open')}</button><button data-go="kalendarz">${t('app.cal.open')}</button></nav>
     <h2 id="r-mocne">${t('app.results.strengths')}</h2><div class="card reveal screen-only"><ul>${proven}</ul></div>
     <section class="print-only cutouts"><p class="small">${t('app.results.cutouts')}</p><div class="cut">${provenStrengths(A).map(x => `<div class="cutcard"><b>${esc(data.strengths.find(y => y.id === x.id).name)}</b><span>${esc(proofText(x.proof))}</span></div>`).join('')}</div></section>
     <h2 id="r-drogi">${t('app.results.roads')}</h2>
@@ -1657,6 +1703,7 @@ document.addEventListener('click', e => {
   if (d.sector !== undefined) { sectorSel = sectorSel === d.sector ? null : d.sector; render();
     if (sectorSel) setTimeout(() => document.getElementById('sec-' + sectorSel)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: d.from === 'force' ? 'start' : 'nearest' }), 30);
     return; }
+  if (d.calmine !== undefined) { calMine = d.calmine === '1'; render(); return; }
   if (d.area !== undefined) { areaFilter = d.area || null; render(); return; }
   if (d.pick !== undefined) { pickDirection(d.pick, Number(t.dataset.ang)); return; }
   if (d.goopt) { kierSel = d.goopt; location.hash = '#/w-kierunki'; return; }

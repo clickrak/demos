@@ -3,7 +3,7 @@
 Read the right column. Write a better wording in the last column where it sounds wrong, stiff or too Polish.
 HTML tags (`<b>`, `<a ...>`) and `{placeholders}` must stay as they are.
 
-Interface keys: 963, translated: 963. Data texts: 272.
+Interface keys: 989, translated: 989. Data texts: 272.
 
 | key | Polski | English | correction |
 |---|---|---|---|
@@ -970,6 +970,32 @@ Interface keys: 963, translated: 963. Data texts: 272.
 | `app.points.note` | To szacunek: progi co roku są inne, a matura dopiero w maju 2027. | This is only an estimate: thresholds change every year, and the matura is not until May 2027. |  |
 | `app.points.parent` | Dla rodzica: szacunek punktów służy do planowania, nie do presji. | For parents: the points estimate is for planning, not for pressure. |  |
 | `app.compare.row_points` | Twoje punkty (szacunek) | Your points (estimate) |  |
+| `app.cal.kicker` | Terminy | Dates |  |
+| `app.cal.title` | Kalendarz 2027 | Calendar 2027 |  |
+| `app.cal.lead` | Najważniejsze daty matury i rekrutacji na studia w 2027 roku. Tylko daty z oficjalnych stron: CKE i uczelni. | The most important dates for the matura and university admissions in 2027. Only dates from official websites: CKE and the universities. |  |
+| `app.cal.open` | Kalendarz 2027 | Calendar 2027 |  |
+| `app.cal.chips_aria` | Które uczelnie pokazać | Which universities to show |  |
+| `app.cal.chip_all` | Wszystkie uczelnie | All universities |  |
+| `app.cal.chip_mine` | Moje uczelnie | My universities |  |
+| `app.cal.mine_stars` | Moje uczelnie to uczelnie studiów, które masz z ★. Daty matury są zawsze. | My universities are the universities of the programmes you starred ★. Matura dates are always shown. |  |
+| `app.cal.mine_top` | Moje uczelnie to uczelnie studiów z Twoich 3 najlepszych kierunków. Daty matury są zawsze. | My universities are the universities of the programmes in your top 3 directions. Matura dates are always shown. |  |
+| `app.cal.mine_none` | Nie ma tu jeszcze Twoich uczelni. Widzisz daty matury. | No universities of yours here yet. You can see the matura dates. |  |
+| `app.cal.kind.deklaracja` | Ostatni dzień na deklarację maturalną | Last day to hand in your matura declaration |  |
+| `app.cal.kind.matura-start` | Matura: pierwszy egzamin pisemny (polski) | Matura: first written exam (Polish) |  |
+| `app.cal.kind.matura-end` | Matura: ostatni dzień egzaminów pisemnych | Matura: last day of written exams |  |
+| `app.cal.kind.matura-ustne` | Matura: egzaminy ustne (dzień ustala szkoła) | Matura: oral exams (your school sets the day) |  |
+| `app.cal.kind.matura-wyniki` | Wyniki matury | Matura results |  |
+| `app.cal.kind.rekrutacja` | rekrutacja na studia 2027/28 | admissions for 2027/28 |  |
+| `app.cal.kind.dzien-otwarty` | dzień otwarty | open day |  |
+| `app.cal.whole` | (cały okres) | (whole period) |  |
+| `app.cal.decl_note` | 7 lutego to niedziela, więc szkoła przyjmie deklarację też 8 lutego. | 7 February is a Sunday, so your school will also accept the declaration on 8 February. |  |
+| `app.cal.past` | minęło | past |  |
+| `app.cal.page` | strona ↗ | website ↗ |  |
+| `app.cal.page_aria` | Oficjalna strona: {title} | Official website: {title} |  |
+| `app.cal.note` | Przy rekrutacji podajemy cały okres z uchwały uczelni. Dokładne dni zapisów uczelnia poda później. Przed ważną datą zajrzyj jeszcze na stronę. | For admissions we show the whole period from the university's decision. The university will announce the exact application days later. Check the website again before an important date. |  |
+| `app.cal.unknown_title` | Terminy jeszcze nieznane | Dates not known yet |  |
+| `app.cal.unknown` | termin jeszcze nieogłoszony, sprawdź stronę uczelni | date not announced yet, check the university's website |  |
+| `app.cal.next_title` | Najbliższe terminy | Coming up next |  |
 | `questions.activities[a1].text` | Znaleźć błąd w programie albo w arkuszu kalkulacyjnym. | Find a bug in a program or a spreadsheet. |  |
 | `questions.activities[a2].text` | Wytłumaczyć koledze trudny temat tak, żeby zrozumiał. | Explain a hard topic to a friend so that they understand it. |  |
 | `questions.activities[a3].text` | Zaopiekować się kimś po kontuzji. | Look after someone who has an injury. |  |

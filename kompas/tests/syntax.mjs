@@ -78,6 +78,26 @@ const refs = (what, wanted, known) => { for (const id of wanted) if (id && !know
       if (Object.keys(o.requires || {}).join() !== 'note' || !o.requires.note.trim()) fail(`studia offer "${o.id}": an offer abroad must have requires with only note`);
     }
   }
+  { // v4.4: calendar 2027. Known kind; an ISO date, or dateFrom <= dateTo, or status nieogloszone with no date; campus and source resolve.
+    const cal = json['studia/data/calendar.json'], camps = json['studia/data/db/pl/krakow/campuses.json'] || [], srcs = json['studia/data/sources.json'] || [];
+    const KINDS = ['deklaracja', 'matura-start', 'matura-end', 'matura-ustne', 'matura-wyniki', 'rekrutacja', 'dzien-otwarty'], iso = d => /^\d{4}-\d{2}-\d{2}$/.test(d || '') && !isNaN(Date.parse(d));
+    if (!cal || !Array.isArray(cal.entries) || !cal.entries.length) fail('studia calendar.json: entries missing');
+    const seen = new Set();
+    for (const e of cal?.entries || []) {
+      const w = `studia calendar "${e.id}"`;
+      if (!e.id || seen.has(e.id)) fail(`${w}: id missing or twice`); seen.add(e.id);
+      for (const k of Object.keys(e)) if (!['id', 'kind', 'date', 'dateFrom', 'dateTo', 'campus', 'sourceId', 'status'].includes(k)) fail(`${w}: unknown field "${k}"`);
+      if (!KINDS.includes(e.kind)) fail(`${w}: unknown kind "${e.kind}"`);
+      const has = e.date !== undefined || e.dateFrom !== undefined || e.dateTo !== undefined;
+      if (e.status !== undefined && e.status !== 'nieogloszone') fail(`${w}: status must be nieogloszone`);
+      if (e.status === 'nieogloszone' ? has : !(e.date !== undefined ? iso(e.date) && e.dateFrom === undefined && e.dateTo === undefined : iso(e.dateFrom) && iso(e.dateTo) && e.dateFrom <= e.dateTo)) fail(`${w}: needs a valid date, or dateFrom <= dateTo, or status nieogloszone with no date`);
+      if (e.campus !== undefined && !camps.some(c => c.id === e.campus)) fail(`${w}: unknown campus "${e.campus}"`);
+      if (!e.campus && e.kind !== 'deklaracja' && !e.kind.startsWith('matura')) fail(`${w}: a university entry needs a campus`);
+      const s = srcs.find(x => x.id === e.sourceId);
+      if (!s || !/^https?:\/\//.test(s.url || '')) fail(`${w}: sourceId must resolve to a source with an http(s) url`);
+    }
+    for (const k of KINDS) for (const l of ['pl', 'ua', 'en']) if (!(json[`studia/i18n/${l}.json`] || {})['app.cal.kind.' + k]) fail(`studia i18n ${l}: app.cal.kind.${k} missing`);
+  }
   for (const o of offers) if (o.threshold) { // ST2: last year's threshold, shown as information only
     const t = o.threshold;
     if (!Number.isInteger(t.year) || t.year < 2020) fail(`studia offer "${o.id}": threshold needs a year`);

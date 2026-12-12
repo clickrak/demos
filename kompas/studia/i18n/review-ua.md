@@ -3,7 +3,7 @@
 Read the right column. Write a better wording in the last column where it sounds wrong, stiff or too Polish.
 HTML tags (`<b>`, `<a ...>`) and `{placeholders}` must stay as they are.
 
-Interface keys: 963, translated: 963. Data texts: 1304.
+Interface keys: 989, translated: 989. Data texts: 1304.
 
 | key | Polski | Українська | correction |
 |---|---|---|---|
@@ -970,6 +970,32 @@ Interface keys: 963, translated: 963. Data texts: 1304.
 | `app.points.note` | To szacunek: progi co roku są inne, a matura dopiero w maju 2027. | Це лише приблизна оцінка: прохідні бали щороку різні, а матура буде тільки в травні 2027. |  |
 | `app.points.parent` | Dla rodzica: szacunek punktów służy do planowania, nie do presji. | Для батьків: приблизні бали потрібні для планування, а не для тиску. |  |
 | `app.compare.row_points` | Twoje punkty (szacunek) | Твої бали (приблизно) |  |
+| `app.cal.kicker` | Terminy | Терміни |  |
+| `app.cal.title` | Kalendarz 2027 | Календар 2027 |  |
+| `app.cal.lead` | Najważniejsze daty matury i rekrutacji na studia w 2027 roku. Tylko daty z oficjalnych stron: CKE i uczelni. | Найважливіші дати матури та вступної кампанії у 2027 році. Лише дати з офіційних сайтів: CKE і вишів. |  |
+| `app.cal.open` | Kalendarz 2027 | Календар 2027 |  |
+| `app.cal.chips_aria` | Które uczelnie pokazać | Які виші показати |  |
+| `app.cal.chip_all` | Wszystkie uczelnie | Усі виші |  |
+| `app.cal.chip_mine` | Moje uczelnie | Мої виші |  |
+| `app.cal.mine_stars` | Moje uczelnie to uczelnie studiów, które masz z ★. Daty matury są zawsze. | Мої виші — це виші програм навчання, які ти позначаєш ★. Дати матури є завжди. |  |
+| `app.cal.mine_top` | Moje uczelnie to uczelnie studiów z Twoich 3 najlepszych kierunków. Daty matury są zawsze. | Мої виші — це виші програм навчання з твоїх 3 найкращих напрямів. Дати матури є завжди. |  |
+| `app.cal.mine_none` | Nie ma tu jeszcze Twoich uczelni. Widzisz daty matury. | Тут поки немає твоїх вишів. Ти бачиш дати матури. |  |
+| `app.cal.kind.deklaracja` | Ostatni dzień na deklarację maturalną | Останній день, щоб подати декларацію про матуру |  |
+| `app.cal.kind.matura-start` | Matura: pierwszy egzamin pisemny (polski) | Матура: перший письмовий іспит (польська мова) |  |
+| `app.cal.kind.matura-end` | Matura: ostatni dzień egzaminów pisemnych | Матура: останній день письмових іспитів |  |
+| `app.cal.kind.matura-ustne` | Matura: egzaminy ustne (dzień ustala szkoła) | Матура: усні іспити (день визначає школа) |  |
+| `app.cal.kind.matura-wyniki` | Wyniki matury | Результати матури |  |
+| `app.cal.kind.rekrutacja` | rekrutacja na studia 2027/28 | вступна кампанія 2027/28 |  |
+| `app.cal.kind.dzien-otwarty` | dzień otwarty | день відкритих дверей |  |
+| `app.cal.whole` | (cały okres) | (весь період) |  |
+| `app.cal.decl_note` | 7 lutego to niedziela, więc szkoła przyjmie deklarację też 8 lutego. | 7 лютого — неділя, тож школа прийме декларацію й 8 лютого. |  |
+| `app.cal.past` | minęło | минуло |  |
+| `app.cal.page` | strona ↗ | сторінка ↗ |  |
+| `app.cal.page_aria` | Oficjalna strona: {title} | Офіційна сторінка: {title} |  |
+| `app.cal.note` | Przy rekrutacji podajemy cały okres z uchwały uczelni. Dokładne dni zapisów uczelnia poda później. Przed ważną datą zajrzyj jeszcze na stronę. | Для вступної кампанії ми показуємо весь період із рішення вишу. Точні дні подання заяв виш оголосить пізніше. Перед важливою датою ще раз зазирни на сторінку. |  |
+| `app.cal.unknown_title` | Terminy jeszcze nieznane | Дати ще невідомі |  |
+| `app.cal.unknown` | termin jeszcze nieogłoszony, sprawdź stronę uczelni | дату ще не оголошено, перевір сайт вишу |  |
+| `app.cal.next_title` | Najbliższe terminy | Найближчі дати |  |
 | `questions.activities[a1].text` | Znaleźć błąd w programie albo w arkuszu kalkulacyjnym. | Знайти помилку в програмі чи в електронній таблиці. |  |
 | `questions.activities[a2].text` | Wytłumaczyć koledze trudny temat tak, żeby zrozumiał. | Пояснити другові складну тему так, щоб він зрозумів. |  |
 | `questions.activities[a3].text` | Zaopiekować się kimś po kontuzji. | Доглянути когось після травми. |  |
