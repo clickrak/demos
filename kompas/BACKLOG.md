@@ -1473,6 +1473,7 @@ Liceum has its own roadmap (Part 1); do not touch Liceum work here, but reuse sh
 
 Set by the weekend review task (it writes this list; planners keep it and plan minors toward the current goal).
 - **Weekend review 12 Dec 2026: v5.0 proposal written below (not yet agreed); goals below stay active until Szymon answers.**
+- **Planner 12 Dec 2026, evening:** GUS pay and UJ thresholds are still blocked (no files), so, as the v5.0 proposal allows, the planner took its first "this week" item (4: recruitment calendar 2027 + open days) as **v4.4**. GUS pay is now **v4.5**, UJ thresholds **v4.6** (renumbered, content unchanged).
 - **v4.0 part 1 (points estimate for AGH) done 5 Dec 2026 (4.0.0); v4.1 (official `url` for the 27 offers, Plan B) done 6 Dec 2026 (4.1.0).**
 - **Next (Szymon, 9 Dec 2026, evening): v4.2 languages, European studies and a wider "Gdzie" screen, then v4.3 study offers in Germany and Great Britain.**
   Then v4.4 GUS 2024 pay (was v4.2, waits for the XLSX in `kompas/tools/`) and v4.5 UJ thresholds (was v4.3).
@@ -1640,8 +1641,9 @@ fits the focus, take the first "next week" item that does.
 | 4.1.3 | Art: emblem + dark hero | Gemini R02 emblem redrawn as SVG: header logo, browser tab icon (`studia/art/emblem.svg`, light/dark), faint eight-point star inside the results compass (story and print compass); Gemini R03 dark hero on the start page in the calm dark theme | Opus (Claude) + Gemini | **done 9 Dec 2026 (4.1.3)**, interactive session with Szymon |
 | v4.2 | Languages, European studies, wider "Gdzie" screen | More language and European studies offers in Kraków; the place screen gets Germany and Great Britain, with a short "how to study there" card (set by Szymon 9 Dec 2026, see "v4.2 tasks (Languages and places)") | Sonnet + Opus | **done 10 Dec 2026 (4.2.0)**; `teachLang` badge and UKEN Stosunki międzynarodowe moved to v4.3 |
 | **v4.3** | Studying in Germany and Great Britain | First real study offers in both countries, for the most common directions (set by Szymon 9 Dec 2026) | Opus + Sonnet | **done 11 Dec 2026 (4.3.0)**: 7 offers in Munich, Augsburg, London, Edinburgh (safest reading), shown only to a kid who picked that country; `teachLang` badge; A3 (UKEN Stosunki międzynarodowe) moved to a later release |
-| v4.4 (was v4.2) | Major, part 3: GUS pay (6) | GUS 2024 pay for the 25 cards on `gus-2020` and the 12 without pay, then delete `gus-2020` (ST5); Plan A text in "v4.1 tasks", unchanged. Needs the GUS XLSX in `kompas/tools/` (Szymon) | Sonnet + Opus | moved from v4.1 on 6 Dec 2026 (gate G0: no XLSX); re-checked 7 Dec: still no XLSX, tonight's fallback is fix 4.1.1 (see "v4.2 tasks"); re-checked 8 Dec: still no XLSX, waiting (fix 4.1.4 only if Szymon decides on `awf-wf`; 4.1.2 and 4.1.3 were taken by the art rounds on 9 Dec; re-checked 9 Dec: still waiting) |
-| v4.5 (was v4.3) | Major, part 4: UJ thresholds (5) | UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable. Needs the official UJ results saved in `kompas/tools/` | Opus + Sonnet | split from v4.1 on 6 Dec 2026; renumbered v4.2 → v4.3 the same night (Plan B) (UJ pages do not open for the night runs) |
+| **v4.4** | Recruitment calendar 2027 + open days (v5.0 proposal item 4) | One timeline page `#/kalendarz`: matura 2027 dates (CKE), declaration deadline, recruitment windows and open days 2027 of the 5 big Kraków universities where officially published; "Najbliższe terminy" (next 3) on `#/rodzic` (planned 12 Dec 2026, see "v4.4 tasks (Calendar 2027)") | Sonnet (data) + Opus | planned 12 Dec 2026 (GUS pay and UJ thresholds blocked; v5.0 proposal item 4, not yet agreed: Szymon can stop it before 22:45) |
+| v4.5 (was v4.4, v4.2) | Major, part 3: GUS pay (6) | GUS 2024 pay for the 25 cards on `gus-2020` and the 12 without pay, then delete `gus-2020` (ST5); Plan A text in "v4.1 tasks", unchanged. Needs the GUS XLSX in `kompas/tools/` (Szymon) | Sonnet + Opus | moved from v4.1 on 6 Dec 2026 (gate G0: no XLSX); re-checked 7 Dec: still no XLSX, tonight's fallback is fix 4.1.1 (see "v4.2 tasks"); re-checked 8 Dec: still no XLSX, waiting (fix 4.1.4 only if Szymon decides on `awf-wf`; 4.1.2 and 4.1.3 were taken by the art rounds on 9 Dec; re-checked 9 Dec: still waiting) |
+| v4.6 (was v4.5, v4.3) | Major, part 4: UJ thresholds (5) | UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable. Needs the official UJ results saved in `kompas/tools/` | Opus + Sonnet | split from v4.1 on 6 Dec 2026; renumbered v4.2 → v4.3 the same night (Plan B) (UJ pages do not open for the night runs) |
 
 ### v2.0 tasks (Data, planned 19 Nov 2026)
 
@@ -3314,7 +3316,96 @@ directions first: the plan takes informatics plus economics/psychology as the mo
 Sources for this plan: release table and "v4.2 tasks" in this file; code read tonight (`core/scoring.js` lines 175–220 and 360–375,
 `studia/app.js` lines 682–697 and 768–864, `tests/syntax.mjs` lines 247–273, `studia/data/personas.json`); spec doc "Tab 1" (no answer on cities).
 
-### v4.4 tasks, was v4.2 (Major part 3: GUS 2024 pay, item 6 / ST5; re-checked 7 Dec 2026)
+### v4.4 tasks (Calendar 2027: matura, recruitment, open days; planned 12 Dec 2026)
+
+**Why this release (planner, 12 Dec 2026, evening).** `appVersion` 4.3.0 (pushed 11 Dec), so v4.3 is done. The next rows (GUS pay,
+UJ thresholds) are still blocked: no `*.xlsx` and no UJ results under `kompas/tools/`; no answer from Szymon (no comments in the spec
+doc, no mail since the 12 Dec weekend review). The v5.0 proposal (not yet agreed) says planners may use its order when the active items
+are blocked; its first "this week" item that is not blocked is **4: recruitment calendar 2027 + open days**. So it becomes v4.4;
+GUS pay moves to v4.5 and UJ thresholds to v4.6 (content unchanged). If Szymon writes "stop" or picks another item before 22:45, the
+coder follows him.
+
+**Tests tonight (planner).** `snapshot.mjs` (30 kids unchanged), `syntax.mjs` (url allow-list 2: `awf-wf`, `zse1-administracja`),
+`run.mjs` (42 of 42 cards in a top 3), `liceum.mjs`: pass. Radar: nothing below level 3. **`ui_text.py` fails** on `0|7|21/kompas`
+and `0|7|21/wyniki`. Cause checked by diffing the full Polish texts against 8f14918: the only change is the GTFS date in the transport
+note ("rozkład na 2026-12-08" → "2026-12-15"), from the weekly bot commit 5b99ad7 (`transport.json` `asOf`). Not a bug; the bot will
+break this test every week, so N0 fixes it for good.
+
+**Size: about 1.5 h, light on usage** (the 22 and 23 Nov runs hit the usage limit). One Sonnet call for the data (K1), one for the
+ua/en strings (inside K2); Opus does the screen and the review. **If usage gets tight: drop K3 first, then cut K1 to the national
+dates + AGH and UJ only; never ship half a task.**
+
+**How it is built (decided, so the coder does not have to choose):**
+- New data file `studia/data/calendar.json` (no new network calls: it is a static file loaded like `ukraina.json`, `app.js` line 38,
+  with the same empty fallback). Entries: `{ "id", "kind", "date" (ISO "2027-05-04") or "dateFrom"/"dateTo", "campus"? (campus id
+  for a university entry; none for national dates), "sourceId", "status"? }`. `kind` is one of `deklaracja`, `matura-start`,
+  `matura-end`, `matura-ustne`, `matura-wyniki`, `rekrutacja`, `dzien-otwarty`. **No free Polish text in the entries:** the label is
+  built from `t('app.cal.kind.<kind>')` + the institution name (names stay Polish in every language, UK-B), so nothing in the data
+  needs a ua or en copy.
+- A university whose 2027 open day or recruitment window is **not published yet** gets one entry with `"status": "nieogloszone"`, no
+  date, and the `sourceId` of its official page ("termin jeszcze nieogłoszony – sprawdź stronę uczelni ↗"). Never a guessed date,
+  never a date copied from 2026.
+- Dates are shown with `Intl.DateTimeFormat` in the UI language (`pl-PL`, `uk-UA`, `en-GB`; `uk-UA` is only the browser locale tag,
+  the app language code stays `ua`). Past dates are shown muted (the browser's own clock; no network).
+- The Polish flow, scoring and export do not change (rule 4); `snapshot.mjs` must stay unchanged unless K3 runs.
+
+- [ ] **N0 (Opus, 10 min, always first) Make `ui_text.py` stable against the weekly GTFS date.** File `tests/ui_text.py` only. Before
+  hashing a screen, replace the date after "rozkład na " (regex `rozkład na \d{4}-\d{2}-\d{2}`) with "rozkład na <data>". Then
+  `--update` and run again (must pass). Check first that the only differences are that date (as the planner found). Commit alone:
+  "Kompas tests: ui_text ignores the weekly GTFS date". No version change.
+- [ ] **K1 (Sonnet, 35 min; Opus checks 2 sources) The dates.** Files: `studia/data/calendar.json` (new), `studia/data/sources.json`,
+  `studia/data/config.json` (only the `declarationDeadline` source, see below). Only official pages opened tonight, each as a source
+  with `asOf` = today; open them through a web search in the same run (direct links are often refused otherwise).
+  - National: CKE "Komunikat o harmonogramie … egzaminu maturalnego w 2027 r." (cke.gov.pl; news sites such as interia.pl and
+    portaloswiatowy.pl say it is out: use them only to find the CKE page): start and end of the written exams, the oral exams window,
+    the results date. Declaration deadline 7 Feb 2027: if the CKE page confirms it, also point `declarationDeadline` in `config.json`
+    sources from `otou-matura` to the CKE source (text stays "7 lutego 2027", so nothing on screen changes).
+  - Universities: UJ (with UJ CM if separate), AGH, UEK, PK, UKEN. Per university: open days 2027 (dzień otwarty / drzwi otwarte),
+    and the 2027/28 recruitment window (first round sign-up start and end) **only if** the university's own page or resolution gives it.
+    Not published → one `nieogloszone` entry with the official open-day or recruitment page.
+  - Give the Sonnet helper this list, the entry format above, and the rule "no date without an official page".
+- [ ] **K2 (Opus, 35 min; ua and en strings by one Sonnet call) The screen.** Files: `studia/app.js`,
+  `studia/style.css` (only if needed), `studia/i18n/{pl,ua,en}.json`, `studia/i18n/review-ua.md`, `review-en.md`, `tests/syntax.mjs`,
+  `tests/ui_text.py` (add `kalendarz` to `ROUTES`).
+  - New route `#/kalendarz` (like `ukrScreen`, `app.js` lines 194–202): title "Kalendarz 2027", a simple vertical timeline sorted by
+    date, `nieogloszone` items at the end in their own list. Two chips (taps only): "Wszystkie uczelnie" / "Moje uczelnie" (= the
+    institutions of his starred offers, else of the offers in his top 3 cards); national dates always show. Each university line has
+    "strona ↗" (new tab) to its source.
+  - Links: a "Kalendarz" button in the results menu (`rmenu`, line 1541, next to `rodzic`) and in the file block (line 1397).
+  - `#/rodzic`: a short "Najbliższe terminy" section with the next 3 future dates (national + his universities). It must still fit
+    one A4 page (`parent_print.py`); if it does not, show 2.
+  - New user-facing text only through `t()`, with a string in pl, ua and en (UK-G): `app.cal.*` keys (title, chips, kind labels,
+    "nieogłoszone", "strona ↗", menu button, parent heading). Sonnet writes ua and en from the Polish with `studia/i18n/glossary.json`
+    (give it the glossary, the Polish keys and the rule "university names stay as written"); Opus reviews. Add the rows to
+    `review-ua.md` and `review-en.md` as earlier releases did.
+  - `syntax.mjs`: `calendar.json` entries have a known `kind`, a valid ISO date (or `dateFrom` ≤ `dateTo`), or `status` `nieogloszone`
+    with no date; `campus` resolves; `sourceId` resolves and its source has an http(s) `url`.
+  - Check: `#/kalendarz` with kid 0 and kid 7, both chips; `#/rodzic` print preview one page.
+- [ ] **K3 (Opus, 10 min; only if time) Open day date in "Mój plan".** `core/scoring.js` `planItems` (line ~348): the `dni` step uses
+  the calendar date of that institution as `when` if there is one (else the old text). `planItems` must get the calendar via `data`
+  (`data.calendar`, empty array by default, so Liceum and old tests do not break). This changes the export of some kids: diff old and
+  new output, only the `dni` line may change; list the kids in the commit. Drop K3 first if time or usage is tight.
+- [ ] **SR (Opus, 20 min) Review and release 4.4.0.** All tests: `snapshot.mjs` (unchanged, or only the `dni` line with K3, then
+  `--update`), `syntax.mjs`, `run.mjs` 42 of 42, `liceum.mjs`, `liceum_ui.py`, `ui_text.py` (Polish: only the new menu buttons on
+  `wyniki`, the new block on `rodzic`, the new `kalendarz` screen and the version; diff first, then `--update`),
+  `UI_LANG=ua|en ui_text.py`, `parent_print.py` (1 page), radar. Browser: `#/kalendarz`, `#/rodzic`, pl/ua/en × three looks ×
+  375/1280 px, nothing wider than the screen, no script errors (the GoatCounter call blocked by the sandbox is expected). Version 4.4.0
+  in the four places (search "4.3.0" in `kompas/studia`), `dataVersion` = today. Spec doc "Tab 1": short "Kompas Studia v4.4.0"
+  section. Tick the tasks, set the release table row, push to main (`git pull --rebase` first).
+
+**Not in v4.4:** Polish cities beyond Kraków, other universities (AKF, URK, UR, PK branches), open days of licea (Liceum's roadmap),
+reminders or notifications (would need a network call).
+**Open for Szymon (the coder takes the safest reading if no answer by 22:45):** (1) OK to start the v5.0 proposal with item 4 while
+GUS pay and UJ thresholds wait? Safest reading: yes, as the proposal allows. (2) Which universities: the 5 big ones (UJ, AGH, UEK, PK,
+UKEN)? Safest reading: yes. (3) Still open from earlier: the GUS XLSX and UJ results files, `awf-wf` replace or remove, and the
+Ukrainian questions (who reads UA and EN, who the reader is, "ukraiński" as a skill).
+
+Sources for this plan: release table and the v5.0 proposal in this file; code read tonight (`studia/app.js` lines 38, 194–202, 340–364,
+1397, 1541; `core/scoring.js` lines 329–350; `tests/ui_text.py`); spec doc comments (none); search results showing the CKE 2027 matura
+schedule is out: https://wydarzenia.interia.pl/matura/news-matura-2027-cke-podala-terminy-przyszlorocznych-egzaminow,nId,23531625 and
+https://www.portaloswiatowy.pl/komunikaty-men-i-cke/matura-2027-harmonogram-27906.html (to be confirmed on cke.gov.pl by K1).
+
+### v4.5 tasks (was v4.4 and v4.2; Major part 3: GUS 2024 pay, item 6 / ST5; re-checked 7 Dec 2026; renumbered 12 Dec 2026)
 
 **Planner, 7 Dec 2026.** State: 4.1.0 pushed 6 Dec; `appVersion` 4.1.0. Tests tonight: `snapshot.mjs` (30 kids unchanged),
 `syntax.mjs` (46 data files; "offers without url: 2" = the allow-list), `run.mjs` (42 of 42 cards in a top 3), `liceum.mjs`,
