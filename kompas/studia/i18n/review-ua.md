@@ -2180,7 +2180,7 @@ Interface keys: 989, translated: 989. Data texts: 1304.
 | `offers[uek-zip].requires.note` | matematyka oraz jeden z: chemia, fizyka, geografia, informatyka, język obcy, WOS | математика та один з: хімія, фізика, географія, інформатика, іноземна мова, суспільствознавство (WOS) |  |
 | `offers[uek-zip].next` | kierownik produkcji, logistyka i jakość w fabrykach; albo magisterskie | керівник виробництва, логістика й якість на заводах; або магістратура (studia magisterskie) |  |
 | `offers[uek-jakosc].name` | Inżynieria jakości produktu | Інженерія якості продукції |  |
-| `offers[uek-jakosc].requires.note` | matematyka oraz jeden z: biologia, chemia, fizyka, geografia, historia, język obcy, polski, WOS | математика та один з: біологія, хімія, фізика, географія, історія, іноземна мова, польська мова, суспільствознавство (WOS) |  |
+| `offers[uek-jakosc].requires.note` | matematyka oraz jeden z: biologia, chemia, fizyka, informatyka, język obcy, polski, WOS | математика та один з: біологія, хімія, фізика, інформатика, іноземна мова, польська мова, суспільствознавство (WOS) |  |
 | `offers[uek-jakosc].next` | kontrola jakości w produkcji, laboratoria, certyfikacja | контроль якості у виробництві, лабораторії, сертифікація |  |
 | `offers[uken-pedagogika-przedszkolna].name` | Pedagogika przedszkolna i wczesnoszkolna | Дошкільна і початкова педагогіка |  |
 | `offers[uken-pedagogika-przedszkolna].requires.note` | język polski i język obcy | польська мова та іноземна мова |  |

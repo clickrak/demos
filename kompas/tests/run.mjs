@@ -130,6 +130,21 @@ ok(e4?.points === 1000, 'foreign language counts on Elektrotechnika and the maxi
 ok(est('agh-cyber', { matematyka: { p: 80, r: 60 }, chemia: { r: 100 } })?.points === null, 'Cyberbezpieczeństwo: chemistry is not on its lists');
 ok(est('uj-psychologia', { matematyka: { p: 80 } }) === null, 'no rule: no estimate');
 ok(est('agh-informatyka', { matematyka: { p: 90 }, fizyka: { p: 90 } })?.points === null, 'a basic-level result does not count for P1/P2');
+// Points estimate (v4.5): UEK = first subject + one from the list, each up to 100 (extended as it is, basic × 0.6, the better one), max 200.
+const u1 = est('uek-informatyka-stosowana', { matematyka: { r: 70 }, angielski: { p: 90 } });
+ok(u1?.points === 124 && u1.max === 200 && u1.p1 === 'matematyka' && u1.p2 === 'angielski', 'UEK Informatyka stosowana: maths ext 70 + 0.6 × English basic 90 = 124');
+const u2 = est('uek-finanse', { matematyka: { r: 30, p: 90 }, polski: { p: 80 } });
+ok(u2?.points === 102, 'UEK Finanse: 0.6 × 90 = 54 beats a weak extended 30; + 0.6 × 80 = 48, total 102');
+const u3 = est('uek-prawo', { polski: { p: 80 } });
+ok(u3?.points === null && u3.missing.length === 1 && u3.missing[0].subjects.includes('historia') && !u3.missing[0].subjects.includes('polski'), 'UEK Prawo: second subject missing, never guessed');
+const u4 = est('uek-zarzadzanie', { angielski: { r: 80, p: 100 }, geografia: { r: 60 }, historia: { p: 100 } });
+ok(u4?.points === 140 && u4.p2 === 'geografia', 'UEK Zarządzanie: language 80 (ext beats 0.6 × 100) + geography 60; history at basic does not count');
+ok(est('uek-gbs', { angielski: { r: 100 }, niemiecki: { r: 100 } })?.points === null, 'UEK GBS: German is not on the second list');
+ok(est('uek-finanse', { matematyka: { r: 100 } })?.points === null, 'UEK: first and second subject are never the same');
+const aU = { ...structuredClone(pB.answers), stars: ['uek-finanse', 'agh-informatyka'], expected: { matematyka: { p: 90, r: 80 }, fizyka: { r: 70 } } };
+const oU = pointOffers(scoreAll(aU, data), aU, data);
+ok(oU.some(o => o.id === 'uek-finanse') && oU.some(o => o.id === 'agh-informatyka'), 'starred UEK and AGH offers are both in the estimate');
+ok(buildMarkdown(aU, scoreAll(aU, data), sc, '2026-11-21').includes('150'), 'export lists the UEK estimate (80 + 70 = 150)');
 const aX = { ...structuredClone(pB.answers), stars: ['agh-informatyka', 'agh-cyber'], expected: { matematyka: { p: 90, r: 80 }, fizyka: { r: 70 } } };
 ok(pointOffers(scoreAll(aX, data), aX, data).some(o => o.id === 'agh-cyber'), 'starred AGH offers are in the estimate');
 const mdX = buildMarkdown(aX, scoreAll(aX, data), sc, '2026-11-21');

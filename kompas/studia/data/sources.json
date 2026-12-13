@@ -922,5 +922,19 @@
   "title": "UKEN: Uchwała nr 4.27.04.2026 Senatu UKEN z 27 kwietnia 2026 r. (rekrutacja 2027/2028)",
   "asOf": "2026-12",
   "status": "sourced"
+ },
+ {
+  "id": "uek-uchwala-rekrutacja-2026",
+  "url": "https://studiuj.uek.krakow.pl/wp-content/uploads/2025/07/I-stopien-zatwierdzona.pdf",
+  "title": "UEK: uchwała Senatu nr T.0022.31.2025 z 26 czerwca 2025 r., warunki rekrutacji na studia I stopnia i jednolite magisterskie 2026/2027 (§2 tabela przedmiotów, §3 przeliczanie: rozszerzony × 1, podstawowy × 0,6, razem do 200 pkt)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "uek-uchwala-rekrutacja-2026-zmiana",
+  "url": "https://bip.uek.krakow.pl/attachments/8625/download/T.0022.38.2026",
+  "title": "UEK: uchwała Senatu nr T.0022.38.2026 z 26 maja 2026 r., zmiana uchwały T.0022.31.2025 (nowy kierunek Doradztwo inwestycyjno-gospodarcze; listy przedmiotów dla kierunków w Kompasie bez zmian)",
+  "asOf": "2026-12",
+  "status": "sourced"
  }
 ]

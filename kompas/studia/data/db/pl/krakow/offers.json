@@ -1198,7 +1198,19 @@
   "status": "sourced",
   "sourceId": "otou-uek-2026",
   "url": "https://studiuj.uek.krakow.pl/forma-studiow/informatyka-stosowana-1-stopien/",
-  "next": "praca programisty lub analityka systemów albo magisterskie"
+  "next": "praca programisty lub analityka systemów albo magisterskie",
+  "points": {
+   "rule": "uek",
+   "p1": [
+    "matematyka"
+   ],
+   "p2": [
+    "fizyka",
+    "informatyka",
+    "angielski"
+   ],
+   "sourceId": "uek-uchwala-rekrutacja-2026"
+  }
  },
  {
   "id": "uek-finanse",
@@ -1230,7 +1242,23 @@
   "sourceId": "otou-uek-2026",
   "url": "https://studiuj.uek.krakow.pl/forma-studiow/finanse-i-rachunkowosc-1-stopien/",
   "next": "księgowość, analityka albo magisterskie",
-  "firstJob": true
+  "firstJob": true,
+  "points": {
+   "rule": "uek",
+   "p1": [
+    "matematyka"
+   ],
+   "p2": [
+    "fizyka",
+    "geografia",
+    "historia",
+    "informatyka",
+    "język obcy",
+    "polski",
+    "WOS"
+   ],
+   "sourceId": "uek-uchwala-rekrutacja-2026"
+  }
  },
  {
   "id": "uek-stosunki",
@@ -1249,6 +1277,7 @@
     "angielski",
     "niemiecki",
     "polski",
+    "fizyka",
     "geografia",
     "historia",
     "informatyka",
@@ -1261,7 +1290,23 @@
   "status": "sourced",
   "sourceId": "otou-uek-2026",
   "url": "https://studiuj.uek.krakow.pl/forma-studiow/stosunki-miedzynarodowe-1-stopien/",
-  "next": "handel zagraniczny, instytucje albo magisterskie"
+  "next": "handel zagraniczny, instytucje albo magisterskie",
+  "points": {
+   "rule": "uek",
+   "p1": [
+    "język obcy"
+   ],
+   "p2": [
+    "fizyka",
+    "geografia",
+    "historia",
+    "informatyka",
+    "polski",
+    "matematyka",
+    "WOS"
+   ],
+   "sourceId": "uek-uchwala-rekrutacja-2026"
+  }
  },
  {
   "id": "uken-logopedia",
@@ -2150,7 +2195,21 @@
   "status": "sourced",
   "sourceId": "otou-uek-2026",
   "url": "https://studiuj.uek.krakow.pl/forma-studiow/marketing-i-komunikacja-rynkowa-1-stopien/",
-  "next": "marketing, sprzedaż, e-commerce w firmie albo agencji; albo magisterskie"
+  "next": "marketing, sprzedaż, e-commerce w firmie albo agencji; albo magisterskie",
+  "points": {
+   "rule": "uek",
+   "p1": [
+    "język obcy"
+   ],
+   "p2": [
+    "geografia",
+    "historia",
+    "informatyka",
+    "matematyka",
+    "WOS"
+   ],
+   "sourceId": "uek-uchwala-rekrutacja-2026"
+  }
  },
  {
   "id": "uek-zarzadzanie",
@@ -2179,7 +2238,21 @@
   "status": "sourced",
   "sourceId": "otou-uek-2026",
   "url": "https://studiuj.uek.krakow.pl/forma-studiow/zarzadzanie-1-stopien/",
-  "next": "sprzedaż, zakupy, praca z klientem i zespołem; albo magisterskie"
+  "next": "sprzedaż, zakupy, praca z klientem i zespołem; albo magisterskie",
+  "points": {
+   "rule": "uek",
+   "p1": [
+    "język obcy"
+   ],
+   "p2": [
+    "geografia",
+    "historia",
+    "informatyka",
+    "matematyka",
+    "WOS"
+   ],
+   "sourceId": "uek-uchwala-rekrutacja-2026"
+  }
  },
  {
   "id": "uek-msg",
@@ -2210,7 +2283,22 @@
   "status": "sourced",
   "sourceId": "otou-uek-2026",
   "url": "https://studiuj.uek.krakow.pl/forma-studiow/miedzynarodowe-stosunki-gospodarcze-1-stopien/",
-  "next": "handel zagraniczny, eksport i import w firmach; albo magisterskie"
+  "next": "handel zagraniczny, eksport i import w firmach; albo magisterskie",
+  "points": {
+   "rule": "uek",
+   "p1": [
+    "język obcy"
+   ],
+   "p2": [
+    "fizyka",
+    "geografia",
+    "historia",
+    "informatyka",
+    "matematyka",
+    "WOS"
+   ],
+   "sourceId": "uek-uchwala-rekrutacja-2026"
+  }
  },
  {
   "id": "uken-ekonomia",
@@ -2504,7 +2592,20 @@
   "status": "sourced",
   "sourceId": "otou-uek-zasady-2026",
   "url": "https://studiuj.uek.krakow.pl/forma-studiow/global-business-services-1-stopien/",
-  "next": "centra usług dla firm (finanse, obsługa klienta, zakupy) w Krakowie, praca po angielsku; albo magisterskie"
+  "next": "centra usług dla firm (finanse, obsługa klienta, zakupy) w Krakowie, praca po angielsku; albo magisterskie",
+  "points": {
+   "rule": "uek",
+   "p1": [
+    "angielski"
+   ],
+   "p2": [
+    "geografia",
+    "historia",
+    "informatyka",
+    "matematyka"
+   ],
+   "sourceId": "uek-uchwala-rekrutacja-2026"
+  }
  },
  {
   "id": "uek-przedsiebiorczosc",
@@ -2533,7 +2634,21 @@
   "status": "sourced",
   "sourceId": "otou-uek-zasady-2026",
   "url": "https://studiuj.uek.krakow.pl/forma-studiow/przedsiebiorczosc-i-innowacje-w-gospodarce-1-stopien/",
-  "next": "własna firma, start-upy, sprzedaż i rozwój produktów; albo magisterskie"
+  "next": "własna firma, start-upy, sprzedaż i rozwój produktów; albo magisterskie",
+  "points": {
+   "rule": "uek",
+   "p1": [
+    "język obcy"
+   ],
+   "p2": [
+    "geografia",
+    "historia",
+    "informatyka",
+    "matematyka",
+    "WOS"
+   ],
+   "sourceId": "uek-uchwala-rekrutacja-2026"
+  }
  },
  {
   "id": "uek-innowacje-biznes",
@@ -2562,7 +2677,21 @@
   "status": "sourced",
   "sourceId": "otou-uek-zasady-2026",
   "url": "https://studiuj.uek.krakow.pl/forma-studiow/innowacje-w-biznesie-1-stopien/",
-  "next": "nowe produkty i usługi, e-commerce, marketing w firmie; albo magisterskie"
+  "next": "nowe produkty i usługi, e-commerce, marketing w firmie; albo magisterskie",
+  "points": {
+   "rule": "uek",
+   "p1": [
+    "język obcy"
+   ],
+   "p2": [
+    "geografia",
+    "historia",
+    "informatyka",
+    "matematyka",
+    "WOS"
+   ],
+   "sourceId": "uek-uchwala-rekrutacja-2026"
+  }
  },
  {
   "id": "ug-oceanografia",
@@ -2653,7 +2782,21 @@
   "status": "sourced",
   "sourceId": "otou-uek-zasady-2026",
   "url": "https://studiuj.uek.krakow.pl/forma-studiow/turystyka-i-rekreacja-1-stopien/",
-  "next": "biura podróży, hotele, organizacja wydarzeń i wyjazdów; albo magisterskie"
+  "next": "biura podróży, hotele, organizacja wydarzeń i wyjazdów; albo magisterskie",
+  "points": {
+   "rule": "uek",
+   "p1": [
+    "język obcy"
+   ],
+   "p2": [
+    "geografia",
+    "historia",
+    "informatyka",
+    "matematyka",
+    "WOS"
+   ],
+   "sourceId": "uek-uchwala-rekrutacja-2026"
+  }
  },
  {
   "id": "uj-historia-sztuki",
@@ -2768,7 +2911,20 @@
   "status": "sourced",
   "sourceId": "otou-uek-zasady-2026",
   "url": "https://studiuj.uek.krakow.pl",
-  "next": "aplikacje prawnicze, prawo gospodarcze w firmach i kancelariach"
+  "next": "aplikacje prawnicze, prawo gospodarcze w firmach i kancelariach",
+  "points": {
+   "rule": "uek",
+   "p1": [
+    "polski"
+   ],
+   "p2": [
+    "historia",
+    "język obcy",
+    "matematyka",
+    "WOS"
+   ],
+   "sourceId": "uek-uchwala-rekrutacja-2026"
+  }
  },
  {
   "id": "uek-administracja",
@@ -2797,7 +2953,21 @@
   "status": "sourced",
   "sourceId": "otou-uek-zasady-2026",
   "url": "https://studiuj.uek.krakow.pl",
-  "next": "urzędy, samorząd, administracja w firmach; albo magisterskie"
+  "next": "urzędy, samorząd, administracja w firmach; albo magisterskie",
+  "points": {
+   "rule": "uek",
+   "p1": [
+    "język obcy"
+   ],
+   "p2": [
+    "geografia",
+    "historia",
+    "polski",
+    "matematyka",
+    "WOS"
+   ],
+   "sourceId": "uek-uchwala-rekrutacja-2026"
+  }
  },
  {
   "id": "pk-budownictwo",
@@ -2882,7 +3052,21 @@
   "status": "sourced",
   "sourceId": "otou-uek-zasady-2026",
   "url": "https://studiuj.uek.krakow.pl",
-  "next": "planowanie miast, urzędy, firmy deweloperskie; albo magisterskie"
+  "next": "planowanie miast, urzędy, firmy deweloperskie; albo magisterskie",
+  "points": {
+   "rule": "uek",
+   "p1": [
+    "język obcy"
+   ],
+   "p2": [
+    "geografia",
+    "historia",
+    "polski",
+    "matematyka",
+    "WOS"
+   ],
+   "sourceId": "uek-uchwala-rekrutacja-2026"
+  }
  },
  {
   "id": "pk-mibm",
@@ -2970,7 +3154,22 @@
   "status": "sourced",
   "sourceId": "otou-uek-zip",
   "url": "https://studiuj.uek.krakow.pl",
-  "next": "kierownik produkcji, logistyka i jakość w fabrykach; albo magisterskie"
+  "next": "kierownik produkcji, logistyka i jakość w fabrykach; albo magisterskie",
+  "points": {
+   "rule": "uek",
+   "p1": [
+    "matematyka"
+   ],
+   "p2": [
+    "chemia",
+    "fizyka",
+    "geografia",
+    "informatyka",
+    "język obcy",
+    "WOS"
+   ],
+   "sourceId": "uek-uchwala-rekrutacja-2026"
+  }
  },
  {
   "id": "uek-jakosc",
@@ -2991,20 +3190,35 @@
     "biologia",
     "chemia",
     "fizyka",
-    "geografia",
-    "historia",
+    "informatyka",
     "angielski",
     "niemiecki",
     "polski",
     "WOS"
    ],
    "count": 1,
-   "note": "matematyka oraz jeden z: biologia, chemia, fizyka, geografia, historia, język obcy, polski, WOS"
+   "note": "matematyka oraz jeden z: biologia, chemia, fizyka, informatyka, język obcy, polski, WOS"
   },
   "status": "sourced",
   "sourceId": "uek-jakosc-1st",
   "url": "https://studiuj.uek.krakow.pl/forma-studiow/inzynieria-jakosci-produktu-1-stopien/",
-  "next": "kontrola jakości w produkcji, laboratoria, certyfikacja"
+  "next": "kontrola jakości w produkcji, laboratoria, certyfikacja",
+  "points": {
+   "rule": "uek",
+   "p1": [
+    "matematyka"
+   ],
+   "p2": [
+    "biologia",
+    "chemia",
+    "fizyka",
+    "informatyka",
+    "język obcy",
+    "polski",
+    "WOS"
+   ],
+   "sourceId": "uek-uchwala-rekrutacja-2026"
+  }
  },
  {
   "id": "uken-pedagogika-przedszkolna",
@@ -3145,7 +3359,23 @@
   "status": "sourced",
   "sourceId": "otou-uek-zasady-2026",
   "url": "https://studiuj.uek.krakow.pl",
-  "next": "samorząd, organizacje, badania i projekty społeczne; albo magisterskie"
+  "next": "samorząd, organizacje, badania i projekty społeczne; albo magisterskie",
+  "points": {
+   "rule": "uek",
+   "p1": [
+    "język obcy"
+   ],
+   "p2": [
+    "fizyka",
+    "geografia",
+    "historia",
+    "informatyka",
+    "polski",
+    "matematyka",
+    "WOS"
+   ],
+   "sourceId": "uek-uchwala-rekrutacja-2026"
+  }
  },
  {
   "id": "uj-fizyka",

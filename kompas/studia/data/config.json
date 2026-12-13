@@ -55,6 +55,19 @@
    },
    "distinct": true,
    "note": "M: matematyka, poziom podstawowy (%). P1, P2: wynik z poziomu rozszerzonego (%) z przedmiotu z kolumny P1 i P2 Tabeli 1; P1 i P2 nie mogą być tym samym przedmiotem; wybierany wynik najkorzystniejszy. D (olimpiady, osiągnięcia) Kompas pomija. Język obcy: angielski albo niemiecki."
+  },
+  "uek": {
+   "type": "sum2",
+   "sourceId": "uek-uchwala-rekrutacja-2026",
+   "changeSourceId": "uek-uchwala-rekrutacja-2026-zmiana",
+   "max": 200,
+   "basicFactor": 0.6,
+   "basicSubjects": [
+    "polski",
+    "matematyka",
+    "angielski"
+   ],
+   "note": "Dwa przedmioty: pierwszy stały dla kierunku, drugi do wyboru z listy (uchwała T.0022.31.2025, §2). Każdy do 100 pkt: poziom rozszerzony liczony 1:1, podstawowy × 0,6; przy obu poziomach (polski, matematyka, język obcy) liczy się korzystniejszy. Tylko część pisemna. Razem najwyżej 200 pkt. Pierwszy i drugi przedmiot muszą być różne. Filozofii Kompas nie pyta, więc nie ma jej na listach."
   }
  },
  "languageSubjects": [

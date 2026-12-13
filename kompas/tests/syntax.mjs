@@ -38,8 +38,12 @@ const refs = (what, wanted, known) => { for (const id of wanted) if (id && !know
   { // v4.0: points estimate rules. Every points.rule exists, every AGH offer with a threshold has points, rule sources are known.
     const cfg = json['studia/data/config.json'] || {}, rules = cfg.pointRules || {}, subj = new Set([...(json['studia/data/questions.json']?.subjects || []), 'język obcy']);
     for (const [k, r] of Object.entries(rules)) {
-      refs(`studia pointRules.${k} source`, [r.sourceId, r.formulaSourceId].filter(Boolean), src);
-      if (!(r.max > 0) || !r.M || !r.P1 || !r.P2) fail(`studia pointRules.${k}: needs max, M, P1, P2`);
+      refs(`studia pointRules.${k} source`, [r.sourceId, r.formulaSourceId, r.changeSourceId].filter(Boolean), src);
+      if (r.type === 'sum2') { // v4.5 (UEK): two subjects, each up to max/2; basic level × basicFactor
+        if (!(r.max > 0) || !(r.basicFactor > 0 && r.basicFactor <= 1) || !r.sourceId) fail(`studia pointRules.${k}: sum2 needs max, basicFactor (0–1] and sourceId`);
+        for (const s of r.basicSubjects || []) if (!subj.has(s)) fail(`studia pointRules.${k}: basic subject "${s}" is not a matura subject`);
+      } else if (r.type && r.type !== 'agh') fail(`studia pointRules.${k}: unknown type "${r.type}"`);
+      else if (!(r.max > 0) || !r.M || !r.P1 || !r.P2) fail(`studia pointRules.${k}: needs max, M, P1, P2`);
       else if (r.M.weight * 100 + r.P1.weight * 100 + r.P2.weight * 100 !== r.max) fail(`studia pointRules.${k}: weights x 100 must add up to max`);
     }
     for (const o of offers.filter(o => o.points)) {
@@ -49,6 +53,12 @@ const refs = (what, wanted, known) => { for (const id of wanted) if (id && !know
       refs(`studia offer ${o.id} points source`, [o.points.sourceId], src);
     }
     for (const o of offers) if (o.threshold?.sourceId === 'otou-agh-progi-2026' && !o.points) fail(`studia offer "${o.id}": AGH threshold without points rule`);
+    for (const o of offers) if (/^(UEK|Uniwersytet Ekonomiczny)/.test(o.institution || '') && o.points?.rule !== 'uek') fail(`studia offer "${o.id}": UEK offer without the uek points rule`); // v4.5
+    for (const o of offers.filter(o => o.points && rules[o.points.rule]?.type === 'sum2')) { // v4.5: first and second subject can never be only the same one
+      const ex = l => l.flatMap(s => (s === 'język obcy' ? cfg.languageSubjects || [] : [s]));
+      const a = ex(o.points.p1 || []), b = ex(o.points.p2 || []);
+      if (!a.some(x => b.some(y => y !== x))) fail(`studia offer "${o.id}": sum2 lists leave no different pair`);
+    }
   }
   { // v4.1: strict. Every offer needs an official url, except this allow-list (no official course page found on 6 Dec 2026)
     const noUrlAllowed = new Set(['awf-wf', 'zse1-administracja']);

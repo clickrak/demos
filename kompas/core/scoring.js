@@ -433,6 +433,7 @@ export function estimatePoints(offer, expected, config) {
   if (!rule) return null;
   expected = expected || {};
   const val = (s, lvl) => { const v = expected[s]?.[lvl]; return typeof v === 'number' && v >= 0 && v <= 100 ? v : null; };
+  if (rule.type === 'sum2') return estimateSum2(offer, rule, val, config);
   const missing = [];
   const m = val(rule.M.subject, rule.M.level);
   if (m === null) missing.push({ level: rule.M.level, subjects: [rule.M.subject] });
@@ -457,6 +458,38 @@ export function estimatePoints(offer, expected, config) {
   if (missing.length) return { points: null, max: rule.max, missing, p1: best?.p1 || null, p2: best?.p2 || null };
   const points = Math.min(rule.max, Math.round(rule.M.weight * m + best.sc));
   return { points, max: rule.max, missing: [], p1: best.p1, p2: best.p2 };
+}
+// v4.5 (UEK): two subjects, a fixed first one (p1) and one chosen from a list (p2), each 0–100 points: the extended result as it is,
+// or basicFactor × the basic result (only for the subjects in rule.basicSubjects); the better of the two. Total up to rule.max.
+// First and second must be different subjects; the best choice for him is used. Same return shape as the AGH rule.
+function estimateSum2(offer, rule, val, config) {
+  const basic = new Set(rule.basicSubjects || []);
+  const sv = s => {
+    const r = val(s, 'r'), p = basic.has(s) ? val(s, 'p') : null;
+    if (r === null && p === null) return null;
+    return Math.max(r ?? 0, p === null ? 0 : Math.round(rule.basicFactor * p * 10) / 10);
+  };
+  const l1 = pointSubjects(offer.points.p1, config), l2 = pointSubjects(offer.points.p2, config);
+  let best = null;
+  for (const a of l1) {
+    const va = sv(a);
+    if (va === null) continue;
+    for (const b of l2) {
+      const vb = sv(b);
+      if (vb === null || a === b) continue;
+      if (!best || va + vb > best.sc) best = { sc: va + vb, p1: a, p2: b };
+    }
+  }
+  const lvl = list => (list.every(s => basic.has(s)) ? 'p' : 'r');
+  if (!best) {
+    const has1 = l1.filter(s => sv(s) !== null);
+    const missing = [];
+    if (!has1.length) missing.push({ level: lvl(l1), subjects: l1 });
+    const rest2 = l2.filter(s => !(has1.length === 1 && s === has1[0]));
+    if (!l2.some(s => sv(s) !== null && !(has1.length === 1 && s === has1[0]))) missing.push({ level: lvl(rest2), subjects: rest2 });
+    return { points: null, max: rule.max, missing, p1: has1[0] || null, p2: null };
+  }
+  return { points: Math.min(rule.max, Math.round(best.sc)), max: rule.max, missing: [], p1: best.p1, p2: best.p2 };
 }
 // The offers the estimate is about: his starred offers and the offers of the options he was shown, only those with a points rule.
 export function pointOffers(result, answers, data) {
