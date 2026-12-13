@@ -777,6 +777,8 @@
  "app.points.missing": "Brak: {list} – dotknij %, żeby policzyć",
  "app.points.missing_group": "{list} ({level})",
  "app.points.howto": "AGH liczy: {m} × matematyka (poziom podstawowy) + {p1} × przedmiot główny + {p2} × drugi przedmiot (oba z rozszerzenia), najwyżej {max} pkt. Kompas pomija punkty za olimpiady.",
+ "app.points.howto_uek": "UEK liczy dwa przedmioty, każdy do 100 pkt: wynik z rozszerzenia albo {f} × wynik z podstawy (lepszy z nich), razem najwyżej {max} pkt.",
+ "app.points.no_threshold": "próg 2026: brak danych",
  "app.points.note": "To szacunek: progi co roku są inne, a matura dopiero w maju 2027.",
  "app.points.parent": "Dla rodzica: szacunek punktów służy do planowania, nie do presji.",
  "app.compare.row_points": "Twoje punkty (szacunek)",

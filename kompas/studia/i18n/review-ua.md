@@ -967,6 +967,8 @@ Interface keys: 989, translated: 989. Data texts: 1304.
 | `app.points.missing` | Brak: {list} – dotknij %, żeby policzyć | Немає: {list} – торкнись %, щоб порахувати |  |
 | `app.points.missing_group` | {list} ({level}) | {list} ({level}) |  |
 | `app.points.howto` | AGH liczy: {m} × matematyka (poziom podstawowy) + {p1} × przedmiot główny + {p2} × drugi przedmiot (oba z rozszerzenia), najwyżej {max} pkt. Kompas pomija punkty za olimpiady. | AGH рахує так: {m} × математика (базовий рівень) + {p1} × основний предмет + {p2} × другий предмет (обидва на розширеному рівні), щонайбільше {max} б. Kompas не враховує бали за олімпіади. |  |
+| `app.points.howto_uek` | UEK liczy dwa przedmioty, każdy do 100 pkt: wynik z rozszerzenia albo {f} × wynik z podstawy (lepszy z nich), razem najwyżej {max} pkt. | UEK рахує два предмети, кожен до 100 б.: результат з розширеного рівня або {f} × результат з базового рівня (береться кращий), разом щонайбільше {max} б. |  |
+| `app.points.no_threshold` | próg 2026: brak danych | прохідний бал 2026: немає даних |  |
 | `app.points.note` | To szacunek: progi co roku są inne, a matura dopiero w maju 2027. | Це лише приблизна оцінка: прохідні бали щороку різні, а матура буде тільки в травні 2027. |  |
 | `app.points.parent` | Dla rodzica: szacunek punktów służy do planowania, nie do presji. | Для батьків: приблизні бали потрібні для планування, а не для тиску. |  |
 | `app.compare.row_points` | Twoje punkty (szacunek) | Твої бали (приблизно) |  |

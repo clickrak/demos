@@ -777,6 +777,8 @@
  "app.points.missing": "Missing: {list} – tap a % to count it",
  "app.points.missing_group": "{list} ({level})",
  "app.points.howto": "AGH counts it like this: {m} × maths (basic level) + {p1} × main subject + {p2} × second subject (both at extended level), up to {max} pts. Kompas leaves out points for olympiads.",
+ "app.points.howto_uek": "UEK counts two subjects, each up to 100 pts: your extended level result or {f} × your basic level result (whichever is better), up to {max} pts in total.",
+ "app.points.no_threshold": "2026 threshold: no data",
  "app.points.note": "This is only an estimate: thresholds change every year, and the matura is not until May 2027.",
  "app.points.parent": "For parents: the points estimate is for planning, not for pressure.",
  "app.compare.row_points": "Your points (estimate)",

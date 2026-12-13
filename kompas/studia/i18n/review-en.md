@@ -967,6 +967,8 @@ Interface keys: 989, translated: 989. Data texts: 272.
 | `app.points.missing` | Brak: {list} – dotknij %, żeby policzyć | Missing: {list} – tap a % to count it |  |
 | `app.points.missing_group` | {list} ({level}) | {list} ({level}) |  |
 | `app.points.howto` | AGH liczy: {m} × matematyka (poziom podstawowy) + {p1} × przedmiot główny + {p2} × drugi przedmiot (oba z rozszerzenia), najwyżej {max} pkt. Kompas pomija punkty za olimpiady. | AGH counts it like this: {m} × maths (basic level) + {p1} × main subject + {p2} × second subject (both at extended level), up to {max} pts. Kompas leaves out points for olympiads. |  |
+| `app.points.howto_uek` | UEK liczy dwa przedmioty, każdy do 100 pkt: wynik z rozszerzenia albo {f} × wynik z podstawy (lepszy z nich), razem najwyżej {max} pkt. | UEK counts two subjects, each up to 100 pts: your extended level result or {f} × your basic level result (whichever is better), up to {max} pts in total. |  |
+| `app.points.no_threshold` | próg 2026: brak danych | 2026 threshold: no data |  |
 | `app.points.note` | To szacunek: progi co roku są inne, a matura dopiero w maju 2027. | This is only an estimate: thresholds change every year, and the matura is not until May 2027. |  |
 | `app.points.parent` | Dla rodzica: szacunek punktów służy do planowania, nie do presji. | For parents: the points estimate is for planning, not for pressure. |  |
 | `app.compare.row_points` | Twoje punkty (szacunek) | Your points (estimate) |  |

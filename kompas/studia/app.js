@@ -1,4 +1,4 @@
-// Kompas Studia v4.4.0. Screens, navigation, results, export.
+// Kompas Studia v4.5.0. Screens, navigation, results, export.
 import { scoreAll, provenStrengths, pathSteps, planFocus, planItems, WHERE, isWhere, proofText, declarationHelp, compareIds, subjectFit, ukraineInResults, estimatePoints, pointOffers, pointSubjects, offerCountry } from '../core/scoring.js';
 import { buildMarkdown, fileName, parseSaved, payLabel } from '../core/export.js';
 import { icon, scenArt, FORCE_ICON } from './icons.js';
@@ -1299,13 +1299,13 @@ let ptsOpen = false;
 const PCTS = [30, 40, 50, 60, 70, 80, 90, 100];
 const expOf = (s, l) => A.expected?.[s]?.[l];
 const lvlName = l => (l === 'p' ? t('app.points.level_p') : t('app.points.level_r'));
-function pointsLine(o) {
+function pointsLine(o, short = false) { // short: in the compare table, which has its own threshold row
   const e = estimatePoints(o, A.expected, data.config);
   if (!e) return '';
   if (e.points === null) return `<span class="small muted">${t('app.points.missing', { list: esc(e.missing.map(g => t('app.points.missing_group', { list: g.subjects.map(x => nm('subject', x)).join(' / '), level: lvlName(g.level) })).join('; ')) })}</span>`;
   const th = o.threshold;
   const gap = th ? (e.points >= th.points ? `<span class="badge">${t('app.points.above')}</span>` : `<span class="badge warn">${t('app.points.below', { n: th.points - e.points })}</span>`) : '';
-  return `<span>${th ? t('app.points.line', { p: e.points, max: e.max, th: th.points, round: esc(th.round || '') }) : t('app.points.line_nothr', { p: e.points, max: e.max })}</span> ${gap}`;
+  return `<span>${th ? t('app.points.line', { p: e.points, max: e.max, th: th.points, round: esc(th.round || '') }) : `${t('app.points.line_nothr', { p: e.points, max: e.max })}${short ? '' : ` · <span class="muted">${t('app.points.no_threshold')}</span>`}`}</span> ${gap}`;
 }
 function pointsHtml(r) {
   const offs = pointOffers(r, A, data);
@@ -1314,18 +1314,21 @@ function pointsHtml(r) {
   if (!ptsOpen) return `<div class="card pts">${btn}</div>`;
   const ext = A.rozszerzenia || [];
   const subs = [...new Set(offs.flatMap(o => [...pointSubjects(o.points.p1, data.config), ...pointSubjects(o.points.p2, data.config)]))];
+  // v4.5: rules present among his offers; a "basic" row for the subjects a sum2 rule (UEK) also counts at basic level (no maths: its row is first).
+  const rules = [...new Set(offs.map(o => o.points.rule))].map(k => data.config.pointRules[k]);
+  const basicRows = [...new Set(offs.flatMap(o => { const r = data.config.pointRules[o.points.rule]; return r.type === 'sum2' ? [...pointSubjects(o.points.p1, data.config), ...pointSubjects(o.points.p2, data.config)].filter(x => (r.basicSubjects || []).includes(x)) : []; }))].filter(x => x !== 'matematyka');
   const order = (data.questions.subjects || []);
   subs.sort((a, b) => order.indexOf(a) - order.indexOf(b));
   const mine = subs.filter(s => ext.includes(s) || expOf(s, 'r') != null), rest = subs.filter(s => !mine.includes(s));
   const row = (s, l) => `<div class="ptrow"><span class="ptlab"><b>${esc(nm('subject', s))}</b> <span class="small muted">${lvlName(l)}</span></span>
     <div class="chips" role="group" aria-label="${esc(nm('subject', s))}, ${lvlName(l)}">${PCTS.map(p => chip(`data-ptsub="${esc(s)}" data-ptlvl="${l}" data-ptpct="${p}"`, p + '%', expOf(s, l) === p)).join('')}</div></div>`;
-  const rule = data.config.pointRules[offs[0].points.rule];
   return `<div class="card pts">${btn}
     <p class="small">${t('app.points.lead')}</p>
-    ${row('matematyka', 'p')}${mine.map(s => row(s, 'r')).join('')}
+    ${row('matematyka', 'p')}${basicRows.sort((a, b) => order.indexOf(a) - order.indexOf(b)).map(s => row(s, 'p')).join('')}${mine.map(s => row(s, 'r')).join('')}
     ${rest.length ? `<details class="ptmore"${rest.some(s => expOf(s, 'r') != null) ? ' open' : ''}><summary>${t('app.points.more_subjects', { n: rest.length })}</summary>${rest.map(s => row(s, 'r')).join('')}</details>` : ''}
     <ul class="ptlist">${offs.map(o => `<li>${starBtn(o)}<span><b>${esc(o.name)}</b>, ${esc(shortInst(o.institution))}<br>${pointsLine(o)}</span></li>`).join('')}</ul>
-    <p class="small muted">${t('app.points.howto', { m: rule.M.weight, p1: rule.P1.weight, p2: rule.P2.weight, max: rule.max })} ${t('app.points.note')}</p>
+    ${rules.map(rule => `<p class="small muted">${rule.type === 'sum2' ? t('app.points.howto_uek', { f: num(rule.basicFactor), max: rule.max }) : t('app.points.howto', { m: rule.M.weight, p1: rule.P1.weight, p2: rule.P2.weight, max: rule.max })}</p>`).join('')}
+    <p class="small muted">${t('app.points.note')}</p>
     <p class="small muted">${t('app.points.parent')}</p>
   </div>`;
 }
@@ -1348,7 +1351,7 @@ function compareRows(offs = []) {
     [t('app.compare.row_length'), o => `${plural(o.durationYears, 'app.years', { n: num(o.durationYears) })} · ${esc(nm('level', o.level))}`],
     [t('app.compare.row_subjects'), o => { const f = subjectFit(o, ext); return `<b>${f === null ? (o.requires?.noMatura ? t('app.decl.no_matura') : o.requires?.exam ? t('app.compare.exam') : t('app.compare.indep')) : t(FIT_TXT[f])}</b><br><span class="small muted">${esc(o.requires?.note || '')}</span>`; }],
     [t('app.compare.row_threshold'), o => o.threshold ? `${t('app.compare.points', { p: o.threshold.points, m: o.threshold.max })}${o.threshold.round ? ` <span class="small muted">(${esc(o.threshold.round)})</span>` : ''}` : o.requires?.exam ? '<span class="badge warn">' + t('app.compare.exam_audition') + '</span>' : '<span class="muted">' + t('app.compare.no_data') + '</span>'],
-    ...(pts ? [[t('app.compare.row_points'), o => { const e = estimatePoints(o, A.expected, data.config); return e?.points != null ? pointsLine(o) : '–'; }]] : []),
+    ...(pts ? [[t('app.compare.row_points'), o => { const e = estimatePoints(o, A.expected, data.config); return e?.points != null ? pointsLine(o, true) : '–'; }]] : []),
     [t('app.compare.row_commute'), o => { const c = campus(o.campus); return c ? esc(commute(c)) : '-'; }],
     [t('app.compare.row_type'), o => o.private ? `${t('app.compare.private')}${o.cost ? `<br><span class="small muted">${esc(o.cost)}</span>` : ''}` : offerCountry(o, data) ? `${t('app.compare.abroad')}${o.cost ? `<br><span class="small muted">${esc(o.cost)}</span>` : ''}` : t('app.compare.public')],
     [t('app.compare.row_next'), o => esc(o.next || '-')],
