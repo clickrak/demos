@@ -1645,7 +1645,7 @@ fits the focus, take the first "next week" item that does.
 | v4.2 | Languages, European studies, wider "Gdzie" screen | More language and European studies offers in Kraków; the place screen gets Germany and Great Britain, with a short "how to study there" card (set by Szymon 9 Dec 2026, see "v4.2 tasks (Languages and places)") | Sonnet + Opus | **done 10 Dec 2026 (4.2.0)**; `teachLang` badge and UKEN Stosunki międzynarodowe moved to v4.3 |
 | **v4.3** | Studying in Germany and Great Britain | First real study offers in both countries, for the most common directions (set by Szymon 9 Dec 2026) | Opus + Sonnet | **done 11 Dec 2026 (4.3.0)**: 7 offers in Munich, Augsburg, London, Edinburgh (safest reading), shown only to a kid who picked that country; `teachLang` badge; A3 (UKEN Stosunki międzynarodowe) moved to a later release |
 | **v4.4** | Recruitment calendar 2027 + open days (v5.0 proposal item 4) | One timeline page `#/kalendarz`: matura 2027 dates (CKE), declaration deadline, recruitment windows and open days 2027 of the 5 big Kraków universities where officially published; "Najbliższe terminy" (next 3) on `#/rodzic` (planned 12 Dec 2026, see "v4.4 tasks (Calendar 2027)") | Sonnet (data) + Opus | **done 12 Dec 2026 (4.4.0)**: CKE dates, UJ open day 19 Mar 2027, AGH and UKEN recruitment period; other open days and UJ, UJ CM, UEK, PK recruitment not yet published ("nieogloszone"); K3 (open day in "Mój plan") moved to a later release |
-| **v4.5** | Points estimate for UEK (v5.0 proposal item 3, part) | UEK rule as data (2 subjects, max 200, basic level × 0.6), `points` for the 16 UEK offers, the "Ile mogę mieć punktów?" block also for UEK, 2026 threshold only where a source gives it (planned 13 Dec 2026, see "v4.5 tasks (Points estimate for UEK)") | Opus + Sonnet (data, strings) | planned 13 Dec 2026 |
+| **v4.5** | Points estimate for UEK (v5.0 proposal item 3, part) | UEK rule as data (2 subjects, max 200, basic level × 0.6), `points` for the 16 UEK offers, the "Ile mogę mieć punktów?" block also for UEK, 2026 threshold only where a source gives it (planned 13 Dec 2026, see "v4.5 tasks (Points estimate for UEK)") | Opus + Sonnet (data, strings) | **done 13 Dec 2026 (4.5.0)**: rule from UEK resolution T.0022.31.2025 (+ change T.0022.38.2026), 16 offers; no 2026 threshold (no official page with year and scale), so "próg 2026: brak danych"; PK and UKEN in the estimate moved to a later release |
 | v4.6 (was v4.5, v4.4, v4.2) | Major, part 3: GUS pay (6) | GUS 2024 pay for the 25 cards on `gus-2020` and the 12 without pay, then delete `gus-2020` (ST5); Plan A text in "v4.1 tasks", unchanged. Needs the GUS XLSX in `kompas/tools/` (Szymon) | Sonnet + Opus | moved from v4.1 on 6 Dec 2026 (gate G0: no XLSX); re-checked 7 Dec: still no XLSX, tonight's fallback is fix 4.1.1 (see "v4.2 tasks"); re-checked 8 Dec: still no XLSX, waiting (fix 4.1.4 only if Szymon decides on `awf-wf`; 4.1.2 and 4.1.3 were taken by the art rounds on 9 Dec; re-checked 9 Dec: still waiting) |
 | v4.7 (was v4.6, v4.5, v4.3) | Major, part 4: UJ thresholds (5) | UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable. Needs the official UJ results saved in `kompas/tools/` | Opus + Sonnet | split from v4.1 on 6 Dec 2026; renumbered v4.2 → v4.3 the same night (Plan B) (UJ pages do not open for the night runs) |
 
@@ -3471,7 +3471,7 @@ note it. If Szymon wrote "stop" → no release, note it here, push only BACKLOG.
   guessed threshold and never a 2025 one passed off as 2026.
 - Kompas is a compass, not a grade: the block stays closed by default, never changes scoring or the order of options, not on `#/rodzic`.
 
-- [ ] **V1 (Opus, 35 min) UEK rule and subject lists as data + `estimatePoints` for `sum2`.** Open the resolution on BIP (search
+- [x] **V1 (Opus, 35 min) UEK rule and subject lists as data + `estimatePoints` for `sum2`.** Open the resolution on BIP (search
   "U.T.0022.31.2025 UEK" first; direct links are often refused) and add it to `sources.json` (`asOf` today); if BIP does not open in
   10 min, use `otou-uek-zasady-2026` (already a source) and mark the rule `status: check`. Per UEK offer `first`/`second` from
   §2 of the resolution (the table per course), cross-checked with the offer's `url` page; the current `requires.countFrom` is only a
@@ -3481,24 +3481,43 @@ note it. If Szymon wrote "stop" → no release, note it here, push only BACKLOG.
   one where basic × 0.6 beats a weak extended result; one with a missing subject); the 3 AGH examples still pass; `syntax.mjs`: every
   `points.rule` exists, every `sum2` offer has non-empty `first` and `second`, rule `sourceId` resolves. One commit.
   **If neither source gives the per-course subjects in 15 min: stop the release, change nothing, write "V1 blocked: <why>" here.**
-- [ ] **V2 (Sonnet, 20 min; Opus checks 2) UEK 2026 thresholds, only if sourced.** Look for official UEK 2026/27 results
+- [x] **V2 (Sonnet, 20 min; Opus checks 2) UEK 2026 thresholds, only if sourced.** Look for official UEK 2026/27 results
   (studiuj.uek.krakow.pl, "progi punktowe 2026" / "wyniki rekrutacji") or an otouczelnie per-course "Progi" page that names 2026 and the
   200-point scale (precedent: AGH `otou-agh-progi-2026`). Add `threshold { year: 2026, points, max: 200, round, sourceId }` only where
   found; nothing found → no change, note it. Brief for Sonnet: the 16 offer ids, this format, "no number without a page that says
   2026 and the scale".
-- [ ] **V3 (Opus, 25 min; ua and en by one Sonnet call) The screen.** File `studia/app.js` (`pointsHtml`, `pointsLine` ~1302–1330,
+- [x] **V3 (Opus, 25 min; ua and en by one Sonnet call) The screen.** File `studia/app.js` (`pointsHtml`, `pointsLine` ~1302–1330,
   compare row ~1351), `studia/i18n/{pl,ua,en}.json`, `review-ua.md`, `review-en.md`. Basic rows for polski/matematyka/angielski as
   above; per-rule howto lines; "próg 2026: brak danych". New text only through `t()` with pl, ua and en (UK-G); Sonnet gets
   `studia/i18n/glossary.json`, the Polish strings and the rule "university names stay as written"; Opus reviews.
   Check: `?test`, a kid with a UEK offer starred: taps update the line in place; an AGH + UEK pair in "Porównaj gwiazdki"; an old file
   without `expected` loads.
-- [ ] **SR (Opus, 20 min) Review and release 4.5.0.** All tests: `snapshot.mjs` (scoring and order unchanged; only the `points` field in
+- [x] **SR (Opus, 20 min) Review and release 4.5.0.** All tests: `snapshot.mjs` (scoring and order unchanged; only the `points` field in
   hashes may change, then `--update`, say so), `syntax.mjs`, `run.mjs`, `liceum.mjs`, `liceum_ui.py`, `ui_text.py` (diff first: only the
   closed "Ile mogę mieć punktów?" button on more screens of kids with UEK offers, and the version, then `--update`),
   `UI_LANG=ua|en ui_text.py`, `parent_print.py` (1 page, unchanged), radar. Export: "## Moje punkty (szacunek)" lists UEK lines.
   Browser: pl/ua/en × three looks × 375/1280 px, block open: nothing wider than the screen, no script errors. Version 4.5.0 in the four
   places (search "4.4.0" in `kompas/studia`), `dataVersion` = today. Spec doc "Tab 1": short "Kompas Studia v4.5.0" section. Tick the
   tasks, set the release table row, push to main (`git pull --rebase` first).
+
+**Done 13 Dec 2026 (coder, 4.5.0).** Gate G0: no `*.xlsx` in `kompas/tools/`, no "stop" from Szymon, no answer to the plan, so the
+safest reading (UEK only) was built.
+- V1: rule `pointRules.uek` (`type: sum2`, max 200, `basicFactor` 0.6, `basicSubjects` polski/matematyka/angielski) from the UEK PDF
+  (source `uek-uchwala-rekrutacja-2026`, §2 table, §3) and the change resolution (`uek-uchwala-rekrutacja-2026-zmiana`, no change for our
+  16 offers). Offers keep the AGH keys `p1` (fixed first subject) / `p2` (list) instead of `first`/`second`, so no new helper was needed.
+  `countFrom` fixed where §2 differs: `uek-stosunki` (+fizyka), `uek-jakosc` (+informatyka, −geografia, −historia; note in pl and ua).
+  Filozofia is not a Kompas subject, so it is not on the lists. 6 UEK examples in `run.mjs`; `syntax.mjs` checks sum2 rules, every UEK
+  offer has the rule, and the lists leave a different pair.
+- V2: **no threshold added.** The official IRK pages (irk.uek.krakow.pl) do not open for the night run; the otouczelnie "progi" page
+  shows numbers per course (e.g. Administracja 160, Stosunki międzynarodowe 175) but names no scale and its heading says 2027/2028
+  while 2026/2027 is selected. Rule "no number without a page that says 2026 and the scale" → nothing added. If Szymon saves the
+  official UEK 2026 results (or confirms the otouczelnie numbers are 2026 on 200 points), a small data fix can add them.
+- V3: basic rows for polski/angielski, one rule line per rule, "próg 2026: brak danych" (not repeated in the compare table).
+- SR: all tests pass (snapshot: scores, order, declaration help and export unchanged; only the check text "z listy masz rozszerzenie"
+  for the two fixed offers; ui_text: only the version and the closed button on kid 0's `kompas`/`wyniki`); click-through pl/ua/en ×
+  3 looks × 375/1280 px with a UEK + AGH test file: nothing wider than the screen, no script errors, taps update the line in place.
+- Small open point: a missing UEK subject is shown as "(rozszerzenie)" when the list mixes subjects; basic level of polski, maths and
+  English also counts there.
 
 **Not in v4.5:** PK and UKEN in the estimate (formula and thresholds not found tonight), UJ (v4.7), points on `#/rodzic`, K3 from v4.4.
 **Open for Szymon (the coder takes the safest reading if no answer by 22:45):** (1) OK to take item 3 (UEK only) while GUS pay and UJ
