@@ -3,7 +3,7 @@
 Read the right column. Write a better wording in the last column where it sounds wrong, stiff or too Polish.
 HTML tags (`<b>`, `<a ...>`) and `{placeholders}` must stay as they are.
 
-Interface keys: 989, translated: 989. Data texts: 272.
+Interface keys: 991, translated: 991. Data texts: 272.
 
 | key | Polski | English | correction |
 |---|---|---|---|

@@ -936,5 +936,26 @@
   "title": "UEK: uchwała Senatu nr T.0022.38.2026 z 26 maja 2026 r., zmiana uchwały T.0022.31.2025 (nowy kierunek Doradztwo inwestycyjno-gospodarcze; listy przedmiotów dla kierunków w Kompasie bez zmian)",
   "asOf": "2026-12",
   "status": "sourced"
+ },
+ {
+  "id": "uken-sm-2026",
+  "url": "https://bip.uken.krakow.pl/wp-content/uploads/sites/11/2026/04/stosunki-międzynarodowe-I-stopnia-stacjonarne.pdf",
+  "title": "UKEN: program studiów Stosunki międzynarodowe I stopnia stacjonarne (cykl od 2026/2027, uchwała Senatu 17.29.06.2026)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "lmu-fees",
+  "url": "https://www.lmu.de/de/workspace-fuer-studierende/1x1-des-studiums/studierendenwerksbeitraege/",
+  "title": "LMU München: Studierendenwerksbeiträge (semester fee; course facts on each course page)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "lse-poland",
+  "url": "https://www.lse.ac.uk/study-at-lse/international-students/poland",
+  "title": "LSE: equivalency of the Polish Matura with A levels (course page gives the A level offer)",
+  "asOf": "2026-12",
+  "status": "sourced"
  }
 ]

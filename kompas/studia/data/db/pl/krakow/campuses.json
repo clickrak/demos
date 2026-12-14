@@ -318,5 +318,23 @@
   "outside": true,
   "status": "outside",
   "country": "Wielka Brytania"
+ },
+ {
+  "id": "lmu",
+  "name": "Ludwig-Maximilians-Universität München",
+  "address": "München",
+  "city": "München",
+  "outside": true,
+  "status": "outside",
+  "country": "Niemcy"
+ },
+ {
+  "id": "lse",
+  "name": "London School of Economics and Political Science (LSE)",
+  "address": "London",
+  "city": "London",
+  "outside": true,
+  "status": "outside",
+  "country": "Wielka Brytania"
  }
 ]

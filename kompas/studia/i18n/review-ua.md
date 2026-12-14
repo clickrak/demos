@@ -3,7 +3,7 @@
 Read the right column. Write a better wording in the last column where it sounds wrong, stiff or too Polish.
 HTML tags (`<b>`, `<a ...>`) and `{placeholders}` must stay as they are.
 
-Interface keys: 989, translated: 989. Data texts: 1304.
+Interface keys: 991, translated: 991. Data texts: 1323.
 
 | key | Polski | Українська | correction |
 |---|---|---|---|
@@ -2274,6 +2274,9 @@ Interface keys: 989, translated: 989. Data texts: 1304.
 | `offers[uken-praca-socjalna].name` | Praca socjalna | Соціальна робота |  |
 | `offers[uken-praca-socjalna].requires.note` | język polski (poziom podstawowy albo rozszerzony; rozszerzony liczy się razy 1,5) | польська мова: базовий рівень (poziom podstawowy) або розширений (rozszerzenie); розширений рахується з коефіцієнтом 1,5 |  |
 | `offers[uken-praca-socjalna].next` | ośrodki pomocy społecznej, domy dziecka, organizacje pomagające ludziom; albo magisterskie | центри соціальної допомоги, дитячі будинки, організації, що допомагають людям; або магістратура (studia magisterskie) |  |
+| `offers[uken-stosunki-miedzynarodowe].name` | Stosunki międzynarodowe | Міжнародні відносини |  |
+| `offers[uken-stosunki-miedzynarodowe].requires.note` | polski i język obcy; poziom podstawowy albo rozszerzony (wynik rozszerzony liczy się razy 1,5) | польська мова та іноземна мова; базовий або розширений рівень (rozszerzenie), а результат з розширеного рівня множиться на 1,5 |  |
+| `offers[uken-stosunki-miedzynarodowe].next` | praca w instytucjach i firmach międzynarodowych albo studia magisterskie | робота в міжнародних установах і компаніях або магістратура (studia magisterskie) |  |
 | `offers[tum-informatyka].name` | Informatyka | Інформатика |  |
 | `offers[tum-informatyka].requires.note` | trzeba udokumentować znajomość niemieckiego; uczelnia robi postępowanie kwalifikacyjne (Eignungsfeststellung) | треба підтвердити знання німецької; виш проводить відбір (Eignungsfeststellung) |  |
 | `offers[tum-informatyka].next` | praca programisty albo studia magisterskie (Master) | робота програмістом або магістратура (Master) |  |
@@ -2302,3 +2305,19 @@ Interface keys: 989, translated: 989. Data texts: 1304.
 | `offers[uoe-informatyka].requires.note` | uczelnia przyjmuje maturę: trzy przedmioty rozszerzone, każdy co najmniej w 70. centylu (lepszy wynik daje większą szansę); trzeba mieć matematykę | виш приймає матуру: три предмети на розширеному рівні (rozszerzenie), кожен щонайменше на 70-му центилі (кращий результат дає більше шансів); потрібна математика |  |
 | `offers[uoe-informatyka].next` | w Szkocji licencjat trwa 4 lata; potem praca programisty albo studia magisterskie | у Шотландії ліценціат триває 4 роки; потім робота програмістом або магістратура |  |
 | `offers[uoe-informatyka].cost` | płatne: stała opłata roczna dla studentów z zagranicy, kwotę podaje strona uczelni | платно: фіксований щорічний внесок для іноземних студентів, суму вказує сайт вишу |  |
+| `offers[lmu-psychologia].name` | Psychologia | Психологія |  |
+| `offers[lmu-psychologia].requires.note` | zajęcia są po niemiecku (część może być po angielsku), więc trzeba dobrze znać niemiecki; liczba miejsc jest ograniczona, przy wyborze liczy się też test BaPsy-DGPs; start tylko od semestru zimowego | заняття проходять німецькою (частина може бути англійською), тож треба добре знати німецьку; кількість місць обмежена, при відборі враховують ще й тест BaPsy-DGPs; початок лише з зимового семестру |  |
+| `offers[lmu-psychologia].next` | studia magisterskie (Master), potem praca psychologa | магістратура (Master), потім робота психолога |  |
+| `offers[lmu-psychologia].cost` | opłata semestralna 97 € (semestr letni 2026) | семестровий внесок 97 € (літній семестр 2026) |  |
+| `offers[uniaugsburg-media].name` | Media i komunikacja | Медіа і комунікація |  |
+| `offers[uniaugsburg-media].requires.note` | niemiecki co najmniej na poziomie C1; liczba miejsc jest ograniczona; start tylko od semestru zimowego (zgłoszenia do 15 lipca) | німецька щонайменше на рівні C1; кількість місць обмежена; початок лише з зимового семестру (заяви до 15 липня) |  |
+| `offers[uniaugsburg-media].next` | praca w mediach, PR albo marketingu; albo studia magisterskie (Master) | робота в медіа, PR або маркетингу; або магістратура (Master) |  |
+| `offers[uniaugsburg-media].cost` | opłata semestralna 185,25 € (semestr letni 2027) | семестровий внесок 185,25 € (літній семестр 2027) |  |
+| `offers[lse-stosunki].name` | Stosunki międzynarodowe | Міжнародні відносини |  |
+| `offers[lse-stosunki].requires.note` | LSE przyjmuje maturę: na ten kierunek trzy przedmioty rozszerzone, każdy co najmniej w 90. centylu (to odpowiednik AAA); nie ma jednego wymaganego przedmiotu | LSE приймає матуру: на цей напрям три предмети на розширеному рівні (rozszerzenie), кожен щонайменше на 90-му центилі (це відповідає AAA); одного обов'язкового предмета немає |  |
+| `offers[lse-stosunki].next` | dyplomacja, organizacje międzynarodowe, firmy; albo studia magisterskie | дипломатія, міжнародні організації, компанії; або магістратура |  |
+| `offers[lse-stosunki].cost` | płatne: czesne dla studentów z zagranicy, kwotę podaje strona uczelni (rok 2027/28) | платно: плата за навчання для іноземних студентів, суму вказує сайт вишу (2027/28) |  |
+| `offers[uoe-psychologia].name` | Psychologia | Психологія |  |
+| `offers[uoe-psychologia].requires.note` | uczelnia przyjmuje maturę: trzy przedmioty rozszerzone w 80.–90. centylu; jeden z nich to np. biologia, chemia, matematyka albo fizyka (co najmniej 70. centyl) | виш приймає матуру: три предмети на розширеному рівні (rozszerzenie) на 80–90-му центилі; один з них — наприклад, біологія, хімія, математика або фізика (щонайменше 70-й центиль) |  |
+| `offers[uoe-psychologia].next` | w Szkocji licencjat trwa 4 lata; potem studia magisterskie albo praca z ludźmi | у Шотландії ліценціат триває 4 роки; потім магістратура або робота з людьми |  |
+| `offers[uoe-psychologia].cost` | płatne: stała opłata roczna dla studentów z zagranicy, kwotę podaje strona uczelni | платно: фіксований щорічний внесок для іноземних студентів, суму вказує сайт вишу |  |

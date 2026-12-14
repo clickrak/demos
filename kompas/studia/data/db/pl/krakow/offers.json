@@ -4044,6 +4044,33 @@
   "next": "ośrodki pomocy społecznej, domy dziecka, organizacje pomagające ludziom; albo magisterskie"
  },
  {
+  "id": "uken-stosunki-miedzynarodowe",
+  "name": "Stosunki międzynarodowe",
+  "institution": "UKEN",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "uken",
+  "cards": [
+   "ue"
+  ],
+  "requires": {
+   "must": [
+    "polski"
+   ],
+   "countFrom": [
+    "angielski",
+    "niemiecki"
+   ],
+   "count": 1,
+   "note": "polski i język obcy; poziom podstawowy albo rozszerzony (wynik rozszerzony liczy się razy 1,5)"
+  },
+  "status": "sourced",
+  "sourceId": "uken-sm-2026",
+  "url": "https://bip.uken.krakow.pl/wp-content/uploads/sites/11/2026/04/stosunki-międzynarodowe-I-stopnia-stacjonarne.pdf",
+  "next": "praca w instytucjach i firmach międzynarodowych albo studia magisterskie"
+ },
+ {
   "id": "tum-informatyka",
   "name": "Informatyka",
   "institution": "Technische Universität München",
@@ -4193,6 +4220,94 @@
   "sourceId": "uoe-fees",
   "url": "https://study.ed.ac.uk/programmes/undergraduate/57-computer-science",
   "next": "w Szkocji licencjat trwa 4 lata; potem praca programisty albo studia magisterskie",
+  "outside": "Edinburgh",
+  "teachLang": "en",
+  "cost": "płatne: stała opłata roczna dla studentów z zagranicy, kwotę podaje strona uczelni"
+ },
+ {
+  "id": "lmu-psychologia",
+  "name": "Psychologia",
+  "institution": "Ludwig-Maximilians-Universität München",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "lmu",
+  "cards": [
+   "psychologia"
+  ],
+  "requires": {
+   "note": "zajęcia są po niemiecku (część może być po angielsku), więc trzeba dobrze znać niemiecki; liczba miejsc jest ograniczona, przy wyborze liczy się też test BaPsy-DGPs; start tylko od semestru zimowego"
+  },
+  "status": "sourced",
+  "sourceId": "lmu-fees",
+  "url": "https://www.lmu.de/de/studium/studienangebot/alle-studienfaecher-und-studiengaenge/psychologie-bachelor-hauptfach-2991.html",
+  "next": "studia magisterskie (Master), potem praca psychologa",
+  "outside": "München",
+  "teachLang": "de",
+  "cost": "opłata semestralna 97 € (semestr letni 2026)"
+ },
+ {
+  "id": "uniaugsburg-media",
+  "name": "Media i komunikacja",
+  "institution": "Universität Augsburg",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "uni-augsburg",
+  "cards": [
+   "media"
+  ],
+  "requires": {
+   "note": "niemiecki co najmniej na poziomie C1; liczba miejsc jest ograniczona; start tylko od semestru zimowego (zgłoszenia do 15 lipca)"
+  },
+  "status": "sourced",
+  "sourceId": "augsburg-fees",
+  "url": "https://uni-augsburg.de/en/studium/studienangebot/uebersicht/media-and-communication-science-ba",
+  "next": "praca w mediach, PR albo marketingu; albo studia magisterskie (Master)",
+  "outside": "Augsburg",
+  "teachLang": "de",
+  "cost": "opłata semestralna 185,25 € (semestr letni 2027)"
+ },
+ {
+  "id": "lse-stosunki",
+  "name": "Stosunki międzynarodowe",
+  "institution": "LSE",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "lse",
+  "cards": [
+   "ue"
+  ],
+  "requires": {
+   "note": "LSE przyjmuje maturę: na ten kierunek trzy przedmioty rozszerzone, każdy co najmniej w 90. centylu (to odpowiednik AAA); nie ma jednego wymaganego przedmiotu"
+  },
+  "status": "sourced",
+  "sourceId": "lse-poland",
+  "url": "https://www.lse.ac.uk/study-at-lse/Undergraduate/BSc-International-Relations",
+  "next": "dyplomacja, organizacje międzynarodowe, firmy; albo studia magisterskie",
+  "outside": "London",
+  "teachLang": "en",
+  "cost": "płatne: czesne dla studentów z zagranicy, kwotę podaje strona uczelni (rok 2027/28)"
+ },
+ {
+  "id": "uoe-psychologia",
+  "name": "Psychologia",
+  "institution": "The University of Edinburgh",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 4,
+  "campus": "uoe",
+  "cards": [
+   "psychologia"
+  ],
+  "requires": {
+   "note": "uczelnia przyjmuje maturę: trzy przedmioty rozszerzone w 80.–90. centylu; jeden z nich to np. biologia, chemia, matematyka albo fizyka (co najmniej 70. centyl)"
+  },
+  "status": "sourced",
+  "sourceId": "uoe-poland",
+  "url": "https://study.ed.ac.uk/programmes/undergraduate/370-psychology",
+  "next": "w Szkocji licencjat trwa 4 lata; potem studia magisterskie albo praca z ludźmi",
   "outside": "Edinburgh",
   "teachLang": "en",
   "cost": "płatne: stała opłata roczna dla studentów z zagranicy, kwotę podaje strona uczelni"

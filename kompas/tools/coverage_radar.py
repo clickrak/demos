@@ -33,6 +33,8 @@ put('awf-wf awf-sport','SPO')
 put('tum-informatyka uniaugsburg-informatyka ucl-informatyka uoe-informatyka','INF')  # v4.3: offers abroad
 put('tum-maschinenwesen','ENG')
 put('uniaugsburg-bwl imperial-ekonomia','ECO')
+put('uken-stosunki-miedzynarodowe lse-stosunki lmu-psychologia uoe-psychologia','PSY')  # v4.6: twins of uj-stosunki-miedzynarodowe and uj-psychologia
+put('uniaugsburg-media','MEDIA')  # v4.6
 put('uken-bezpieczenstwo uj-bezpieczenstwo sapsp-pozarnictwo','SEC')
 for o in off:
     if o.get('field'): S[o['id']]=o['field']
