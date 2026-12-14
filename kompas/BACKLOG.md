@@ -1473,6 +1473,10 @@ Liceum has its own roadmap (Part 1); do not touch Liceum work here, but reuse sh
 
 Set by the weekend review task (it writes this list; planners keep it and plan minors toward the current goal).
 - **Weekend review 12 Dec 2026: v5.0 proposal written below (not yet agreed); goals below stay active until Szymon answers.**
+- **Planner 14 Dec 2026, evening:** GUS pay and UJ thresholds still blocked (no `*.xlsx` and no UJ results in `kompas/tools/`, no mail
+  and no spec-doc comment from Szymon). Item 3 of the v5.0 proposal is done for UEK; PK and UKEN had no public formula on 13 Dec. So the
+  planner took the next "this week" item, **8: abroad round 2** (English-taught Kraków courses, UKEN Stosunki międzynarodowe = A3, one
+  more offer per foreign city), as **v4.6**. GUS pay is now **v4.7**, UJ thresholds **v4.8** (renumbered, content unchanged).
 - **Planner 13 Dec 2026, evening:** GUS pay and UJ thresholds still blocked (no files, no answer from Szymon), so, as the v5.0
   proposal allows, the planner took its next "this week" item that is not blocked (3: points estimate beyond AGH), cut to **UEK only**
   (its rule is public and simple), as **v4.5**. GUS pay is now **v4.6**, UJ thresholds **v4.7** (renumbered, content unchanged).
@@ -1646,8 +1650,9 @@ fits the focus, take the first "next week" item that does.
 | **v4.3** | Studying in Germany and Great Britain | First real study offers in both countries, for the most common directions (set by Szymon 9 Dec 2026) | Opus + Sonnet | **done 11 Dec 2026 (4.3.0)**: 7 offers in Munich, Augsburg, London, Edinburgh (safest reading), shown only to a kid who picked that country; `teachLang` badge; A3 (UKEN Stosunki międzynarodowe) moved to a later release |
 | **v4.4** | Recruitment calendar 2027 + open days (v5.0 proposal item 4) | One timeline page `#/kalendarz`: matura 2027 dates (CKE), declaration deadline, recruitment windows and open days 2027 of the 5 big Kraków universities where officially published; "Najbliższe terminy" (next 3) on `#/rodzic` (planned 12 Dec 2026, see "v4.4 tasks (Calendar 2027)") | Sonnet (data) + Opus | **done 12 Dec 2026 (4.4.0)**: CKE dates, UJ open day 19 Mar 2027, AGH and UKEN recruitment period; other open days and UJ, UJ CM, UEK, PK recruitment not yet published ("nieogloszone"); K3 (open day in "Mój plan") moved to a later release |
 | **v4.5** | Points estimate for UEK (v5.0 proposal item 3, part) | UEK rule as data (2 subjects, max 200, basic level × 0.6), `points` for the 16 UEK offers, the "Ile mogę mieć punktów?" block also for UEK, 2026 threshold only where a source gives it (planned 13 Dec 2026, see "v4.5 tasks (Points estimate for UEK)") | Opus + Sonnet (data, strings) | **done 13 Dec 2026 (4.5.0)**: rule from UEK resolution T.0022.31.2025 (+ change T.0022.38.2026), 16 offers; no 2026 threshold (no official page with year and scale), so "próg 2026: brak danych"; PK and UKEN in the estimate moved to a later release |
-| v4.6 (was v4.5, v4.4, v4.2) | Major, part 3: GUS pay (6) | GUS 2024 pay for the 25 cards on `gus-2020` and the 12 without pay, then delete `gus-2020` (ST5); Plan A text in "v4.1 tasks", unchanged. Needs the GUS XLSX in `kompas/tools/` (Szymon) | Sonnet + Opus | moved from v4.1 on 6 Dec 2026 (gate G0: no XLSX); re-checked 7 Dec: still no XLSX, tonight's fallback is fix 4.1.1 (see "v4.2 tasks"); re-checked 8 Dec: still no XLSX, waiting (fix 4.1.4 only if Szymon decides on `awf-wf`; 4.1.2 and 4.1.3 were taken by the art rounds on 9 Dec; re-checked 9 Dec: still waiting) |
-| v4.7 (was v4.6, v4.5, v4.3) | Major, part 4: UJ thresholds (5) | UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable. Needs the official UJ results saved in `kompas/tools/` | Opus + Sonnet | split from v4.1 on 6 Dec 2026; renumbered v4.2 → v4.3 the same night (Plan B) (UJ pages do not open for the night runs) |
+| **v4.6** | Abroad round 2 (v5.0 proposal item 8) | `teachLang: "en"` on Kraków offers whose official page says the whole course is taught in English; A3 UKEN Stosunki międzynarodowe; one more offer in each of München, Augsburg, London, Edinburgh for cards not yet abroad (psychologia, media, ue) (planned 14 Dec 2026, see "v4.6 tasks (Abroad round 2)") | Sonnet (data) + Opus | planned 14 Dec 2026 |
+| v4.7 (was v4.6, v4.5, v4.4, v4.2) | Major, part 3: GUS pay (6) | GUS 2024 pay for the 25 cards on `gus-2020` and the 12 without pay, then delete `gus-2020` (ST5); Plan A text in "v4.1 tasks", unchanged. Needs the GUS XLSX in `kompas/tools/` (Szymon) | Sonnet + Opus | moved from v4.1 on 6 Dec 2026 (gate G0: no XLSX); re-checked 7 Dec: still no XLSX, tonight's fallback is fix 4.1.1 (see "v4.2 tasks"); re-checked 8 Dec: still no XLSX, waiting (fix 4.1.4 only if Szymon decides on `awf-wf`; 4.1.2 and 4.1.3 were taken by the art rounds on 9 Dec; re-checked 9 Dec: still waiting) |
+| v4.8 (was v4.7, v4.6, v4.5, v4.3) | Major, part 4: UJ thresholds (5) | UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable. Needs the official UJ results saved in `kompas/tools/` | Opus + Sonnet | split from v4.1 on 6 Dec 2026; renumbered v4.2 → v4.3 the same night (Plan B) (UJ pages do not open for the night runs) |
 
 ### v2.0 tasks (Data, planned 19 Nov 2026)
 
@@ -3531,7 +3536,78 @@ UEK "progi" page without 2026 points: https://www.otouczelnie.pl/uczelnia_dzial/
 https://www.otouczelnie.pl/miasto_dzial/1922/Informatyka-w-inzynierii-komputerowej-Krakow/Progi.
 
 
-### v4.6 tasks (was v4.5, v4.4 and v4.2; Major part 3: GUS 2024 pay, item 6 / ST5; re-checked 7 Dec 2026; renumbered 12 and 13 Dec 2026)
+### v4.6 tasks (Abroad round 2; planned 14 Dec 2026)
+
+**Why this release (planner, 14 Dec 2026, evening).** `appVersion` 4.5.0 (pushed 13 Dec), so v4.5 is done. GUS pay and UJ thresholds are
+still blocked: no `*.xlsx` and no UJ results under `kompas/tools/`; no mail about Kompas in the last 3 days and no comments in the spec
+doc. The v5.0 proposal (not yet agreed) lets planners use its order when the active items are blocked. "This week" is 4 (done in v4.4)
+→ 1 (blocked) → 3 (UEK done in v4.5; PK and UKEN formulas not found on 13 Dec, so no safe work there) → **8: abroad round 2**. It is
+Data with clear rules and the structure from v4.3 already exists (`teachLang`, `country` campuses, `placeOk`, badge texts in pl/ua/en),
+so it fits one light session. GUS pay → v4.7, UJ thresholds → v4.8 (content unchanged).
+If Szymon writes "stop" or picks another item before 22:45, the coder follows him.
+
+**Tests tonight (planner).** `snapshot.mjs` (30 kids unchanged), `syntax.mjs` (47 data files; url allow-list 2), `run.mjs` (42 of 42
+cards in a top 3), `liceum.mjs`, `ui_text.py` (60 screens, Polish unchanged): all pass. Radar: no field below level 3.
+
+**Size: about 1.25–1.5 h, light on usage.** Two Sonnet calls at most (B2 data + ua texts in one call; B3 data + ua texts in one call);
+Opus does B1, checks and review. **No new code and no new UI text are expected** (the badge `app.offer.teach_en`, "Za granicą", `cost`
+and the export line exist since 4.3). If a new text turns up anyway: only through `t()`, with pl, ua and en (UK-G).
+**Order: B1 → B2 → B3 → SR. If usage gets tight: cut B3 to two offers (München + London), then drop B3; never ship half a task.**
+
+**Gate G0 (coder, first 2 minutes).** `git pull --rebase`. If `kompas/tools/*2024*.xlsx` is there → do v4.7 (GUS pay, Plan A) instead and
+note it. If Szymon wrote "stop" → no release, note it here, push only BACKLOG.md.
+
+**Rules for all three tasks.** Only official university pages opened tonight (open them through web search results; direct links are
+often refused unless a search in the same run returned them). What a page does not confirm is left out and noted here, never guessed.
+University names stay as the university writes them in every language (UK-B). Offers stay Polish in English (no en overlay).
+Ukrainian offer texts go to `studia/i18n/ua/offers.json` with `studia/i18n/glossary.json`. Every new offer gets a radar mapping line in
+`tools/coverage_radar.py` (same field as its Kraków twin). Nothing about the kids, no runtime network calls.
+
+- [ ] **B1 (Opus, 20 min) Kraków courses taught in English (`teachLang: "en"`).** File `studia/data/db/pl/krakow/offers.json` (+
+  `sources.json` only if a new page is needed). For each candidate, open its own `url` (already in the data) and set `teachLang: "en"`
+  **only if the page says the whole course is taught in English** (e.g. "studia w języku angielskim", "language of instruction:
+  English"). A Polish-taught course with some English classes gets nothing. Candidates (from a name search tonight): `uj-filologia-angielska`,
+  `uken-filologia-angielska`, `uj-stosunki-miedzynarodowe`, `uek-stosunki`, `uek-msg`; also scan the AGH, UEK and PK offers whose `url`
+  page has an English twin. **Do not add new English-taught Kraków offers tonight** (a later release, if Szymon wants them).
+  `syntax.mjs` already allows `teachLang` on any offer; the badge shows on the offer line and in "Porównaj gwiazdki" with no code change.
+  Check: `?test`, a kid with one changed offer: badge "zajęcia po angielsku" on the line, in ua and en too; export unchanged for Kraków
+  offers (the export shows the language only for offers abroad, keep it so). Zero matches is a fine result: note it here.
+- [ ] **B2 (Sonnet, 15 min; Opus checks) A3: UKEN Stosunki międzynarodowe** (moved from v4.2 and v4.3). Campus `uken`, card `ue`,
+  `level` licencjat, `requires` from source `uken-inf-2026` ("polski i język obcy"; check the rule names this course), `url` = the
+  official UKEN course or IRK page if it opens (else put it on the url allow-list in `syntax.mjs`, like `zse1-administracja`, with a note why), ua overlay, radar
+  mapping as the UJ twin `uj-stosunki-miedzynarodowe`. If the course is not in UKEN's 2026/27 offer: do not add it, note it here.
+- [ ] **B3 (Sonnet, 35 min; Opus reviews 10 min) One more offer per foreign city, for cards not yet abroad.** Files `offers.json`,
+  `campuses.json` (new campus only if the university is new), `sources.json`, `studia/i18n/ua/offers.json`, `tools/coverage_radar.py`.
+  Same format and rules as A2 of v4.3 (`teachLang`, `cost`, note-only `requires`, `url`, `sourceId`, `next`, a new campus with `country`
+  and `city`). Candidates (swap for another common card if a page does not open; 1 per city, 4 in total):
+  - München: LMU München, Psychologie B.Sc. (card `psychologia`, `teachLang` de; say in `requires.note` that German is needed as the page
+    says, and the local admission limit if the page names one).
+  - Augsburg: Universität Augsburg, Medien und Kommunikation B.A. (card `media`, de).
+  - London: King's College London or LSE, International Relations / Politics BSc (card `ue` or `spoleczenstwo`, en).
+  - Edinburgh: University of Edinburgh, Psychology MA (card `psychologia`, en; Scottish degree, 4 years).
+  Brief for Sonnet: the A2 text of v4.3 above, the 7 existing abroad offers as examples, the glossary, the Polish originals for the ua
+  overlay, and "no amount, grade or language level without a page that says it".
+- [ ] **SR (Opus, 20 min) Review and release 4.6.0.** All tests: `syntax.mjs`, `run.mjs` (still 42 of 42; the v4.3 abroad check still
+  passes), `liceum.mjs`, `liceum_ui.py`, `parent_print.py` (1 page), radar. `snapshot.mjs`: diff first; expected changes only kid B
+  (new offers abroad) and kids with `ue` offers (A3) or with a B1 offer (if the hash includes `teachLang`); card order, fits and slots
+  must stay equal (check by script as 4.3 did), then `--update` and say so. `ui_text.py`: diff first; only the version, the new badge on
+  B1 offers and new offer lines may change, then `--update`; `UI_LANG=ua|en ui_text.py`. Browser: `#/zasieg` → tap Niemcy / Wielka
+  Brytania → a `psychologia` card shows the new offer under "Za granicą"; a B1 offer with the badge; pl/ua/en × three looks × 375/1280 px,
+  nothing wider than the screen, no script errors. Version 4.6.0 in the four places (search "4.5.0" in `kompas/studia`), `dataVersion` =
+  today. Spec doc "Tab 1": short "Kompas Studia v4.6.0" section. Tick the tasks, set the release table row, push to main (`git pull
+  --rebase` first).
+
+**Not in v4.6:** new English-taught Kraków offers, more countries or cities, PK and UKEN in the points estimate, GUS pay (v4.7), UJ
+thresholds (v4.8), K3 from v4.4, `awf-wf`.
+**Open for Szymon (the coder takes the safest reading if no answer by 22:45):** (1) OK to take item 8 while GUS pay and UJ wait?
+Safest reading: yes, as the proposal allows. (2) The cards for the new offers abroad: psychology, media, international relations?
+Safest reading: as listed. (3) Still open: GUS XLSX and UJ results files, `awf-wf`, the Ukrainian questions (who reads UA and EN, who the
+reader is, "ukraiński" as a skill), and the 12 Dec v5.0 questions.
+
+Sources for this plan: release table, "v4.3 tasks" and the v5.0 proposal in this file; code read tonight (`tests/syntax.mjs` lines 80–87,
+`studia/app.js` lines 865–872 and 1350, `core/export.js` line 56); offer and card lists from `offers.json` and `opportunities.json`.
+
+### v4.7 tasks (was v4.6, v4.5, v4.4 and v4.2; Major part 3: GUS 2024 pay, item 6 / ST5; re-checked 7 Dec 2026; renumbered 12, 13 and 14 Dec 2026)
 
 **Planner, 7 Dec 2026.** State: 4.1.0 pushed 6 Dec; `appVersion` 4.1.0. Tests tonight: `snapshot.mjs` (30 kids unchanged),
 `syntax.mjs` (46 data files; "offers without url: 2" = the allow-list), `run.mjs` (42 of 42 cards in a top 3), `liceum.mjs`,
