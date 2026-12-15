@@ -1473,6 +1473,11 @@ Liceum has its own roadmap (Part 1); do not touch Liceum work here, but reuse sh
 
 Set by the weekend review task (it writes this list; planners keep it and plan minors toward the current goal).
 - **Weekend review 12 Dec 2026: v5.0 proposal written below (not yet agreed); goals below stay active until Szymon answers.**
+- **Planner 15 Dec 2026, evening:** still no `*.xlsx` and no UJ results in `kompas/tools/`, no mail and no spec-doc comment from Szymon.
+  All "this week" items of the v5.0 proposal are done or blocked (4 done, 1 blocked, 3 done for UEK and no PK/UKEN formula, 8 done).
+  The first "next week" item that needs no file and no person is **6: Ukraine stream round 2** (the X6 list of v3.7). It is also the
+  translation/Ukrainian track Szymon put first on 24 Nov. So it is **v4.7**. GUS pay is now **v4.8**, UJ thresholds **v4.9**
+  (renumbered, content unchanged).
 - **Planner 14 Dec 2026, evening:** GUS pay and UJ thresholds still blocked (no `*.xlsx` and no UJ results in `kompas/tools/`, no mail
   and no spec-doc comment from Szymon). Item 3 of the v5.0 proposal is done for UEK; PK and UKEN had no public formula on 13 Dec. So the
   planner took the next "this week" item, **8: abroad round 2** (English-taught Kraków courses, UKEN Stosunki międzynarodowe = A3, one
@@ -1651,8 +1656,9 @@ fits the focus, take the first "next week" item that does.
 | **v4.4** | Recruitment calendar 2027 + open days (v5.0 proposal item 4) | One timeline page `#/kalendarz`: matura 2027 dates (CKE), declaration deadline, recruitment windows and open days 2027 of the 5 big Kraków universities where officially published; "Najbliższe terminy" (next 3) on `#/rodzic` (planned 12 Dec 2026, see "v4.4 tasks (Calendar 2027)") | Sonnet (data) + Opus | **done 12 Dec 2026 (4.4.0)**: CKE dates, UJ open day 19 Mar 2027, AGH and UKEN recruitment period; other open days and UJ, UJ CM, UEK, PK recruitment not yet published ("nieogloszone"); K3 (open day in "Mój plan") moved to a later release |
 | **v4.5** | Points estimate for UEK (v5.0 proposal item 3, part) | UEK rule as data (2 subjects, max 200, basic level × 0.6), `points` for the 16 UEK offers, the "Ile mogę mieć punktów?" block also for UEK, 2026 threshold only where a source gives it (planned 13 Dec 2026, see "v4.5 tasks (Points estimate for UEK)") | Opus + Sonnet (data, strings) | **done 13 Dec 2026 (4.5.0)**: rule from UEK resolution T.0022.31.2025 (+ change T.0022.38.2026), 16 offers; no 2026 threshold (no official page with year and scale), so "próg 2026: brak danych"; PK and UKEN in the estimate moved to a later release |
 | **v4.6** | Abroad round 2 (v5.0 proposal item 8) | `teachLang: "en"` on Kraków offers whose official page says the whole course is taught in English; A3 UKEN Stosunki międzynarodowe; one more offer in each of München, Augsburg, London, Edinburgh for cards not yet abroad (psychologia, media, ue) (planned 14 Dec 2026, see "v4.6 tasks (Abroad round 2)") | Sonnet (data) + Opus | **done 14 Dec 2026 (4.6.0)**: B1 zero matches (no Kraków page says the whole course is in English); A3 UKEN Stosunki międzynarodowe; 4 offers abroad: LMU Psychologie, Augsburg Medien und Kommunikation, LSE International Relations, Edinburgh Psychology; nothing moved |
-| v4.7 (was v4.6, v4.5, v4.4, v4.2) | Major, part 3: GUS pay (6) | GUS 2024 pay for the 25 cards on `gus-2020` and the 12 without pay, then delete `gus-2020` (ST5); Plan A text in "v4.1 tasks", unchanged. Needs the GUS XLSX in `kompas/tools/` (Szymon) | Sonnet + Opus | moved from v4.1 on 6 Dec 2026 (gate G0: no XLSX); re-checked 7 Dec: still no XLSX, tonight's fallback is fix 4.1.1 (see "v4.2 tasks"); re-checked 8 Dec: still no XLSX, waiting (fix 4.1.4 only if Szymon decides on `awf-wf`; 4.1.2 and 4.1.3 were taken by the art rounds on 9 Dec; re-checked 9 Dec: still waiting) |
-| v4.8 (was v4.7, v4.6, v4.5, v4.3) | Major, part 4: UJ thresholds (5) | UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable. Needs the official UJ results saved in `kompas/tools/` | Opus + Sonnet | split from v4.1 on 6 Dec 2026; renumbered v4.2 → v4.3 the same night (Plan B) (UJ pages do not open for the night runs) |
+| **v4.7** | Ukraine stream round 2 (v5.0 proposal item 6) | The confirmable part of the v3.7 cut list X6: UKEN Filologia ukraińska and the two UJ Ukrainian programmes if 2026/27 is confirmed; per-university lines on `#/ukraina` (Polish level and documents) for UJ, PK, URK, UKEN where an official page says it; type E scholarships if a page names one (planned 15 Dec 2026, see "v4.7 tasks (Ukraine stream round 2)") | Sonnet (research, ua texts) + Opus | planned 15 Dec 2026 |
+| v4.8 (was v4.7, v4.6, v4.5, v4.4, v4.2) | Major, part 3: GUS pay (6) | GUS 2024 pay for the 25 cards on `gus-2020` and the 12 without pay, then delete `gus-2020` (ST5); Plan A text in "v4.1 tasks", unchanged. Needs the GUS XLSX in `kompas/tools/` (Szymon) | Sonnet + Opus | moved from v4.1 on 6 Dec 2026 (gate G0: no XLSX); re-checked 7 Dec: still no XLSX, tonight's fallback is fix 4.1.1 (see "v4.2 tasks"); re-checked 8 Dec: still no XLSX, waiting (fix 4.1.4 only if Szymon decides on `awf-wf`; 4.1.2 and 4.1.3 were taken by the art rounds on 9 Dec; re-checked 9 Dec: still waiting) |
+| v4.9 (was v4.8, v4.7, v4.6, v4.5, v4.3) | Major, part 4: UJ thresholds (5) | UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable. Needs the official UJ results saved in `kompas/tools/` | Opus + Sonnet | split from v4.1 on 6 Dec 2026; renumbered v4.2 → v4.3 the same night (Plan B) (UJ pages do not open for the night runs) |
 
 ### v2.0 tasks (Data, planned 19 Nov 2026)
 
@@ -3614,7 +3620,90 @@ reader is, "ukraiński" as a skill), and the 12 Dec v5.0 questions.
 Sources for this plan: release table, "v4.3 tasks" and the v5.0 proposal in this file; code read tonight (`tests/syntax.mjs` lines 80–87,
 `studia/app.js` lines 865–872 and 1350, `core/export.js` line 56); offer and card lists from `offers.json` and `opportunities.json`.
 
-### v4.7 tasks (was v4.6, v4.5, v4.4 and v4.2; Major part 3: GUS 2024 pay, item 6 / ST5; re-checked 7 Dec 2026; renumbered 12, 13 and 14 Dec 2026)
+### v4.7 tasks (Ukraine stream round 2; planned 15 Dec 2026)
+
+**Why this release (planner, 15 Dec 2026, evening).** `appVersion` 4.6.0 (pushed 14 Dec), so v4.6 is done. GUS pay and UJ thresholds are
+still blocked: no `*.xlsx` and no UJ results under `kompas/tools/`; no mail about Kompas from Szymon in the last 3 days and no comments
+in the spec doc. "This week" of the v5.0 proposal (not yet agreed) has nothing left that is not blocked, so the planner takes the first
+"next week" item that needs no file and no person: **6, Ukraine stream for more universities**. It continues the Ukrainian track that
+Szymon put first on 24 Nov, and the structure exists since v3.7 (`ukraine` field and test, chip, badge, report box, `#/ukraina` page
+from `studia/data/ukraina.json` with `app.ukr.page.<key>` texts). Work list = the X6 cut list of v3.7. GUS pay → v4.8, UJ → v4.9.
+If Szymon writes "stop" or picks another item before 22:45, the coder follows him.
+
+**Tests tonight (planner).** `snapshot.mjs` (30 kids unchanged), `syntax.mjs` (47 files, url allow-list 2), `run.mjs` (42 of 42 cards
+in a top 3), `liceum.mjs` pass. Radar: no field below level 3. **`ui_text.py` fails** on 8 screens (`0|7|21` × `kompas`, `wyniki`,
+`rodzic`). Cause checked by the planner (dump at d5df7d9 vs today): only the weekly GTFS bot commit ee4a895 (14 Dec) changed tram lines
+at stops (e.g. "tramwaje 1, 13, 18" → "tramwaje 1, 6, 10, 13, 18") and some "z Rynku ok. X–Y min" by 1–2 min. Wanted data, old snapshot.
+(The CI mail "Kompas old sources" failed on 15 Dec: 8 sources older than 12 months, the known list incl. `gus-2020`; not for tonight.)
+
+**Size: about 1.25–1.5 h, light on usage.** One Sonnet research call (Y1) and one Sonnet translation call (Y3); Opus does N0, Y2, checks
+and review. **Order: N0 → Y1 → Y2 → Y3 → SR. If usage gets tight: drop the page lines (Y2b) and ship only the offers; if Y1 finds
+nothing confirmable, ship N0 alone (push only the test snapshot and this file, no version change) and note it here. Never ship half a task.**
+
+**Gate G0 (coder, first 2 minutes).** `git pull --rebase`. If `kompas/tools/*2024*.xlsx` is there → do GUS pay (Plan A in "v4.1 tasks")
+as 4.7.0 instead, and renumber this release to v4.8. If Szymon wrote "stop" → only N0, note it here, push.
+
+**Rules for all tasks.** Official pages only, opened tonight (open them through web search results; direct links are often refused unless
+a search in the same run returned them; otouczelnie only as a pointer). What a page does not confirm stays out and is listed here with
+the reason, never guessed. University names stay Polish in every language (UK-B). Cards and offers stay Polish in English. New
+user-facing text only through `t()` with pl, ua and en strings (UK-G; key-parity test). Ukrainian by Sonnet with
+`studia/i18n/glossary.json` and the Polish original (UK-H), Opus reviews. **No new card** and **no "ukraiński" language skill**
+(open question 3: it changes scoring; safest reading: not without Szymon). No runtime network calls, nothing about the kids.
+
+- [ ] **N0 (Opus, 5 min, always) Refresh the Polish UI snapshot after the GTFS bot.** File `kompas/tests/snapshots/pl-ui.json` only.
+  Run `python3 kompas/tests/ui_text.py`; it must name only the 8 screens above. Diff `/tmp/ui_texts_pl.json` against a dump made in a git
+  worktree at d5df7d9: only stop lines ("tramwaje …", "autobusy …") and "z Rynku ok. …" minutes may differ → `--update`, run again,
+  commit "Kompas tests: Polish UI snapshot after the 14 Dec GTFS update". Anything else differs → do not update, write it here.
+  Idea for later (not tonight): make `ui_text.py` mask stop lines and minutes like it masks the GTFS date, so the weekly bot stops
+  breaking it.
+- [ ] **Y1 (Sonnet research, one call, 30 min; Opus spot-checks each quoted page once).** Brief: the v3.7 X1 table and X6 list above,
+  "official pages only, never from memory; return url, page title, the quoted sentence that proves it, `asOf` 2026-12; a row without an
+  opened official page stays out, with the reason". Questions, in this order (stop at 30 min):
+  1. **UKEN Filologia ukraińska (I st.)**: is it in the 2026/27 (or 2027/28) offer, which faculty building (address), which matura
+     subjects count? (fukr.uken.krakow.pl, UKEN IRK or the UKEN programme PDF for the 2026/2027 cycle, as used for A3 in v4.6.)
+  2. **UJ Filologia ukraińska z językiem rosyjskim** and **UJ Język ukraiński w biznesie i turystyce**: listed for recruitment 2026/27 or
+     2027/28 on studia.uj.edu.pl or IRK UJ?
+  3. **Polish language level and documents for a holder of a Ukrainian certificate**, per university: UJ (foreigners' recruitment page),
+     PK ("PK dla Ukrainy" / foreigners' recruitment), URK (if its pages open), UKEN. Only the rule as the page writes it (e.g. "B2").
+  4. **Type E**: a scholarship or fee rule for Ukrainian students on a Kraków university page or NAWA/gov.pl with a 2026/27 or
+     2027 date. None found is a fine answer.
+- [ ] **Y2 (Opus, 20 min) Data.** Files `studia/data/db/pl/krakow/offers.json`, `campuses.json` (only if UKEN's faculty is a new address),
+  `studia/data/sources.json`, `studia/data/ukraina.json`, `tools/coverage_radar.py`.
+  - a) **Offers (at most 3):** from Y1 items 1–2, only confirmed ones: usual fields (`level`, `durationYears`, `requires` from the rule
+    text or no rule + `status: "check"` like the two v3.7 UJ offers, `url`, `sourceId`, `next`), `cards` only `ukraina` and/or `jezyki`,
+    `ukraine: {type: "A", note, sourceId, url}`, no threshold. Radar mapping as `uj-filologia-ukrainska`. A UJ programme not confirmed
+    for 2026/27 stays out (note it here).
+  - b) **Page lines on `#/ukraina`:** one line per confirmed fact from Y1 items 3–4 in `ukraina.json` (`key`, `sourceId`), text keys
+    `app.ukr.page.<key>` in `studia/i18n/pl.json`, `ua.json`, `en.json`. Polish and English by Opus (short, simple, "to informacja, nie
+    część wyniku" stays). Check that the page code shows new keys with no code change (read how `vUkraina` or its renderer loops over
+    `lines`); if it needs code, keep it to the loop.
+  - `dataVersion` = release day. Check: `syntax.mjs` (the `ukraine` test, sources resolve, url test), `run.mjs` still 42 of 42.
+- [ ] **Y3 (Sonnet translation, one call, 15 min; Opus reviews 5 min).** `studia/i18n/ua/offers.json`: full entries for the new offers
+  (`name`, `requires.note`, `next`, `ukraine.note`; same name rules as W1: one Ukrainian name per Polish name) and the ua strings for the
+  new `app.ukr.page.*` keys. Brief: glossary, the Polish originals, rules UK-B/E/F, "simple words for a 14–18-year-old". Then
+  `python3 kompas/tools/i18n_review.py` (rows for `review-ua.md` / `review-en.md`).
+- [ ] **SR (Opus, 25 min) Review and release 4.7.0.** Tests: `syntax.mjs`, `run.mjs` (42 of 42), `liceum.mjs`, `liceum_ui.py`,
+  `parent_print.py` (1 page), radar (Języki i filologie must not drop). `snapshot.mjs`: diff first; expected only the new offers in
+  lists, declaration counts and the Ukraine box/section for kids who get them; card order, fit and slots of all 30 kids equal (check by
+  script after removing the new offers, as 4.6 did), then `--update` and say so in the commit. `ui_text.py`: diff first; only the version,
+  the new offers and the new page lines may change (the page `#/ukraina` is not in `ROUTES`, so most likely only offer lines), then
+  `--update`; `UI_LANG=ua|en ui_text.py`. Browser: `#/ukraina` and the chip "Związane z Ukrainą" with a kid who has the `ukraina`
+  card high, pl/ua/en × three looks × 375/1280 px, nothing wider than the screen, no script errors. Version 4.7.0 in the four places
+  (search "4.6.0" in `kompas/studia`). `REVIEWED.md`: "new Ukraine lines and offers, written by AI, not yet read". Spec doc "Tab 1": short
+  "Kompas Studia v4.7.0" section. Tick the tasks, set the release table row, push to main (`git pull --rebase` first).
+
+**Not in v4.7:** a second card "Ukrainistyka i studia wschodnie" (v3.7 said no for now; revisit only if 2+ new offers are confirmed),
+"ukraiński" as a language skill, offers outside Kraków, AGH double diplomas mapped to offers, the smaller schools (AKF, ASP, AMUZ, AST,
+Ignatianum, KSM, UAFM) beyond one look in Y1 if time is left, GUS pay (v4.8), UJ thresholds (v4.9), `awf-wf`.
+**Open for Szymon (the coder takes the safest reading if no answer by 22:45):** (1) OK to take item 6 while GUS pay and UJ wait?
+Safest reading: yes. (2) The 3 Ukrainian open questions are still open: who reads UA and EN once; is the reader also a newcomer with a
+Ukrainian certificate (safest: no, route D stays one page); "ukraiński" as a skill for Polish speakers (safest: not tonight). (3) Still
+open: GUS XLSX and UJ results files, `awf-wf`, the 12 Dec v5.0 questions.
+
+Sources for this plan: release table, "Ukrainian version" (v3.7 X1 table, X6) and the v5.0 proposal in this file; `ukraina.json` and
+`offers.json` read tonight (3 offers tagged `ukraine`, 144 offers); `ui_text.py` dumps at d5df7d9 and ee4a895; `old_sources.py` output.
+
+### v4.8 tasks (was v4.7, v4.6, v4.5, v4.4 and v4.2; Major part 3: GUS 2024 pay, item 6 / ST5; re-checked 7 Dec 2026; renumbered 12, 13, 14 and 15 Dec 2026)
 
 **Planner, 7 Dec 2026.** State: 4.1.0 pushed 6 Dec; `appVersion` 4.1.0. Tests tonight: `snapshot.mjs` (30 kids unchanged),
 `syntax.mjs` (46 data files; "offers without url: 2" = the allow-list), `run.mjs` (42 of 42 cards in a top 3), `liceum.mjs`,
