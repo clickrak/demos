@@ -729,6 +729,8 @@
  "app.ukr.page.govpl": "Strona gov.pl dla obywateli Ukrainy wyjaśnia po ukraińsku, jak w Polsce uznaje się szkołę i studia z Ukrainy.",
  "app.ukr.page.uek_doc": "Przykład UEK: przy świadectwie z Ukrainy nie trzeba osobnego dokumentu, że daje ono prawo do studiów. Po zakwalifikowaniu trzeba potwierdzić, że świadectwo jest prawdziwe (legalizacja albo apostille).",
  "app.ukr.page.uek_lang": "UEK prosi też o dokument, który potwierdza znajomość polskiego (albo angielskiego, jeśli studia są po angielsku). Każda uczelnia ma własne zasady.",
+ "app.ukr.page.uken_lang": "UKEN: na studia po polsku trzeba mieć dokument, że znasz polski co najmniej na poziomie B2 (albo np. polskie świadectwo dojrzałości).",
+ "app.ukr.page.uken_doc": "UKEN: dokumenty ze szkoły muszą mieć legalizację albo apostille i tłumaczenie na polski od tłumacza przysięgłego.",
  "app.ukr.page.agh_fee": "AGH: obywatele Ukrainy, którzy przyjechali do Polski od 24 lutego 2022 r. i mają ochronę czasową (do 4 marca 2027 r.), nie płacą za studia stacjonarne po polsku.",
  "app.ukr.page.agh_dd": "AGH ma umowy o podwójnym dyplomie także z uczelniami na Ukrainie (lista na stronie AGH).",
  "app.ukr.page.matura": "Jeśli uczysz się w polskiej szkole: CKE ma egzamin maturalny z języka ukraińskiego (informator od roku szkolnego 2025/2026).",

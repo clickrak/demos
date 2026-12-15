@@ -3,7 +3,7 @@
 Read the right column. Write a better wording in the last column where it sounds wrong, stiff or too Polish.
 HTML tags (`<b>`, `<a ...>`) and `{placeholders}` must stay as they are.
 
-Interface keys: 991, translated: 991. Data texts: 272.
+Interface keys: 993, translated: 993. Data texts: 272.
 
 | key | Polski | English | correction |
 |---|---|---|---|
@@ -919,6 +919,8 @@ Interface keys: 991, translated: 991. Data texts: 272.
 | `app.ukr.page.govpl` | Strona gov.pl dla obywateli Ukrainy wyjaśnia po ukraińsku, jak w Polsce uznaje się szkołę i studia z Ukrainy. | The gov.pl page for Ukrainian citizens explains in Ukrainian how Poland recognises school and studies from Ukraine. |  |
 | `app.ukr.page.uek_doc` | Przykład UEK: przy świadectwie z Ukrainy nie trzeba osobnego dokumentu, że daje ono prawo do studiów. Po zakwalifikowaniu trzeba potwierdzić, że świadectwo jest prawdziwe (legalizacja albo apostille). | Example, UEK: with a certificate from Ukraine you do not need a separate document saying it gives the right to study. After you qualify, you must confirm the certificate is genuine (legalisation or apostille). |  |
 | `app.ukr.page.uek_lang` | UEK prosi też o dokument, który potwierdza znajomość polskiego (albo angielskiego, jeśli studia są po angielsku). Każda uczelnia ma własne zasady. | UEK also asks for a document that shows your Polish (or English, if the studies are in English). Every university has its own rules. |  |
+| `app.ukr.page.uken_lang` | UKEN: na studia po polsku trzeba mieć dokument, że znasz polski co najmniej na poziomie B2 (albo np. polskie świadectwo dojrzałości). | UKEN: for studies in Polish you need a document showing your Polish is at least at level B2 (or, for example, a Polish matura certificate). |  |
+| `app.ukr.page.uken_doc` | UKEN: dokumenty ze szkoły muszą mieć legalizację albo apostille i tłumaczenie na polski od tłumacza przysięgłego. | UKEN: school documents need legalisation or an apostille and a Polish translation by a sworn translator. |  |
 | `app.ukr.page.agh_fee` | AGH: obywatele Ukrainy, którzy przyjechali do Polski od 24 lutego 2022 r. i mają ochronę czasową (do 4 marca 2027 r.), nie płacą za studia stacjonarne po polsku. | AGH: Ukrainian citizens who came to Poland from 24 February 2022 and have temporary protection (until 4 March 2027) do not pay for full-time studies in Polish. |  |
 | `app.ukr.page.agh_dd` | AGH ma umowy o podwójnym dyplomie także z uczelniami na Ukrainie (lista na stronie AGH). | AGH has double-diploma agreements with universities in Ukraine too (list on the AGH page). |  |
 | `app.ukr.page.matura` | Jeśli uczysz się w polskiej szkole: CKE ma egzamin maturalny z języka ukraińskiego (informator od roku szkolnego 2025/2026). | If you go to a Polish school: CKE has a matura exam in Ukrainian (guide valid from the 2025/2026 school year). |  |

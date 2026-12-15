@@ -3,7 +3,7 @@
 Read the right column. Write a better wording in the last column where it sounds wrong, stiff or too Polish.
 HTML tags (`<b>`, `<a ...>`) and `{placeholders}` must stay as they are.
 
-Interface keys: 991, translated: 991. Data texts: 1323.
+Interface keys: 993, translated: 993. Data texts: 1327.
 
 | key | Polski | Українська | correction |
 |---|---|---|---|
@@ -919,6 +919,8 @@ Interface keys: 991, translated: 991. Data texts: 1323.
 | `app.ukr.page.govpl` | Strona gov.pl dla obywateli Ukrainy wyjaśnia po ukraińsku, jak w Polsce uznaje się szkołę i studia z Ukrainy. | Сторінка gov.pl для громадян України українською мовою пояснює, як у Польщі визнають українську школу й навчання у виші. |  |
 | `app.ukr.page.uek_doc` | Przykład UEK: przy świadectwie z Ukrainy nie trzeba osobnego dokumentu, że daje ono prawo do studiów. Po zakwalifikowaniu trzeba potwierdzić, że świadectwo jest prawdziwe (legalizacja albo apostille). | Приклад UEK: з українським атестатом не потрібен окремий документ про право на навчання. Коли пройдеш відбір, треба підтвердити, що атестат справжній: легалізація (legalizacja) або апостиль (apostille). |  |
 | `app.ukr.page.uek_lang` | UEK prosi też o dokument, który potwierdza znajomość polskiego (albo angielskiego, jeśli studia są po angielsku). Każda uczelnia ma własne zasady. | UEK також просить документ, що підтверджує знання польської мови (або англійської, якщо навчання англійською). Кожен виш має свої правила. |  |
+| `app.ukr.page.uken_lang` | UKEN: na studia po polsku trzeba mieć dokument, że znasz polski co najmniej na poziomie B2 (albo np. polskie świadectwo dojrzałości). | UKEN: щоб вчитися польською, потрібен документ, що ти знаєш польську мову щонайменше на рівні B2. Підійде, наприклад, польський атестат зрілості (świadectwo dojrzałości). |  |
+| `app.ukr.page.uken_doc` | UKEN: dokumenty ze szkoły muszą mieć legalizację albo apostille i tłumaczenie na polski od tłumacza przysięgłego. | UKEN: шкільним документам потрібні легалізація (legalizacja) або апостиль (apostille) і переклад польською від присяжного перекладача (tłumacz przysięgły). |  |
 | `app.ukr.page.agh_fee` | AGH: obywatele Ukrainy, którzy przyjechali do Polski od 24 lutego 2022 r. i mają ochronę czasową (do 4 marca 2027 r.), nie płacą za studia stacjonarne po polsku. | AGH: громадяни України, які приїхали до Польщі від 24 лютого 2022 р. і мають тимчасовий захист (ochrona czasowa) до 4 березня 2027 р., не платять за денну форму (studia stacjonarne) польською мовою. |  |
 | `app.ukr.page.agh_dd` | AGH ma umowy o podwójnym dyplomie także z uczelniami na Ukrainie (lista na stronie AGH). | AGH має угоди про подвійний диплом і з вишами в Україні (список на сайті AGH). |  |
 | `app.ukr.page.matura` | Jeśli uczysz się w polskiej szkole: CKE ma egzamin maturalny z języka ukraińskiego (informator od roku szkolnego 2025/2026). | Якщо ти вчишся в польській школі: CKE має іспит матури з української мови (довідник діє від 2025/2026 навчального року). |  |
@@ -2003,6 +2005,10 @@ Interface keys: 991, translated: 991. Data texts: 1323.
 | `offers[uken-filologia-romanska].name` | Filologia romańska | Романська філологія |  |
 | `offers[uken-filologia-romanska].requires.note` | jeden język obcy (np. angielski, francuski, hiszpański, niemiecki), poziom podstawowy lub rozszerzony; francuski z matury nie jest konieczny | одна іноземна мова (напр. англійська, французька, іспанська, німецька), базовий (poziom podstawowy) або розширений рівень (rozszerzenie); французька на матурі не обовʼязкова |  |
 | `offers[uken-filologia-romanska].next` | francuski z drugim językiem romańskim w pracy albo nauczyciel francuskiego | французька з другою романською мовою в роботі або учитель французької |  |
+| `offers[uken-filologia-ukrainska].name` | Filologia ukraińska | Українська філологія |  |
+| `offers[uken-filologia-ukrainska].requires.note` | rosyjski albo inny nowożytny język obcy, poziom podstawowy lub rozszerzony (wynik rozszerzony liczy się razy 1,5) | російська або інша сучасна іноземна мова, базовий (poziom podstawowy) або розширений рівень (rozszerzenie); розширений результат рахується з множником 1,5 |  |
+| `offers[uken-filologia-ukrainska].next` | tłumaczenia, praca z językiem ukraińskim albo studia magisterskie | переклади, робота з українською мовою або магістратура (studia magisterskie) |  |
+| `offers[uken-filologia-ukrainska].ukraine.note` | Ukraiński z drugim językiem do wyboru: angielskim, francuskim, hiszpańskim, niemieckim, polskim albo rosyjskim. | Українська мова плюс друга мова на вибір: англійська, французька, іспанська, німецька, польська або російська. |  |
 | `offers[uken-bezpieczenstwo].name` | Bezpieczeństwo narodowe | Національна безпека |  |
 | `offers[uken-bezpieczenstwo].requires.note` | polski i język obcy, poziom podstawowy albo rozszerzony | польська мова та іноземна мова, базовий (poziom podstawowy) або розширений рівень (rozszerzenie) |  |
 | `offers[uken-bezpieczenstwo].next` | służby, administracja albo Legia Akademicka i kariera oficerska | служби, адміністрація або Академічний легіон (Legia Akademicka) і офіцерська кар'єра |  |

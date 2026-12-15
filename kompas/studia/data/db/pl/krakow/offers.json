@@ -1461,6 +1461,32 @@
   "next": "francuski z drugim językiem romańskim w pracy albo nauczyciel francuskiego"
  },
  {
+  "id": "uken-filologia-ukrainska",
+  "name": "Filologia ukraińska",
+  "institution": "UKEN",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "uken",
+  "cards": [
+   "jezyki",
+   "ukraina"
+  ],
+  "requires": {
+   "note": "rosyjski albo inny nowożytny język obcy, poziom podstawowy lub rozszerzony (wynik rozszerzony liczy się razy 1,5)"
+  },
+  "status": "sourced",
+  "sourceId": "uken-inf-2026",
+  "url": "https://bip.uken.krakow.pl/wp-content/uploads/sites/11/2025/05/Filologia-ukraińska-I-stopnia-stacjonarne.pdf",
+  "next": "tłumaczenia, praca z językiem ukraińskim albo studia magisterskie",
+  "ukraine": {
+   "type": "A",
+   "note": "Ukraiński z drugim językiem do wyboru: angielskim, francuskim, hiszpańskim, niemieckim, polskim albo rosyjskim.",
+   "sourceId": "uken-inf-2026",
+   "url": "https://www.uken.krakow.pl/images/dokumenty/rekrutacja/rekrutacja-2026-2027/Informator-dla-kandydatow-na-studia-I-stopnia-i-jednolite-magisterskie-2026-2027.pdf"
+  }
+ },
+ {
   "id": "uken-bezpieczenstwo",
   "name": "Bezpieczeństwo narodowe",
   "institution": "UKEN",
