@@ -1,4 +1,4 @@
-// Kompas Studia v4.7.0. Screens, navigation, results, export.
+// Kompas Studia v4.8.0. Screens, navigation, results, export.
 import { scoreAll, provenStrengths, pathSteps, planFocus, planItems, WHERE, isWhere, proofText, declarationHelp, compareIds, subjectFit, ukraineInResults, estimatePoints, pointOffers, pointSubjects, offerCountry } from '../core/scoring.js';
 import { buildMarkdown, fileName, parseSaved, payLabel } from '../core/export.js';
 import { icon, scenArt, FORCE_ICON } from './icons.js';
@@ -921,7 +921,7 @@ function cardHtml(slot, c, open, scenario) {
       <p><b>${t('app.card.experiment')}</b> ${esc(k.experiment)}</p></section>
     ${TEST ? `<p class="testv">fit ${c.fit.toFixed(1)} · int ${c.parts.interests.toFixed(2)} · styl ${c.parts.workStyle.toFixed(2)} · wart ${c.parts.values.toFixed(2)}</p>` : ''}`;
   return `<details class="card opt" data-card="${k.id}" ${open ? 'open' : ''}>
-    <summary class="optsum"><span class="area-ico">${icon(k.cluster)}</span><span class="opthead"><span class="small muted">${slot} · ${esc(c.band)}${c.pinned ? ' · ' + t('app.card.pinned') : ''}</span><h3>${esc(k.name)}</h3><span class="small teaser">${esc(k.whoYouHelp)}</span></span></summary>${body}</details>`;
+    <summary class="optsum"><span class="area-ico">${icon(k.cluster)}</span><span class="opthead"><span class="small muted">${slot} · ${esc(bandText(c))}${c.pinned ? ' · ' + t('app.card.pinned') : ''}</span><h3>${esc(k.name)}</h3><span class="small teaser">${esc(k.whoYouHelp)}</span></span></summary>${body}</details>`;
 }
 
 // Path map, left to right: his strengths (roots) → options → Kraków studies.
@@ -996,7 +996,7 @@ function pathMapSvg(r) {
     svg += `<circle cx="${X1}" cy="${yR[j]}" r="8" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/></g>`;
   });
   rows.forEach((row, i) => {
-    const y = yC[i], label = row.slot === 'most' ? t('app.slot.bridge') : row.slot === 'niespodzianka' ? t('app.slot.surprise') : row.c.band;
+    const y = yC[i], label = row.slot === 'most' ? t('app.slot.bridge') : row.slot === 'niespodzianka' ? t('app.slot.surprise') : bandText(row.c);
     svg += `<g class="node stop r${i}" style="--d:${(0.4 + i * 0.18).toFixed(2)}s" data-maprow="${i}" data-color="${row.color}" role="button" tabindex="0" aria-label="${t('app.map.highlight', { name: esc(row.c.card.name) })}">`;
     svg += `<rect x="${X2 - 120}" y="${y - 58}" width="240" height="100" fill="transparent"/>`;
     svg += `<rect x="${X2 - 13}" y="${y - 13}" width="26" height="26" rx="13" fill="${row.color}" stroke="var(--card)" stroke-width="3"/>`;
@@ -1113,7 +1113,7 @@ function previewHtml(r, key) {
   const used = c.strengthsUsed.map(p => p.label);
   return `<div class="prevcard rise" style="--c:${o.color}">
     <div class="prevhead"><span class="tno-b" style="background:${o.color}">${o.no}</span><div><span class="ctag">${esc(o.slot)}</span>
-      <h3>${esc(o.quick ? first.name : c.card.name)}</h3>${o.quick ? '' : `<span class="small muted">${esc(c.band)}</span>`}</div></div>
+      <h3>${esc(o.quick ? first.name : c.card.name)}</h3>${o.quick ? '' : `<span class="small muted">${esc(bandText(c))}</span>`}</div></div>
     <p class="small">${esc(o.quick ? t('app.preview.quick', { years: num(first.durationYears), area: c.card.name }) : c.card.whoYouHelp)}</p>
     ${used.length ? `<p class="small muted">${t('app.preview.strengths')}</p><div class="tags">${used.map(u => `<span class="tag-s on">${esc(u)}</span>`).join('')}</div>` : ''}
     ${first ? `<p class="small">${icon('school', 'ico sm')} ${esc(first.name)}, ${esc(shortInst(first.institution))} · ${plural(first.durationYears, 'app.years', { n: num(first.durationYears) })}</p>` : ''}
@@ -1427,7 +1427,7 @@ function vPartFuture() {
       <div class="forces">${forces.map((f, i) => `<div class="force hot rise" style="--i:${i}">${icon(FORCE_ICON[f.id], 'ico big')}<div><h3>${esc(f.name)}</h3><p class="small">${esc(f.text)}</p></div></div>`).join('')}</div>
       <h2>${t('app.future.your_options', { name: esc(my.name) })}</h2><p class="small muted">${t('app.future.options_note')}</p>
       <div class="needlist">${ranked.map((o, i) => `<div class="needrow rise" style="--i:${i}"><span class="tno-b sm" style="background:${o.color}">${o.no}</span><span class="nn">${esc(o.c.card.name)}${o.c.card.robustnessNote ? `<span class="small muted">${esc(o.c.card.robustnessNote)}</span>` : ''}</span>${meter(o.c.card.robustness[my.id])}</div>`).join('')}</div>
-      ${extra.length ? `<h2>${t('app.future.extra')}</h2><div class="areas">${extra.map((c, i) => `<div class="area rise" style="--i:${i}"><span class="area-ico">${icon(c.card.cluster)}</span><div><h3>${esc(c.card.name)}</h3><p class="small">${esc(c.card.whoYouHelp)}</p><span class="small muted">${esc(c.band)}</span></div></div>`).join('')}</div>` : ''}`;
+      ${extra.length ? `<h2>${t('app.future.extra')}</h2><div class="areas">${extra.map((c, i) => `<div class="area rise" style="--i:${i}"><span class="area-ico">${icon(c.card.cluster)}</span><div><h3>${esc(c.card.name)}</h3><p class="small">${esc(c.card.whoYouHelp)}</p><span class="small muted">${esc(bandText(c))}</span></div></div>`).join('')}</div>` : ''}`;
   }
   return `${partHead(PARTS[3], t('app.future.lead_part'))}
     <div class="scen">${sc.map((x, i) => `<button class="scencard rise" style="--i:${i}" data-set="scenario" data-val="${x.id}" aria-pressed="${A.scenario === x.id}">
@@ -1546,7 +1546,7 @@ function panelHtml(o) {
   const src = k.demand && data.sources.find(x => x.id === k.demand.sourceId);
   const my = data.scenarios.scenarios.find(x => x.id === A.scenario);
   return `<div class="pgrid"><div class="proad vroad">${vRoadSvg(o)}<div class="studydetail" aria-live="polite"></div></div><div class="pinfo">
-    <span class="kicker" style="color:${o.color}">${esc(o.slot)} · ${esc(c.band)}</span><h3>${esc(k.name)}</h3>
+    <span class="kicker" style="color:${o.color}">${esc(o.slot)} · ${esc(bandText(c))}</span><h3>${esc(k.name)}</h3>
     <p>${esc(k.whoYouHelp)}</p><p class="small muted">${c.reasons.map(esc).join(' · ')}</p>
     <h4>${t('app.card.gives')}</h4><p>${esc(k.whatYouGet)}</p>
     ${k.pay ? `<h4>${t('app.card.pay')}</h4><p>${payHtml(k)}</p>` : ''}

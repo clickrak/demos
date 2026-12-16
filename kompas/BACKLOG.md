@@ -1473,7 +1473,7 @@ Liceum has its own roadmap (Part 1); do not touch Liceum work here, but reuse sh
 
 Set by the weekend review task (it writes this list; planners keep it and plan minors toward the current goal).
 - **Weekend review 12 Dec 2026: v5.0 proposal written below (not yet agreed); goals below stay active until Szymon answers.**
-- **Planner 16 Dec 2026, evening:** still no `*.xlsx` and no UJ results in `kompas/tools/`, no mail and no spec-doc comment from Szymon.
+- **v4.8 (translation check) done 16 Dec 2026 (4.8.0).** **Planner 16 Dec 2026, evening:** still no `*.xlsx` and no UJ results in `kompas/tools/`, no mail and no spec-doc comment from Szymon.
   The "next week" items left need a person (5, 9) or pages that do not open (2, rest of 6). The check found Polish text in the UA and
   EN screens (fit band; 6 screens never checked), so **v4.8 = translation check** (the translated versions are Szymon's top priority).
   GUS pay is now **v4.9**, UJ thresholds **v4.10** (renumbered, content unchanged).
@@ -1661,7 +1661,7 @@ fits the focus, take the first "next week" item that does.
 | **v4.5** | Points estimate for UEK (v5.0 proposal item 3, part) | UEK rule as data (2 subjects, max 200, basic level × 0.6), `points` for the 16 UEK offers, the "Ile mogę mieć punktów?" block also for UEK, 2026 threshold only where a source gives it (planned 13 Dec 2026, see "v4.5 tasks (Points estimate for UEK)") | Opus + Sonnet (data, strings) | **done 13 Dec 2026 (4.5.0)**: rule from UEK resolution T.0022.31.2025 (+ change T.0022.38.2026), 16 offers; no 2026 threshold (no official page with year and scale), so "próg 2026: brak danych"; PK and UKEN in the estimate moved to a later release |
 | **v4.6** | Abroad round 2 (v5.0 proposal item 8) | `teachLang: "en"` on Kraków offers whose official page says the whole course is taught in English; A3 UKEN Stosunki międzynarodowe; one more offer in each of München, Augsburg, London, Edinburgh for cards not yet abroad (psychologia, media, ue) (planned 14 Dec 2026, see "v4.6 tasks (Abroad round 2)") | Sonnet (data) + Opus | **done 14 Dec 2026 (4.6.0)**: B1 zero matches (no Kraków page says the whole course is in English); A3 UKEN Stosunki międzynarodowe; 4 offers abroad: LMU Psychologie, Augsburg Medien und Kommunikation, LSE International Relations, Edinburgh Psychology; nothing moved |
 | **v4.7** | Ukraine stream round 2 (v5.0 proposal item 6) | The confirmable part of the v3.7 cut list X6: UKEN Filologia ukraińska and the two UJ Ukrainian programmes if 2026/27 is confirmed; per-university lines on `#/ukraina` (Polish level and documents) for UJ, PK, URK, UKEN where an official page says it; type E scholarships if a page names one (planned 15 Dec 2026, see "v4.7 tasks (Ukraine stream round 2)") | Sonnet (research, ua texts) + Opus | **done 15 Dec 2026 (4.7.0)**: UKEN Filologia ukraińska (offer, type A) and 2 UKEN lines on `#/ukraina` (Polish B2; legalisation or apostille + sworn translation); the two UJ programmes, UJ/PK/URK lines and type E not confirmed (see notes); N0 snapshot refresh |
-| **v4.8** | Translation check (Szymon's top priority; machine part of v5.0 proposal item 5) | Leak test `tests/i18n_leaks.py` (Polish lines left in UA/EN screens, also `ja`, `swiat`, `droga`, `slownik`, `ukraina`, `zrodla`, `kalendarz`); fit band through `t()` on 5 places; up to ~30 leaked strings in ua/en; Polish unchanged (planned 16 Dec 2026, see "v4.8 tasks (Translation check)") | Opus + Sonnet (strings) | planned 16 Dec 2026 |
+| **v4.8** | Translation check (Szymon's top priority; machine part of v5.0 proposal item 5) | Leak test `tests/i18n_leaks.py` (Polish lines left in UA/EN screens, also `ja`, `swiat`, `droga`, `slownik`, `ukraina`, `zrodla`, `kalendarz`); fit band through `t()` on 5 places; up to ~30 leaked strings in ua/en; Polish unchanged (planned 16 Dec 2026, see "v4.8 tasks (Translation check)") | Opus + Sonnet (strings) | **done 16 Dec 2026 (4.8.0)**: `tests/i18n_leaks.py` (23 screens × 3 kids, ua/en, all `<details>` open); only leak was the fit band, fixed at 5 places; L2 had nothing to translate; band in the exported file moved to a later release |
 | v4.9 (was v4.8, v4.7, v4.6, v4.5, v4.4, v4.2) | Major, part 3: GUS pay (6) | GUS 2024 pay for the 25 cards on `gus-2020` and the 12 without pay, then delete `gus-2020` (ST5); Plan A text in "v4.1 tasks", unchanged. Needs the GUS XLSX in `kompas/tools/` (Szymon) | Sonnet + Opus | moved from v4.1 on 6 Dec 2026 (gate G0: no XLSX); re-checked 7 Dec: still no XLSX, tonight's fallback is fix 4.1.1 (see "v4.2 tasks"); re-checked 8 Dec: still no XLSX, waiting (fix 4.1.4 only if Szymon decides on `awf-wf`; 4.1.2 and 4.1.3 were taken by the art rounds on 9 Dec; re-checked 9 Dec: still waiting) |
 | v4.10 (was v4.9, v4.8, v4.7, v4.6, v4.5, v4.3) | Major, part 4: UJ thresholds (5) | UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable. Needs the official UJ results saved in `kompas/tools/` | Opus + Sonnet | split from v4.1 on 6 Dec 2026; renumbered v4.2 → v4.3 the same night (Plan B) (UJ pages do not open for the night runs) |
 
@@ -3760,7 +3760,7 @@ in Ukrainian (UK-B); offer names in Ukrainian come from `ua/offers.json` (alread
 with pl, ua and en strings (UK-G). Ukrainian by Sonnet with `studia/i18n/glossary.json` and the Polish original (UK-H), Opus reviews.
 No new facts, so no new sources; no runtime network calls; nothing about the kids.
 
-- [ ] **L0 (Opus, 25 min) Leak test.** New file `kompas/tests/i18n_leaks.py` (same server and browser setup as `ui_text.py`; reuse its
+- [x] **L0 (Opus, 25 min) Leak test.** New file `kompas/tests/i18n_leaks.py` (same server and browser setup as `ui_text.py`; reuse its
   code, do not change `ui_text.py`'s `ROUTES` or snapshot). For kids 0, 7, 21 and all screens of `ui_text.py` **plus** `ja`, `swiat`,
   `droga`, `slownik`, `ukraina`, `zrodla`, `kalendarz`: dump the text in pl, ua and en; report every line ≥ 12 characters that is equal
   in pl and the other language and has a Polish word of 4+ letters. Allow-list (data, not code): in `en`, the names and texts of cards
@@ -3768,17 +3768,17 @@ No new facts, so no new sources; no runtime network calls; nothing about the kid
   stop and source names; in `ua`, university, campus, stop and source names, and Polish terms the glossary keeps in brackets. Exit 1
   if a leak is left. Check: run it now → it must show the band leak (both languages) and whatever is on the 7 extra screens; write the
   list in this file under "L0 result".
-- [ ] **L1 (Opus, 10 min) Band fix.** `kompas/studia/app.js`: use `bandText(c)` instead of `c.band` at the 5 places (keep `esc()`); the
+- [x] **L1 (Opus, 10 min) Band fix.** `kompas/studia/app.js`: use `bandText(c)` instead of `c.band` at the 5 places (keep `esc()`); the
   roads label at line ~999 too. No new key. Check: `snapshot.mjs` and `ui_text.py` pass **without** update; `UI_LANG=ua ui_text.py` shows
   "сильний збіг" on `wyniki`; `i18n_leaks.py` no longer lists the band.
-- [ ] **L2 (Sonnet translation, one call, 20 min; Opus reviews 5 min) Other leaks from L0.** At most about 30 strings; the rest stays
+- [x] **L2 (Sonnet translation, one call, 20 min; Opus reviews 5 min) Other leaks from L0.** (nothing to translate: L0 found no other leak, so no Sonnet call) At most about 30 strings; the rest stays
   in "L0 result" for a later release. Where the text is hard-coded Polish in `app.js` or `core/*.js`, Opus first moves it to a key in
   `studia/i18n/pl.json` (or `core/i18n/pl.json`) with the same Polish text; then Sonnet writes ua and en (brief: glossary, the Polish
   originals, rules UK-B/E/F, "simple words for a 14–18-year-old"). Where the text comes from data (for example `calendar.json`
   events, the abroad card), use the way that file is already translated (read how the app picks ua/en for it); if there is no way yet,
   **do not build one tonight**, list it. Check: `syntax.mjs` (key parity, placeholders), `i18n_leaks.py` passes or lists only what was
   moved, `python3 kompas/tools/i18n_review.py` (review sheets).
-- [ ] **SR (Opus, 20 min) Review and release 4.8.0.** Tests: `syntax.mjs`, `run.mjs` (42 of 42), `liceum.mjs`, `liceum_ui.py`,
+- [x] **SR (Opus, 20 min) Review and release 4.8.0.** Tests: `syntax.mjs`, `run.mjs` (42 of 42), `liceum.mjs`, `liceum_ui.py`,
   `parent_print.py` (1 page), `snapshot.mjs` and `ui_text.py` **unchanged, no update** (only the version may change in `ui_text.py`; if
   it does, diff first and update for the version only), `UI_LANG=ua|en ui_text.py`, `i18n_leaks.py`. Browser: kid 0 on `#/wyniki`,
   `#/kompas`, `#/rodzic`, `#/kalendarz`, `#/ukraina` × ua/en × three looks × 375/1280 px: nothing wider than the screen, no script
@@ -3786,6 +3786,22 @@ No new facts, so no new sources; no runtime network calls; nothing about the kid
   "2026-12-16, machine leak check (`tests/i18n_leaks.py`) + Sonnet/Opus, <keys>, written by AI; not yet read by a native speaker".
   Spec doc "Tab 1": short "Kompas Studia v4.8.0" section. Tick the tasks, set the release table row, push to main
   (`git pull --rebase` first).
+
+**L0 result (coder, 16 Dec 2026, 22:46 run).** `python3 kompas/tests/i18n_leaks.py` (kids 0, 7, 21; the 20 `ui_text.py` routes plus
+`slownik`, `ukraina`, `zrodla`; every `<details>` block opened, so offer details, the points block and notes are read too). `ja`,
+`swiat`, `droga` are chapter names, not routes (`#/ja` opens the start page), so they are covered by the flow screens. Allow-list read
+from the data: university, campus, stop and source names, the short names of `shortInst` in `app.js`, glossary `pl` terms; in English also
+card and offer texts (and each comma part of them) and "Kraków". Names are compared without spaces and case (the compass drawing splits
+names over lines). Before L1: **2 lines, the fit band "mocne dopasowanie" on `wyniki`, in ua and en.** After L1: none. Nothing else to
+translate, so L2 had no Sonnet call.
+**Moved to a later release:** (1) the band in the **exported file** (`core/export.js`, `core.export.card_head` gets the raw Polish
+`c.band`; fix needs the band keys in `core/i18n`, and the Polish export must stay identical); (2) the abroad card and the UEK points
+block are not reached by kids 0, 7, 21 (their texts are `t()` keys, so the parity and Polish-letter checks in `syntax.mjs` cover them);
+a test kid who picks Germany or an UEK offer would let `i18n_leaks.py` read them too.
+**Release 4.8.0 checks:** `syntax.mjs`, `run.mjs` (42 of 42), `liceum.mjs`, `liceum_ui.py` (79 unchanged), `parent_print.py` (1 page),
+`snapshot.mjs` (30 kids unchanged) and `ui_text.py` (60 screens unchanged, no update), `UI_LANG=ua|en ui_text.py` ("сильний збіг" on
+`wyniki`), `i18n_leaks.py` (no leak), radar (no field below 3). Browser: kid 0 on `wyniki`, `kompas`, `rodzic`, `kalendarz`, `ukraina`
+× ua/en × three looks × 375/1280 px (60 screens): nothing wider than the screen, no script errors, no Polish band.
 
 **Not in v4.8:** cards, offers or universities in English (they stay Polish until Szymon asks), a native read (item 5 needs a person),
 French, masking stop lines in `ui_text.py` (idea from v4.7 N0, still open), GUS pay (v4.9), UJ thresholds (v4.10), `awf-wf`.
