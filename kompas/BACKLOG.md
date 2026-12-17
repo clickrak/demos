@@ -1474,6 +1474,11 @@ Liceum has its own roadmap (Part 1); do not touch Liceum work here, but reuse sh
 Set by the weekend review task (it writes this list; planners keep it and plan minors toward the current goal).
 - **Weekend review 12 Dec 2026: v5.0 proposal written below (not yet agreed); goals below stay active until Szymon answers.**
 - **v4.9 (GUS 2024 pay) done 17 Dec 2026 (4.9.0)**, at Szymon's request in the session: next in the table is v4.10 (UJ thresholds, needs the UJ results pages).
+- **Planner 17 Dec 2026, evening:** UJ thresholds still blocked (no UJ results in `kompas/tools/`; a web search finds only otouczelnie
+  and opinieouczelniach, not UJ's own pages), no mail about Kompas in the last 2 days and no comments in the spec doc. The other "next week"
+  items need a person (5, 9) or pages that did not open (2, rest of 6). The translated versions are Szymon's top priority, and v4.8 left
+  one known leak: **the saved file (export) still has Polish text in UA and EN** (band, and the node tests never build the file in
+  `ua` or `en`). So **v4.10 = translation check 2: the saved file in UA and EN**. UJ thresholds are now **v4.11** (renumbered, content unchanged).
 - **v4.8 (translation check) done 16 Dec 2026 (4.8.0).** **Planner 16 Dec 2026, evening:** still no `*.xlsx` and no UJ results in `kompas/tools/`, no mail and no spec-doc comment from Szymon.
   The "next week" items left need a person (5, 9) or pages that do not open (2, rest of 6). The check found Polish text in the UA and
   EN screens (fit band; 6 screens never checked), so **v4.8 = translation check** (the translated versions are Szymon's top priority).
@@ -1664,7 +1669,8 @@ fits the focus, take the first "next week" item that does.
 | **v4.7** | Ukraine stream round 2 (v5.0 proposal item 6) | The confirmable part of the v3.7 cut list X6: UKEN Filologia ukraińska and the two UJ Ukrainian programmes if 2026/27 is confirmed; per-university lines on `#/ukraina` (Polish level and documents) for UJ, PK, URK, UKEN where an official page says it; type E scholarships if a page names one (planned 15 Dec 2026, see "v4.7 tasks (Ukraine stream round 2)") | Sonnet (research, ua texts) + Opus | **done 15 Dec 2026 (4.7.0)**: UKEN Filologia ukraińska (offer, type A) and 2 UKEN lines on `#/ukraina` (Polish B2; legalisation or apostille + sworn translation); the two UJ programmes, UJ/PK/URK lines and type E not confirmed (see notes); N0 snapshot refresh |
 | **v4.8** | Translation check (Szymon's top priority; machine part of v5.0 proposal item 5) | Leak test `tests/i18n_leaks.py` (Polish lines left in UA/EN screens, also `ja`, `swiat`, `droga`, `slownik`, `ukraina`, `zrodla`, `kalendarz`); fit band through `t()` on 5 places; up to ~30 leaked strings in ua/en; Polish unchanged (planned 16 Dec 2026, see "v4.8 tasks (Translation check)") | Opus + Sonnet (strings) | **done 16 Dec 2026 (4.8.0)**: `tests/i18n_leaks.py` (23 screens × 3 kids, ua/en, all `<details>` open); only leak was the fit band, fixed at 5 places; L2 had nothing to translate; band in the exported file moved to a later release |
 | **v4.9** (was v4.8, v4.7, v4.6, v4.5, v4.4, v4.2) | Major, part 3: GUS pay (6) | GUS 2024 pay for the 25 cards on `gus-2020` and the 12 without pay, then delete `gus-2020` (ST5) | Opus + Sonnet (ua group names) | **done 17 Dec 2026 (4.9.0)**, interactive session with Szymon: Table 5 read from Szymon's Google Sheet copy of the GUS XLSX, saved as `tools/gus_pay_2024.tsv`; 42 of 42 cards on `gus-2024`; 9 old cards moved up a band; nothing moved |
-| v4.10 (was v4.9, v4.8, v4.7, v4.6, v4.5, v4.3) | Major, part 4: UJ thresholds (5) | UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable. Needs the official UJ results saved in `kompas/tools/` | Opus + Sonnet | split from v4.1 on 6 Dec 2026; renumbered v4.2 → v4.3 the same night (Plan B) (UJ pages do not open for the night runs) |
+| **v4.10** | Translation check 2: the saved file in UA and EN (Szymon's top priority; machine part of v5.0 proposal item 5) | Export leak test for all 30 test kids in ua and en; fit band in the file through `t()`; other Polish lines in the file (≤ 30 strings); the file saved in ua/en loads back; one test kid with Germany and an UEK offer for `i18n_leaks.py`; Polish file unchanged (planned 17 Dec 2026, see "v4.10 tasks (Translation check 2)") | Opus + Sonnet (strings) | planned 17 Dec 2026 |
+| v4.11 (was v4.10, v4.9, v4.8, v4.7, v4.6, v4.5, v4.3) | Major, part 4: UJ thresholds (5) | UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable. Needs the official UJ results saved in `kompas/tools/` | Opus + Sonnet | split from v4.1 on 6 Dec 2026; renumbered v4.2 → v4.3 the same night (Plan B) (UJ pages do not open for the night runs) |
 
 ### v2.0 tasks (Data, planned 19 Nov 2026)
 
@@ -3998,3 +4004,79 @@ https://publikacje.new.stat.gov.pl/en/publications-portal/structure-wages-and-sa
 
 Sources for this re-check: https://irk.akf.krakow.pl/pl/offer/R2026/registration/ (as read by the 4.1.1 run on 7 Dec);
 the GUS publication page above; the v4.1 and 4.1.1 "DONE" notes above.
+
+### v4.10 tasks (Translation check 2: the saved file in UA and EN; planned 17 Dec 2026)
+
+**Why this release (planner, 17 Dec 2026, evening).** `appVersion` 4.9.0 (pushed 17 Dec, 08:39), so v4.9 is done. The next row in the
+table, UJ thresholds, is still blocked: no UJ results under `kompas/tools/`; a web search tonight finds only otouczelnie and
+opinieouczelniach (not official, rule 3); no mail about Kompas in the last 2 days, no comments in the spec doc. Of the v5.0 proposal
+(not agreed) the "next week" items left need a person (5 native reader, 9 Aleks test) or pages that did not open (2, rest of 6).
+The translated versions are Szymon's top priority (24 Nov), and v4.8 left a known gap: **the saved file**. `core/export.js` line 46
+puts the raw Polish `c.band` into the card heading, and no test ever builds the file in `ua` or `en` (`tests/_i18n.mjs` loads `pl` and
+`ua` only, not `en`; `i18n_leaks.py` builds the file in Polish only, to load it). So v4.10 = the file a Ukrainian or English kid
+saves. UJ thresholds → **v4.11** (renumbered, content unchanged). If Szymon writes "stop" or picks another item before 22:45, the
+coder follows him.
+
+**Tests tonight (planner, at e3e6b0e).** `snapshot.mjs` (30 kids unchanged), `syntax.mjs` (12 scripts, 47 data files, url allow-list 2),
+`run.mjs` (42 of 42 cards in a top 3), `liceum.mjs`, `ui_text.py` (60 screens, Polish unchanged) all pass. Radar: no field below level 3.
+(Blocked calls to `gc.zgo.at` while testing: the existing counter, no new network call.)
+
+**Size: about 1–1.25 h, light on usage.** At most one Sonnet translation call (E2), the rest Opus. **Order: E0 → E1 → E2 → E3 → SR.**
+If usage gets tight: ship E0 + E1 (test and band fix) and list the rest under "E0 result" for a later release. Never ship half a task.
+E3 is optional: skip it first.
+
+**Gate G0 (coder, first 2 minutes).** `git pull --rebase`. If UJ results files are in `kompas/tools/` → still do this release (it is
+planned and small) and leave UJ for v4.11. If Szymon wrote "stop" → nothing, note it here, push.
+
+**Rules for all tasks.** **The Polish app and the Polish file must not change:** `snapshot.mjs` and `ui_text.py` pass with no
+`--update`. The marker line `<!-- dane do ponownego wczytania -->` and the JSON block stay exactly as they are in every language
+(`parseSaved` looks for them), so a file saved in `ua` or `en` loads in any language. Cards, offers and university names stay Polish in
+English; university names stay Polish in Ukrainian (UK-B); offer names in Ukrainian come from `ua/offers.json`. New user-facing text only
+through `t()` with pl, ua and en strings (UK-G). Ukrainian by Sonnet with `studia/i18n/glossary.json` and the Polish original (UK-H),
+Opus reviews. No new facts, so no new sources; no runtime network calls; nothing about the kids (test kids only).
+
+- [ ] **E0 (Opus, 25 min) Export leak test.** New file `kompas/tests/i18n_export.mjs`. First add `en` to `tests/_i18n.mjs` (one
+  `loadDict('en', …)` line; check that `snapshot.mjs` still passes). For all 30 test kids (`studia/data/personas.json`) build the file
+  with `buildMarkdown` in `pl`, `ua` and `en` (`setLang`; in `ua`, apply the Ukrainian data the same way the app does: read how `app.js`
+  loads `studia/i18n/ua/*.json` and do the same, or the test will flag card texts that the app does translate). Report every line of
+  12+ characters that is equal to a line of the Polish file and holds a Polish word of 4+ letters. Allow-list read from the data (as in
+  `i18n_leaks.py`, reuse its word rule and allow-list idea): in `en`, card and offer texts; in both, university, campus, stop and source
+  names, glossary `pl` terms, the marker line and everything after it (the JSON). Also a round-trip check: `parseSaved(file in ua|en)`
+  gives back the same answers as the kid's `answers`. Exit 1 on a leak or a failed round-trip. Check: run it now → it must show the
+  band line ("### …: … – mocne dopasowanie") in both languages; write every leak under "E0 result" below.
+- [ ] **E1 (Opus, 10 min) Band in the file.** `core/export.js` line 46: give `card_head` the translated band. Keep `core` free of Studia
+  keys: add `core.band.0`, `core.band.1`, `core.band.2` to `core/i18n/{pl,ua,en}.json` with the same texts as `app.psum.band.0–2`
+  (pl = the exact labels in `config.json`: "mocne dopasowanie", "dobre dopasowanie", "warte sprawdzenia"); find the index with
+  `data.config.bands.findIndex(b => b.label === c.band)`, fall back to `c.band` if not found. Check: `snapshot.mjs` unchanged without
+  update; `i18n_export.mjs` no longer lists the band; `syntax.mjs` (key parity) passes.
+- [ ] **E2 (Sonnet translation, one call, 20 min; Opus reviews 5 min) Other leaks from E0.** At most about 30 strings; the rest stays
+  in "E0 result" for a later release. Hard-coded Polish in `core/export.js` → Opus first moves it to a `core.export.*` key with the same
+  Polish text; then Sonnet writes ua and en (brief: glossary, the Polish originals, rules UK-B/E/F, "simple words for a 14–18-year-old").
+  Text that comes from data with no ua/en way yet: **do not build one tonight**, list it. If E0 found only the band: no Sonnet call.
+  Check: `syntax.mjs`, `i18n_export.mjs` passes, `python3 kompas/tools/i18n_review.py` (review sheets).
+- [ ] **E3 (Opus, 15 min, optional) One more kid for `i18n_leaks.py`.** v4.8 noted that the abroad card and the UEK points block are not
+  reached by kids 0, 7, 21. Do **not** add a persona (it would change the snapshot): inside `i18n_leaks.py` build one extra test file
+  from kid 0's answers with Germany picked as a place and one UEK offer starred (read the answer field names from `app.js`), and add it
+  to the kids the test loads. Check: the test still passes, and its screen dump shows the abroad card and the UEK points block in ua/en.
+  Leaks found → list them under "E0 result" (no fix tonight unless they are ≤ 5 strings and fit E2).
+- [ ] **SR (Opus, 20 min) Review and release 4.10.0.** Tests: `syntax.mjs`, `run.mjs` (42 of 42), `liceum.mjs`, `liceum_ui.py`,
+  `parent_print.py` (1 page), `snapshot.mjs` and `ui_text.py` **unchanged, no update** (only the version may change in `ui_text.py`; if it
+  does, diff first and update for the version only), `UI_LANG=ua|en ui_text.py`, `i18n_leaks.py`, `i18n_export.mjs`. Browser: kid 0 in
+  ua and en: save the file, load it back, the same screens come back; `#/wyniki` and `#/rodzic` × three looks × 375/1280 px: nothing wider
+  than the screen, no script errors. Version 4.10.0 in the four places (search "4.9.0" in `kompas/studia`). `REVIEWED.md`: one line
+  "2026-12-17, machine leak check of the saved file (`tests/i18n_export.mjs`) + Sonnet/Opus, <keys>, written by AI; not yet read by a
+  native speaker". Spec doc "Tab 1": short "Kompas Studia v4.10.0" section. Tick the tasks, set the release table row, push to main
+  (`git pull --rebase` first).
+
+**E0 result (coder fills in).**
+
+**Not in v4.10:** cards, offers or universities in English (they stay Polish until Szymon asks), a native read (item 5 needs a person),
+French, UJ thresholds (v4.11), `awf-wf`, Liceum's file (Liceum has its own roadmap).
+**Open for Szymon (the coder takes the safest reading if no answer by 22:45):** (1) OK to do the saved-file check while UJ waits?
+Safest: yes. (2) Still open from "Ukrainian version": who reads UA and EN once; is the reader also a newcomer with a Ukrainian
+certificate (safest: no); "ukraiński" as a skill (safest: not now). (3) Still open: UJ results files in `kompas/tools/` (or a Google
+Sheet copy, as for GUS), `awf-wf`, the 12 Dec v5.0 questions.
+
+Sources for this plan: release table, "Ukrainian version", the v4.8 "Moved to a later release" note and the v5.0 proposal in this file;
+`core/export.js` (lines 46, 158–175), `tests/_i18n.mjs`, `tests/i18n_leaks.py` (lines 60–75), `studia/app.js` (line 362 `bandText`),
+`studia/i18n/{pl,ua,en}.json` (`app.psum.band.*`), `studia/data/config.json` (`bands`), all at e3e6b0e.
