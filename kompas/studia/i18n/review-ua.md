@@ -3,7 +3,7 @@
 Read the right column. Write a better wording in the last column where it sounds wrong, stiff or too Polish.
 HTML tags (`<b>`, `<a ...>`) and `{placeholders}` must stay as they are.
 
-Interface keys: 993, translated: 993. Data texts: 1327.
+Interface keys: 993, translated: 993. Data texts: 1339.
 
 | key | Polski | Українська | correction |
 |---|---|---|---|
@@ -1322,7 +1322,7 @@ Interface keys: 993, translated: 993. Data texts: 1327.
 | `opportunities[rehabilitacja].growth[2]` | własny gabinet albo kierowanie zespołem | власний кабінет або керування командою |  |
 | `opportunities[rehabilitacja].experiment` | Poproś fizjoterapeutę z siłowni lub klubu o rozmowę albo pół dnia obserwacji. | Попроси фізичного терапевта із спортзалу чи клубу про розмову або півдня спостережень. |  |
 | `opportunities[rehabilitacja].demand.text` | Fizjoterapeuci i masażyści są w Krakowie w równowadze: praca jest, ale bez dużego niedoboru. | Фізичні терапевти і масажисти в Кракові в рівновазі: робота є, але великого дефіциту немає. |  |
-| `opportunities[rehabilitacja].pay.group` | Inni specjaliści ochrony zdrowia (m.in. fizjoterapeuci) | Інші спеціалісти охорони здоров'я, зокрема фізичні терапевти (Inni specjaliści ochrony zdrowia, m.in. fizjoterapeuci) |  |
+| `opportunities[rehabilitacja].pay.group` | Inni specjaliści ochrony zdrowia | Інші фахівці сфери охорони здоров'я (Inni specjaliści ochrony zdrowia) |  |
 | `opportunities[psychologia].name` | Psychologia i zdrowie psychiczne | Психологія і психічне здоров'я |  |
 | `opportunities[psychologia].roles` | psycholog, psychoterapeuta, psycholog szkolny | психолог, психотерапевт, шкільний психолог |  |
 | `opportunities[psychologia].whoYouHelp` | Osoby w kryzysie i młodzież, która nie ma z kim pogadać. | Люди в кризі та підлітки, яким немає з ким поговорити. |  |
@@ -1336,7 +1336,7 @@ Interface keys: 993, translated: 993. Data texts: 1327.
 | `opportunities[psychologia].growth[2]` | własna praktyka, superwizja, badania | власна практика, супервізія, дослідження |  |
 | `opportunities[psychologia].experiment` | Zapytaj psychologa w swojej szkole o 15 minut rozmowy o tym, czym się zajmuje na co dzień. | Запитай шкільного психолога про 15 хвилин розмови про те, чим він займається щодня. |  |
 | `opportunities[psychologia].demand.text` | Psycholodzy i psychoterapeuci są w Krakowie w równowadze: praca jest, ale bez dużego niedoboru. | Психологи і психотерапевти в Кракові в рівновазі: робота є, але великого дефіциту немає. |  |
-| `opportunities[psychologia].pay.group` | Specjaliści z dziedzin społecznych (m.in. psycholodzy) | Спеціалісти із суспільних галузей, зокрема психологи (Specjaliści z dziedzin społecznych, m.in. psycholodzy) |  |
+| `opportunities[psychologia].pay.group` | Specjaliści z dziedzin społecznych i religijnych | Фахівці із соціальних і релігійних питань (Specjaliści z dziedzin społecznych i religijnych) |  |
 | `opportunities[farmacja].name` | Farmacja i biotechnologia | Фармація і біотехнології |  |
 | `opportunities[farmacja].roles` | farmaceuta, technik farmaceutyczny, analityk laboratoryjny | фармацевт, фармацевтичний технік, лаборант-аналітик |  |
 | `opportunities[farmacja].whoYouHelp` | Pacjenci, którzy nie wiedzą, jak brać leki, i lekarze, którzy potrzebują rady. | Пацієнти, які не знають, як приймати ліки, і лікарі, яким потрібна порада. |  |
@@ -1378,7 +1378,7 @@ Interface keys: 993, translated: 993. Data texts: 1327.
 | `opportunities[inz-biomed].growth[2]` | kierownik projektów albo własna firma | керівник проєктів або власна фірма |  |
 | `opportunities[inz-biomed].experiment` | Wybierz się na dzień otwarty AGH i zapisz jedno urządzenie z laboratorium, które cię zaciekawiło. | Приходь на день відкритих дверей AGH і запиши один пристрій з лабораторії, який тебе зацікавив. |  |
 | `opportunities[inz-biomed].demand.text` | W Krakowie brakuje elektroników, automatyków i robotyków, a operatorzy aparatury medycznej są w równowadze. | У Кракові бракує електронників, автоматиків і робототехніків, а оператори медичної апаратури в рівновазі. |  |
-| `opportunities[inz-biomed].pay.group` | Inżynierowie | Інженери (Inżynierowie) |  |
+| `opportunities[inz-biomed].pay.group` | Inżynierowie (z wyłączeniem elektrotechnologii) | Інженери, крім електротехнологій (Inżynierowie, z wyłączeniem elektrotechnologii) |  |
 | `opportunities[sport].name` | Sport, ruch i zdrowie | Спорт, рух і здоров'я |  |
 | `opportunities[sport].roles` | trener przygotowania motorycznego, instruktor, analityk sportowy | тренер з рухової підготовки, інструктор, спортивний аналітик |  |
 | `opportunities[sport].whoYouHelp` | Sportowcy, dzieci, które dopiero zaczynają się ruszać, i seniorzy, którzy chcą zostać sprawni. | Спортсмени, діти, які тільки починають рухатися, і літні люди, які хочуть залишатися в формі. |  |
@@ -1393,7 +1393,7 @@ Interface keys: 993, translated: 993. Data texts: 1327.
 | `opportunities[sport].experiment` | Poprowadź jedną rozgrzewkę dla młodszych na siłowni albo w klubie i zapytaj ich, co było najlepsze. | Проведи одну розминку для молодших у спортзалі чи клубі та запитай їх, що було найкраще. |  |
 | `opportunities[sport].robustnessNote` | Część pracy zależy od tego, ile ludzie wydają na sport. | Частина роботи залежить від того, скільки люди витрачають на спорт. |  |
 | `opportunities[sport].demand.text` | Instruktorzy rekreacji i sportu są w Krakowie w równowadze. | Інструктори з рекреації та спорту в Кракові в рівновазі. |  |
-| `opportunities[sport].pay.group` | Sportowcy, trenerzy i pokrewni | Спортсмени, тренери та споріднені професії (Sportowcy, trenerzy i pokrewni) |  |
+| `opportunities[sport].pay.group` | Sportowcy, trenerzy i zawody pokrewne | Спортсмени, тренери та споріднені професії (Sportowcy, trenerzy i zawody pokrewne) |  |
 | `opportunities[sluzby].name` | Służby i ratownictwo | Служби і рятувальна справа |  |
 | `opportunities[sluzby].roles` | ratownik medyczny, strażak, żołnierz | парамедик, пожежник, військовий |  |
 | `opportunities[sluzby].whoYouHelp` | Ludzie w zagrożeniu: po wypadku, w pożarze, w powodzi. | Люди в небезпеці: після аварії, у пожежі, під час повені. |  |
@@ -1407,7 +1407,7 @@ Interface keys: 993, translated: 993. Data texts: 1327.
 | `opportunities[sluzby].growth[2]` | kierowanie akcjami albo szkolenie innych | керування операціями або навчання інших |  |
 | `opportunities[sluzby].experiment` | Zrób kurs pierwszej pomocy albo przyjdź na próbę do ochotniczej straży pożarnej w swojej okolicy. | Пройди курс першої допомоги або приходь на пробне заняття до добровільної пожежної охорони у своєму районі. |  |
 | `opportunities[sluzby].demand.text` | W Krakowie brakuje ratowników medycznych. | У Кракові бракує парамедиків. |  |
-| `opportunities[sluzby].pay.group` | Specjaliści ds. ratownictwa medycznego | Спеціалісти з медичного рятування (Specjaliści ds. ratownictwa medycznego) |  |
+| `opportunities[sluzby].pay.group` | Specjaliści do spraw ratownictwa medycznego | Фахівці з екстреної медичної допомоги (Specjaliści do spraw ratownictwa medycznego) |  |
 | `opportunities[energetyka].name` | Energetyka i sieci | Енергетика і мережі |  |
 | `opportunities[energetyka].roles` | inżynier sieci, operator systemu, projektant instalacji OZE | інженер мереж, оператор системи, проєктувальник відновлюваних установок |  |
 | `opportunities[energetyka].whoYouHelp` | Każdy dom i każda firma: prąd ma być zawsze i ma być coraz czystszy. | Кожен дім і кожна фірма: струм має бути завжди й дедалі чистіший. |  |
@@ -1464,7 +1464,7 @@ Interface keys: 993, translated: 993. Data texts: 1327.
 | `opportunities[cyber].growth[2]` | lider zespołu bezpieczeństwa | керівник команди безпеки |  |
 | `opportunities[cyber].experiment` | Spróbuj darmowych zadań picoCTF dla początkujących i rozwiąż trzy. | Спробуй безкоштовні завдання picoCTF для початківців і розв'яжи три. |  |
 | `opportunities[cyber].demand.text` | Specjaliści od sieci i baz danych są w Krakowie w równowadze, a techników informatyków jest za dużo. | Спеціалісти з мереж і баз даних у Кракові в рівновазі, а ІТ-техніків забагато. |  |
-| `opportunities[cyber].pay.group` | Specjaliści ds. baz danych i sieci komputerowych | Спеціалісти з баз даних і комп'ютерних мереж (Specjaliści ds. baz danych i sieci komputerowych) |  |
+| `opportunities[cyber].pay.group` | Specjaliści do spraw baz danych i sieci komputerowych | Фахівці з баз даних і комп'ютерних мереж (Specjaliści do spraw baz danych i sieci komputerowych) |  |
 | `opportunities[automatyka].name` | Automatyka i robotyka | Автоматика і робототехніка |  |
 | `opportunities[automatyka].roles` | inżynier automatyk, programista robotów | інженер-автоматик, програміст роботів |  |
 | `opportunities[automatyka].whoYouHelp` | Fabryki, w których brakuje ludzi, i pracownicy, którzy nie muszą już dźwigać. | Фабрики, де бракує людей, і працівники, яким більше не треба носити важке. |  |
@@ -1493,7 +1493,7 @@ Interface keys: 993, translated: 993. Data texts: 1327.
 | `opportunities[obronnosc].experiment` | Sprawdź program Legia Akademicka dla studentów i porozmawiaj z kimś, kto przez niego przeszedł. | Дізнайся про програму для студентів Легія Академічна (Legia Akademicka) і поговори з кимось, хто її пройшов. |  |
 | `opportunities[obronnosc].robustnessNote` | Mniejsze napięcie to mniej zamówień, ale nie zero. | Менша напруга — це менше замовлень, але не нуль. |  |
 | `opportunities[obronnosc].demand.text` | W Krakowie brakuje pracowników służb mundurowych. | У Кракові бракує працівників мундирних служб. |  |
-| `opportunities[obronnosc].pay.group` | Inżynierowie | Інженери (Inżynierowie) |  |
+| `opportunities[obronnosc].pay.group` | Inżynierowie (z wyłączeniem elektrotechnologii) | Інженери, крім електротехнологій (Inżynierowie, z wyłączeniem elektrotechnologii) |  |
 | `opportunities[ukraina].name` | Odbudowa Ukrainy i współpraca | Відбудова України і співпраця |  |
 | `opportunities[ukraina].roles` | koordynator projektów, tłumacz specjalistyczny, inżynier na budowie | координатор проєктів, спеціалізований перекладач, інженер на будівництві |  |
 | `opportunities[ukraina].whoYouHelp` | Miasta i ludzie w Ukrainie, którzy odbudowują domy, szkoły i szpitale. | Міста і люди в Україні, які відбудовують будинки, школи та лікарні. |  |
@@ -1508,7 +1508,7 @@ Interface keys: 993, translated: 993. Data texts: 1327.
 | `opportunities[ukraina].experiment` | Porozmawiaj z kimś z organizacji pomocowej w Krakowie o tym, kogo szukają do projektów w Ukrainie. | Поговори з кимось із допомогової організації в Кракові про те, кого вони шукають для проєктів в Україні. |  |
 | `opportunities[ukraina].robustnessNote` | Zależy od pokoju i pieniędzy na odbudowę. | Залежить від миру і грошей на відбудову. |  |
 | `opportunities[ukraina].demand.text` | Specjaliści do spraw administracji są w Krakowie w równowadze, a pracowników biurowych jest za dużo. | Фахівців з адміністрації у Кракові в рівновазі, а офісних працівників забагато. |  |
-| `opportunities[ukraina].pay.group` | Specjaliści ds. administracji i zarządzania | Фахівці з адміністрації та управління (Specjaliści ds. administracji i zarządzania) |  |
+| `opportunities[ukraina].pay.group` | Specjaliści do spraw administracji i zarządzania | Фахівці з адміністрування та управління (Specjaliści do spraw administracji i zarządzania) |  |
 | `opportunities[ue].name` | Instytucje międzynarodowe i UE | Міжнародні інституції та ЄС |  |
 | `opportunities[ue].roles` | analityk, ekspert ds. polityk publicznych, koordynator projektów | аналітик, експерт з публічної політики, координатор проєктів |  |
 | `opportunities[ue].whoYouHelp` | Obywatele wielu krajów, miasta odbudowujące się w Ukrainie. | Громадяни багатьох країн, міста, що відбудовуються в Україні. |  |
@@ -1522,7 +1522,7 @@ Interface keys: 993, translated: 993. Data texts: 1327.
 | `opportunities[ue].growth[2]` | ekspert, dyplomata, szef programu | експерт, дипломат, керівник програми |  |
 | `opportunities[ue].experiment` | Zgłoś się do Europejskiego Parlamentu Młodzieży albo na symulację obrad ONZ (MUN) w Krakowie. | Подайся до Європейського парламенту молоді (Europejski Parlament Młodzieży) або на симуляцію засідань ООН (MUN) у Кракові. |  |
 | `opportunities[ue].demand.text` | Specjaliści do spraw administracji są w Krakowie w równowadze, a pracowników biurowych jest za dużo. | Фахівців з адміністрації у Кракові в рівновазі, а офісних працівників забагато. |  |
-| `opportunities[ue].pay.group` | Specjaliści ds. administracji i zarządzania | Фахівці з адміністрації та управління (Specjaliści ds. administracji i zarządzania) |  |
+| `opportunities[ue].pay.group` | Specjaliści do spraw administracji i zarządzania | Фахівці з адміністрування та управління (Specjaliści do spraw administracji i zarządzania) |  |
 | `opportunities[logistyka].name` | Logistyka i infrastruktura | Логістика та інфраструктура |  |
 | `opportunities[logistyka].roles` | planista, spedytor, inżynier transportu | планувальник, експедитор, інженер з транспорту |  |
 | `opportunities[logistyka].whoYouHelp` | Firmy, szpitale, wojsko i ludzie, którzy czekają na dostawę na czas. | Фірми, лікарні, армія і люди, які чекають на доставку вчасно. |  |
@@ -1536,7 +1536,7 @@ Interface keys: 993, translated: 993. Data texts: 1327.
 | `opportunities[logistyka].growth[2]` | kierownik logistyki | керівник логістики |  |
 | `opportunities[logistyka].experiment` | Zaplanuj w szczegółach jeden wyjazd: trasy, koszty, plan B. Potem sprawdź, co poszło inaczej. | Детально сплануй одну поїздку: маршрути, витрати, план Б. Потім перевір, що пішло інакше. |  |
 | `opportunities[logistyka].demand.text` | Spedytorzy i logistycy są w Krakowie w równowadze, a magazynierów i kierowców brakuje. | Експедиторів і логістів у Кракові в рівновазі, а складських працівників і водіїв бракує. |  |
-| `opportunities[logistyka].pay.group` | Inżynierowie | Інженери (Inżynierowie) |  |
+| `opportunities[logistyka].pay.group` | Inżynierowie (z wyłączeniem elektrotechnologii) | Інженери, крім електротехнологій (Inżynierowie, z wyłączeniem elektrotechnologii) |  |
 | `opportunities[woda].name` | Woda i klimat | Вода і клімат |  |
 | `opportunities[woda].roles` | hydrolog, inżynier środowiska | гідролог, інженер з довкілля |  |
 | `opportunities[woda].whoYouHelp` | Gminy i rolnicy w czasie suszy i powodzi, mieszkańcy, którzy chcą czystej wody. | Громади та фермери під час посухи й повені, мешканці, які хочуть чистої води. |  |
@@ -1550,7 +1550,7 @@ Interface keys: 993, translated: 993. Data texts: 1327.
 | `opportunities[woda].growth[2]` | kierownik projektów albo ekspert | керівник проєктів або експерт |  |
 | `opportunities[woda].experiment` | Sprawdź, jak twoja gmina przygotowuje się na powódź albo suszę, i zapytaj, kto to zaprojektował. | Дізнайся, як твоя громада готується до повені чи посухи, і запитай, хто це спроєктував. |  |
 | `opportunities[woda].demand.text` | Inżynierowie inżynierii środowiska są w Krakowie w równowadze. | Інженерів довкілля у Кракові в рівновазі. |  |
-| `opportunities[woda].pay.group` | Inżynierowie | Інженери (Inżynierowie) |  |
+| `opportunities[woda].pay.group` | Inżynierowie (z wyłączeniem elektrotechnologii) | Інженери, крім електротехнологій (Inżynierowie, z wyłączeniem elektrotechnologii) |  |
 | `opportunities[finanse].name` | Finanse i ryzyko | Фінанси та ризик |  |
 | `opportunities[finanse].roles` | analityk ryzyka, aktuariusz, księgowy | аналітик ризиків, актуарій, бухгалтер |  |
 | `opportunities[finanse].whoYouHelp` | Firmy i rodziny, które chcą wiedzieć, na co je stać i czego się bać. | Фірми та родини, які хочуть знати, що вони можуть собі дозволити і чого їм боятися. |  |
@@ -1565,7 +1565,7 @@ Interface keys: 993, translated: 993. Data texts: 1327.
 | `opportunities[finanse].experiment` | Przez miesiąc zapisuj swoje wydatki w arkuszu i zrób z nich jeden wykres. | Протягом місяця записуй свої витрати в таблицю і зроби з них один графік. |  |
 | `opportunities[finanse].robustnessNote` | Rutynową część pracy przejmie AI; zostaje ocena ryzyka. | Рутинну частину роботи перейме ШІ; залишається оцінка ризику. |  |
 | `opportunities[finanse].demand.text` | W Krakowie brakuje samodzielnych księgowych, a techników ekonomistów jest za dużo. | У Кракові бракує самостійних бухгалтерів, а техніків-економістів забагато. |  |
-| `opportunities[finanse].pay.group` | Specjaliści ds. finansowych | Фінансові фахівці (Specjaliści ds. finansowych) |  |
+| `opportunities[finanse].pay.group` | Specjaliści do spraw finansowych | Фахівці з фінансів (Specjaliści do spraw finansowych) |  |
 | `opportunities[jezyki].name` | Języki, przekład i komunikacja | Мови, переклад і комунікація |  |
 | `opportunities[jezyki].roles` | tłumacz specjalistyczny, asystent międzykulturowy w szkole, specjalista ds. komunikacji | спеціалізований перекладач, міжкультурний асистент у школі, фахівець з комунікації |  |
 | `opportunities[jezyki].whoYouHelp` | Uczniowie i rodziny z innych krajów, firmy i urzędy, które muszą się dogadać. | Учні та родини з інших країн, фірми й установи, які мають порозумітися. |  |
@@ -1594,7 +1594,7 @@ Interface keys: 993, translated: 993. Data texts: 1327.
 | `opportunities[mowa].growth[2]` | superwizor, szkolenia dla innych | супервізор, тренінги для інших |  |
 | `opportunities[mowa].experiment` | Umów się na 20 minut rozmowy z logopedą w szkole lub poradni i zapytaj, jak wygląda jej zwykły dzień. | Домовся про 20 хвилин розмови з логопедом у школі або консультаційному центрі й запитай, як виглядає її звичайний день. |  |
 | `opportunities[mowa].demand.text` | Logopedów raport nie wymienia; w Krakowie brakuje pedagogów i nauczycieli wspierających, z którymi logopeda pracuje. | Логопедів звіт не згадує; у Кракові бракує педагогів і вчителів підтримки, з якими працює логопед. |  |
-| `opportunities[mowa].pay.group` | Nauczyciele i inni specjaliści nauczania | Вчителі та інші фахівці з навчання (Nauczyciele i inni specjaliści nauczania) |  |
+| `opportunities[mowa].pay.group` | Inni specjaliści nauczania i wychowania | Інші фахівці з навчання та виховання (Inni specjaliści nauczania i wychowania) |  |
 | `opportunities[laboratorium].name` | Laboratorium i analityka | Лабораторія й аналітика |  |
 | `opportunities[laboratorium].roles` | technik analityk, diagnosta laboratoryjny, analityk jakości | технік-аналітик, лабораторний діагност, аналітик якості |  |
 | `opportunities[laboratorium].whoYouHelp` | Pacjenci czekający na wynik badania, fabryki, ochrona środowiska. | Пацієнти, які чекають на результат обстеження, фабрики, захист довкілля. |  |
@@ -1638,6 +1638,7 @@ Interface keys: 993, translated: 993. Data texts: 1327.
 | `opportunities[media-cyfrowe].experiment` | Zrób w miesiąc małą grę albo makietę aplikacji (np. w Scratch, Godot albo Figma) i daj ją przetestować trzem osobom. Zapisz, gdzie się zgubili. | За місяць зроби маленьку гру або макет застосунку (наприклад, у Scratch, Godot або Figma) і дай протестувати трьом людям. Запиши, де вони загубилися. |  |
 | `opportunities[media-cyfrowe].robustnessNote` | AI robi szybkie grafiki i proste projekty; zostają pomysł, wyczucie użytkownika i praca z zespołem. | ШІ робить швидку графіку і прості проєкти; залишаються ідея, чуття користувача і робота з командою. |  |
 | `opportunities[media-cyfrowe].demand.text` | Graficy komputerowi, administratorzy stron internetowych i specjaliści od reklamy i marketingu są w Krakowie w równowadze. | Комп'ютерних графіків, адміністраторів вебсайтів і фахівців з реклами та маркетингу у Кракові в рівновазі. |  |
+| `opportunities[media-cyfrowe].pay.group` | Architekci, geodeci i projektanci | Архітектори, геодезисти та проєктувальники (Architekci, geodeci i projektanci) |  |
 | `opportunities[handel].name` | Handel, marketing i e-commerce | Торгівля, маркетинг і e-commerce |  |
 | `opportunities[handel].roles` | specjalista e-commerce, marketingowiec, opiekun klienta w firmie, kupiec | фахівець з e-commerce, маркетолог, менеджер з клієнтів у фірмі, закупник |  |
 | `opportunities[handel].whoYouHelp` | Klienci, którzy szukają dobrej rzeczy w dobrej cenie, i małe firmy, które chcą dotrzeć do ludzi. | Клієнти, які шукають хорошу річ за хорошою ціною, і малі фірми, які хочуть дотягнутися до людей. |  |
@@ -1682,6 +1683,7 @@ Interface keys: 993, translated: 993. Data texts: 1327.
 | `opportunities[morze].experiment` | Obejrzyj na żywo dane z boi na Bałtyku (np. na stronie IMGW albo w aplikacji z mapą fal) przez tydzień i zapisz, co się zmienia. | Протягом тижня дивись наживо дані з буя на Балтиці (наприклад, на сайті IMGW або в застосунку з картою хвиль) і записуй, що змінюється. |  |
 | `opportunities[morze].robustnessNote` | Rośnie z energetyką na morzu i klimatem; mało miejsc pracy w Krakowie. | Зростає разом з енергетикою на морі й кліматом; мало робочих місць у Кракові. |  |
 | `opportunities[morze].demand.text` | Marynarze i pracownicy obsługi statków i portów są w Krakowie w równowadze. | Моряків і працівників обслуговування суден і портів у Кракові в рівновазі. |  |
+| `opportunities[morze].pay.group` | Fizycy, chemicy i specjaliści nauk o ziemi | Фізики, хіміки та фахівці з наук про Землю (Fizycy, chemicy i specjaliści nauk o ziemi) |  |
 | `opportunities[lotnictwo].name` | Lotnictwo, drony i kosmos | Авіація, дрони і космос |  |
 | `opportunities[lotnictwo].roles` | inżynier lotniczy, mechanik i technik lotniczy, operator dronów, kontroler ruchu lotniczego, pilot | авіаційний інженер, авіамеханік і авіатехнік, оператор дронів, авіадиспетчер, пілот |  |
 | `opportunities[lotnictwo].whoYouHelp` | Pasażerowie, którzy chcą bezpiecznie dolecieć, linie lotnicze, wojsko i firmy budujące satelity. | Пасажири, які хочуть безпечно долетіти, авіакомпанії, армія і фірми, що будують супутники. |  |
@@ -1695,6 +1697,7 @@ Interface keys: 993, translated: 993. Data texts: 1327.
 | `opportunities[lotnictwo].growth[2]` | główny inżynier, pilot albo kontroler ruchu | головний інженер, пілот або диспетчер руху |  |
 | `opportunities[lotnictwo].experiment` | Zbuduj i oblataj prosty model szybowca albo zrób kurs operatora drona (A1/A3 jest online i bezpłatny w ULC). | Збудуй і запусти просту модель планера або пройди курс оператора дрона (A1/A3 є онлайн і безплатно в ULC). |  |
 | `opportunities[lotnictwo].demand.text` | Pracownicy obsługi ruchu lotniczego są w Krakowie w równowadze. | Працівників з обслуговування повітряного руху в Кракові стільки, скільки потрібно: попит і пропозиція в рівновазі. |  |
+| `opportunities[lotnictwo].pay.group` | Pracownicy transportu morskiego, żeglugi śródlądowej i lotnictwa (z wyłączeniem sił zbrojnych) | Працівники морського, річкового та авіаційного транспорту, крім збройних сил (Pracownicy transportu morskiego, żeglugi śródlądowej i lotnictwa, z wyłączeniem sił zbrojnych) |  |
 | `opportunities[turystyka].name` | Turystyka i podróże | Туризм і подорожі |  |
 | `opportunities[turystyka].roles` | organizator wyjazdów, pilot wycieczek, przewodnik, pracownik hotelu, linii lotniczej albo biura podróży | організатор поїздок, гід-супровідник груп, екскурсовод, працівник готелю, авіакомпанії або туристичної агенції |  |
 | `opportunities[turystyka].whoYouHelp` | Turyści, którzy chcą dobrze przeżyć wyjazd, i miasta oraz regiony, które żyją z turystyki. | Туристи, які хочуть добре провести поїздку, і міста та регіони, що живуть з туризму. |  |
@@ -1709,6 +1712,7 @@ Interface keys: 993, translated: 993. Data texts: 1327.
 | `opportunities[turystyka].experiment` | Zaplanuj od zera weekendowy wyjazd dla rodziny: trasa, budżet, noclegi, plan B na deszcz. Potem zapytaj, co by zmienili. | Сплануй з нуля вікенд-поїздку для родини: маршрут, бюджет, нічліг, план Б на дощ. Потім запитай, що б вони змінили. |  |
 | `opportunities[turystyka].robustnessNote` | Zależy od gospodarki i bezpieczeństwa; języki i organizacja się przenoszą. | Залежить від економіки та безпеки; мови й уміння організовувати можна застосувати деінде. |  |
 | `opportunities[turystyka].demand.text` | W Krakowie brakuje kucharzy i pomocy kuchennych, a kelnerzy, recepcjoniści i pracownicy biur podróży są w równowadze. | У Кракові бракує кухарів і помічників на кухню, а офіціанти, адміністратори на рецепції та працівники туристичних агенцій у рівновазі. |  |
+| `opportunities[turystyka].pay.group` | Stewardzi, konduktorzy i przewodnicy | Стюарди, провідники та екскурсоводи (Stewardzi, konduktorzy i przewodnicy) |  |
 | `opportunities[historia-sztuki].name` | Historia sztuki, muzea i zabytki | Історія мистецтва, музеї і пам'ятки |  |
 | `opportunities[historia-sztuki].roles` | historyk sztuki, kurator wystaw, pracownik muzeum, specjalista ds. ochrony zabytków, przewodnik, pracownik domu aukcyjnego | історик мистецтва, куратор виставок, працівник музею, спеціаліст з охорони пам'яток, екскурсовод, працівник аукціонного дому |  |
 | `opportunities[historia-sztuki].whoYouHelp` | Odwiedzający muzea, miasta, które dbają o zabytki, i ludzie, którzy chcą zrozumieć, na co patrzą. | Відвідувачі музеїв, міста, які дбають про пам'ятки, і люди, що хочуть зрозуміти, на що дивляться. |  |
@@ -1723,6 +1727,7 @@ Interface keys: 993, translated: 993. Data texts: 1327.
 | `opportunities[historia-sztuki].experiment` | Wybierz jeden kościół albo kamienicę w Krakowie, dowiedz się, z jakiej epoki jest i po czym to poznać. Oprowadź po nim kogoś z rodziny. | Вибери одну церкву або кам'яницю в Кракові, дізнайся, з якої вона епохи і як це впізнати. Проведи екскурсію нею для когось із родини. |  |
 | `opportunities[historia-sztuki].robustnessNote` | Mało etatów, ale Kraków to miasto zabytków, muzeów i turystów. | Штатних місць мало, але Краків — місто пам'яток, музеїв і туристів. |  |
 | `opportunities[historia-sztuki].demand.text` | Archiwiści, muzealnicy i konserwatorzy zabytków są w Krakowie w równowadze, a specjalistów nauk humanistycznych jest za dużo. | Архівісти, музейники і реставратори пам'яток у Кракові в рівновазі, а фахівців із гуманітарних наук забагато. |  |
+| `opportunities[historia-sztuki].pay.group` | Bibliotekoznawcy, archiwiści i muzealnicy | Бібліотекознавці, архівісти та музейні працівники (Bibliotekoznawcy, archiwiści i muzealnicy) |  |
 | `opportunities[prawo].name` | Prawo i administracja | Право й адміністрація |  |
 | `opportunities[prawo].roles` | prawnik, adwokat, radca prawny, sędzia, prokurator, urzędnik, specjalista ds. administracji | юрист, адвокат, радник-юрист (radca prawny), суддя, прокурор, чиновник, спеціаліст з адміністрування |  |
 | `opportunities[prawo].whoYouHelp` | Ludzie i firmy, którzy mają sprawę w sądzie albo w urzędzie, i państwo, które musi działać według jasnych zasad. | Люди і фірми, які мають справу в суді чи в установі, і держава, яка має діяти за чіткими правилами. |  |
@@ -1751,7 +1756,7 @@ Interface keys: 993, translated: 993. Data texts: 1327.
 | `opportunities[architektura].growth[2]` | własna pracownia, kierownik dużych budów albo główny projektant | власне бюро, керівник великих будов або головний проєктувальник |  |
 | `opportunities[architektura].experiment` | Narysuj plan swojego pokoju w skali 1:50, potem zaprojektuj, jak go przebudować. Pokaż to komuś, kto zna się na budowie. | Накресли план своєї кімнати в масштабі 1:50, потім спроєктуй, як її перебудувати. Покажи це комусь, хто розбирається в будівництві. |  |
 | `opportunities[architektura].demand.text` | Architekci są w Krakowie w równowadze, a na budowach brakuje wielu fachowców, np. murarzy, monterów instalacji i robotników budowlanych. | Архітектори в Кракові в рівновазі, а на будовах бракує багатьох фахівців, наприклад мулярів, монтажників інженерних систем і будівельних робітників. |  |
-| `opportunities[architektura].pay.group` | Architekci, geodeci i projektanci | Архітектори, геодезисти й проєктувальники (Architekci, geodeci i projektanci) |  |
+| `opportunities[architektura].pay.group` | Architekci, geodeci i projektanci | Архітектори, геодезисти та проєктувальники (Architekci, geodeci i projektanci) |  |
 | `opportunities[mechanika].name` | Mechanika, materiały i produkcja | Механіка, матеріали і виробництво |  |
 | `opportunities[mechanika].roles` | inżynier mechanik, konstruktor maszyn, technolog produkcji, inżynier jakości, kierownik produkcji | інженер-механік, конструктор машин, технолог виробництва, інженер з якості, керівник виробництва |  |
 | `opportunities[mechanika].whoYouHelp` | Fabryki, które robią samochody, maszyny i sprzęt medyczny, i ludzie, którzy na tych maszynach pracują. | Фабрики, які роблять автомобілі, машини та медичне обладнання, і люди, що працюють на цих машинах. |  |
@@ -1765,7 +1770,7 @@ Interface keys: 993, translated: 993. Data texts: 1327.
 | `opportunities[mechanika].growth[2]` | kierownik produkcji, główny konstruktor albo własna firma | керівник виробництва, головний конструктор або власна фірма |  |
 | `opportunities[mechanika].experiment` | Rozbierz stary rower, drukarkę albo zabawkę na części, narysuj, jak działa, i złóż z powrotem. | Розбери старий велосипед, принтер або іграшку на частини, намалюй, як це працює, і збери назад. |  |
 | `opportunities[mechanika].demand.text` | W Krakowie brakuje specjalistów mechaników i techników mechaników. | У Кракові бракує спеціалістів-механіків і техніків-механіків. |  |
-| `opportunities[mechanika].pay.group` | Inżynierowie | Інженери (Inżynierowie) |  |
+| `opportunities[mechanika].pay.group` | Inżynierowie (z wyłączeniem elektrotechnologii) | Інженери, крім електротехнологій (Inżynierowie, z wyłączeniem elektrotechnologii) |  |
 | `opportunities[edukacja].name` | Edukacja i nauczanie | Освіта і викладання |  |
 | `opportunities[edukacja].roles` | nauczyciel w przedszkolu i szkole, pedagog, pedagog specjalny, wychowawca, trener edukacji | вихователь у садку і вчитель у школі, педагог, спеціальний педагог, класний керівник, тренер з освіти |  |
 | `opportunities[edukacja].whoYouHelp` | Dzieci i młodzież, także te, którym nauka przychodzi trudniej, i ich rodzice. | Діти й підлітки, зокрема ті, кому навчання дається важче, та їхні батьки. |  |
@@ -1779,7 +1784,7 @@ Interface keys: 993, translated: 993. Data texts: 1327.
 | `opportunities[edukacja].growth[2]` | dyrektor szkoły, doradca metodyczny albo własne zajęcia | директор школи, методичний радник або власні заняття |  |
 | `opportunities[edukacja].experiment` | Przez miesiąc raz w tygodniu pomagaj młodszemu dziecku w lekcjach (rodzeństwo, sąsiad, świetlica). Zapisz, co działało. | Протягом місяця раз на тиждень допомагай молодшій дитині з уроками (брат чи сестра, сусід, група продовженого дня). Запиши, що спрацювало. |  |
 | `opportunities[edukacja].demand.text` | W Krakowie brakuje nauczycieli przedszkoli i klas 1–3, nauczycieli przedmiotów ogólnych i zawodowych, nauczycieli szkół specjalnych oraz pedagogów. | У Кракові бракує вихователів у садках і вчителів 1–3 класів, вчителів загальних і професійних предметів, вчителів спеціальних шкіл та педагогів. |  |
-| `opportunities[edukacja].pay.group` | Nauczyciele i inni specjaliści nauczania | Вчителі та інші фахівці з навчання (Nauczyciele i inni specjaliści nauczania) |  |
+| `opportunities[edukacja].pay.group` | Specjaliści nauczania i wychowania | Фахівці з навчання та виховання (Specjaliści nauczania i wychowania) |  |
 | `opportunities[spoleczenstwo].name` | Społeczeństwo, polityka i praca socjalna | Суспільство, політика і соціальна робота |  |
 | `opportunities[spoleczenstwo].roles` | socjolog, badacz opinii, analityk polityk publicznych, pracownik socjalny, specjalista w samorządzie albo organizacji pozarządowej | соціолог, дослідник громадської думки, аналітик публічної політики, соціальний працівник, спеціаліст у самоврядуванні або громадській організації |  |
 | `opportunities[spoleczenstwo].whoYouHelp` | Ludzie, którym jest trudniej, i miasta oraz państwo, które chcą wiedzieć, czego naprawdę potrzebują mieszkańcy. | Люди, яким важче, і міста та держава, які хочуть знати, чого насправді потребують мешканці. |  |
@@ -1793,6 +1798,7 @@ Interface keys: 993, translated: 993. Data texts: 1327.
 | `opportunities[spoleczenstwo].growth[2]` | kierownik badań, dyrektor ośrodka albo ekspert polityk publicznych | керівник досліджень, директор центру або експерт з публічної політики |  |
 | `opportunities[spoleczenstwo].experiment` | Zrób w klasie krótką anonimową ankietę o jednym problemie szkoły (5 pytań) i napisz na pół strony, co z niej wynika. | Зроби в класі коротке анонімне опитування про одну проблему школи (5 запитань) і напиши на пів сторінки, що з нього випливає. |  |
 | `opportunities[spoleczenstwo].demand.text` | Pracownicy socjalni i specjaliści od badań społecznych są w Krakowie w równowadze. | Соціальні працівники та спеціалісти із соціальних досліджень у Кракові в рівновазі. |  |
+| `opportunities[spoleczenstwo].pay.group` | Specjaliści z dziedzin społecznych i religijnych | Фахівці із соціальних і релігійних питань (Specjaliści z dziedzin społecznych i religijnych) |  |
 | `opportunities[nauka].name` | Nauka i badania | Наука і дослідження |  |
 | `opportunities[nauka].roles` | fizyk, matematyk, chemik, astronom, badacz w instytucie, analityk danych, nauczyciel akademicki | фізик, математик, хімік, астроном, дослідник в інституті, аналітик даних, викладач вишу |  |
 | `opportunities[nauka].whoYouHelp` | Wszyscy, którzy korzystają z odkryć: od leków i komputerów po satelity. Firmy, które potrzebują ludzi umiejących myśleć od podstaw. | Усі, хто користується відкриттями: від ліків і комп'ютерів до супутників. Фірми, яким потрібні люди, що вміють думати з нуля. |  |
@@ -1806,6 +1812,7 @@ Interface keys: 993, translated: 993. Data texts: 1327.
 | `opportunities[nauka].growth[2]` | profesor, kierownik zespołu albo ekspert w przemyśle | професор, керівник команди або експерт у промисловості |  |
 | `opportunities[nauka].experiment` | Przez tydzień rozwiązuj codziennie jedno zadanie z olimpiady (matematyka, fizyka albo chemia, zadania są online). Zapisz, które cię wciągnęło. | Протягом тижня розв'язуй щодня одну задачу з олімпіади (математика, фізика або хімія, задачі є онлайн). Запиши, яка тебе захопила. |  |
 | `opportunities[nauka].demand.text` | Fizycy, matematycy, chemicy i biolodzy są w Krakowie w równowadze. | Фізики, математики, хіміки й біологи в Кракові в рівновазі. |  |
+| `opportunities[nauka].pay.group` | Fizycy, chemicy i specjaliści nauk o ziemi | Фізики, хіміки та фахівці з наук про Землю (Fizycy, chemicy i specjaliści nauk o ziemi) |  |
 | `opportunities[sztuka-scena].name` | Sztuka, muzyka i scena | Мистецтво, музика і сцена |  |
 | `opportunities[sztuka-scena].roles` | aktor, muzyk, wokalista, malarz, scenograf, artysta, pedagog sztuki | актор, музикант, вокаліст, художник, сценограф, артист, викладач мистецтва |  |
 | `opportunities[sztuka-scena].whoYouHelp` | Widzowie i słuchacze, którzy przychodzą przeżyć coś ważnego; szkoły i domy kultury, które uczą sztuki. | Глядачі й слухачі, які приходять пережити щось важливе; школи і будинки культури, що вчать мистецтва. |  |
@@ -1820,6 +1827,7 @@ Interface keys: 993, translated: 993. Data texts: 1327.
 | `opportunities[sztuka-scena].experiment` | Przygotuj w miesiąc jeden krótki występ albo pracę (utwór, monolog, obraz) i pokaż go przynajmniej 5 osobom. | Підготуй за місяць один короткий виступ або роботу (твір, монолог, картину) і покажи її щонайменше 5 людям. |  |
 | `opportunities[sztuka-scena].robustnessNote` | Mało etatów, dużo konkurencji; pomaga drugi zawód, np. uczenie albo media. | Штатних місць мало, конкуренція велика; допомагає друга професія, наприклад викладання або медіа. |  |
 | `opportunities[sztuka-scena].demand.text` | Ludzie pracujący przy produkcji filmowej, teatralnej, telewizyjnej i radiowej są w Krakowie w równowadze. | Люди, які працюють над кіно-, театральними, телевізійними та радіопродукціями, у Кракові в рівновазі. |  |
+| `opportunities[sztuka-scena].pay.group` | Twórcy i artyści | Творчі працівники та артисти (Twórcy i artyści) |  |
 | `opportunities[historia].name` | Historia, kultura i dziedzictwo | Історія, культура і спадщина |  |
 | `opportunities[historia].roles` | historyk, archeolog, filozof, etnolog, archiwista, pracownik muzeum, nauczyciel historii, redaktor | історик, археолог, філософ, етнолог, архівіст, працівник музею, вчитель історії, редактор |  |
 | `opportunities[historia].whoYouHelp` | Ludzie, którzy chcą zrozumieć, skąd przyszli; muzea, szkoły, wydawnictwa i miasta, które dbają o pamięć. | Люди, які хочуть зрозуміти, звідки вони родом; музеї, школи, видавництва і міста, що дбають про пам'ять. |  |
@@ -1834,6 +1842,7 @@ Interface keys: 993, translated: 993. Data texts: 1327.
 | `opportunities[historia].experiment` | Odszukaj w archiwum rodzinnym albo w internecie (Polona, szukajwarchiwach.gov.pl) jeden stary dokument o swojej okolicy i opisz, co z niego wynika. | Знайди в родинному архіві або в інтернеті (Polona, szukajwarchiwach.gov.pl) один старий документ про свою місцевість і опиши, що з нього випливає. |  |
 | `opportunities[historia].robustnessNote` | Mało etatów w zawodzie, ale umiejętności przenoszą się do mediów, urzędów i edukacji. | Штатних місць за фахом мало, але ці навички можна застосувати в медіа, установах і освіті. |  |
 | `opportunities[historia].demand.text` | Archiwiści i muzealnicy są w Krakowie w równowadze, a specjalistów nauk humanistycznych jest za dużo. | Архівісти й музейники в Кракові в рівновазі, а фахівців із гуманітарних наук забагато. |  |
+| `opportunities[historia].pay.group` | Specjaliści z dziedzin społecznych i religijnych | Фахівці із соціальних і релігійних питань (Specjaliści z dziedzin społecznych i religijnych) |  |
 | `opportunities[zywienie].name` | Żywienie i dietetyka | Харчування і дієтологія |  |
 | `opportunities[zywienie].roles` | dietetyk w szpitalu albo poradni, dietetyk sportowy, technolog żywności, specjalista kontroli jakości, edukator zdrowia | дієтолог у лікарні або консультації, спортивний дієтолог, технолог харчових продуктів, спеціаліст з контролю якості, освітянин зі здоров'я |  |
 | `opportunities[zywienie].whoYouHelp` | Ludzie chorzy, sportowcy, dzieci i seniorzy, którym dobre jedzenie pomaga żyć zdrowiej; firmy, które produkują żywność. | Хворі люди, спортсмени, діти й літні люди, яким добра їжа допомагає жити здоровіше; фірми, що виробляють їжу. |  |
@@ -1847,6 +1856,7 @@ Interface keys: 993, translated: 993. Data texts: 1327.
 | `opportunities[zywienie].growth[2]` | własny gabinet, kierownik jakości albo ekspert żywienia | власний кабінет, керівник з якості або експерт з харчування |  |
 | `opportunities[zywienie].experiment` | Przez tydzień zapisuj, co jesz, i porównaj z talerzem zdrowego żywienia (strona NCEZ). Napisz, co byś zmienił. | Протягом тижня записуй, що ти їси, і порівняй із тарілкою здорового харчування (сайт NCEZ). Напиши, що б ти змінив. |  |
 | `opportunities[zywienie].demand.text` | Technolodzy żywności i żywienia są w Krakowie w równowadze. | Технологи харчових продуктів і харчування в Кракові в рівновазі. |  |
+| `opportunities[zywienie].pay.group` | Dietetycy i żywieniowcy | Дієтологи та фахівці з харчування (Dietetycy i żywieniowcy) |  |
 | `opportunities[weterynaria].name` | Weterynaria, zwierzęta i rolnictwo | Ветеринарія, тварини і фермерство |  |
 | `opportunities[weterynaria].roles` | lekarz weterynarii, zootechnik, specjalista hodowli, doradca rolniczy, inspektor weterynaryjny, rolnik z wykształceniem | лікар-ветеринар, зоотехнік, спеціаліст з розведення тварин, радник для фермерів, ветеринарний інспектор, фермер з освітою |  |
 | `opportunities[weterynaria].whoYouHelp` | Zwierzęta i ich właściciele, gospodarstwa, które produkują żywność, i wszyscy, którzy chcą jeść zdrowo i bezpiecznie. | Тварини та їхні власники, господарства, що виробляють їжу, і всі, хто хоче їсти здорово й безпечно. |  |
@@ -1860,6 +1870,7 @@ Interface keys: 993, translated: 993. Data texts: 1327.
 | `opportunities[weterynaria].growth[2]` | własna klinika, specjalista albo inspektor | власна клініка, спеціаліст або інспектор |  |
 | `opportunities[weterynaria].experiment` | Zgłoś się na jeden dzień jako wolontariusz do schroniska dla zwierząt (w Krakowie: KTOZ) i zapisz, co cię zaskoczyło. | Запишись на один день волонтером до притулку для тварин (у Кракові: KTOZ) і запиши, що тебе здивувало. |  |
 | `opportunities[weterynaria].demand.text` | Weterynarze, rolnicy i hodowcy oraz pracownicy opiekujący się zwierzętami są w Krakowie w równowadze. | Ветеринари, фермери й заводчики та працівники, що доглядають за тваринами, у Кракові в рівновазі. |  |
+| `opportunities[weterynaria].pay.group` | Lekarze weterynarii | Лікарі ветеринарної медицини (Lekarze weterynarii) |  |
 | `opportunities[geografia].name` | Geografia, przestrzeń i planowanie | Географія, простір і планування |  |
 | `opportunities[geografia].roles` | geograf, specjalista GIS i map cyfrowych, planista w urzędzie miasta, geolog, analityk klimatu, specjalista turystyki | географ, спеціаліст з GIS і цифрових карт, планувальник у міській раді, геолог, аналітик клімату, спеціаліст з туризму |  |
 | `opportunities[geografia].whoYouHelp` | Miasta i gminy, które planują drogi, osiedla i parki; firmy, które potrzebują map i danych o terenie. | Міста й громади, що планують дороги, райони та парки; фірми, яким потрібні карти і дані про місцевість. |  |
@@ -1873,6 +1884,7 @@ Interface keys: 993, translated: 993. Data texts: 1327.
 | `opportunities[geografia].growth[2]` | kierownik planowania, ekspert klimatu albo własna firma | керівник планування, експерт з клімату або власна фірма |  |
 | `opportunities[geografia].experiment` | Otwórz Geoportal (geoportal.gov.pl) i znajdź swoją okolicę na starej i nowej mapie. Opisz, co się zmieniło przez 50 lat. | Відкрий Geoportal (geoportal.gov.pl) і знайди свою місцевість на старій і новій карті. Опиши, що змінилося за 50 років. |  |
 | `opportunities[geografia].demand.text` | Geodeci i kartografowie oraz architekci i urbaniści są w Krakowie w równowadze. | Геодезисти й картографи та архітектори й урбаністи в Кракові в рівновазі. |  |
+| `opportunities[geografia].pay.group` | Architekci, geodeci i projektanci | Архітектори, геодезисти та проєктувальники (Architekci, geodeci i projektanci) |  |
 | `offers[uj-psychologia].name` | Psychologia | Психологія |  |
 | `offers[uj-psychologia].requires.note` | dwa przedmioty z listy, która obejmuje polski, angielski i biologię; UJ liczy tylko wyniki z poziomu rozszerzonego | два предмети зі списку, де є польська мова, англійська мова і біологія; UJ враховує лише результати з розширеного рівня (rozszerzenie) |  |
 | `offers[uj-psychologia].next` | praca psychologa od razu po dyplomie; psychoterapia wymaga potem kilkuletniego szkolenia | робота психолога одразу після диплома; для психотерапії потім потрібне кількарічне навчання |  |

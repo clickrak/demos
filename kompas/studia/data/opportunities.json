@@ -67,6 +67,7 @@
   "pay": {
    "band": 3,
    "group": "Lekarze",
+   "code": "221",
    "sourceId": "gus-2024"
   }
  },
@@ -135,9 +136,10 @@
    "rehabilitacja"
   ],
   "pay": {
-   "band": 2,
+   "band": 3,
    "group": "Pielęgniarki",
-   "sourceId": "gus-2020"
+   "code": "222",
+   "sourceId": "gus-2024"
   }
  },
  {
@@ -205,9 +207,10 @@
    "farmacja"
   ],
   "pay": {
-   "band": 1,
-   "group": "Inni specjaliści ochrony zdrowia (m.in. fizjoterapeuci)",
-   "sourceId": "gus-2020"
+   "band": 2,
+   "group": "Inni specjaliści ochrony zdrowia",
+   "code": "229",
+   "sourceId": "gus-2024"
   }
  },
  {
@@ -276,8 +279,9 @@
   },
   "pay": {
    "band": 2,
-   "group": "Specjaliści z dziedzin społecznych (m.in. psycholodzy)",
-   "sourceId": "gus-2020"
+   "group": "Specjaliści z dziedzin społecznych i religijnych",
+   "code": "263",
+   "sourceId": "gus-2024"
   }
  },
  {
@@ -347,7 +351,8 @@
   "pay": {
    "band": 2,
    "group": "Farmaceuci",
-   "sourceId": "gus-2020"
+   "code": "228",
+   "sourceId": "gus-2024"
   }
  },
  {
@@ -418,6 +423,7 @@
   "pay": {
    "band": 3,
    "group": "Analitycy systemów komputerowych i programiści",
+   "code": "251",
    "sourceId": "gus-2024"
   }
  },
@@ -487,9 +493,10 @@
    "automatyka"
   ],
   "pay": {
-   "band": 2,
-   "group": "Inżynierowie",
-   "sourceId": "gus-2020"
+   "band": 3,
+   "group": "Inżynierowie (z wyłączeniem elektrotechnologii)",
+   "code": "214",
+   "sourceId": "gus-2024"
   }
  },
  {
@@ -559,8 +566,9 @@
   ],
   "pay": {
    "band": 1,
-   "group": "Sportowcy, trenerzy i pokrewni",
-   "sourceId": "gus-2020"
+   "group": "Sportowcy, trenerzy i zawody pokrewne",
+   "code": "342",
+   "sourceId": "gus-2024"
   }
  },
  {
@@ -628,9 +636,10 @@
    "sport"
   ],
   "pay": {
-   "band": 2,
-   "group": "Specjaliści ds. ratownictwa medycznego",
-   "sourceId": "gus-2020"
+   "band": 3,
+   "group": "Specjaliści do spraw ratownictwa medycznego",
+   "code": "224",
+   "sourceId": "gus-2024"
   }
  },
  {
@@ -701,7 +710,8 @@
   "pay": {
    "band": 3,
    "group": "Inżynierowie elektrotechnologii",
-   "sourceId": "gus-2020"
+   "code": "215",
+   "sourceId": "gus-2024"
   }
  },
  {
@@ -773,7 +783,8 @@
   "pay": {
    "band": 3,
    "group": "Inżynierowie elektrotechnologii",
-   "sourceId": "gus-2020"
+   "code": "215",
+   "sourceId": "gus-2024"
   }
  },
  {
@@ -844,6 +855,7 @@
   "pay": {
    "band": 3,
    "group": "Analitycy systemów komputerowych i programiści",
+   "code": "251",
    "sourceId": "gus-2024"
   }
  },
@@ -914,7 +926,8 @@
   ],
   "pay": {
    "band": 3,
-   "group": "Specjaliści ds. baz danych i sieci komputerowych",
+   "group": "Specjaliści do spraw baz danych i sieci komputerowych",
+   "code": "252",
    "sourceId": "gus-2024"
   }
  },
@@ -986,7 +999,8 @@
   "pay": {
    "band": 3,
    "group": "Inżynierowie elektrotechnologii",
-   "sourceId": "gus-2020"
+   "code": "215",
+   "sourceId": "gus-2024"
   }
  },
  {
@@ -1055,9 +1069,10 @@
    "automatyka"
   ],
   "pay": {
-   "band": 2,
-   "group": "Inżynierowie",
-   "sourceId": "gus-2020"
+   "band": 3,
+   "group": "Inżynierowie (z wyłączeniem elektrotechnologii)",
+   "code": "214",
+   "sourceId": "gus-2024"
   }
  },
  {
@@ -1131,8 +1146,9 @@
   ],
   "pay": {
    "band": 2,
-   "group": "Specjaliści ds. administracji i zarządzania",
-   "sourceId": "gus-2020"
+   "group": "Specjaliści do spraw administracji i zarządzania",
+   "code": "242",
+   "sourceId": "gus-2024"
   }
  },
  {
@@ -1206,8 +1222,9 @@
   ],
   "pay": {
    "band": 2,
-   "group": "Specjaliści ds. administracji i zarządzania",
-   "sourceId": "gus-2020"
+   "group": "Specjaliści do spraw administracji i zarządzania",
+   "code": "242",
+   "sourceId": "gus-2024"
   }
  },
  {
@@ -1275,9 +1292,10 @@
    "finanse"
   ],
   "pay": {
-   "band": 2,
-   "group": "Inżynierowie",
-   "sourceId": "gus-2020"
+   "band": 3,
+   "group": "Inżynierowie (z wyłączeniem elektrotechnologii)",
+   "code": "214",
+   "sourceId": "gus-2024"
   }
  },
  {
@@ -1345,9 +1363,10 @@
    "laboratorium"
   ],
   "pay": {
-   "band": 2,
-   "group": "Inżynierowie",
-   "sourceId": "gus-2020"
+   "band": 3,
+   "group": "Inżynierowie (z wyłączeniem elektrotechnologii)",
+   "code": "214",
+   "sourceId": "gus-2024"
   }
  },
  {
@@ -1418,8 +1437,9 @@
   ],
   "pay": {
    "band": 3,
-   "group": "Specjaliści ds. finansowych",
-   "sourceId": "gus-2020"
+   "group": "Specjaliści do spraw finansowych",
+   "code": "241",
+   "sourceId": "gus-2024"
   }
  },
  {
@@ -1496,7 +1516,8 @@
   "pay": {
    "band": 2,
    "group": "Literaci, dziennikarze i filolodzy",
-   "sourceId": "gus-2020"
+   "code": "264",
+   "sourceId": "gus-2024"
   }
  },
  {
@@ -1566,8 +1587,9 @@
   },
   "pay": {
    "band": 2,
-   "group": "Nauczyciele i inni specjaliści nauczania",
-   "sourceId": "gus-2020"
+   "group": "Inni specjaliści nauczania i wychowania",
+   "code": "235",
+   "sourceId": "gus-2024"
   }
  },
  {
@@ -1635,9 +1657,10 @@
    "software"
   ],
   "pay": {
-   "band": 2,
+   "band": 3,
    "group": "Diagności laboratoryjni",
-   "sourceId": "gus-2020"
+   "code": "227",
+   "sourceId": "gus-2024"
   }
  },
  {
@@ -1713,7 +1736,8 @@
   "pay": {
    "band": 2,
    "group": "Literaci, dziennikarze i filolodzy",
-   "sourceId": "gus-2020"
+   "code": "264",
+   "sourceId": "gus-2024"
   }
  },
  {
@@ -1784,7 +1808,13 @@
   ],
   "languages": [
    "en"
-  ]
+  ],
+  "pay": {
+   "band": 2,
+   "group": "Architekci, geodeci i projektanci",
+   "code": "216",
+   "sourceId": "gus-2024"
+  }
  },
  {
   "id": "handel",
@@ -1860,7 +1890,8 @@
   "pay": {
    "band": 2,
    "group": "Specjaliści do spraw sprzedaży, marketingu i public relations",
-   "sourceId": "gus-2020"
+   "code": "243",
+   "sourceId": "gus-2024"
   }
  },
  {
@@ -1932,7 +1963,8 @@
   "pay": {
    "band": 2,
    "group": "Architekci, geodeci i projektanci",
-   "sourceId": "gus-2020"
+   "code": "216",
+   "sourceId": "gus-2024"
   }
  },
  {
@@ -2003,7 +2035,13 @@
   ],
   "languages": [
    "en"
-  ]
+  ],
+  "pay": {
+   "band": 3,
+   "group": "Fizycy, chemicy i specjaliści nauk o ziemi",
+   "code": "211",
+   "sourceId": "gus-2024"
+  }
  },
  {
   "id": "lotnictwo",
@@ -2072,7 +2110,13 @@
   ],
   "languages": [
    "en"
-  ]
+  ],
+  "pay": {
+   "band": 3,
+   "group": "Pracownicy transportu morskiego, żeglugi śródlądowej i lotnictwa (z wyłączeniem sił zbrojnych)",
+   "code": "315",
+   "sourceId": "gus-2024"
+  }
  },
  {
   "id": "turystyka",
@@ -2143,7 +2187,13 @@
   "languages": [
    "en",
    "de"
-  ]
+  ],
+  "pay": {
+   "band": 2,
+   "group": "Stewardzi, konduktorzy i przewodnicy",
+   "code": "511",
+   "sourceId": "gus-2024"
+  }
  },
  {
   "id": "historia-sztuki",
@@ -2213,7 +2263,13 @@
   ],
   "languages": [
    "en"
-  ]
+  ],
+  "pay": {
+   "band": 2,
+   "group": "Bibliotekoznawcy, archiwiści i muzealnicy",
+   "code": "262",
+   "sourceId": "gus-2024"
+  }
  },
  {
   "id": "prawo",
@@ -2288,6 +2344,7 @@
   "pay": {
    "band": 3,
    "group": "Specjaliści z dziedziny prawa",
+   "code": "261",
    "sourceId": "gus-2024"
   }
  },
@@ -2363,7 +2420,8 @@
   "pay": {
    "band": 2,
    "group": "Architekci, geodeci i projektanci",
-   "sourceId": "gus-2020"
+   "code": "216",
+   "sourceId": "gus-2024"
   }
  },
  {
@@ -2436,9 +2494,10 @@
    "de"
   ],
   "pay": {
-   "band": 2,
-   "group": "Inżynierowie",
-   "sourceId": "gus-2020"
+   "band": 3,
+   "group": "Inżynierowie (z wyłączeniem elektrotechnologii)",
+   "code": "214",
+   "sourceId": "gus-2024"
   }
  },
  {
@@ -2512,8 +2571,9 @@
   ],
   "pay": {
    "band": 2,
-   "group": "Nauczyciele i inni specjaliści nauczania",
-   "sourceId": "gus-2020"
+   "group": "Specjaliści nauczania i wychowania",
+   "code": "23",
+   "sourceId": "gus-2024"
   }
  },
  {
@@ -2584,7 +2644,13 @@
   ],
   "languages": [
    "en"
-  ]
+  ],
+  "pay": {
+   "band": 2,
+   "group": "Specjaliści z dziedzin społecznych i religijnych",
+   "code": "263",
+   "sourceId": "gus-2024"
+  }
  },
  {
   "id": "nauka",
@@ -2654,7 +2720,13 @@
   ],
   "languages": [
    "en"
-  ]
+  ],
+  "pay": {
+   "band": 3,
+   "group": "Fizycy, chemicy i specjaliści nauk o ziemi",
+   "code": "211",
+   "sourceId": "gus-2024"
+  }
  },
  {
   "id": "sztuka-scena",
@@ -2725,7 +2797,13 @@
   ],
   "languages": [
    "en"
-  ]
+  ],
+  "pay": {
+   "band": 2,
+   "group": "Twórcy i artyści",
+   "code": "265",
+   "sourceId": "gus-2024"
+  }
  },
  {
   "id": "historia",
@@ -2796,7 +2874,13 @@
   ],
   "languages": [
    "en"
-  ]
+  ],
+  "pay": {
+   "band": 2,
+   "group": "Specjaliści z dziedzin społecznych i religijnych",
+   "code": "263",
+   "sourceId": "gus-2024"
+  }
  },
  {
   "id": "zywienie",
@@ -2866,7 +2950,13 @@
   ],
   "languages": [
    "en"
-  ]
+  ],
+  "pay": {
+   "band": 2,
+   "group": "Dietetycy i żywieniowcy",
+   "code": "322",
+   "sourceId": "gus-2024"
+  }
  },
  {
   "id": "weterynaria",
@@ -2936,7 +3026,13 @@
   ],
   "languages": [
    "en"
-  ]
+  ],
+  "pay": {
+   "band": 3,
+   "group": "Lekarze weterynarii",
+   "code": "225",
+   "sourceId": "gus-2024"
+  }
  },
  {
   "id": "geografia",
@@ -3006,6 +3102,12 @@
   ],
   "languages": [
    "en"
-  ]
+  ],
+  "pay": {
+   "band": 2,
+   "group": "Architekci, geodeci i projektanci",
+   "code": "216",
+   "sourceId": "gus-2024"
+  }
  }
 ]

@@ -1,0 +1,175 @@
+code	name	pay_pln
+0	Ogółem	8944.79
+1	Przedstawiciele władz publicznych, wyżsi urzędnicy i kierownicy	15213.78
+11	Przedstawiciele władz publicznych, wyżsi urzędnicy i dyrektorzy generalni	22425.24
+111	Przedstawiciele władz publicznych i wyżsi urzędnicy	16383.78
+112	Dyrektorzy generalni i zarządzający	22911.90
+12	Kierownicy do spraw zarządzania i handlu	15720.82
+121	Kierownicy do spraw obsługi biznesu i zarządzania	15715.22
+122	Kierownicy do spraw sprzedaży, marketingu i rozwoju	15735.57
+13	Kierownicy do spraw produkcji i usług	13272.48
+131	Kierownicy produkcji w rolnictwie, leśnictwie i rybactwie	12873.68
+132	Kierownicy w górnictwie, przemyśle, budownictwie i dystrybucji	11914.78
+133	Kierownicy do spraw technologii informatycznych i telekomunikacyjnych	21489.76
+134	Kierownicy / dyrektorzy w instytucjach usług wyspecjalizowanych	13651.95
+14	Kierownicy w branży hotelarskiej, handlu i innych branżach usługowych	8459.00
+141	Kierownicy w gastronomii i hotelarstwie	7656.28
+142	Kierownicy do spraw handlu detalicznego i hurtowego	7634.81
+143	Kierownicy do spraw innych typów usług	11164.62
+2	Specjaliści	10734.04
+21	Specjaliści nauk fizycznych, matematycznych i technicznych	10744.78
+211	Fizycy, chemicy i specjaliści nauk o ziemi	10452.82
+212	Matematycy, aktuariusze i statystycy	10407.47
+213	Specjaliści nauk biologicznych i dziedzin pokrewnych	10012.40
+214	Inżynierowie (z wyłączeniem elektrotechnologii)	10918.02
+215	Inżynierowie elektrotechnologii	12819.97
+216	Architekci, geodeci i projektanci	8808.89
+22	Specjaliści do spraw zdrowia	11933.35
+221	Lekarze	17440.10
+222	Pielęgniarki	11046.62
+223	Położne	10955.09
+224	Specjaliści do spraw ratownictwa medycznego	12295.38
+225	Lekarze weterynarii	11631.08
+226	Lekarze dentyści	13830.72
+227	Diagności laboratoryjni	11667.41
+228	Farmaceuci	10227.20
+229	Inni specjaliści ochrony zdrowia	10074.97
+23	Specjaliści nauczania i wychowania	9241.90
+231	Nauczyciele akademiccy	11377.82
+232	Nauczyciele kształcenia zawodowego	9105.26
+233	Nauczyciele szkół ponadpodstawowych (z wyjątkiem nauczycieli kształcenia zawodowego)	9545.86
+234	Nauczyciele szkół podstawowych i specjaliści do spraw wychowania małego dziecka	8814.83
+235	Inni specjaliści nauczania i wychowania	8843.51
+24	Specjaliści do spraw ekonomicznych i zarządzania	10387.43
+241	Specjaliści do spraw finansowych	11041.69
+242	Specjaliści do spraw administracji i zarządzania	10073.50
+243	Specjaliści do spraw sprzedaży, marketingu i public relations	10312.73
+244	Specjaliści do spraw rynku nieruchomości	11090.51
+25	Specjaliści do spraw technologii informacyjno-komunikacyjnych	15138.97
+251	Analitycy systemów komputerowych i programiści	15629.51
+252	Specjaliści do spraw baz danych i sieci komputerowych	13934.67
+26	Specjaliści z dziedziny prawa, dziedzin społecznych i kultury	11851.81
+261	Specjaliści z dziedziny prawa	15876.14
+262	Bibliotekoznawcy, archiwiści i muzealnicy	8205.72
+263	Specjaliści z dziedzin społecznych i religijnych	9449.61
+264	Literaci, dziennikarze i filolodzy	9672.48
+265	Twórcy i artyści	9293.47
+3	Technicy i inny średni personel	8701.93
+31	Średni personel nauk fizycznych, chemicznych i technicznych	9137.01
+311	Technicy nauk fizycznych, chemicznych i technicznych	8638.61
+312	Mistrzowie produkcji w przemyśle przetwórczym i budownictwie oraz osoby dozoru w górnictwie	10366.91
+313	Kontrolerzy (sterowniczy) procesów przemysłowych	8239.33
+314	Technicy nauk biologicznych, rolniczych i technologii żywności	8855.95
+315	Pracownicy transportu morskiego, żeglugi śródlądowej i lotnictwa (z wyłączeniem sił zbrojnych)	18883.41
+32	Średni personel do spraw zdrowia	8055.94
+321	Technicy medyczni i farmaceutyczni	7575.16
+322	Dietetycy i żywieniowcy	8067.84
+323	Praktykujący niekonwencjonalne lub komplementarne metody terapii	8672.58
+324	Technicy weterynarii	7353.00
+325	Inny średni personel do spraw zdrowia	8491.76
+33	Średni personel do spraw biznesu i administracji	8780.15
+331	Średni personel do spraw finansowych	8559.48
+332	Agenci i pośrednicy handlowi	9289.69
+333	Pośrednicy usług biznesowych	7679.15
+334	Pracownicy administracyjni i sekretarze wyspecjalizowani	8243.33
+335	Urzędnicy państwowi do spraw nadzoru	9984.38
+34	Średni personel z dziedziny prawa, spraw społecznych, kultury i pokrewny	7337.29
+341	Średni personel z dziedziny prawa, spraw społecznych i religii	7699.21
+342	Sportowcy, trenerzy i zawody pokrewne	6865.94
+343	Średni personel w zakresie działalności artystycznej, kulturalnej i kulinarnej	6723.32
+35	Technicy informatycy	9505.08
+351	Technicy do spraw technologii teleinformatycznych i pomocy użytkownikom urządzeń teleinformatycznych	9588.01
+352	Technicy telekomunikacji i urządzeń transmisyjnych	8917.06
+4	Pracownicy biurowi	6993.97
+41	Sekretarki, operatorzy urządzeń biurowych i pokrewni	7106.93
+411	Pracownicy obsługi biurowej	7112.40
+412	Sekretarki (ogólne)	7092.29
+413	Operatorzy urządzeń biurowych	6976.59
+42	Pracownicy obsługi klienta	6945.71
+421	Pracownicy obrotu pieniężnego	7230.52
+422	Pracownicy do spraw informowania klientów	6785.87
+43	Pracownicy do spraw finansowo-statystycznych i ewidencji materiałowej	6819.02
+431	Pracownicy do spraw finansowo-statystycznych	7547.12
+432	Pracownicy do spraw ewidencji materiałowej i transportu	6670.00
+44	Pozostali pracownicy obsługi biura	7306.36
+441	Pozostali pracownicy obsługi biura	7306.36
+5	Pracownicy usług i sprzedawcy	5863.53
+51	Pracownicy usług osobistych	5864.93
+511	Stewardzi, konduktorzy i przewodnicy	8683.36
+512	Kucharze	5680.87
+513	Kelnerzy i barmani	5227.59
+514	Fryzjerzy, kosmetyczki i pokrewni	4881.43
+515	Gospodarze obiektów	5947.93
+516	Pozostali pracownicy usług osobistych	5775.94
+52	Sprzedawcy i pokrewni	5858.58
+522	Pracownicy sprzedaży w sklepach	5470.27
+523	Kasjerzy i sprzedawcy biletów	5415.25
+524	Inni pracownicy sprzedaży i pokrewni	7460.43
+53	Pracownicy opieki osobistej i pokrewni	6147.79
+531	Opiekunowie dziecięcy i asystenci nauczycieli	5771.20
+532	Pracownicy opieki osobistej w ochronie zdrowia i pokrewni	6997.66
+54	Pracownicy usług ochrony	5631.89
+541	Pracownicy usług ochrony	5631.89
+6	Rolnicy, ogrodnicy, leśnicy i rybacy	6264.42
+61	Rolnicy produkcji towarowej	6612.90
+611	Rolnicy produkcji roślinnej	5973.01
+612	Hodowcy zwierząt	7840.52
+613	Rolnicy produkcji roślinnej i zwierzęcej	7381.62
+62	Leśnicy i rybacy	5376.14
+621	Robotnicy leśni i pokrewni	4911.33
+622	Rybacy	7167.07
+7	Robotnicy przemysłowi i rzemieślnicy	7077.30
+71	Robotnicy budowlani i pokrewni (z wyłączeniem elektryków)	6586.00
+711	Robotnicy budowlani robót stanu surowego i pokrewni	6330.19
+712	Robotnicy budowlani robót wykończeniowych i pokrewni	6769.06
+713	Malarze, pracownicy czyszczący konstrukcje budowlane i pokrewni	7203.79
+72	Robotnicy obróbki metali, mechanicy maszyn i urządzeń i pokrewni	7733.56
+721	Formierze odlewniczy, spawacze, blacharze, monterzy konstrukcji metalowych i pokrewni	7949.25
+722	Kowale, ślusarze i pokrewni	7273.21
+723	Mechanicy maszyn i urządzeń	8415.59
+73	Rzemieślnicy i robotnicy poligraficzni	6802.22
+731	Rzemieślnicy	6712.53
+732	Robotnicy poligraficzni	6868.57
+74	Elektrycy i elektronicy	8369.68
+741	Elektrycy budowlani, elektromechanicy i elektromonterzy	8533.86
+742	Monterzy-elektronicy i monterzy instalacji i urządzeń telekomunikacyjnych	7699.06
+75	Robotnicy w przetwórstwie spożywczym, obróbce drewna, produkcji wyrobów tekstylnych i pokrewni	5917.69
+751	Robotnicy w przetwórstwie spożywczym i pokrewni	6098.94
+752	Robotnicy obróbki drewna, stolarze meblowi i pokrewni	5657.07
+753	Robotnicy produkcji odzieży i pokrewni	5736.84
+754	Pozostali robotnicy przemysłowi, rzemieślnicy i pokrewni	6058.55
+8	Operatorzy i monterzy maszyn i urządzeń	7476.61
+81	Operatorzy maszyn i urządzeń wydobywczych i przetwórczych	7523.49
+811	Operatorzy maszyn i urządzeń górniczych i pokrewni	12403.52
+812	Operatorzy maszyn i urządzeń do produkcji, przetwórstwa i obróbki wykończeniowej metalu	7228.81
+813	Operatorzy urządzeń do produkcji wyrobów chemicznych i fotograficznych	7968.87
+814	Operatorzy maszyn do produkcji wyrobów gumowych, z tworzyw sztucznych i papierniczych	6710.60
+815	Operatorzy maszyn do produkcji wyrobów włókienniczych, futrzarskich i skórzanych	5369.48
+816	Operatorzy maszyn i urządzeń do produkcji wyrobów spożywczych i pokrewni	7129.59
+817	Operatorzy maszyn i urządzeń do obróbki drewna i produkcji papieru	6321.77
+818	Operatorzy innych maszyn i urządzeń przetwórczych	7119.60
+82	Monterzy	6662.49
+821	Monterzy	6662.49
+83	Kierowcy i operatorzy pojazdów	7637.96
+831	Maszyniści kolejowi, dyżurni ruchu i pokrewni	9217.95
+832	Kierowcy samochodów osobowych, dostawczych i motocykli	6483.07
+833	Kierowcy ciężarówek i autobusów	7862.66
+834	Operatorzy pojazdów wolnobieżnych i pokrewni	7262.04
+835	Marynarze i pokrewni	11975.86
+9	Pracownicy wykonujący prace proste	5725.36
+91	Pomoce domowe i sprzątaczki	5407.98
+911	Pomoce i sprzątaczki domowe, biurowe, hotelowe	5406.10
+912	Myjący pojazdy, szyby, praczki i inni sprzątacze	5429.00
+92	Robotnicy wykonujący prace proste w rolnictwie, leśnictwie i rybactwie	6079.01
+921	Robotnicy wykonujący prace proste w rolnictwie, leśnictwie i rybactwie	6079.01
+93	Robotnicy wykonujący prace proste w górnictwie, przemyśle, budownictwie i transporcie	6202.29
+931	Robotnicy wykonujący prace proste w górnictwie i budownictwie	6939.62
+932	Robotnicy wykonujący prace proste w przemyśle	5971.20
+933	Robotnicy wykonujący prace proste w transporcie i proste prace magazynowe	6320.26
+94	Pracownicy wykonujący prace proste związane z przygotowywaniem posiłków	5310.66
+941	Pracownicy wykonujący prace proste związane z przygotowywaniem posiłków	5310.66
+95	Sprzedawcy uliczni i pracownicy świadczący usługi na ulicach	6318.61
+951	Pracownicy świadczący usługi na ulicach	6318.61
+96	Ładowacze nieczystości i inni pracownicy wykonujący prace proste	5817.03
+961	Ładowacze nieczystości i pokrewni	5765.29
+962	Inni pracownicy wykonujący prace proste	5838.49

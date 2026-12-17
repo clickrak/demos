@@ -1398,7 +1398,7 @@ table clearly moves that group (band 1 = clearly below the average, 2 = near it,
 update `sourceId`. The words "GUS, październik 2020" are written by hand in `studia/app.js` (`payHtml`) and `core/export.js`:
 search for `październik 2020` and change both to the new month and year.
 **Done when** all cards with `pay` point to the new source, or the task is closed with a note that no newer table exists.
-**Status: part done in Studia 2.0.0** (4 of 26 cards on `gus-2024`; the rest needs the GUS XLSX table, see Part 3).
+**Status: done in Studia 4.9.0 (17 Dec 2026):** all 42 cards on `gus-2024` (Table 5, `tools/gus_pay_2024.tsv`); `gus-2020` deleted. (The month and year come from the source's `asOf` since v3.x, so no hand-written date was left.)
 
 ### D8 (P3) Studia: check one offer
 Confirm on the University of Agriculture (URK) site that "Inżynieria i gospodarka wodna" still recruits for 2027/28, and that
@@ -1473,6 +1473,7 @@ Liceum has its own roadmap (Part 1); do not touch Liceum work here, but reuse sh
 
 Set by the weekend review task (it writes this list; planners keep it and plan minors toward the current goal).
 - **Weekend review 12 Dec 2026: v5.0 proposal written below (not yet agreed); goals below stay active until Szymon answers.**
+- **v4.9 (GUS 2024 pay) done 17 Dec 2026 (4.9.0)**, at Szymon's request in the session: next in the table is v4.10 (UJ thresholds, needs the UJ results pages).
 - **v4.8 (translation check) done 16 Dec 2026 (4.8.0).** **Planner 16 Dec 2026, evening:** still no `*.xlsx` and no UJ results in `kompas/tools/`, no mail and no spec-doc comment from Szymon.
   The "next week" items left need a person (5, 9) or pages that do not open (2, rest of 6). The check found Polish text in the UA and
   EN screens (fit band; 6 screens never checked), so **v4.8 = translation check** (the translated versions are Szymon's top priority).
@@ -1662,7 +1663,7 @@ fits the focus, take the first "next week" item that does.
 | **v4.6** | Abroad round 2 (v5.0 proposal item 8) | `teachLang: "en"` on Kraków offers whose official page says the whole course is taught in English; A3 UKEN Stosunki międzynarodowe; one more offer in each of München, Augsburg, London, Edinburgh for cards not yet abroad (psychologia, media, ue) (planned 14 Dec 2026, see "v4.6 tasks (Abroad round 2)") | Sonnet (data) + Opus | **done 14 Dec 2026 (4.6.0)**: B1 zero matches (no Kraków page says the whole course is in English); A3 UKEN Stosunki międzynarodowe; 4 offers abroad: LMU Psychologie, Augsburg Medien und Kommunikation, LSE International Relations, Edinburgh Psychology; nothing moved |
 | **v4.7** | Ukraine stream round 2 (v5.0 proposal item 6) | The confirmable part of the v3.7 cut list X6: UKEN Filologia ukraińska and the two UJ Ukrainian programmes if 2026/27 is confirmed; per-university lines on `#/ukraina` (Polish level and documents) for UJ, PK, URK, UKEN where an official page says it; type E scholarships if a page names one (planned 15 Dec 2026, see "v4.7 tasks (Ukraine stream round 2)") | Sonnet (research, ua texts) + Opus | **done 15 Dec 2026 (4.7.0)**: UKEN Filologia ukraińska (offer, type A) and 2 UKEN lines on `#/ukraina` (Polish B2; legalisation or apostille + sworn translation); the two UJ programmes, UJ/PK/URK lines and type E not confirmed (see notes); N0 snapshot refresh |
 | **v4.8** | Translation check (Szymon's top priority; machine part of v5.0 proposal item 5) | Leak test `tests/i18n_leaks.py` (Polish lines left in UA/EN screens, also `ja`, `swiat`, `droga`, `slownik`, `ukraina`, `zrodla`, `kalendarz`); fit band through `t()` on 5 places; up to ~30 leaked strings in ua/en; Polish unchanged (planned 16 Dec 2026, see "v4.8 tasks (Translation check)") | Opus + Sonnet (strings) | **done 16 Dec 2026 (4.8.0)**: `tests/i18n_leaks.py` (23 screens × 3 kids, ua/en, all `<details>` open); only leak was the fit band, fixed at 5 places; L2 had nothing to translate; band in the exported file moved to a later release |
-| v4.9 (was v4.8, v4.7, v4.6, v4.5, v4.4, v4.2) | Major, part 3: GUS pay (6) | GUS 2024 pay for the 25 cards on `gus-2020` and the 12 without pay, then delete `gus-2020` (ST5); Plan A text in "v4.1 tasks", unchanged. Needs the GUS XLSX in `kompas/tools/` (Szymon) | Sonnet + Opus | moved from v4.1 on 6 Dec 2026 (gate G0: no XLSX); re-checked 7 Dec: still no XLSX, tonight's fallback is fix 4.1.1 (see "v4.2 tasks"); re-checked 8 Dec: still no XLSX, waiting (fix 4.1.4 only if Szymon decides on `awf-wf`; 4.1.2 and 4.1.3 were taken by the art rounds on 9 Dec; re-checked 9 Dec: still waiting) |
+| **v4.9** (was v4.8, v4.7, v4.6, v4.5, v4.4, v4.2) | Major, part 3: GUS pay (6) | GUS 2024 pay for the 25 cards on `gus-2020` and the 12 without pay, then delete `gus-2020` (ST5) | Opus + Sonnet (ua group names) | **done 17 Dec 2026 (4.9.0)**, interactive session with Szymon: Table 5 read from Szymon's Google Sheet copy of the GUS XLSX, saved as `tools/gus_pay_2024.tsv`; 42 of 42 cards on `gus-2024`; 9 old cards moved up a band; nothing moved |
 | v4.10 (was v4.9, v4.8, v4.7, v4.6, v4.5, v4.3) | Major, part 4: UJ thresholds (5) | UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable. Needs the official UJ results saved in `kompas/tools/` | Opus + Sonnet | split from v4.1 on 6 Dec 2026; renumbered v4.2 → v4.3 the same night (Plan B) (UJ pages do not open for the night runs) |
 
 ### v2.0 tasks (Data, planned 19 Nov 2026)
@@ -3815,6 +3816,32 @@ Sources for this plan: release table, "Ukrainian version" and the v5.0 proposal 
 tonight at 9836616.
 
 ### v4.9 tasks (was v4.8, v4.7, v4.6, v4.5, v4.4 and v4.2; Major part 3: GUS 2024 pay, item 6 / ST5; re-checked 7 Dec 2026; renumbered 12, 13, 14, 15 and 16 Dec 2026)
+
+**Done 17 Dec 2026 (4.9.0), interactive session with Szymon.** Szymon shared the GUS XLSX as a Google Sheet ("Tablice_Struktura
+wynagrodzeń według zawodów za październik 2024"); sheet `tabl.5` read through the Sheets connector. Plan A done in this order:
+- [x] **PA1** `kompas/tools/gus_pay_2024.tsv` (code, name, average gross pay, total; every major, sub-major and minor group; 521 has
+  no value in the table and is left out). Checks pass: average 8944,79 zł; 221 Lekarze 17440,10; 251 15629,51; 252 13934,67; 261
+  15876,14 (now also in `syntax.mjs`). No XLSX in the repo (the sheet is Szymon's copy of the GUS file; the source stays `gus-2024`).
+- [x] **PA2** Groups: medycyna 221, dane-medyczne 251, software 251, cyber 252, prawo 261, pielegniarstwo 222, rehabilitacja 229,
+  psychologia 263, farmacja 228, inz-biomed 214, sport 342, sluzby 224, energetyka/atom/automatyka 215, obronnosc/logistyka/woda/mechanika
+  214, ukraina/ue 242, finanse 241, jezyki/media 264, mowa 235, laboratorium 227, handel 243, projektowanie/architektura 216, edukacja 23
+  (all teacher levels). New: media-cyfrowe 216 (graphic and multimedia designers are in 216), morze 211 (oceanograf), lotnictwo 315
+  (pilots, air traffic controllers), turystyka 511 (przewodnicy), historia-sztuki 262 (muzealnicy), spoleczenstwo 263, nauka 211,
+  sztuka-scena 265, historia 263 (historycy are in 263), zywienie 322, weterynaria 225, geografia 216 (geodeci, urbaniści, GIS).
+- [x] **PA3** `pay: { band, group, code, sourceId: "gus-2024" }` for all 42 cards; group = exact Table 5 name; band 1 < 7603,07 zł,
+  2 = 7603,07–10286,51 zł, 3 > 10286,51 zł; D7 rule (keep the old band within ±5 % of the line between old and new band) kept handel
+  at 2 (10312,73 zł). **Band changes (old cards):** pielegniarstwo 2→3 (11046,62), rehabilitacja 1→2 (10074,97), inz-biomed 2→3,
+  obronnosc 2→3, logistyka 2→3, woda 2→3, mechanika 2→3 (all 214: 10918,02), sluzby 2→3 (12295,38), laboratorium 2→3 (11667,41).
+  `gus-2024` title shortened; `gus-2020` deleted. Lost hints: the old names "(m.in. fizjoterapeuci)" and "(m.in. psycholodzy)" are gone
+  because the group must match Table 5 exactly.
+- [x] **PA4** Ukrainian group names (Sonnet, 18 names; Opus review: 224 «екстреної медичної допомоги» as in the v3.6 offers);
+  the same group always has the same Ukrainian text. English: nothing (cards stay Polish).
+- [x] **PA5** `syntax.mjs`: every card has pay on `gus-2024`, code in Table 5, exact group name, band from the lines (±5 % rule),
+  `gus-2020` gone, the 5 control numbers. Exports: 224 changed lines in 30 kids, all "Zarobki orientacyjnie" lines; scores and the
+  declaration helper identical with `pay` left out. Screens: only the pay block on `kompas` and `wyniki`. Both snapshots updated for that.
+- [x] **SR** All tests (`syntax`, `run` 42 of 42, `liceum`, `snapshot`, `ui_text` pl/ua/en, `liceum_ui`, `parent_print` 1 page,
+  `i18n_leaks`), radar unchanged. Browser: kid H (lotnictwo) on `wyniki`, `kompas`, `karty` × pl/ua/en × three looks × 375/1280 px:
+  nothing wider than the screen, no script errors. Version 4.9.0, `dataVersion` 2026-12-17.
 
 **Planner, 7 Dec 2026.** State: 4.1.0 pushed 6 Dec; `appVersion` 4.1.0. Tests tonight: `snapshot.mjs` (30 kids unchanged),
 `syntax.mjs` (46 data files; "offers without url: 2" = the allow-list), `run.mjs` (42 of 42 cards in a top 3), `liceum.mjs`,

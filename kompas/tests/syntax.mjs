@@ -318,5 +318,22 @@ for (const lg of ['ua', 'en']) { // Overlays of the data texts (v3.3, English v3
     const names = new Map(); for (const b of offs) { const u = m.get(b.id)?.name; if (names.has(b.name) && names.get(b.name) !== u) fail(`overlay: the study name "${b.name}" has two Ukrainian names`); names.set(b.name, u); }
   }
 }
+{ // Pay (v4.9): every card has GUS 2024 pay; group name and code as in Table 5 (tools/gus_pay_2024.tsv); band from the 85 % / 115 % lines.
+  const tsv = new Map(readFileSync(join(root, 'tools/gus_pay_2024.tsv'), 'utf8').trim().split('\n').slice(1).map(l => l.split('\t')).map(([c, n, p]) => [c, { name: n, pay: +p }]));
+  const avg = tsv.get('0')?.pay;
+  if (avg !== 8944.79) fail(`pay: Table 5 average is ${avg}, expected 8944.79`);
+  for (const [c, p] of [['221', 17440.10], ['251', 15629.51], ['252', 13934.67], ['261', 15876.14]]) if (tsv.get(c)?.pay !== p) fail(`pay: Table 5 group ${c} is ${tsv.get(c)?.pay}, expected ${p}`);
+  const lo = 0.85 * avg, hi = 1.15 * avg, near = (v, line) => Math.abs(v - line) <= 0.05 * line;
+  for (const c of json['studia/data/opportunities.json'] || []) {
+    const p = c.pay; if (!p) { fail(`pay: card "${c.id}" has no pay`); continue; }
+    if (p.sourceId !== 'gus-2024') fail(`pay: card "${c.id}" uses "${p.sourceId}", expected gus-2024`);
+    const row = tsv.get(p.code); if (!row) { fail(`pay: card "${c.id}" code "${p.code}" is not in Table 5`); continue; }
+    if (row.name !== p.group) fail(`pay: card "${c.id}" group "${p.group}" differs from Table 5 "${row.name}"`);
+    const b = row.pay < lo ? 1 : row.pay > hi ? 3 : 2;
+    const ok = p.band === b || (Math.abs(p.band - b) === 1 && near(row.pay, Math.min(p.band, b) === 1 ? lo : hi));
+    if (![1, 2, 3].includes(p.band) || !ok) fail(`pay: card "${c.id}" band ${p.band}, Table 5 gives ${b} (${row.pay} zł)`);
+  }
+  if ((json['studia/data/sources.json'] || []).some(s => s.id === 'gus-2020')) fail('pay: source gus-2020 should be gone');
+}
 console.log(bad ? `${bad} problem(s)` : `OK: ${files.filter(f => f.endsWith('.js')).length} scripts parse, ${Object.keys(json).length} data files valid, cross-references resolve, every source used`);
 process.exit(bad ? 1 : 0);

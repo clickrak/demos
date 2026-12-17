@@ -189,13 +189,6 @@
   "status": "sourced"
  },
  {
-  "id": "gus-2020",
-  "url": "https://www.bankier.pl/wiadomosc/Najlepiej-i-najgorzej-platne-zawody-w-Polsce-Dane-GUS-8273368.html",
-  "title": "GUS: przeciętne wynagrodzenia według zawodów, październik 2020 (zestawienie Bankier.pl)",
-  "asOf": "2020-10",
-  "status": "sourced"
- },
- {
   "id": "otou-urk-igw",
   "url": "https://www.otouczelnie.pl/uczelnia_dzial/2310/Inzynieria-i-gospodarka-wodna-Uniwersytet-Rolniczy-im-Hugona-Kollataja-w-Krakowie",
   "title": "Uniwersytet Rolniczy: Inżynieria i gospodarka wodna, rekrutacja 2026/2027",
@@ -268,7 +261,7 @@
  {
   "id": "gus-2024",
   "url": "https://publikacje.new.stat.gov.pl/en/publications-portal/structure-wages-and-salaries-occupations-october-2024",
-  "title": "GUS: Struktura wynagrodzeń według zawodów za październik 2024 r. (luty 2026); średnio 8944,79 zł, lekarze 17440,10 zł, analitycy systemów i programiści 15629,51 zł, specjaliści ds. baz danych i sieci 13934,67 zł, specjaliści z dziedziny prawa 15876,14 zł",
+  "title": "GUS: Struktura wynagrodzeń według zawodów za październik 2024 r. (luty 2026), Tabl. 5; średnio 8944,79 zł",
   "asOf": "2024-10",
   "status": "sourced"
  },
