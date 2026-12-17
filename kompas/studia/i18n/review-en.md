@@ -3,7 +3,7 @@
 Read the right column. Write a better wording in the last column where it sounds wrong, stiff or too Polish.
 HTML tags (`<b>`, `<a ...>`) and `{placeholders}` must stay as they are.
 
-Interface keys: 993, translated: 993. Data texts: 272.
+Interface keys: 1000, translated: 1000. Data texts: 272.
 
 | key | Polski | English | correction |
 |---|---|---|---|
@@ -110,6 +110,13 @@ Interface keys: 993, translated: 993. Data texts: 272.
 | `core.export.values_line` | Najważniejsze wartości: {values} | Most important values: {values} |  |
 | `core.export.h_where` | ## Gdzie się przydam | ## Where I fit |  |
 | `core.export.card_head` | ### {title}: {name} – {band} | ### {title}: {name} – {band} |  |
+| `core.band.0` | mocne dopasowanie | strong fit |  |
+| `core.band.1` | dobre dopasowanie | good fit |  |
+| `core.band.2` | warte sprawdzenia | worth checking |  |
+| `core.deadline.declaration` | 7 lutego 2027 | 7 February 2027 |  |
+| `core.need.wysoka` | wysoka | high |  |
+| `core.need.srednia` | średnia | medium |  |
+| `core.need.niska` | niska | low |  |
 | `core.export.who_help` | Komu pomagam: {text} | Who I help: {text} |  |
 | `core.export.what_get` | Co mi to daje: {text} | What I get from it: {text} |  |
 | `core.export.pay` | Zarobki orientacyjnie: {dollars} z $$$ ({source}, grupa „{group}”) | Approximate earnings: {dollars} out of $$$ ({source}, group “{group}”) |  |

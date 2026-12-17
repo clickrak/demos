@@ -12,6 +12,10 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 S = ROOT / 'studia'
 KIDS = [0, 7, 21]
+# v4.10 E3: one extra file (not a persona, so the snapshot stays): kid B (index 1) who also picked Germany as a home place, starred one
+# UEK offer and tapped expected matura %, so the abroad offers and the UEK points block are on the screens too.
+EXTRA = {'from': 1, 'homePlaces': ['Niemcy'], 'stars': ['uek-finanse'], 'expected': {'matematyka': {'p': 70, 'r': 60}, 'angielski': {'p': 80}}}
+ALL = KIDS + ['x']
 # ui_text.py ROUTES plus the pages outside the flow. ('ja', 'swiat', 'droga' are chapter names, not routes: #/ja opens the start page.)
 ROUTES = ['start','pewnosc','matura','jezyki','zajecia','sytuacje','styl','wartosci','mocne','odbicie','sily','karty','dlugosc','zasieg',
           'niepokoj','refleksja','kompas','wyniki','rodzic','kalendarz','slownik','ukraina','zrodla']
@@ -69,7 +73,8 @@ def leak(line, lang):
 JS = """import {readFileSync} from 'node:fs';import {scoreAll} from '%s/core/scoring.js';import {buildMarkdown} from '%s/core/export.js';
 const j=p=>JSON.parse(readFileSync('%s/'+p));
 const data={dimensions:j('core/dimensions.json'),strengths:j('core/strengths.json'),config:j('studia/data/config.json'),questions:j('studia/data/questions.json'),opportunities:j('studia/data/opportunities.json'),offers:j('studia/data/db/pl/krakow/offers.json'),campuses:j('studia/data/db/pl/krakow/campuses.json'),sources:j('studia/data/sources.json'),scenarios:j('studia/data/scenarios.json')};
-const P=j('studia/data/personas.json');const out=%s.map(i=>buildMarkdown(P[i].answers,scoreAll(P[i].answers,data),data,'2026-11-21'));console.log(JSON.stringify(out));""" % (ROOT, ROOT, ROOT, json.dumps(KIDS))
+const P=j('studia/data/personas.json');const E=%s;const b=P[E.from].answers;const x={...b,homePlaces:[...(b.homePlaces||[]),...E.homePlaces],stars:E.stars,expected:E.expected};
+const out=[...%s.map(i=>P[i].answers),x].map(a=>buildMarkdown(a,scoreAll(a,data),data,'2026-11-21'));console.log(JSON.stringify(out));""" % (ROOT, ROOT, ROOT, json.dumps(EXTRA), json.dumps(KIDS))
 files = json.loads(subprocess.run(['node', '--input-type=module', '-e', JS], capture_output=True, text=True, check=True).stdout)
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
@@ -80,7 +85,7 @@ texts = {}; errs = []
 with sync_playwright() as p:
     b = p.chromium.launch()
     for lang in ['pl'] + LANGS:
-        for ki, md in zip(KIDS, files):
+        for ki, md in zip(ALL, files):
             pg = b.new_page(viewport={'width': 1280, 'height': 900})
             pg.on('pageerror', lambda e, lang=lang, ki=ki: errs.append(f'{lang}/{ki}: {e}'))
             pg.route(re.compile(r'gc\.zgo\.at'), lambda r: r.abort())  # the site-wide counter: not part of the test
@@ -96,7 +101,7 @@ with sync_playwright() as p:
     b.close()
 found = {}
 for lang in LANGS:
-    for ki in KIDS:
+    for ki in ALL:
         for r in ROUTES:
             pl = set(texts[('pl', ki, r)])
             for line in texts[(lang, ki, r)]:
@@ -105,7 +110,7 @@ for lang in LANGS:
                 if w: found.setdefault((lang, line), set()).add(r)
 for e in errs[:5]: print('JS error', e)
 if not found:
-    print(f'No Polish text left in {"/".join(LANGS)} ({len(ROUTES)} screens x {len(KIDS)} kids)'); sys.exit(1 if errs else 0)
+    print(f'No Polish text left in {"/".join(LANGS)} ({len(ROUTES)} screens x {len(ALL)} kids)'); sys.exit(1 if errs else 0)
 print(f'Polish text left: {len(found)} lines')
 for (lang, line), rs in sorted(found.items()):
     print(f'  {lang} [{",".join(sorted(rs))}] {line[:140]}')

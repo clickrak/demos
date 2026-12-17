@@ -1,6 +1,6 @@
 // Builds the markdown export. Everything happens in the browser; nothing is uploaded.
 import { provenStrengths, proofText, pathSteps, planFocus, planItems, declarationHelp, subjectFit, compareIds, ukraineInResults, estimatePoints, pointOffers, offerCountry } from './scoring.js';
-import { t, plural, nm } from './i18n.js';
+import { t, plural, nm, tData } from './i18n.js';
 
 // "GUS, październik 2024" from a source's asOf ("2024-10"), so the words always match the data.
 export function payLabel(src) {
@@ -43,13 +43,15 @@ export function buildMarkdown(answers, result, data, today) {
   L.push(t('core.export.h_where'));
   const card = (title, c) => {
     if (!c) return;
-    L.push(t('core.export.card_head', { title, name: c.card.name, band: c.band }));
+    // v4.10: the band label in the file's language (config.json keeps the Polish labels; core.band.N has the same order).
+    const bi = (data.config.bands || []).findIndex(b => b.label === c.band);
+    L.push(t('core.export.card_head', { title, name: c.card.name, band: bi < 0 ? c.band : t('core.band.' + bi) }));
     L.push(t('core.export.who_help', { text: c.card.whoYouHelp }));
     L.push(t('core.export.what_get', { text: c.card.whatYouGet }));
     if (c.card.pay) L.push(t('core.export.pay', { dollars: '$'.repeat(c.card.pay.band), source: payLabel((data.sources || []).find(x => x.id === c.card.pay.sourceId)), group: c.card.pay.group }));
     if (c.strengthsUsed.length) L.push(t('core.export.strengths_work', { list: c.strengthsUsed.map(p => p.label).join(', ') }));
     if (c.reasons.length) L.push(t('core.export.why', { list: c.reasons.join('; ') }));
-    L.push(t('core.export.robust', { list: data.scenarios.scenarios.map(x => t('core.export.robust_item', { name: x.name, level: c.card.robustness[x.id] })).join(' · ') }));
+    L.push(t('core.export.robust', { list: data.scenarios.scenarios.map(x => t('core.export.robust_item', { name: x.name, level: needText(c.card.robustness[x.id]) })).join(' · ') }));
     const reach = c.offers.filter(o => o.check.reachable && !offerCountry(o.offer, data)).map(o => t('core.export.offer_label', { name: o.offer.name, institution: o.offer.institution }));
     if (reach.length) L.push(t('core.export.in_krakow', { list: reach.join('; ') }));
     // v4.3: offers abroad (only when he picked that country) on their own line, with the city and the language of the classes.
@@ -121,7 +123,7 @@ export function buildMarkdown(answers, result, data, today) {
     for (const g of h.gains) L.push(t('core.export.gain_line', { subject: nm('subject', g.subject), parts: `${g.opens.length ? t('core.export.gain_opens', { list: g.opens.map(name).join('; ') }) : ''}${g.opens.length && g.better.length ? ' · ' : ''}${g.better.length ? t('core.export.gain_better', { n: g.better.length }) : ''}` }));
     if (!h.gains.length) L.push(t('core.export.gain_none'));
     if (h.keep.length) L.push(t('core.export.keep_line', { list: h.keep.map(k => t('core.export.keep_item', { subject: nm('subject', k.subject), n: k.needed.length })).join(', ') }));
-    L.push(t('core.export.decl_note', { deadline: data.config.declarationDeadline }), '');
+    L.push(t('core.export.decl_note', { deadline: tData('core.deadline.declaration', data.config.declarationDeadline) }), '');
   }
 
   // v4.0: his expected matura % and a rough points estimate per offer with a points rule (only when he tapped some %).
@@ -159,6 +161,9 @@ export function buildMarkdown(answers, result, data, today) {
   L.push('```json', JSON.stringify({ app: 'kompas-studia', version: data.config.appVersion, dataVersion: data.config.dataVersion, date: today, snapshot, answers }, null, 1), '```');
   return L.join('\n');
 }
+
+// v4.10: "wysoka" / "średnia" / "niska" from the cards, in the file's language (core.need.*); an unknown value stays as it is.
+export const needText = v => tData('core.need.' + String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace('ł', 'l'), v);
 
 function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 

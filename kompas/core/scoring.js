@@ -1,6 +1,6 @@
 // Kompas core: profile, fit, reasons, requirement checks and slots.
 // Pure functions, no DOM: used by the apps and by tests/run.mjs in Node.
-import { t, nm } from './i18n.js';
+import { t, nm, tData } from './i18n.js';
 
 const ROBUST = { wysoka: 3, 'średnia': 2, niska: 1 };
 
@@ -196,10 +196,10 @@ export function checkOffer(offer, answers, config) {
     else out.flags.push(t('core.check.none_on_list'));
   }
   if (!out.blocked.length && out.soft) {
-    out.fix = t('core.check.fix_soft', { subject: nm('subject', out.soft), deadline: config.declarationDeadline });
+    out.fix = t('core.check.fix_soft', { subject: nm('subject', out.soft), deadline: tData('core.deadline.declaration', config.declarationDeadline) });
   }
   if (out.blocked.length) {
-    out.fix = t('core.check.fix_blocked', { deadline: config.declarationDeadline });
+    out.fix = t('core.check.fix_blocked', { deadline: tData('core.deadline.declaration', config.declarationDeadline) });
   }
   const len = answers.studyLength;
   if (len === 'krotko' && offer.durationYears > config.quickStartMaxYears) out.flags.push(t('core.check.longer_quick'));
@@ -336,7 +336,7 @@ export function planItems(focus, data) {
     out.push({ id: 'teczka', when: t('core.plan.exam_when'), text: t('core.plan.exam_text', { note: f.requires.note }) });
   } else if (f && f.kind !== 'policealna') {
     const fix = chk && (chk.blocked.length || chk.soft) ? chk.fix : null;
-    out.push({ id: 'dek', when: t('core.plan.declaration_when', { deadline: cfg.declarationDeadline }), warn: !!fix,
+    out.push({ id: 'dek', when: t('core.plan.declaration_when', { deadline: tData('core.deadline.declaration', cfg.declarationDeadline) }), warn: !!fix,
       text: fix || t('core.plan.declaration_text', { name: f.name, institution: f.institution, note: f.requires.note || t('core.plan.declaration_note_default') }) });
   }
   if (f) {

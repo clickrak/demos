@@ -18,6 +18,9 @@ export function t(key, params) {
   return s === undefined ? key : fill(s, params);
 }
 export const has = (key, l = lang) => dict[l][key] !== undefined;
+// v4.10: a text that comes from the data (config.json) in Polish. If the Polish dictionary holds the same text under `key`, the
+// translation is used; if the data changed and the key did not, the data text is shown as it is (never a stale translation).
+export const tData = (key, plText) => (dict.pl[key] === plText ? t(key) : plText);
 
 // English: 1 -> one, everything else -> many (few holds the same text as many, so the key set matches the other languages).
 // Plural form of a whole number. Polish: 1 -> one; 2-4 (not 12-14) -> few; the rest -> many.

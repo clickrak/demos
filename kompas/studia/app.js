@@ -1,11 +1,11 @@
-// Kompas Studia v4.9.0. Screens, navigation, results, export.
+// Kompas Studia v4.10.0. Screens, navigation, results, export.
 import { scoreAll, provenStrengths, pathSteps, planFocus, planItems, WHERE, isWhere, proofText, declarationHelp, compareIds, subjectFit, ukraineInResults, estimatePoints, pointOffers, pointSubjects, offerCountry } from '../core/scoring.js';
-import { buildMarkdown, fileName, parseSaved, payLabel } from '../core/export.js';
+import { buildMarkdown, fileName, parseSaved, payLabel, needText } from '../core/export.js';
 import { icon, scenArt, FORCE_ICON } from './icons.js';
 import { storyHtml, storyInit, storyClick } from './story.js';
 import { ILLUS } from './illus.js';
 import { actPicto, sitPicto } from './pictos.js';
-import { t, plural, setLang, getLang, loadDict, normLang, setNames, nm, num, LOCALE, HTML_LANG } from '../core/i18n.js';
+import { t, plural, setLang, getLang, loadDict, normLang, setNames, nm, num, LOCALE, HTML_LANG, tData } from '../core/i18n.js';
 import { overlay } from '../core/overlay.js';
 
 const $app = document.getElementById('app');
@@ -406,7 +406,7 @@ function vParent() {
     <div class="ps-cols"><div class="ps-col">
       <section><h2>${t('app.psum.strengths')}</h2><div class="ps-chips">${strengths}</div></section>
       <section><h2>${t('app.psum.directions')}</h2><ul class="ps-dirs">${dirs}</ul></section>
-      <section><h2>${t('app.psum.decl_title')}</h2><p class="small">${decl}</p><p class="small muted">${t('app.psum.decl_date', { date: esc(data.config.declarationDeadline) })}</p></section>
+      <section><h2>${t('app.psum.decl_title')}</h2><p class="small">${decl}</p><p class="small muted">${t('app.psum.decl_date', { date: esc(tData('core.deadline.declaration', data.config.declarationDeadline)) })}</p></section>
       ${calNext(3).length ? `<section><h2>${t('app.cal.next_title')}</h2><ul class="ps-cal">${calNext(3).map((e, i) => `<li class="${i === 2 ? 'ps-cut2' : ''}"><b>${esc(calDate(e))}</b> ${esc(calLabel(e))}</li>`).join('')}</ul></section>` : ''}
       ${ukr.length ? `<section class="ps-cut3"><p class="small"><b>${t('app.ukr.report_title')}:</b> ${esc(ukr.map(o => `${o.name} (${shortInst(o.institution)})`).join(', '))}</p></section>` : ''}
     </div><div class="ps-col">
@@ -464,7 +464,7 @@ function vMatura() {
   return `${ILLUS.matura}<h1>${t('app.matura.title')}</h1>
     <p class="explain">${t('app.matura.explain')}</p>
     <div class="chips">${data.questions.subjects.map(s => chip(`data-toggle="rozszerzenia" data-val="${s}"`, nm('subject', s), A.rozszerzenia.includes(s))).join('')}</div>
-    <p class="small muted">${t('app.matura.deadline', { term: term('deklaracja', t('app.term.declaration')), date: data.config.declarationDeadline })}</p>`;
+    <p class="small muted">${t('app.matura.deadline', { term: term('deklaracja', t('app.term.declaration')), date: tData('core.deadline.declaration', data.config.declarationDeadline) })}</p>`;
 }
 
 const SPORTS = ['siłownia', 'bieganie', 'piłka', 'pływanie', 'wspinaczka', 'rower', 'sztuki walki', 'taniec', 'inne', 'nie trenuję'];
@@ -898,8 +898,8 @@ function cardHtml(slot, c, open, scenario) {
   const reach = home.filter(o => o.check.reachable), blocked = home.filter(o => !o.check.reachable && !o.check.hidden), hidden = home.filter(o => o.check.hidden);
   const first = reach[0]?.offer;
   const my = data.scenarios.scenarios.find(x => x.id === A.scenario);
-  const need = my ? t('app.card.need_mine', { name: esc(my.name), value: esc(k.robustness[my.id]), others: data.scenarios.scenarios.filter(x => x !== my).map(x => `${esc(x.name)}: ${esc(k.robustness[x.id])}`).join(' · ') })
-    : data.scenarios.scenarios.map(x => `${esc(x.name)}: ${esc(k.robustness[x.id])}`).join(' · ');
+  const need = my ? t('app.card.need_mine', { name: esc(my.name), value: esc(needText(k.robustness[my.id])), others: data.scenarios.scenarios.filter(x => x !== my).map(x => `${esc(x.name)}: ${esc(needText(k.robustness[x.id]))}`).join(' · ') })
+    : data.scenarios.scenarios.map(x => `${esc(x.name)}: ${esc(needText(k.robustness[x.id]))}`).join(' · ');
   const demand = k.demand ? (() => { const src = data.sources.find(x => x.id === k.demand.sourceId);
     return `<p class="small muted">${t('app.card.demand', { text: esc(k.demand.text) })}${src ? ` <a href="${src.url}" target="_blank" rel="noopener">${t('app.common.source')}</a>` : ''}</p>`; })() : '';
   const body = `
@@ -1288,7 +1288,7 @@ function declarationHtml(r, where = declWhere) {
       <p>${t('app.decl.mine', { list: esc(ext.join(', ')) })}${dep ? ` ${t('app.decl.fits', { sum: sum })}` : ''}${h.free.length ? ` <span class="small muted">${t('app.decl.free', { n: h.free.length })}</span>` : ''}</p>
       ${meter}
       <h3>${t('app.decl.one_more')}</h3>${gains}${keep}${more}${list}
-      <p class="small muted">${t('app.decl.note', { date: esc(data.config.declarationDeadline) })}</p>
+      <p class="small muted">${t('app.decl.note', { date: esc(tData('core.deadline.declaration', data.config.declarationDeadline)) })}</p>
       <div class="actions"><button class="btn ghost" data-go="matura">${t('app.decl.change_ext')}</button></div>
     </div>`;
 }
@@ -1553,7 +1553,7 @@ function panelHtml(o) {
     <h4>${t('app.card.day')}</h4><ul>${k.dayInLife.map(d => `<li>${esc(d)}</li>`).join('')}</ul>
     <h4>${t('app.card.growth')}</h4><ol>${k.growth.map(g => `<li>${esc(g)}</li>`).join('')}</ol>
     <h4>${t('app.card.why')}</h4><p>${esc(k.whyNeeded)}</p>${k.demand ? `<p class="small muted">${t('app.card.demand', { text: esc(k.demand.text) })}${src ? ` <a href="${src.url}" target="_blank" rel="noopener">${t('app.common.source')}</a>` : ''}</p>` : ''}
-    <p class="small">${my ? t('app.panel.need_mine', { name: esc(my.name), value: esc(k.robustness[my.id]) }) : t('app.panel.need_all', { list: data.scenarios.scenarios.map(x => `${esc(x.name)} ${esc(k.robustness[x.id])}`).join(' · ') })}</p>
+    <p class="small">${my ? t('app.panel.need_mine', { name: esc(my.name), value: esc(needText(k.robustness[my.id])) }) : t('app.panel.need_all', { list: data.scenarios.scenarios.map(x => `${esc(x.name)} ${esc(needText(k.robustness[x.id]))}`).join(' · ') })}</p>
     ${c.offers.length ? studyHint() : '<h4>' + t('app.card.in_krakow') + '</h4><p class="muted">' + t('app.card.no_study') + '</p>'}
     <h4>${t('app.panel.experiment')}</h4><p>${esc(k.experiment)}</p></div></div>`;
 }
