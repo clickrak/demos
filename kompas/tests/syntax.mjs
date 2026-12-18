@@ -57,7 +57,7 @@ const refs = (what, wanted, known) => { for (const id of wanted) if (id && !know
       refs(`studia offer ${o.id} points source`, [o.points.sourceId], src);
     }
     for (const o of offers) if (o.threshold?.sourceId === 'otou-agh-progi-2026' && !o.points) fail(`studia offer "${o.id}": AGH threshold without points rule`);
-    for (const o of offers) if (/^(UEK|Uniwersytet Ekonomiczny)/.test(o.institution || '') && o.points?.rule !== 'uek') fail(`studia offer "${o.id}": UEK offer without the uek points rule`); // v4.5
+    for (const o of offers) if ((/^UEK/.test(o.institution || '') || /^Uniwersytet Ekonomiczny w Krakowie/.test(o.institution || '')) && o.points?.rule !== 'uek') fail(`studia offer "${o.id}": UEK offer without the uek points rule`); // v4.5
     for (const o of offers.filter(o => o.points && rules[o.points.rule]?.type === 'sum2')) { // v4.5: first and second subject can never be only the same one
       const ex = l => l.flatMap(s => (s === 'język obcy' ? cfg.languageSubjects || [] : [s]));
       const a = ex(o.points.p1 || []), b = ex(o.points.p2 || []);

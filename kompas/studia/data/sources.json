@@ -957,5 +957,54 @@
   "title": "UKEN: Zarządzenie nr R.Z.0211.31.2026 Rektora z 6 maja 2026 r. w sprawie zasad podejmowania i odbywania studiów przez cudzoziemców",
   "asOf": "2026-12",
   "status": "sourced"
+ },
+ {
+  "id": "us-psychologia-2027",
+  "url": "https://rekrutacja.us.edu.pl/karta-kierunku/psychologia/",
+  "title": "UŚ: Psychologia – karta kierunku (rekrutacja 2027/28)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "us-prawo-2027",
+  "url": "https://rekrutacja.us.edu.pl/karta-kierunku/prawo/",
+  "title": "UŚ: Prawo – karta kierunku (rekrutacja 2027/28)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "us-pedagogika-2027",
+  "url": "https://rekrutacja.us.edu.pl/karta-kierunku/pedagogika/",
+  "title": "UŚ: Pedagogika (Katowice) – karta kierunku (rekrutacja 2027/28)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "us-dziennikarstwo-2027",
+  "url": "https://rekrutacja.us.edu.pl/karta-kierunku/dziennikarstwo-i-komunikacja-spoleczna/",
+  "title": "UŚ: Dziennikarstwo i komunikacja społeczna – karta kierunku (rekrutacja 2027/28)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "us-historia-sztuki-2027",
+  "url": "https://rekrutacja.us.edu.pl/karta-kierunku/historia-sztuki/",
+  "title": "UŚ: Historia sztuki – karta kierunku (rekrutacja 2027/28)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "ue-kat-matura-stacjonarne",
+  "url": "https://www.ue.katowice.pl/studia-stacjonarne/zasady-rekrutacji/studia-i-stopnia-matura-polska.html",
+  "title": "UE Katowice: Studia stacjonarne I stopnia (matura polska) – zasady rekrutacji",
+  "asOf": "2026-12",
+  "status": "check"
+ },
+ {
+  "id": "pols-kryteria-2027",
+  "url": "https://rekrutacja.polsl.pl/kryteria-przyjec/",
+  "title": "Politechnika Śląska: Kryteria przyjęć - studia I stopnia 2027/2028",
+  "asOf": "2026-12",
+  "status": "sourced"
  }
 ]

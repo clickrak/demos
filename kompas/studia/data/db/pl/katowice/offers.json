@@ -1,1 +1,278 @@
-[]
+[
+ {
+  "id": "us-psychologia",
+  "name": "Psychologia",
+  "institution": "Uniwersytet Śląski w Katowicach",
+  "kind": "programme",
+  "level": "jednolite magisterskie",
+  "durationYears": 5,
+  "campus": "us-kat-wns",
+  "cards": [
+   "psychologia"
+  ],
+  "requires": {
+   "must": [
+    "polski"
+   ],
+   "countFrom": [
+    "biologia",
+    "historia",
+    "WOS",
+    "matematyka"
+   ],
+   "count": 1,
+   "note": "polski, język obcy i jeden przedmiot do wyboru: biologia, historia, WOS, filozofia albo matematyka"
+  },
+  "status": "sourced",
+  "sourceId": "us-psychologia-2027",
+  "url": "https://rekrutacja.us.edu.pl/karta-kierunku/psychologia/",
+  "next": "praca psychologa, np. z dziećmi i młodzieżą, w ochronie zdrowia albo w firmie"
+ },
+ {
+  "id": "us-prawo",
+  "name": "Prawo",
+  "institution": "Uniwersytet Śląski w Katowicach",
+  "kind": "programme",
+  "level": "jednolite magisterskie",
+  "durationYears": 5,
+  "campus": "us-kat-wpia",
+  "cards": [
+   "prawo"
+  ],
+  "requires": {
+   "countFrom": [
+    "polski",
+    "matematyka",
+    "angielski",
+    "biologia",
+    "chemia",
+    "fizyka",
+    "geografia",
+    "historia",
+    "historia sztuki",
+    "WOS",
+    "informatyka",
+    "niemiecki"
+   ],
+   "count": 3,
+   "note": "trzy dowolne przedmioty z matury pisemnej, te z najlepszym wynikiem"
+  },
+  "status": "sourced",
+  "sourceId": "us-prawo-2027",
+  "url": "https://rekrutacja.us.edu.pl/karta-kierunku/prawo/",
+  "next": "po studiach aplikacja: adwokat, radca prawny, sędzia; albo praca w administracji"
+ },
+ {
+  "id": "us-pedagogika",
+  "name": "Pedagogika",
+  "institution": "Uniwersytet Śląski w Katowicach",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "us-kat-wns",
+  "cards": [
+   "edukacja"
+  ],
+  "requires": {
+   "must": [
+    "polski"
+   ],
+   "countFrom": [
+    "historia",
+    "WOS",
+    "historia sztuki",
+    "matematyka"
+   ],
+   "count": 1,
+   "note": "polski, język obcy i jeden przedmiot do wyboru, np. historia, WOS, filozofia, historia sztuki albo matematyka"
+  },
+  "status": "sourced",
+  "sourceId": "us-pedagogika-2027",
+  "url": "https://rekrutacja.us.edu.pl/karta-kierunku/pedagogika/",
+  "next": "wychowawca, pedagog szkolny, terapeuta, kurator sądowy"
+ },
+ {
+  "id": "us-dziennikarstwo",
+  "name": "Dziennikarstwo i komunikacja społeczna",
+  "institution": "Uniwersytet Śląski w Katowicach",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "us-kat-wns",
+  "cards": [
+   "media"
+  ],
+  "requires": {
+   "must": [
+    "polski"
+   ],
+   "countFrom": [
+    "historia",
+    "WOS",
+    "historia sztuki",
+    "matematyka"
+   ],
+   "count": 1,
+   "note": "polski, język obcy i jeden przedmiot do wyboru, np. historia, WOS, filozofia, historia sztuki albo matematyka"
+  },
+  "status": "sourced",
+  "sourceId": "us-dziennikarstwo-2027",
+  "url": "https://rekrutacja.us.edu.pl/karta-kierunku/dziennikarstwo-i-komunikacja-spoleczna/",
+  "next": "dziennikarz w prasie, radiu, telewizji i internecie, specjalista PR, rzecznik prasowy"
+ },
+ {
+  "id": "us-historia-sztuki",
+  "name": "Historia sztuki",
+  "institution": "Uniwersytet Śląski w Katowicach",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "us-kat-wh",
+  "cards": [
+   "historia-sztuki"
+  ],
+  "requires": {
+   "must": [
+    "polski"
+   ],
+   "countFrom": [
+    "matematyka",
+    "angielski",
+    "biologia",
+    "chemia",
+    "fizyka",
+    "geografia",
+    "historia",
+    "historia sztuki",
+    "WOS",
+    "informatyka",
+    "niemiecki"
+   ],
+   "count": 1,
+   "note": "polski, język obcy i jeden dowolny przedmiot z najlepszym wynikiem; polski liczy się najmocniej"
+  },
+  "status": "sourced",
+  "sourceId": "us-historia-sztuki-2027",
+  "url": "https://rekrutacja.us.edu.pl/karta-kierunku/historia-sztuki/",
+  "next": "praca w muzeum, galerii, domu kultury albo u konserwatora zabytków"
+ },
+ {
+  "id": "ue-kat-finanse-i-rachunkowosc",
+  "name": "Finanse i rachunkowość",
+  "institution": "Uniwersytet Ekonomiczny w Katowicach",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "ue-kat-glowny",
+  "cards": [
+   "finanse"
+  ],
+  "requires": {
+   "countFrom": [
+    "matematyka",
+    "geografia",
+    "historia",
+    "informatyka",
+    "fizyka",
+    "WOS"
+   ],
+   "count": 1,
+   "note": "język obcy i jeden przedmiot z listy: matematyka, geografia, historia, informatyka, fizyka albo WOS"
+  },
+  "status": "check",
+  "statusNote": "zasady bez roku naboru; zasady 2027/28 UE poda wiosną 2027",
+  "sourceId": "ue-kat-matura-stacjonarne",
+  "url": "https://www.ue.katowice.pl/kierunki-i-specjalnosci/finanse-i-rachunkowosc-i-stopien-katowice.html",
+  "next": "księgowy, analityk finansowy, praca w banku albo w ubezpieczeniach"
+ },
+ {
+  "id": "ue-kat-informatyka",
+  "name": "Informatyka",
+  "institution": "Uniwersytet Ekonomiczny w Katowicach",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "ue-kat-glowny",
+  "cards": [
+   "software"
+  ],
+  "requires": {
+   "must": [
+    "angielski"
+   ],
+   "countFrom": [
+    "matematyka",
+    "chemia",
+    "informatyka",
+    "fizyka"
+   ],
+   "count": 1,
+   "note": "angielski i jeden przedmiot z listy: matematyka, chemia, informatyka albo fizyka"
+  },
+  "status": "check",
+  "statusNote": "zasady bez roku naboru; zasady 2027/28 UE poda wiosną 2027",
+  "sourceId": "ue-kat-matura-stacjonarne",
+  "url": "https://www.ue.katowice.pl/kierunki-i-specjalnosci/informatyka-i-stopien.html",
+  "next": "praca głównie w firmach IT, np. programista, tester, analityk danych"
+ },
+ {
+  "id": "pols-transport",
+  "name": "Transport",
+  "institution": "Politechnika Śląska",
+  "kind": "programme",
+  "level": "inżynierskie",
+  "durationYears": 3.5,
+  "campus": "pols-kat-wtil",
+  "cards": [
+   "logistyka"
+  ],
+  "requires": {
+   "must": [
+    "matematyka"
+   ],
+   "countFrom": [
+    "matematyka",
+    "biologia",
+    "chemia",
+    "fizyka",
+    "informatyka"
+   ],
+   "count": 1,
+   "note": "matematyka (poziom podstawowy) i jeden przedmiot dodatkowy: matematyka rozszerzona, biologia, chemia, fizyka albo informatyka"
+  },
+  "status": "sourced",
+  "sourceId": "pols-kryteria-2027",
+  "url": "https://rekrutacja.polsl.pl/kierunek/transport/",
+  "next": "spedytor, praca w centrum logistycznym, diagnosta samochodowy, służby ruchu drogowego i kolejowego"
+ },
+ {
+  "id": "pols-inzynieria-materialowa",
+  "name": "Inżynieria materiałowa",
+  "institution": "Politechnika Śląska",
+  "kind": "programme",
+  "level": "inżynierskie",
+  "durationYears": 3.5,
+  "campus": "pols-kat-wimcp",
+  "cards": [
+   "mechanika"
+  ],
+  "requires": {
+   "must": [
+    "matematyka"
+   ],
+   "countFrom": [
+    "matematyka",
+    "biologia",
+    "chemia",
+    "fizyka",
+    "informatyka"
+   ],
+   "count": 1,
+   "note": "matematyka (poziom podstawowy) i jeden przedmiot dodatkowy: matematyka rozszerzona, biologia, chemia, fizyka albo informatyka"
+  },
+  "status": "sourced",
+  "sourceId": "pols-kryteria-2027",
+  "url": "https://rekrutacja.polsl.pl/kierunek/inzynieriamaterialowarm/",
+  "next": "technolog, inżynier procesów, specjalista kontroli jakości w dużym zakładzie"
+ }
+]

@@ -1,1 +1,56 @@
-[]
+[
+ {
+  "id": "us-kat-wns",
+  "name": "Uniwersytet Śląski, Wydział Nauk Społecznych",
+  "address": "ul. Bankowa 11, 40-007 Katowice",
+  "city": "Katowice",
+  "outside": true,
+  "status": "outside",
+  "region": "katowice"
+ },
+ {
+  "id": "us-kat-wpia",
+  "name": "Uniwersytet Śląski, Wydział Prawa i Administracji",
+  "address": "ul. Bankowa 11B, 40-007 Katowice",
+  "city": "Katowice",
+  "outside": true,
+  "status": "outside",
+  "region": "katowice"
+ },
+ {
+  "id": "us-kat-wh",
+  "name": "Uniwersytet Śląski, Wydział Humanistyczny",
+  "address": "ul. Uniwersytecka 4, 40-007 Katowice",
+  "city": "Katowice",
+  "outside": true,
+  "status": "outside",
+  "region": "katowice"
+ },
+ {
+  "id": "ue-kat-glowny",
+  "name": "Uniwersytet Ekonomiczny w Katowicach",
+  "address": "ul. 1 Maja 50, 40-287 Katowice",
+  "city": "Katowice",
+  "outside": true,
+  "status": "outside",
+  "region": "katowice"
+ },
+ {
+  "id": "pols-kat-wtil",
+  "name": "Politechnika Śląska, Wydział Transportu i Inżynierii Lotniczej",
+  "address": "ul. Krasińskiego 8, Katowice",
+  "city": "Katowice",
+  "outside": true,
+  "status": "outside",
+  "region": "katowice"
+ },
+ {
+  "id": "pols-kat-wimcp",
+  "name": "Politechnika Śląska, Wydział Inżynierii Materiałowej i Cyfryzacji Przemysłu",
+  "address": "ul. Krasińskiego 8, Katowice",
+  "city": "Katowice",
+  "outside": true,
+  "status": "outside",
+  "region": "katowice"
+ }
+]
