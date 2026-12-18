@@ -1473,6 +1473,10 @@ Liceum has its own roadmap (Part 1); do not touch Liceum work here, but reuse sh
 
 Set by the weekend review task (it writes this list; planners keep it and plan minors toward the current goal).
 - **Weekend review 12 Dec 2026: v5.0 proposal written below (not yet agreed); goals below stay active until Szymon answers.**
+- **Current goal (Szymon, 18 Dec 2026, 22:00): more cities, then usability and graphics. Translations are done for now.** City order:
+  Warszawa → Wrocław → Poznań, then München round 2 only if he confirms. Usability and graphics releases go between the city releases.
+  Releases v4.11–v4.19, see "Cities, usability and graphics" at the end of Part 3. UJ thresholds are parked until the UJ results files
+  are in `kompas/tools/`. The v5.0 proposal of 12 Dec is replaced by this goal (its items 7 "more cities" and 9 "Aleks test" stay welcome).
 - **v4.10 (translation check 2) done 17 Dec 2026 (4.10.0).** **Planner 18 Dec 2026, evening:** UJ thresholds still blocked (no UJ results in
   `kompas/tools/`; a web search finds only otouczelnie and opinieouczelniach again), no mail about Kompas in the last 2 days, no comments
   in the spec doc. The translation track has no machine work left that is allowed without Szymon (the leak tests pass on 23 screens and
@@ -1630,6 +1634,7 @@ fits the focus, take the first "next week" item that does.
   At the end of each release an Opus agent reviews the Sonnet work (tests, click-through at 375 px and 1280 px in three looks) before the push.
 - **Focus by rotation:** Data → UI/UX → Functionality → Data … Skip a focus only when nothing useful is left in it (say why in the plan).
   **Suspended 24 Nov 2026:** the order of releases v3.1–v3.9 is fixed by the release table below (Ukrainian track first); the rotation applies again after v4.0.
+  **From 18 Dec 2026 (Szymon):** rhythm city, city, usability, city, graphics, city, usability … as in the release table (v4.11–v4.19). No translation releases.
 - **Spec doc.** After each release add a short "Kompas Studia vX.Y.0" section to the spec doc ("Kompas – study & school choice app (spec)").
 - The rules for every task (Part 2) apply: no personal data, no new network calls, a source for every fact, one task = one commit.
 - **Liceum work may run the same night** (it also edits `kompas/studia/data/sources.json` in D9). `git pull --rebase` before
@@ -1676,8 +1681,16 @@ fits the focus, take the first "next week" item that does.
 | **v4.8** | Translation check (Szymon's top priority; machine part of v5.0 proposal item 5) | Leak test `tests/i18n_leaks.py` (Polish lines left in UA/EN screens, also `ja`, `swiat`, `droga`, `slownik`, `ukraina`, `zrodla`, `kalendarz`); fit band through `t()` on 5 places; up to ~30 leaked strings in ua/en; Polish unchanged (planned 16 Dec 2026, see "v4.8 tasks (Translation check)") | Opus + Sonnet (strings) | **done 16 Dec 2026 (4.8.0)**: `tests/i18n_leaks.py` (23 screens × 3 kids, ua/en, all `<details>` open); only leak was the fit band, fixed at 5 places; L2 had nothing to translate; band in the exported file moved to a later release |
 | **v4.9** (was v4.8, v4.7, v4.6, v4.5, v4.4, v4.2) | Major, part 3: GUS pay (6) | GUS 2024 pay for the 25 cards on `gus-2020` and the 12 without pay, then delete `gus-2020` (ST5) | Opus + Sonnet (ua group names) | **done 17 Dec 2026 (4.9.0)**, interactive session with Szymon: Table 5 read from Szymon's Google Sheet copy of the GUS XLSX, saved as `tools/gus_pay_2024.tsv`; 42 of 42 cards on `gus-2024`; 9 old cards moved up a band; nothing moved |
 | **v4.10** | Translation check 2: the saved file in UA and EN (Szymon's top priority; machine part of v5.0 proposal item 5) | Export leak test for all 30 test kids in ua and en; fit band in the file through `t()`; other Polish lines in the file (≤ 30 strings); the file saved in ua/en loads back; one test kid with Germany and an UEK offer for `i18n_leaks.py`; Polish file unchanged (planned 17 Dec 2026, see "v4.10 tasks (Translation check 2)") | Opus + Sonnet (strings) | **done 17 Dec 2026 (4.10.0)**: `tests/i18n_export.mjs` (30 kids, ua/en, round trip); 3 leaks in the file fixed (band, resilience level, declaration date), the last two also on the screens; no Sonnet call needed (7 keys copy existing texts); E3 extra file from kid B (not kid 0); nothing moved |
-| **v4.11** | Calendar round 2 + open day in "Mój plan" (v5.0 proposal item 4 rest; K3 from v4.4) | Re-check the 9 calendar entries still "nieogloszone" (open days 2027 of AGH, UEK, PK, UKEN; recruitment 2027/28 of UJ, UJ CM, UEK, PK) and the two "to check by hand" pages of v4.4, official pages only; K3: the open-day date of his first-choice university in "Mój plan" and the saved file; fix the double back arrow ("← ← Wróć") on 3 screens; ua/en for every new text (planned 18 Dec 2026, see "v4.11 tasks (Calendar round 2)") | Sonnet (research) + Opus | planned 18 Dec 2026 |
-| v4.12 (was v4.11, v4.10, v4.9, v4.8, v4.7, v4.6, v4.5, v4.3) | Major, part 4: UJ thresholds (5) | UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable. Needs the official UJ results saved in `kompas/tools/` | Opus + Sonnet | split from v4.1 on 6 Dec 2026; renumbered v4.2 → v4.3 the same night (Plan B) (UJ pages do not open for the night runs); renumbered v4.11 → v4.12 on 18 Dec 2026 (still no UJ results in `kompas/tools/`) |
+| **v4.11** | Cities 1: foundation + Warszawa part 1 (set by Szymon 18 Dec 2026, 22:00) | City folders and loader, `studyCities` chips ("Gdzie chcesz studiować?"), offers grouped by city, scoring from Kraków only; ~12 Warsaw offers (UW, PW, SGH, WUM) (see "Cities, usability and graphics") | Opus + Sonnet | planned 18 Dec 2026 (the calendar round 2 plan of the same evening was dropped) |
+| v4.12 | Cities 2: Warszawa part 2 | ~20 more Warsaw offers; radar column per city | Sonnet + Opus | planned (outline) |
+| v4.13 | Usability 1 | Click-through audit at 375 px, fix the top 5 (U-A list) | Opus | planned (outline) |
+| v4.14 | Cities 3: Wrocław | ~25 offers (UWr, PWr, UEW, UMW, UPWr) | Sonnet + Opus | planned (outline) |
+| v4.15 | Graphics 1 | City line drawings on chips and headings; Gemini brief R04 | Opus | planned (outline) |
+| v4.16 | Cities 4: Poznań | ~25 offers (UAM, PP, UEP, UMP, UPP) | Sonnet + Opus | planned (outline) |
+| v4.17 | Usability 2: choosing between cities | City filter, city in compare and calendar, rest of U-A | Opus | planned (outline) |
+| v4.18 | München round 2 (only if Szymon confirms; else Graphics 2 moves up) | More TUM, LMU, HM offers for the top cards | Sonnet + Opus | waits for Szymon |
+| v4.19 | Graphics 2 | Gemini R04 if back, else SVG polish of road and compass | Opus | planned (outline) |
+| parked (was v4.12, v4.11, v4.10, v4.9, v4.8, v4.7, v4.6, v4.5, v4.3) | Major, part 4: UJ thresholds (5) | UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable. Needs the official UJ results saved in `kompas/tools/` | Opus + Sonnet | split from v4.1 on 6 Dec 2026; renumbered v4.2 → v4.3 the same night (Plan B) (UJ pages do not open for the night runs); renumbered v4.11 → v4.12 on 18 Dec 2026; **parked 18 Dec 2026** (Szymon: cities, usability, graphics first): slotted next only when the UJ results are in `kompas/tools/` |
 
 ### v2.0 tasks (Data, planned 19 Nov 2026)
 
@@ -4106,7 +4119,10 @@ Sources for this plan: release table, "Ukrainian version", the v4.8 "Moved to a 
 `core/export.js` (lines 46, 158–175), `tests/_i18n.mjs`, `tests/i18n_leaks.py` (lines 60–75), `studia/app.js` (line 362 `bandText`),
 `studia/i18n/{pl,ua,en}.json` (`app.psum.band.*`), `studia/data/config.json` (`bands`), all at e3e6b0e.
 
-### v4.11 tasks (Calendar round 2 + open day in "Mój plan"; planned 18 Dec 2026)
+### Dropped: calendar round 2 + open day in "Mój plan" (planned 18 Dec 2026, 21:50; dropped by Szymon at 22:00, kept only as notes)
+
+> **Dropped, not a release.** Szymon asked for cities, usability and graphics instead. C3 (double back arrow) and the past-date idea
+> go into the usability audit list U-A (v4.13). C1 (calendar re-check) and K3 may come back in v4.17 if Szymon wants them.
 
 **Why this release (planner, 18 Dec 2026, evening).** `appVersion` 4.10.0 (pushed 17 Dec, 22:56), so v4.10 is done. The next row in the
 table, UJ thresholds, is still blocked: no UJ results under `kompas/tools/`; a web search tonight finds only otouczelnie and
@@ -4201,3 +4217,98 @@ Sources for this plan: release table, the v4.4 and v4.10 notes and the v5.0 prop
 `studia/i18n/pl.json` (`gloss.back` "← Wróć"), `tests/snapshot.mjs` lines 10–27, all at c882df6; web search tonight (only aggregators
 for UJ thresholds and open days 2027): https://opinieouczelniach.pl/uczelnia/uniwersytet-jagiellonski-w-krakowie/progi-punktowe/,
 https://www.otouczelnie.pl/artykul/291/Drzwi-otwarte-na-uczelniach-2027.
+
+### Cities, usability and graphics (set by Szymon 18 Dec 2026, 22:00; replaces the calendar round 2 plan)
+
+**Szymon, 18 Dec 2026 (in the planner session):** "Drop those small adjustments and propose a better plan regarding data feed expansion
+(Warsaw, Wrocław, Poznań, then maybe Munich), improve usability and graphics. Consider the translations done for now."
+
+**What this means for every planner and coder from now on:**
+- **No more translation releases** (no leak checks, no native-read prep, no French). The track v3.1–v4.10 is done.
+  Two mechanical rules stay, only so the tests stay green and the UA/EN app does not break: (a) a new UI key still gets a pl, ua and en
+  string (key parity in `syntax.mjs`; one short Sonnet call per release at most, or copy existing words); (b) a new offer still gets its
+  line in `studia/i18n/ua/offers.json` (`syntax.mjs` requires it; one batch Sonnet call per data release, ~10 min). English keeps Polish
+  offers. No other translation work.
+- **Main goal now: more cities.** Order: **Warszawa → Wrocław → Poznań**, then **München round 2 only if Szymon confirms**. Each city:
+  the big public universities first, official pages only (rule 3), every offer with `url`, `sourceId`, matura `requires` and level/length.
+- **Usability and graphics** releases come between the city releases (rhythm: city, city, usability, city, graphics, city, usability, …).
+- The old calendar round 2 plan (C1–C3), K3 and the small fixes are **dropped as releases**. The double back arrow and the 1–3 px
+  overflow go into the usability audit list (U-A) and are fixed there only if they make the top 5.
+- UJ thresholds stay **parked** (no number) until Szymon saves the UJ results in `kompas/tools/`; then a planner slots them next.
+
+**Design for cities (decided, so coders do not choose again):**
+- One folder per city, same shape as Kraków: `studia/data/db/pl/<city>/offers.json` and `campuses.json` (`warszawa`, `wroclaw`,
+  `poznan`). The list lives in `studia/data/config.json` → `"cities": [{"id":"krakow","name":"Kraków","home":true},{"id":"warszawa","name":"Warszawa"}, …]`.
+  The app loads each city file like the Kraków files (static, same origin: **no new network call**). Offer ids get a university prefix
+  (`uw-`, `pw-`, `sgh-`, `wum-`, `uwr-`, `pwr-`, `uew-`, `umw-`, `uam-`, `pp-`, `uep-`, `ump-` …), unique across all cities.
+- **The kid picks study cities with taps**: new answer `studyCities` (multi-select chips on the `zasieg` screen, under "Gdzie czujesz się
+  u siebie?"): "Gdzie chcesz studiować?" → Kraków (on by default), Warszawa, Wrocław, Poznań. Offers of a non-home city show only when
+  that city is picked (same idea as `placeOk` for countries, `core/scoring.js` line 220). Old files and test kids have no `studyCities`
+  → treated as `["Kraków"]` → **Polish snapshot unchanged**.
+- **Scoring does not change** (rule 4): card fit, order and `reachable` are still counted from home (Kraków) offers only, as for offers
+  abroad (`scoreAll`, line 233). City offers only add rows.
+- Card detail, side panel, compare and export group offers by city: heading "W Krakowie" stays exactly as today; other cities get
+  "W mieście: Warszawa" style headings through one new key `app.card.in_city` / `core.export.in_city` (pl/ua/en).
+- No travel times outside Kraków in round 1: the campus line shows the city and "trasa na mapie ↗" (as `outside` campuses today,
+  `studia/app.js` lines 822–834). GTFS times for other cities can come later (a usability/functionality release), computed offline.
+- `tests/_data.mjs` (new): one loader that merges all city files, used by `snapshot.mjs`, `run.mjs`, `i18n_export.mjs`, and by
+  `syntax.mjs` for the url, source and ua-overlay checks (today they read only `db/pl/krakow/offers.json`, lines 35, 266, 289).
+  `coverage_radar.py`: one column per city.
+
+**Release order (each one night, about 1–1.5 h, light on usage):**
+
+| Release | Topic | Content | Agent |
+|---|---|---|---|
+| v4.11 | Cities 1: foundation + Warszawa part 1 | City structure, `studyCities` chips, grouping by city, test loader; ~12 Warsaw offers (UW, PW, SGH, WUM) for the cards kids pick most | Opus + Sonnet (research, ua batch) |
+| v4.12 | Cities 2: Warszawa part 2 | ~20 more Warsaw offers so every card that a big Warsaw public university teaches has at least one; radar column per city | Sonnet (research) + Opus review |
+| v4.13 | Usability 1 | Click-through audit at 375 px (kid 0, kid 7, a Warsaw kid): taps, scroll length, long texts, tap targets, typing fields left, results page; fix the top 5 (list U-A) | Opus |
+| v4.14 | Cities 3: Wrocław | ~25 offers (UWr, PWr, UEW, UMW, UPWr) | Sonnet + Opus |
+| v4.15 | Graphics 1 | City line drawings in the Style Book (Wawel, PKiN, Ratusz Wrocław, Ratusz Poznań, München) on the city chips and city headings; brief R04 for Gemini (3 screen illustrations) written in `studia/art/TASK_FOR_GEMINI.md` for Szymon to send | Opus |
+| v4.16 | Cities 4: Poznań | ~25 offers (UAM, PP, UEP, UMP, UPP) | Sonnet + Opus |
+| v4.17 | Usability 2: choosing between cities | City filter chips on the directions list and in "Kierunki"; compare table shows the city; "Moje uczelnie" in the calendar works with the new cities; fixes from U-A not done in v4.13 | Opus |
+| v4.18 | München round 2 (**only if Szymon confirms**; else Graphics 2 moves up) | More TUM, LMU, HM München offers for the top cards, `teachLang` | Sonnet + Opus |
+| v4.19 | Graphics 2 | Put in Gemini R04 if it came back; otherwise SVG polish of the results road and the compass (Style Book) | Opus |
+| v5.0 | Review | Weekend review with Szymon | Opus |
+
+#### v4.11 tasks (Cities 1: foundation + Warszawa part 1; planned 18 Dec 2026, 22:15)
+
+**Size: about 1.5 h, light on usage.** Order: **G0 → M0 → W1 → W2 → SR**. If usage gets tight: ship M0 with the Warsaw offers that are
+done (at least 6), list the rest for v4.12. Never ship half a task. If M0 alone runs long, ship M0 + 0 offers only if the chips are
+hidden while no city has offers (then say so).
+
+**Tests at plan time (c882df6 + plan commits).** `snapshot.mjs` (30 kids unchanged), `syntax.mjs`, `run.mjs` (42 of 42), `liceum.mjs`,
+`ui_text.py` (60 screens) all pass. Radar: no field below level 3.
+
+- [ ] **G0 (coder, 2 min).** `git pull --rebase`. If Szymon wrote something about this plan, follow him.
+- [ ] **M0 (Opus, 45 min) City structure.** As in "Design for cities" above. Files: `studia/data/config.json` (`cities`),
+  `studia/data/db/pl/warszawa/{offers,campuses}.json` (new, start empty `[]`), `studia/data/questions.json` (`studyCities` list:
+  Kraków, Warszawa, Wrocław, Poznań; show only cities that have at least one offer, so Wrocław and Poznań chips stay hidden for now),
+  `studia/app.js` (load city files after line 25; chips on `vReach`; grouping by city where offers are listed: card detail line ~918,
+  panel ~1528/1557, compare, `#/rodzic`), `core/scoring.js` (`placeOk` gets the city rule; `reachable` from home offers only),
+  `core/export.js` (line 56 grouping), `studia/i18n/{pl,ua,en}.json` + `core/i18n/{pl,ua,en}.json` (new keys: question, chip names
+  through `nm('place', …)`, `in_city`; ua "Варшава, Вроцлав, Познань", en "Warsaw, Wrocław, Poznań"; Sonnet not needed if Opus writes
+  these ~6 short strings), `tests/_data.mjs` (new), `tests/{snapshot,run,i18n_export,syntax}.mjs`.
+  Check: `snapshot.mjs` and `ui_text.py` **unchanged except** the new chips on `zasieg` (diff first, then `--update` ui_text only);
+  `run.mjs` 42 of 42 with the same top lists; a test kid file with `studyCities: ["Kraków","Warszawa"]` (built inside `run.mjs`, **not**
+  a new persona) shows Warsaw offers under their own heading and the same card order as without Warsaw. Commit: "Kompas Studia v4.11 M0: cities structure".
+- [ ] **W1 (Sonnet research, 35 min; Opus checks 4 offers at random against the page) Warszawa offers, batch 1: about 12.** Cards first:
+  the ones most often in test kids' top 3 (`run.mjs` prints them: today `zywienie`, `edukacja`, `historia-sztuki`) and the big ones with
+  many Kraków offers (psychologia, informatyka, medycyna/lekarski, prawo, ekonomia/finanse, architektura, media). Universities: UW, PW,
+  SGH, WUM only. Per offer: `name`, `institution` (official Polish name), `kind`, `level`, `durationYears`, `campus` (new Warsaw campus
+  entries with `city: "Warszawa"`, `address`, `status: "outside"`), `cards`, `requires` (matura subjects from the university's 2027/28
+  rules, or 2026/27 with `status: "check"` if 2027/28 is not out), `next` (one short line, only if the page says it), `url` (official
+  course page), `sourceId` (new source, `asOf` 2026-12). Give the helper the offer format (copy one Kraków offer), the card list with
+  ids, and rule 3 ("no fact without an official page opened tonight; find pages through a web search; otouczelnie only to find the page").
+  Check: `syntax.mjs` (url, sources, cards resolve), `run.mjs`. Commit: "Kompas Studia v4.11 W1: first Warsaw offers (N)".
+- [ ] **W2 (Sonnet, 10 min; Opus reviews 3 min) ua lines for the new offers.** `studia/i18n/ua/offers.json`: `name`, `requires.note`,
+  `next` per new offer, glossary `studia/i18n/glossary.json`, university names stay Polish. Mechanical, only because `syntax.mjs`
+  requires it. Check: `syntax.mjs`.
+- [ ] **SR (Opus, 20 min) Review and release 4.11.0.** All tests (`syntax`, `run`, `liceum`, `liceum_ui.py`, `snapshot` unchanged,
+  `ui_text.py` pl/ua/en, `i18n_leaks.py`, `i18n_export.mjs`, `parent_print.py`), radar. Browser at 375/1280 px, three looks: `zasieg`
+  with the new chips; kid 0 with and without Warszawa: card detail, compare, `#/rodzic`, save and load the file (the `studyCities`
+  answer comes back). Version 4.11.0 in the four places, `dataVersion` today. Spec doc "Tab 1": short "Kompas Studia v4.11.0" section.
+  Tick, set the release table row, push (`git pull --rebase` first).
+
+**Open for Szymon (the coder takes the safest reading if no answer):** (1) Warsaw: only public universities first (UW, PW, SGH, WUM)?
+Safest: yes; private ones (e.g. SWPS, Koźmiński) later if he wants. (2) The kid picks study cities with chips and Kraków stays the home
+(scoring from Kraków)? Safest: yes. (3) München round 2 in v4.18: yes or no? Safest: wait for his yes.
