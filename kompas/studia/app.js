@@ -1,4 +1,4 @@
-// Kompas Studia v4.10.0. Screens, navigation, results, export.
+// Kompas Studia v4.11.0. Screens, navigation, results, export.
 import { scoreAll, offerRegion, cityName, studyCities, isHomeOffer, provenStrengths, pathSteps, planFocus, planItems, WHERE, isWhere, proofText, declarationHelp, compareIds, subjectFit, ukraineInResults, estimatePoints, pointOffers, pointSubjects, offerCountry } from '../core/scoring.js';
 import { buildMarkdown, fileName, parseSaved, payLabel, needText } from '../core/export.js';
 import { icon, scenArt, FORCE_ICON } from './icons.js';
@@ -830,7 +830,8 @@ function vReflection() {
 // ---- results ----------------------------------------------------------------
 const campus = id => data.campuses.find(c => c.id === id);
 // v4.3: the list of all places stays the Polish list; campuses abroad show only on their offers.
-const homeCampuses = () => data.campuses.filter(c => !c.country);
+// v4.11: campuses of another city only when he picked that city.
+const homeCampuses = () => data.campuses.filter(c => !c.country && (!c.region || studyCities(A, data).includes(cityName(c.region, data))));
 
 function commute(c) {
   if (c.country) return t('app.commute.abroad', { city: c.city, country: nm('place', c.country) });
