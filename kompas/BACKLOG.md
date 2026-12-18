@@ -1473,6 +1473,12 @@ Liceum has its own roadmap (Part 1); do not touch Liceum work here, but reuse sh
 
 Set by the weekend review task (it writes this list; planners keep it and plan minors toward the current goal).
 - **Weekend review 12 Dec 2026: v5.0 proposal written below (not yet agreed); goals below stay active until Szymon answers.**
+- **v4.10 (translation check 2) done 17 Dec 2026 (4.10.0).** **Planner 18 Dec 2026, evening:** UJ thresholds still blocked (no UJ results in
+  `kompas/tools/`; a web search finds only otouczelnie and opinieouczelniach again), no mail about Kompas in the last 2 days, no comments
+  in the spec doc. The translation track has no machine work left that is allowed without Szymon (the leak tests pass on 23 screens and
+  the saved file; a native read needs a person; cards and offers in English wait for his ask). So the planner took the one open item
+  of the v5.0 proposal that needs no file and no person: **v4.11 = calendar round 2** (open days 2027 are usually announced in
+  December–January) **+ K3** (cut from v4.4) **+ the double back arrow** (seen in v4.4). UJ thresholds are now **v4.12** (renumbered, content unchanged).
 - **v4.9 (GUS 2024 pay) done 17 Dec 2026 (4.9.0)**, at Szymon's request in the session: next in the table is v4.10 (UJ thresholds, needs the UJ results pages).
 - **Planner 17 Dec 2026, evening:** UJ thresholds still blocked (no UJ results in `kompas/tools/`; a web search finds only otouczelnie
   and opinieouczelniach, not UJ's own pages), no mail about Kompas in the last 2 days and no comments in the spec doc. The other "next week"
@@ -1670,7 +1676,8 @@ fits the focus, take the first "next week" item that does.
 | **v4.8** | Translation check (Szymon's top priority; machine part of v5.0 proposal item 5) | Leak test `tests/i18n_leaks.py` (Polish lines left in UA/EN screens, also `ja`, `swiat`, `droga`, `slownik`, `ukraina`, `zrodla`, `kalendarz`); fit band through `t()` on 5 places; up to ~30 leaked strings in ua/en; Polish unchanged (planned 16 Dec 2026, see "v4.8 tasks (Translation check)") | Opus + Sonnet (strings) | **done 16 Dec 2026 (4.8.0)**: `tests/i18n_leaks.py` (23 screens × 3 kids, ua/en, all `<details>` open); only leak was the fit band, fixed at 5 places; L2 had nothing to translate; band in the exported file moved to a later release |
 | **v4.9** (was v4.8, v4.7, v4.6, v4.5, v4.4, v4.2) | Major, part 3: GUS pay (6) | GUS 2024 pay for the 25 cards on `gus-2020` and the 12 without pay, then delete `gus-2020` (ST5) | Opus + Sonnet (ua group names) | **done 17 Dec 2026 (4.9.0)**, interactive session with Szymon: Table 5 read from Szymon's Google Sheet copy of the GUS XLSX, saved as `tools/gus_pay_2024.tsv`; 42 of 42 cards on `gus-2024`; 9 old cards moved up a band; nothing moved |
 | **v4.10** | Translation check 2: the saved file in UA and EN (Szymon's top priority; machine part of v5.0 proposal item 5) | Export leak test for all 30 test kids in ua and en; fit band in the file through `t()`; other Polish lines in the file (≤ 30 strings); the file saved in ua/en loads back; one test kid with Germany and an UEK offer for `i18n_leaks.py`; Polish file unchanged (planned 17 Dec 2026, see "v4.10 tasks (Translation check 2)") | Opus + Sonnet (strings) | **done 17 Dec 2026 (4.10.0)**: `tests/i18n_export.mjs` (30 kids, ua/en, round trip); 3 leaks in the file fixed (band, resilience level, declaration date), the last two also on the screens; no Sonnet call needed (7 keys copy existing texts); E3 extra file from kid B (not kid 0); nothing moved |
-| v4.11 (was v4.10, v4.9, v4.8, v4.7, v4.6, v4.5, v4.3) | Major, part 4: UJ thresholds (5) | UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable. Needs the official UJ results saved in `kompas/tools/` | Opus + Sonnet | split from v4.1 on 6 Dec 2026; renumbered v4.2 → v4.3 the same night (Plan B) (UJ pages do not open for the night runs) |
+| **v4.11** | Calendar round 2 + open day in "Mój plan" (v5.0 proposal item 4 rest; K3 from v4.4) | Re-check the 9 calendar entries still "nieogloszone" (open days 2027 of AGH, UEK, PK, UKEN; recruitment 2027/28 of UJ, UJ CM, UEK, PK) and the two "to check by hand" pages of v4.4, official pages only; K3: the open-day date of his first-choice university in "Mój plan" and the saved file; fix the double back arrow ("← ← Wróć") on 3 screens; ua/en for every new text (planned 18 Dec 2026, see "v4.11 tasks (Calendar round 2)") | Sonnet (research) + Opus | planned 18 Dec 2026 |
+| v4.12 (was v4.11, v4.10, v4.9, v4.8, v4.7, v4.6, v4.5, v4.3) | Major, part 4: UJ thresholds (5) | UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable. Needs the official UJ results saved in `kompas/tools/` | Opus + Sonnet | split from v4.1 on 6 Dec 2026; renumbered v4.2 → v4.3 the same night (Plan B) (UJ pages do not open for the night runs); renumbered v4.11 → v4.12 on 18 Dec 2026 (still no UJ results in `kompas/tools/`) |
 
 ### v2.0 tasks (Data, planned 19 Nov 2026)
 
@@ -4098,3 +4105,99 @@ Sheet copy, as for GUS), `awf-wf`, the 12 Dec v5.0 questions.
 Sources for this plan: release table, "Ukrainian version", the v4.8 "Moved to a later release" note and the v5.0 proposal in this file;
 `core/export.js` (lines 46, 158–175), `tests/_i18n.mjs`, `tests/i18n_leaks.py` (lines 60–75), `studia/app.js` (line 362 `bandText`),
 `studia/i18n/{pl,ua,en}.json` (`app.psum.band.*`), `studia/data/config.json` (`bands`), all at e3e6b0e.
+
+### v4.11 tasks (Calendar round 2 + open day in "Mój plan"; planned 18 Dec 2026)
+
+**Why this release (planner, 18 Dec 2026, evening).** `appVersion` 4.10.0 (pushed 17 Dec, 22:56), so v4.10 is done. The next row in the
+table, UJ thresholds, is still blocked: no UJ results under `kompas/tools/`; a web search tonight finds only otouczelnie and
+opinieouczelniach (not official, rule 3); no mail about Kompas in the last 2 days; no comments in the spec doc. The translation track
+(Szymon's top priority) has no machine work left that is allowed without him: `i18n_leaks.py` (23 screens × 4 files) and
+`i18n_export.mjs` (30 kids, ua/en) pass, all 145 offers have a `ua` text, a native read needs a person (item 5), and cards and offers in
+English wait until Szymon asks. Of the v5.0 proposal (not agreed) the only open item that needs no file and no person is the rest of
+**item 4 (calendar)**: 9 of 16 entries in `calendar.json` are still `nieogloszone` (set 12 Dec), and universities usually publish
+open days 2027 in December–January. K3 (open day in "Mój plan") was cut from v4.4 and fits with it. Plus one small bug seen in v4.4.
+So **v4.11 = calendar round 2**; UJ thresholds → **v4.12** (renumbered, content unchanged). If Szymon writes "stop" or picks another
+item before 22:45, the coder follows him.
+
+**Tests tonight (planner, at c882df6).** `snapshot.mjs` (30 kids unchanged), `syntax.mjs` (12 scripts, 47 data files, url allow-list 2),
+`run.mjs` (42 of 42 cards in a top 3), `liceum.mjs`, `ui_text.py` (60 screens, Polish unchanged) all pass. Radar: no field below level 3.
+(Blocked calls to `gc.zgo.at` while testing: the existing counter, no new network call.)
+
+**Size: about 1–1.25 h, light on usage.** One Sonnet research call (C1); no Sonnet translation call is needed (C2 and C3 add no new
+words: dates are formatted by `Intl`, and the one new key copies existing texts). **Order: C0 → C3 → C2 → C1 → SR.** (C3 and C2 are
+sure wins and need no web; C1 depends on what is published.) If usage gets tight: ship C3 + C2 and write "C1 not done" in the notes.
+Never ship half a task.
+
+**Gate C0 (coder, first 2 minutes).** `git pull --rebase`. If UJ results files are in `kompas/tools/` → still do this release (it is
+planned and small) and leave UJ for v4.12. If Szymon wrote "stop" → nothing, note it here, push.
+
+**Rules for all tasks.** Every date only from the university's own page (or CKE), opened tonight, as a source in
+`studia/data/sources.json` with `asOf` 2026-12; otouczelnie, opinieouczelniach and news sites only to *find* the official page. Never a
+guessed date, never a 2026 date copied to 2027. Still not published → the entry stays `nieogloszone` (no change). New user-facing text
+only through `t()` with pl, ua and en (UK-G); names of universities stay Polish in every language (UK-B). No runtime network calls (the
+calendar stays a static file). Scoring weights untouched (rule 4). Nothing about the kids (test kids only). Liceum is not touched;
+`liceum.mjs` and `liceum_ui.py` must pass (they share `core/`).
+
+- [ ] **C3 (Opus, 10 min) Double back arrow.** On `#/slownik`, `#/ukraina`, `#/zrodla` the back button reads "← ← Wróć": the CSS adds
+  an arrow to every `.nav .btn.ghost` (`studia/style.css` line 486) and the text `gloss.back` already starts with "← ". Fix: new key
+  `gloss.back_nav` in `studia/i18n/{pl,ua,en}.json` = `gloss.back` without "← " (pl "Wróć", ua "Назад", en "Back": copies of existing
+  words, no Sonnet), used at `studia/app.js` lines 289, 303, 356 (the three `.nav` places). Line 345 (`#/kalendarz`, inside `.actions`,
+  no CSS arrow) keeps `gloss.back`. Check: `syntax.mjs` (key parity); `ui_text.py` shows a change only on those 3 screens (the button
+  text) → diff first, then `--update`; UA and EN runs of `ui_text.py` the same; in the browser one arrow on each of the 3 screens and on
+  `#/kalendarz`. Files: `studia/app.js`, `studia/i18n/{pl,ua,en}.json`, `tests/ui_text` snapshot. Commit: "Kompas Studia v4.11 C3: one back arrow".
+- [ ] **C2 (Opus, 30 min) K3: open-day date in "Mój plan" and the saved file.** Today the `dni` step (`core/scoring.js` lines 345–347)
+  says only "dzień otwarty / do wiosny" text. New:
+  - `planItems(focus, data)`: if `data.calendar` (default `[]`, so Liceum and old callers do not break) has an entry with
+    `kind: "dzien-otwarty"`, a `date` (or `dateFrom`), and the same institution as the focus offer (match the campus prefix: `campus
+    .split('-')[0]` of the calendar entry equals that of `f.campus`, the same rule as `calInst` in `studia/app.js` line 308), then the
+    `dni` item gets `when` = that date formatted in the UI language and `date` = the ISO date. Text stays the same. No match → as today.
+  - Move the date formatter to core: `LOCALE` map and a `fmtDay(iso)` in `core/i18n.js` (pl-PL, uk-UA, en-GB; `uk-UA` is only the
+    browser tag, the app language stays `ua`); `calDate` in `app.js` uses it. No new strings.
+  - `core` keeps no clock (the snapshot must not depend on today). In `studia/app.js` (lines 399 and 1513), if `it.date` is before
+    today, show the old `when` text instead (`t('core.plan.open_day_when')`). The saved file keeps the date.
+  - `studia/app.js`: pass `calendar` into `data` (`data.calendar = calendar` after line 38) so `planItems` and `buildMarkdown` see it.
+  - Tests: add `calendar: j('../studia/data/calendar.json').entries` to the data in `tests/snapshot.mjs` and in `tests/i18n_export.mjs`
+    (and `_i18n.mjs` if it builds its own data). **Before** `--update`: dump the Polish file of all 30 kids before and after (small
+    script in the scratchpad, not committed) and check that only the `dni` line of "Mój plan" changes, and only for kids whose first
+    choice is at UJ (today the only dated open day; more if C1 adds dates). List those kids in the commit message. Then
+    `snapshot.mjs --update`. `i18n_export.mjs` must still pass (the date is Intl-formatted, so no Polish month in ua/en: its month-name
+    check will catch a mistake). Commit: "Kompas Studia v4.11 C2 (K3): open-day date in Mój plan".
+- [ ] **C1 (Sonnet research, 30 min; Opus checks every new date against the page, 10 min) The 9 open entries.** File:
+  `studia/data/calendar.json`, `studia/data/sources.json`, `dataVersion` in `studia/data/config.json` (only if something changed).
+  Give the Sonnet helper: the entry format of v4.4 (`id`, `kind`, `date` or `dateFrom`/`dateTo`, `campus`, `sourceId`, `status`), the
+  list below, and the rule "no date without an official page opened tonight; find pages through a web search, direct links are often
+  refused".
+  1. Open days 2027 (`dzien-otwarty`): AGH (`agh-dzien-otwarty-2027`), UEK, PK, UKEN. Hint: otouczelnie has a page "Drzwi otwarte na
+     uczelniach 2027" (https://www.otouczelnie.pl/artykul/291/Drzwi-otwarte-na-uczelniach-2027) and a news item "UKEN w Krakowie zaprasza
+     na Dzień Otwarty" (https://www.otouczelnie.pl/news/2772/UKEN-w-Krakowie-zaprasza-na-Dzien-Otwarty): use them only to find the
+     university's own page and check the year is 2027.
+  2. Recruitment 2027/28 (`rekrutacja`, first-cycle period or IRK sign-up window, say which in the source title): UJ and UJ CM (one
+     resolution, UJ said "at the beginning of 2027"), UEK (v4.4 "to check by hand": first-cycle PDF, attachment 8808 on
+     bip.uek.krakow.pl), PK (v4.4 "to check by hand": Uchwała nr 83 of 25 Nov 2026).
+  3. A found date → replace the `nieogloszone` entry (keep its `id`), new source with the page `url`, `asOf` 2026-12; keep the old
+     source if still used (`syntax.mjs` fails on an unused source; remove it if not used). Open days with several days → `dateFrom`/`dateTo`.
+  4. Not found → no change; write one line per entry under "C1 result" (what was opened, what it said).
+  Check: `syntax.mjs` (calendar check, every source used), `#/kalendarz` with kid 0 and kid 7 in pl/ua/en (dates in each language,
+  new items in the timeline, not in "not announced"), `#/rodzic` "Najbliższe terminy" still one A4 page (`parent_print.py`). If C1 adds
+  a dated open day for AGH/UEK/PK/UKEN, rerun the C2 dump: only `dni` lines may change, then `snapshot.mjs --update` again.
+  Commit: "Kompas Studia v4.11 C1: calendar 2027, round 2".
+- [ ] **SR (Opus, 20 min) Review and release 4.11.0.** Tests: `syntax.mjs`, `run.mjs` (42 of 42), `liceum.mjs`, `liceum_ui.py`,
+  `parent_print.py` (1 page), `snapshot.mjs` (only the C2/C1 change, already updated), `ui_text.py` (only C3 buttons, the `dni` line on
+  the plan screens if `ui_text` shows them, `#/kalendarz` if C1 added dates, and the version; diff first, then `--update`),
+  `UI_LANG=ua|en ui_text.py`, `i18n_leaks.py`, `i18n_export.mjs`, radar. Browser: kid 0 (and one kid whose first choice is UJ) in
+  pl/ua/en: "Mój plan" shows the date; `#/kalendarz`, `#/slownik`, `#/rodzic` × three looks × 375/1280 px: nothing wider than the screen,
+  no script errors. Version 4.11.0 in the four places (search "4.10.0" in `kompas/studia`). Spec doc "Tab 1": short "Kompas Studia
+  v4.11.0" section. Tick the tasks, set the release table row, push to main (`git pull --rebase` first).
+
+**Not in v4.11:** UJ thresholds (v4.12, needs the UJ results files), cards/offers/universities in English, a native read, other
+universities (AKF, URK, UR), reminders (would need a network call), Liceum open days (Liceum's roadmap), `awf-wf`.
+**Open for Szymon (the coder takes the safest reading if no answer by 22:45):** (1) OK to do calendar round 2 + K3 while UJ waits?
+Safest: yes. (2) Still open from "Ukrainian version": who reads UA and EN once; is the reader also a newcomer with a Ukrainian
+certificate (safest: no); "ukraiński" as a skill (safest: not now). (3) Still open: UJ results files in `kompas/tools/` (or a Google
+Sheet copy, as for GUS), `awf-wf`, the 12 Dec v5.0 questions, and whether cards and offers should now get English texts.
+
+Sources for this plan: release table, the v4.4 and v4.10 notes and the v5.0 proposal in this file; `studia/data/calendar.json`
+(9 `nieogloszone` of 16), `core/scoring.js` lines 331–350, `studia/app.js` lines 38, 289–356, 399, 1513, `studia/style.css` line 486,
+`studia/i18n/pl.json` (`gloss.back` "← Wróć"), `tests/snapshot.mjs` lines 10–27, all at c882df6; web search tonight (only aggregators
+for UJ thresholds and open days 2027): https://opinieouczelniach.pl/uczelnia/uniwersytet-jagiellonski-w-krakowie/progi-punktowe/,
+https://www.otouczelnie.pl/artykul/291/Drzwi-otwarte-na-uczelniach-2027.
