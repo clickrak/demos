@@ -118,6 +118,7 @@
  "core.export.robust": "Стійкість до сценаріїв: {list}",
  "core.export.robust_item": "{name}: {level}",
  "core.export.in_krakow": "У Кракові: {list}",
+ "core.export.in_city": "{city}: {list}",
  "core.export.offer_label": "{name} ({institution})",
  "core.export.abroad": "За кордоном: {list}",
  "core.export.abroad_label": "{name} ({institution}, {city}; {lang})",

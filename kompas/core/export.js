@@ -1,5 +1,5 @@
 // Builds the markdown export. Everything happens in the browser; nothing is uploaded.
-import { provenStrengths, proofText, pathSteps, planFocus, planItems, declarationHelp, subjectFit, compareIds, ukraineInResults, estimatePoints, pointOffers, offerCountry } from './scoring.js';
+import { provenStrengths, proofText, pathSteps, planFocus, planItems, declarationHelp, subjectFit, compareIds, ukraineInResults, estimatePoints, pointOffers, offerCountry, offerRegion, isHomeOffer } from './scoring.js';
 import { t, plural, nm, tData } from './i18n.js';
 
 // "GUS, październik 2024" from a source's asOf ("2024-10"), so the words always match the data.
@@ -52,8 +52,13 @@ export function buildMarkdown(answers, result, data, today) {
     if (c.strengthsUsed.length) L.push(t('core.export.strengths_work', { list: c.strengthsUsed.map(p => p.label).join(', ') }));
     if (c.reasons.length) L.push(t('core.export.why', { list: c.reasons.join('; ') }));
     L.push(t('core.export.robust', { list: data.scenarios.scenarios.map(x => t('core.export.robust_item', { name: x.name, level: needText(c.card.robustness[x.id]) })).join(' · ') }));
-    const reach = c.offers.filter(o => o.check.reachable && !offerCountry(o.offer, data)).map(o => t('core.export.offer_label', { name: o.offer.name, institution: o.offer.institution }));
+    const reach = c.offers.filter(o => o.check.reachable && isHomeOffer(o.offer, data)).map(o => t('core.export.offer_label', { name: o.offer.name, institution: o.offer.institution }));
     if (reach.length) L.push(t('core.export.in_krakow', { list: reach.join('; ') }));
+    // v4.11: offers in other Polish cities (only when he picked that city), one line per city.
+    for (const city of (data.config.cities || []).filter(x => !x.home)) {
+      const list = c.offers.filter(o => o.check.reachable && offerRegion(o.offer, data) === city.id).map(o => t('core.export.offer_label', { name: o.offer.name, institution: o.offer.institution }));
+      if (list.length) L.push(t('core.export.in_city', { city: nm('place', city.name), list: list.join('; ') }));
+    }
     // v4.3: offers abroad (only when he picked that country) on their own line, with the city and the language of the classes.
     const abroad = c.offers.filter(o => offerCountry(o.offer, data)).map(o => t('core.export.abroad_label', { name: o.offer.name, institution: o.offer.institution, city: camp(o.offer.campus)?.city || '', lang: ({ de: t('core.export.teach_de'), en: t('core.export.teach_en') })[o.offer.teachLang] || '' }));
     if (abroad.length) L.push(t('core.export.abroad', { list: abroad.join('; ') }));

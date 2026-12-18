@@ -1,5 +1,6 @@
 // Runs the test personas through the scoring: node kompas/tests/run.mjs
 import './_i18n.mjs';
+import { allOffers, allCampuses } from './_data.mjs';
 import { readFileSync } from 'node:fs';
 import { scoreAll, subjectFit, declarationHelp, compareIds, estimatePoints, pointOffers } from '../core/scoring.js';
 import { buildMarkdown, parseSaved } from '../core/export.js';
@@ -12,8 +13,8 @@ const data = {
   config: j('../studia/data/config.json'),
   questions: j('../studia/data/questions.json'),
   opportunities: j('../studia/data/opportunities.json'),
-  offers: j('../studia/data/db/pl/krakow/offers.json'),
-  campuses: j('../studia/data/db/pl/krakow/campuses.json'),
+  offers: allOffers(),
+  campuses: allCampuses(),
   sources: j('../studia/data/sources.json')
 };
 
@@ -166,6 +167,27 @@ const FIRST = { A: 'edukacja', B: 'laboratorium', C: 'zywienie', D: 'projektowan
 for (const p of personas) ok(FIRST[p.id] && scoreAll(p.answers, data).slots.best[0].card.id === FIRST[p.id], `persona ${p.id} keeps ${FIRST[p.id]} first`);
 for (const id of Object.values(OWN)) ok(data.opportunities.some(c => c.id === id), `card ${id} exists`);
 console.log(`reachability: ${Object.keys(topCount).length} of ${data.opportunities.length} cards reach a top 3; most often: ${Object.entries(topCount).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => k + ' ' + v).join(', ')}`);
+
+// v4.11: cities. A kid who also picks "Katowice i okolice" (built here, not a new persona) keeps the same cards, order and slots;
+// the Katowice offers are added to his cards and get their own line in the file; without the answer no Katowice offer shows.
+{
+  const regionOf = o => data.campuses.find(c => c.id === o.campus)?.region;
+  const katOffers = data.offers.filter(o => regionOf(o) === 'katowice');
+  for (const p of personas) {
+    const a0 = p.answers, aK = { ...structuredClone(a0), studyCities: ['Kraków', 'Katowice i okolice'] };
+    const r0 = scoreAll(a0, data), rK = scoreAll(aK, data);
+    const ord = r => JSON.stringify([r.cards.map(c => c.card.id + c.fit.toFixed(3) + c.reachable), r.slots.best.map(c => c.card.id), r.slots.most?.card.id, r.slots.surprise?.card.id, r.slots.quick?.o.offer.id]);
+    ok(ord(r0) === ord(rK), `persona ${p.id}: picking Katowice keeps cards, order and slots`);
+    ok(!r0.cards.some(c => c.offers.some(o => regionOf(o.offer))), `persona ${p.id}: no Katowice offer without the answer`);
+  }
+  const aK = { ...structuredClone(personas[0].answers), studyCities: ['Kraków', 'Katowice i okolice'] }, rK = scoreAll(aK, data);
+  const shown = rK.cards.flatMap(c => c.offers).filter(o => regionOf(o.offer) === 'katowice');
+  ok(shown.length === katOffers.reduce((n, o) => n + o.cards.length, 0), `all ${katOffers.length} Katowice offers are listed under their cards when Katowice is picked`);
+  const mdK = buildMarkdown(aK, rK, sc, '2026-11-21');
+  if (katOffers.length) ok([...rK.slots.best, rK.slots.most, rK.slots.surprise].filter(Boolean).some(c => c.offers.some(o => regionOf(o.offer) && o.check.reachable)) ? mdK.includes('Katowice i okolice: ') : true, 'export has the Katowice line when a shown card has a reachable Katowice offer');
+  ok(JSON.stringify(parseSaved(mdK).answers.studyCities) === JSON.stringify(aK.studyCities), 'studyCities survive save and load');
+  console.log(`cities: ${katOffers.length} offers in Katowice i okolice, on ${new Set(katOffers.flatMap(o => o.cards)).size} cards`);
+}
 
 // v2.5: every activity and situation card has its pictogram.
 for (const a of data.questions.activities) ok(PICTO_IDS.act.includes(a.id), `activity ${a.id} has a pictogram`);

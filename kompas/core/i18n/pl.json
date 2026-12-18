@@ -117,6 +117,7 @@
  "core.export.robust": "Odporność na scenariusze: {list}",
  "core.export.robust_item": "{name}: {level}",
  "core.export.in_krakow": "W Krakowie: {list}",
+ "core.export.in_city": "{city}: {list}",
  "core.export.offer_label": "{name} ({institution})",
  "core.export.abroad": "Za granicą: {list}",
  "core.export.abroad_label": "{name} ({institution}, {city}; {lang})",

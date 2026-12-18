@@ -1,5 +1,5 @@
 // Kompas Studia v4.10.0. Screens, navigation, results, export.
-import { scoreAll, provenStrengths, pathSteps, planFocus, planItems, WHERE, isWhere, proofText, declarationHelp, compareIds, subjectFit, ukraineInResults, estimatePoints, pointOffers, pointSubjects, offerCountry } from '../core/scoring.js';
+import { scoreAll, offerRegion, cityName, studyCities, isHomeOffer, provenStrengths, pathSteps, planFocus, planItems, WHERE, isWhere, proofText, declarationHelp, compareIds, subjectFit, ukraineInResults, estimatePoints, pointOffers, pointSubjects, offerCountry } from '../core/scoring.js';
 import { buildMarkdown, fileName, parseSaved, payLabel, needText } from '../core/export.js';
 import { icon, scenArt, FORCE_ICON } from './icons.js';
 import { storyHtml, storyInit, storyClick } from './story.js';
@@ -15,7 +15,7 @@ let data, A, glossary = [], ukrPage = { lines: [] }, calendar = [], calMine = fa
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const today = () => new Date().toISOString().slice(0, 10);
 const blank = () => ({ lang: getLang(), name: '', certainty: null, direction: null, rozszerzenia: [], jezyki: { pl: 'bardzo dobry' }, sport: '',
-  sort: {}, sortPos: 0, situations: {}, sitPos: 0, sliders: {}, values: [], strengths: [], scenario: null, neededWhere: null, homePlaces: [],
+  sort: {}, sortPos: 0, situations: {}, sitPos: 0, sliders: {}, values: [], strengths: [], scenario: null, neededWhere: null, homePlaces: [], studyCities: ['Kraków'],
   studyLength: null, privateOk: null, startFrom: 'rynek', doubt: null, doubtStrong: false, reflection: {}, canDo: '', plan: null, checks: {}, stars: [], compare: [] });
 
 async function load() {
@@ -24,6 +24,11 @@ async function load() {
     '../core/dimensions.json', '../core/strengths.json', 'data/config.json', 'data/questions.json', 'data/scenarios.json',
     'data/opportunities.json', 'data/db/pl/krakow/offers.json', 'data/db/pl/krakow/campuses.json', 'data/sources.json', 'data/personas.json'
   ].map(get));
+  // v4.11: other Polish cities (config.cities with "db": true), same shape as the Kraków files, same origin: no new network call.
+  for (const city of (config.cities || []).filter(c => c.db && !c.home)) {
+    const [co, cc] = await Promise.all([`data/db/pl/${city.id}/offers.json`, `data/db/pl/${city.id}/campuses.json`].map(p => fetch(p).then(r => (r.ok ? r.json() : [])).catch(() => [])));
+    offers.push(...co); campuses.push(...cc);
+  }
   data = { dimensions, strengths, config, questions, scenarios, opportunities, offers, campuses, sources, personas };
   // Stops, lines and times computed from the Kraków GTFS timetables (kompas/tools/transport.py); optional.
   dataPl = { questions, strengths, dimensions, scenarios, opportunities, offers }; // Polish originals; Ukrainian overlays (studia/i18n/ua/*.json) are laid over them
@@ -728,8 +733,18 @@ function vReach() {
     <div class="chips">${data.questions.neededWhere.map(v => chip(`data-set="neededWhere" data-val="${v}"`, nm('place', v), A.neededWhere === v)).join('')}</div>
     <p>${t('app.reach.home')}</p>
     <div class="chips">${data.questions.homePlaces.map(v => chip(`data-toggle="homePlaces" data-val="${v}"`, nm('place', v), A.homePlaces.includes(v))).join('')}</div>
+    ${studyCityChips()}
     ${abroadCards()}
     <p class="small muted">${t('app.reach.note')}</p>`;
+}
+// v4.11: "Gdzie chcesz studiować?": the home city is always on; other cities show only when they have at least one offer.
+function studyCityChips() {
+  const home = (data.config.cities || []).find(c => c.home)?.name || 'Kraków', picked = studyCities(A, data);
+  const withOffers = new Set(data.offers.map(o => offerRegion(o, data)).filter(Boolean).map(id => cityName(id, data)));
+  const list = (data.questions.studyCities || []).filter(v => v === home || withOffers.has(v));
+  if (list.length < 2) return '';
+  return `<p id="cityq">${t('app.reach.cities')}</p>
+    <div class="chips" role="group" aria-labelledby="cityq">${list.map(v => v === home ? `<button class="chip" disabled aria-pressed="true">${nm('place', v)}</button>` : chip(`data-city="${esc(v)}"`, nm('place', v), picked.includes(v))).join('')}</div>`;
 }
 // v4.2: a country picked in either list (Niemcy, Wielka Brytania) opens a short card: 3 facts, each with its source (opens only on tap).
 // Information only: neither answer changes the results.
@@ -889,12 +904,19 @@ function payHtml(k) {
   return `<span class="pay" aria-label="${t('app.pay.level_aria', { b: b })}"><b>${'$'.repeat(b)}</b><i>${'$'.repeat(3 - b)}</i></span> ${t(PAY_TXT[b])}
     <span class="small muted">${t('app.pay.note', { group: esc(k.pay.group), src: src ? `<a href="${src.url}" target="_blank" rel="noopener">${payLabel(src)}</a>` : 'GUS' })}</span>`;
 }
+// v4.11: offers in other Polish cities, one group per city (order of config.cities); reachable first, ruled-out private ones left out.
+function cityGroups(offers) {
+  return (data.config.cities || []).filter(x => !x.home).map(x => {
+    const mine = offers.filter(o => offerRegion(o.offer, data) === x.id && !o.check.hidden);
+    return { city: x.name, list: [...mine.filter(o => o.check.reachable), ...mine.filter(o => !o.check.reachable)] };
+  }).filter(g => g.list.length);
+}
 function cardHtml(slot, c, open, scenario) {
   const k = c.card;
   const force = data.scenarios.forces.find(f => f.id === k.force);
   const conv = c.paths.length >= 2 ? `<p class="converge">${t('app.card.converge', { n: c.paths.length, list: c.paths.map(p => esc(p.label)).join(', ') })}</p>` : '';
   // v4.3: offers abroad (only when he picked that country) get their own heading after the Polish ones.
-  const abroad = c.offers.filter(o => offerCountry(o.offer, data)), home = c.offers.filter(o => !offerCountry(o.offer, data));
+  const abroad = c.offers.filter(o => offerCountry(o.offer, data)), home = c.offers.filter(o => isHomeOffer(o.offer, data));
   const reach = home.filter(o => o.check.reachable), blocked = home.filter(o => !o.check.reachable && !o.check.hidden), hidden = home.filter(o => o.check.hidden);
   const first = reach[0]?.offer;
   const my = data.scenarios.scenarios.find(x => x.id === A.scenario);
@@ -916,6 +938,7 @@ function cardHtml(slot, c, open, scenario) {
       <dt>${t('app.card.why')}</dt><dd>${esc(k.whyNeeded)}${force ? ` <span class="muted small">(${force.name.toLowerCase()})</span>` : ''}${demand}</dd>
       <dt>${t('app.card.need')}</dt><dd>${need}${k.robustnessNote ? ` <span class="muted small">${esc(k.robustnessNote)}</span>` : ''} <span class="muted small">${t('app.card.need_note')}</span></dd></dl></section>
     <section class="grp"><h4>${t('app.card.in_krakow')}</h4>${reach.map(o => offerHtml(o.offer, o.check)).join('')}${blocked.length ? `<p class="small muted">${t('app.card.blocked')}</p>${blocked.map(o => offerHtml(o.offer, o.check)).join('')}` : ''}${hidden.length ? `<details class="small"><summary>${t('app.card.private', { n: hidden.length })}</summary>${hidden.map(o => offerHtml(o.offer, o.check)).join('')}</details>` : ''}${!home.length ? '<span class="muted">' + t('app.card.no_study') + '</span>' : ''}</section>
+    ${cityGroups(c.offers).map(g => `<section class="grp"><h4>${t('app.card.in_city', { city: nm('place', g.city) })}</h4>${g.list.map(o => offerHtml(o.offer, o.check)).join('')}</section>`).join('')}
     ${abroad.length ? `<section class="grp"><h4>${t('app.card.abroad')}</h4>${abroad.map(o => offerHtml(o.offer, o.check)).join('')}</section>` : ''}
     <section class="grp"><h4>${t('app.card.path')}</h4>${first ? `<ul>${pathSteps(first, campus(first.campus).name).map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
       <p><b>${t('app.card.experiment')}</b> ${esc(k.experiment)}</p></section>
@@ -1725,6 +1748,7 @@ document.addEventListener('click', e => {
   if (d.sport) { tapSport(d.sport); return; }
   if (d.idea) { tapIdea(d.idea, d.val); return; }
   if (d.reproof) { const s = A.strengths.find(x => x.id === d.reproof); if (s) s.proof = ''; focusSel = `[data-where^="${CSS.escape(d.reproof)}|"]`; save(); render(); return; }
+  if (d.city) { const cur = studyCities(A, data); A.studyCities = cur.includes(d.city) ? cur.filter(x => x !== d.city) : [...cur, d.city]; save(); render(); return; }
   if (d.toggle) { const arr = A[d.toggle]; const i = arr.indexOf(d.val); i >= 0 ? arr.splice(i, 1) : arr.push(d.val); save(); render(); return; }
   if (d.lang) { A.jezyki[d.lang] = d.val; save(); render(); return; }
   if (d.sortans !== undefined) { sortAnswer(Number(d.sortans)); return; }
@@ -1786,6 +1810,7 @@ function loadFile(text) {
   for (const k of Object.keys(a.situations || {})) if (!has(data.questions.situations, k)) { delete a.situations[k]; missing.push(t('app.file.missing_situation', { id: k })); }
   a.stars = (Array.isArray(a.stars) ? a.stars : []).filter(id => has(data.offers, id) || (missing.push(t('app.file.missing_star', { id: id })), false));
   a.compare = (Array.isArray(a.compare) ? a.compare : []).filter(id => a.stars.includes(id));
+  a.studyCities = Array.isArray(obj.answers.studyCities) ? [...new Set(['Kraków', ...obj.answers.studyCities.filter(v => (data.questions.studyCities || []).includes(v))])] : ['Kraków']; // v4.11; old files: Kraków only
   // v4.0: expected matura % (only known subjects, levels p/r, whole numbers 0–100); old files have none.
   if (a.expected && typeof a.expected === 'object') {
     const ex = {};

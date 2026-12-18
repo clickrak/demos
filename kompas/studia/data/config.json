@@ -73,5 +73,29 @@
  "languageSubjects": [
   "angielski",
   "niemiecki"
+ ],
+ "cities": [
+  {
+   "id": "krakow",
+   "name": "Kraków",
+   "home": true
+  },
+  {
+   "id": "katowice",
+   "name": "Katowice i okolice",
+   "db": true
+  },
+  {
+   "id": "warszawa",
+   "name": "Warszawa"
+  },
+  {
+   "id": "wroclaw",
+   "name": "Wrocław"
+  },
+  {
+   "id": "poznan",
+   "name": "Poznań"
+  }
  ]
 }

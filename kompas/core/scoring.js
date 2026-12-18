@@ -217,7 +217,16 @@ export function checkOffer(offer, answers, config) {
 export const offerCountry = (offer, data) => (data.campuses || []).find(c => c.id === offer.campus)?.country || null;
 // v4.3: an offer abroad is listed only when he picked that country (where he is needed, or where he wants to live)
 // or "Europa i świat". Offers in Poland always pass.
+// v4.11: offers in another Polish city (folder studia/data/db/pl/<city>, campus `region`) show only when he picked that city
+// under "Gdzie chcesz studiować?". Old files and test kids have no studyCities: only the home city (Kraków).
+export const offerRegion = (offer, data) => (data.campuses || []).find(c => c.id === offer.campus)?.region || null;
+export const cityName = (id, data) => (data.config?.cities || []).find(c => c.id === id)?.name || id;
+export const studyCities = (answers, data) => (Array.isArray(answers.studyCities) ? answers.studyCities : [(data.config?.cities || []).find(c => c.home)?.name || 'Kraków']);
+// An offer in the home city or one outside the city list (Gdańsk, Rzeszów, abroad): the old rules. Only these count for scoring.
+export const isHomeOffer = (offer, data) => !offerCountry(offer, data) && !offerRegion(offer, data);
 export function placeOk(offer, answers, data) {
+  const region = offerRegion(offer, data);
+  if (region) return studyCities(answers, data).includes(cityName(region, data));
   const country = offerCountry(offer, data);
   if (!country) return true;
   return answers.neededWhere === country || answers.neededWhere === 'Europa i świat' || (answers.homePlaces || []).includes(country);
@@ -229,8 +238,8 @@ export function scoreAll(answers, data) {
     const f = fitCard(profile, card, answers, data);
     const offers = data.offers.filter(o => o.cards.includes(card.id) && placeOk(o, answers, data)).map(o => ({ offer: o, check: checkOffer(o, answers, data.config) }));
     const paths = pathsTo(card, profile, answers, data);
-    // Offers abroad never change whether a card is reachable, so card order and slots stay the same (v4.3).
-    const home = offers.filter(o => !offerCountry(o.offer, data));
+    // Offers abroad (v4.3) and in other cities (v4.11) never change whether a card is reachable, so card order and slots stay the same.
+    const home = offers.filter(o => isHomeOffer(o.offer, data));
     return {
       card, ...f, band: band(f.fit, data.config), paths,
       strengthsUsed: paths.filter(p => p.kind === 'strength'),
@@ -277,7 +286,7 @@ export function makeSlots(cards, profile, answers, data) {
   if (most) used.add(most.card.id);
 
   const quick = cards
-    .flatMap(c => c.offers.filter(o => o.offer.firstJob && o.offer.durationYears <= data.config.quickStartMaxYears && o.check.reachable).map(o => ({ c, o })))
+    .flatMap(c => c.offers.filter(o => !offerRegion(o.offer, data) && o.offer.firstJob && o.offer.durationYears <= data.config.quickStartMaxYears && o.check.reachable).map(o => ({ c, o })))
     .sort((x, y) => (y.c.fit - x.c.fit) || (x.o.offer.durationYears - y.o.offer.durationYears))[0] || null;
 
   const bestClusters = new Set(best.map(c => c.card.cluster));

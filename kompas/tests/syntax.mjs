@@ -21,6 +21,10 @@ for (const f of files.filter(f => f.endsWith('.json'))) {
   try { json[f.slice(root.length)] = JSON.parse(readFileSync(f, 'utf8')); } catch (e) { fail(`${f.slice(root.length)} is not valid JSON: ${e.message}`); }
 }
 
+// v4.11: study offers and campuses of all cities (Kraków + config.cities with "db": true), as the app loads them.
+const CITY_IDS = ['krakow', ...((json['studia/data/config.json'] || {}).cities || []).filter(c => c.db && !c.home).map(c => c.id)];
+const OFFERS = CITY_IDS.flatMap(id => json[`studia/data/db/pl/${id}/offers.json`] || []);
+const CAMPUSES = CITY_IDS.flatMap(id => json[`studia/data/db/pl/${id}/campuses.json`] || []);
 const ids = list => new Set((list || []).map(x => x.id));
 const refs = (what, wanted, known) => { for (const id of wanted) if (id && !known.has(id)) fail(`${what}: unknown id "${id}"`); };
 { // Studia
@@ -32,7 +36,7 @@ const refs = (what, wanted, known) => { for (const id of wanted) if (id && !know
   refs('studia force source', (sc.forces || []).map(f => f.sourceId), src);
   refs('studia card strength', cards.flatMap(c => c.strengths || []), str);
   for (const c of cards) if (!c.force) fail(`studia card "${c.id}" has no force`);
-  const offers = json['studia/data/db/pl/krakow/offers.json'] || [];
+  const offers = OFFERS;
   refs('studia offer source', offers.map(o => o.sourceId), src);
   for (const o of offers) if (o.url !== undefined && !/^https?:\/\//.test(o.url)) fail(`studia offer "${o.id}": url must be http(s)`); // v2.7: official page per offer
   { // v4.0: points estimate rules. Every points.rule exists, every AGH offer with a threshold has points, rule sources are known.
@@ -78,7 +82,7 @@ const refs = (what, wanted, known) => { for (const id of wanted) if (id && !know
     if (u.partner !== undefined && (typeof u.partner !== 'string' || !u.partner.trim())) fail(`studia offer "${o.id}": ukraine.partner must be text`);
   }
   { // v4.3: offers abroad. A campus `country` is a value of neededWhere; its offers carry teachLang, cost, url, source and a note-only requires.
-    const camps = json['studia/data/db/pl/krakow/campuses.json'] || [], places = json['studia/data/questions.json']?.neededWhere || [];
+    const camps = CAMPUSES, places = json['studia/data/questions.json']?.neededWhere || [];
     for (const c of camps) if (c.country !== undefined && (!places.includes(c.country) || !c.outside || !c.city)) fail(`studia campus "${c.id}": country must be a neededWhere value, with outside and city`);
     for (const o of offers) {
       if (o.teachLang !== undefined && !['de', 'en'].includes(o.teachLang)) fail(`studia offer "${o.id}": teachLang must be de or en`);
@@ -88,8 +92,31 @@ const refs = (what, wanted, known) => { for (const id of wanted) if (id && !know
       if (Object.keys(o.requires || {}).join() !== 'note' || !o.requires.note.trim()) fail(`studia offer "${o.id}": an offer abroad must have requires with only note`);
     }
   }
+  { // v4.11: cities. config.cities: one home city; each city name is a studyCities value; a city with "db" has its folder.
+    // A campus with `region` is a city id with "db", has outside and city (the real town); its offers carry url and sourceId.
+    // Offer and campus ids are unique across all cities; offers of a city folder use campuses of that city.
+    const cfgC = (json['studia/data/config.json'] || {}).cities || [], sc = json['studia/data/questions.json']?.studyCities || [];
+    if (cfgC.filter(c => c.home).length !== 1) fail('studia config.cities: exactly one home city');
+    for (const c of cfgC) {
+      if (!sc.includes(c.name)) fail(`studia city "${c.id}": name must be a studyCities value`);
+      if (c.db && (!Array.isArray(json[`studia/data/db/pl/${c.id}/offers.json`]) || !Array.isArray(json[`studia/data/db/pl/${c.id}/campuses.json`]))) fail(`studia city "${c.id}": db/pl/${c.id}/offers.json and campuses.json must exist`);
+    }
+    for (const v of sc) if (!cfgC.some(c => c.name === v)) fail(`studia studyCities "${v}" is not in config.cities`);
+    const dbIds = cfgC.filter(c => c.db && !c.home).map(c => c.id);
+    for (const [k, list] of [['offer', OFFERS], ['campus', CAMPUSES]]) { const seen = new Set(); for (const x of list) { if (seen.has(x.id)) fail(`studia ${k} "${x.id}" twice across cities`); seen.add(x.id); } }
+    for (const c of CAMPUSES) if (c.region !== undefined && (!dbIds.includes(c.region) || !c.outside || !c.city)) fail(`studia campus "${c.id}": region must be a city id with db, with outside and city`);
+    for (const id of dbIds) {
+      const camps = json[`studia/data/db/pl/${id}/campuses.json`] || [];
+      for (const c of camps) if (c.region !== id) fail(`studia campus "${c.id}" in folder ${id} must have region "${id}"`);
+      for (const o of json[`studia/data/db/pl/${id}/offers.json`] || []) {
+        if (!camps.some(c => c.id === o.campus)) fail(`studia offer "${o.id}" in folder ${id}: campus must be in the same folder`);
+        if (!/^https?:\/\//.test(o.url || '') || !src.has(o.sourceId)) fail(`studia offer "${o.id}" in folder ${id}: needs url and a known sourceId`);
+        if (!(o.durationYears > 0) || !o.level || !o.institution || !Array.isArray(o.cards) || !o.cards.length) fail(`studia offer "${o.id}": needs level, durationYears, institution and cards`);
+      }
+    }
+  }
   { // v4.4: calendar 2027. Known kind; an ISO date, or dateFrom <= dateTo, or status nieogloszone with no date; campus and source resolve.
-    const cal = json['studia/data/calendar.json'], camps = json['studia/data/db/pl/krakow/campuses.json'] || [], srcs = json['studia/data/sources.json'] || [];
+    const cal = json['studia/data/calendar.json'], camps = CAMPUSES, srcs = json['studia/data/sources.json'] || [];
     const KINDS = ['deklaracja', 'matura-start', 'matura-end', 'matura-ustne', 'matura-wyniki', 'rekrutacja', 'dzien-otwarty'], iso = d => /^\d{4}-\d{2}-\d{2}$/.test(d || '') && !isNaN(Date.parse(d));
     if (!cal || !Array.isArray(cal.entries) || !cal.entries.length) fail('studia calendar.json: entries missing');
     const seen = new Set();
@@ -246,7 +273,7 @@ for (const lg of ['ua', 'en']) { // Overlays of the data texts (v3.3, English v3
     for (const x of q.situations || []) cover(`situation ${x.id} answer`, x.answers, (oq.situations || []).find(o => o.id === x.id)?.answers, ['text']);
     for (const k of ['certainty', 'studyLength', 'privateOk']) cover(k, q[k], oq[k], ['label']);
     cover('doubt', q.doubts, oq.doubts, ['label', 'card']);
-    for (const pl of [...(q.neededWhere || []), ...(q.homePlaces || [])]) bad(`place "${pl}"`, oq.placeNames?.[pl]);
+    for (const pl of [...(q.neededWhere || []), ...(q.homePlaces || []), ...(q.studyCities || [])]) bad(`place "${pl}"`, oq.placeNames?.[pl]);
     cover('language', q.languages, oq.languages, ['name']); cover('reflection', q.reflection, oq.reflection, ['text', 'ideas']);
     for (const sub of q.subjects || []) bad(`subject "${sub}"`, oq.subjectNames?.[sub]);
     cover('strength', str, os, ['name', 'example']);
@@ -263,7 +290,7 @@ for (const lg of ['ua', 'en']) { // Overlays of the data texts (v3.3, English v3
   if (lg === 'ua') {
     if (!oo) fail('overlay: studia/i18n/ua/opportunities.json must exist');
     else {
-      const insts = [...new Set((json['studia/data/db/pl/krakow/offers.json'] || []).map(o => o.institution).filter(Boolean))].sort((a, b) => b.length - a.length);
+      const insts = [...new Set((OFFERS).map(o => o.institution).filter(Boolean))].sort((a, b) => b.length - a.length);
       const strip = v => insts.reduce((x, n) => x.split(n).join(''), String(v));
       const textF = ['name', 'roles', 'whoYouHelp', 'whatYouGet', 'whyNeeded', 'dayInLife', 'growth', 'experiment'];
       const m = new Map(oo.map(x => [x.id, x])), nums = v => (String(v).match(/\d+/g) || []).sort().join(',');
@@ -286,7 +313,7 @@ for (const lg of ['ua', 'en']) { // Overlays of the data texts (v3.3, English v3
   }
 }
 { // Offers (v3.6): Ukrainian only (studia/i18n/ua/offers.json); English keeps the Polish offers. University names stay Polish.
-  const offs = json['studia/data/db/pl/krakow/offers.json'] || [], ou = json['studia/i18n/ua/offers.json'], lv = json['studia/i18n/ua/questions.json']?.levelNames || {};
+  const offs = OFFERS, ou = json['studia/i18n/ua/offers.json'], lv = json['studia/i18n/ua/questions.json']?.levelNames || {};
   if (json['studia/i18n/en/offers.json']) fail('overlay: studia/i18n/en/offers.json must not exist (offers stay Polish in English)');
   if (!ou) fail('overlay: studia/i18n/ua/offers.json must exist');
   else {

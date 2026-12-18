@@ -2,6 +2,7 @@
 // Builds the markdown export and the scoring result for every test kid and compares hashes with tests/snapshots/pl-export.json.
 // While texts move into i18n files, the Polish output must stay identical.
 import './_i18n.mjs';
+import { allOffers, allCampuses } from './_data.mjs';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { scoreAll, declarationHelp } from '../core/scoring.js';
@@ -11,7 +12,7 @@ const j = p => JSON.parse(readFileSync(new URL(p, import.meta.url)));
 const data = {
   dimensions: j('../core/dimensions.json'), strengths: j('../core/strengths.json'), config: j('../studia/data/config.json'),
   questions: j('../studia/data/questions.json'), opportunities: j('../studia/data/opportunities.json'),
-  offers: j('../studia/data/db/pl/krakow/offers.json'), campuses: j('../studia/data/db/pl/krakow/campuses.json'),
+  offers: allOffers(), campuses: allCampuses(),
   sources: j('../studia/data/sources.json'), scenarios: j('../studia/data/scenarios.json')
 };
 // The version numbers are replaced by fixed text, so a version bump does not break the snapshot (v3.5 V0).

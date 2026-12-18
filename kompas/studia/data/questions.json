@@ -473,6 +473,13 @@
   "Europa",
   "trudno powiedzieć"
  ],
+ "studyCities": [
+  "Kraków",
+  "Katowice i okolice",
+  "Warszawa",
+  "Wrocław",
+  "Poznań"
+ ],
  "studyLength": [
   {
    "id": "krotko",

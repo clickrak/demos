@@ -7,6 +7,7 @@
 // Short pieces are found too: a part equal to a Polish dictionary text that has another text in ua/en, and Polish month names.
 // Also a round trip: parseSaved(the ua or en file) gives back the kid's answers. Exit 1 on a leak or a failed round trip.
 import './_i18n.mjs';
+import { allOffers, allCampuses } from './_data.mjs';
 import { readFileSync, existsSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { setLang, setNames } from '../core/i18n.js';
@@ -19,7 +20,7 @@ const jo = p => existsSync(new URL(p, import.meta.url)) ? j(p) : null;
 const base = {
   dimensions: j('../core/dimensions.json'), strengths: j('../core/strengths.json'), config: j('../studia/data/config.json'),
   questions: j('../studia/data/questions.json'), opportunities: j('../studia/data/opportunities.json'),
-  offers: j('../studia/data/db/pl/krakow/offers.json'), campuses: j('../studia/data/db/pl/krakow/campuses.json'),
+  offers: allOffers(), campuses: allCampuses(),
   sources: j('../studia/data/sources.json'), scenarios: j('../studia/data/scenarios.json')
 };
 const KINDS = ['questions', 'strengths', 'dimensions', 'scenarios', 'opportunities', 'offers'];
