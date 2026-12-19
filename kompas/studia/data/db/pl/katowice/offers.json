@@ -460,7 +460,8 @@
   },
   "status": "sourced",
   "sourceId": "pols-informatyka-2027",
-  "url": "https://rekrutacja.polsl.pl/kierunek/informatykaogolno/"
+  "url": "https://rekrutacja.polsl.pl/kierunek/informatykaogolno/",
+  "next": "praca w firmach, które tworzą systemy informatyczne, np. programista, administrator baz danych, analityk danych"
  },
  {
   "id": "pols-automatyka",
@@ -489,7 +490,8 @@
   },
   "status": "sourced",
   "sourceId": "pols-automatyka-2027",
-  "url": "https://rekrutacja.polsl.pl/kierunek/automatykairobotyk/"
+  "url": "https://rekrutacja.polsl.pl/kierunek/automatykairobotyk/",
+  "next": "praca w firmach, które projektują albo używają automatyki i układów sterowania, albo w ośrodkach badawczych"
  },
  {
   "id": "pols-architektura",
@@ -544,7 +546,8 @@
   },
   "status": "sourced",
   "sourceId": "pols-energetyka-2027",
-  "url": "https://rekrutacja.polsl.pl/kierunek/energetykarie/"
+  "url": "https://rekrutacja.polsl.pl/kierunek/energetykarie/",
+  "next": "praca w elektrowniach, elektrociepłowniach, zakładach przemysłowych albo biurach projektowych"
  },
  {
   "id": "pols-inzynieria-biomedyczna",
@@ -573,7 +576,8 @@
   },
   "status": "sourced",
   "sourceId": "pols-inzynieria-biomedyczna-2027",
-  "url": "https://rekrutacja.polsl.pl/kierunek/inzynieriabiomedyczna/"
+  "url": "https://rekrutacja.polsl.pl/kierunek/inzynieriabiomedyczna/",
+  "next": "praca np. przy medycznych systemach informatycznych, sprzęcie medycznym albo własny start-up"
  },
  {
   "id": "us-geografia",
