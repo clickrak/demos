@@ -36,10 +36,27 @@ put('uniaugsburg-bwl imperial-ekonomia','ECO')
 put('uken-stosunki-miedzynarodowe lse-stosunki lmu-psychologia uoe-psychologia','PSY')  # v4.6: twins of uj-stosunki-miedzynarodowe and uj-psychologia
 put('uniaugsburg-media','MEDIA')  # v4.6
 put('uken-bezpieczenstwo uj-bezpieczenstwo sapsp-pozarnictwo','SEC')
+# v4.12: Katowice i okolice (and later cities). Their offers get a column of their own; the Studia level stays counted from Kraków.
+put('sum-lekarski sum-fizjoterapia sum-pielegniarstwo sum-ratownictwo sum-dietetyka sum-farmacja','MED')
+put('us-psychologia','PSY')
+put('us-pedagogika','EDU')
+put('ue-kat-informatyka pols-informatyka','INF')
+put('pols-transport pols-inzynieria-materialowa pols-automatyka pols-energetyka pols-inzynieria-biomedyczna','ENG')
+put('pols-architektura us-geografia','BUD')
+put('us-chemia','SCI')
+put('ue-kat-finanse-i-rachunkowosc','ECO')
+put('us-prawo','LAW')
+put('us-filologia-angielska','LNG')
+put('us-historia-sztuki','HUM')
+put('us-dziennikarstwo','MEDIA')
 for o in off:
     if o.get('field'): S[o['id']]=o['field']
 miss=[o['id'] for o in off if o['id'] not in S]; assert not miss,miss
 sc=collections.Counter(S[o['id']] for o in off)
+CITIES=[c for c in json.load(open(R+'studia/data/config.json')).get('cities',[]) if c.get('db')]
+city_off={c['name']:json.load(open(R+f"studia/data/db/pl/{c['id']}/offers.json")) for c in CITIES}
+miss=[o['id'] for os_ in city_off.values() for o in os_ if o['id'] not in S and not o.get('field')]; assert not miss,('map these city offers with put(...)',miss)
+city_sc={n:collections.Counter(o.get('field') or S[o['id']] for o in os_) for n,os_ in city_off.items()}
 # own Studia cards by axis
 S_card={'MED':['medycyna','pielegniarstwo','rehabilitacja','farmacja','zywienie'],'PSY':['psychologia','ue','ukraina','spoleczenstwo'],'EDU':['mowa','edukacja'],'INF':['software','cyber','dane-medyczne'],
 'ENG':['energetyka','atom','automatyka','inz-biomed','lotnictwo','mechanika'],'BUD':['architektura','geografia'],'SCI':['laboratorium','nauka'],'BIO':['woda','morze','weterynaria'],'ECO':['finanse','handel','logistyka'],'LAW':['prawo'],'LNG':['jezyki'],'HUM':['historia-sztuki','historia'],
@@ -101,12 +118,13 @@ for k,name in AX:
     sn=sc.get(k,0); ln=L.get(k,0)
     sl=level(sn,S_card[k],8,is_shared=(k in sharedS)); ll=level(ln,L_card[k],15,is_shared=(k in shared))
     out.append(dict(k=k,name=name,studia_n=sn,studia_cards=S_card[k],studia_level=sl,liceum_n=ln,liceum_cards=L_card[k],liceum_level=ll))
-print(f'Kompas coverage radar. Studia: {len(off)} offers, {len(json.load(open(R+'studia/data/opportunities.json')))} cards. Liceum: {Lcls} classes (technikum {Ltech}), {len(json.load(open(R+'liceum/data/opportunities.json')))} directions.')
+print(f'Kompas coverage radar. Studia: {len(off)} offers in Kraków'+''.join(f', {len(v)} in {n}' for n,v in city_off.items())+f', {len(json.load(open(R+'studia/data/opportunities.json')))} cards. Liceum: {Lcls} classes (technikum {Ltech}), {len(json.load(open(R+'liceum/data/opportunities.json')))} directions.')
 print('Level: 0 none | 1 data rows only, no own direction | 2 shared or thin direction | 3 own direction + 3 or more items | 4 own direction + 8+ programmes / 15+ classes')
 print()
-print('| Field | Studia items | Studia level | Liceum items | Liceum level |')
-print('|---|---|---|---|---|')
-for o in out: print(f"| {o['name']} | {o['studia_n']} | {o['studia_level']} | {o['liceum_n']} | {o['liceum_level']} |")
+cn=list(city_off)
+print('| Field | Studia items (Kraków) | '+''.join(f'{n} items | ' for n in cn)+'Studia level | Liceum items | Liceum level |')
+print('|---|---|'+'---|'*len(cn)+'---|---|---|')
+for o in out: print(f"| {o['name']} | {o['studia_n']} | "+''.join(f"{city_sc[n].get(o['k'],0)} | " for n in cn)+f"{o['studia_level']} | {o['liceum_n']} | {o['liceum_level']} |")
 low=[o['name'] for o in out if min(o['studia_level'],o['liceum_level'])<3]
 print()
 print('Below level 3 in at least one app:',', '.join(low))
