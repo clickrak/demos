@@ -1472,11 +1472,15 @@ Liceum has its own roadmap (Part 1); do not touch Liceum work here, but reuse sh
 ### Major goals
 
 Set by the weekend review task (it writes this list; planners keep it and plan minors toward the current goal).
-- **Weekend review 19 Dec 2026: new v5.0 proposal written below ("v5.0 main improvements: weekend review 19 Dec 2026"), PROPOSAL, NOT YET AGREED.**
-  Sent to Szymon with 7 questions (München, private universities, travel times outside Kraków, v5.0 content). Until he answers, the 18 Dec goal
-  below and the release table v4.12–v4.21 stay active, unchanged. The 12 Dec proposal is replaced.
-- Weekend review 12 Dec 2026: v5.0 proposal written below (not yet agreed; replaced by the 19 Dec proposal).
-- **Current goal (Szymon, 18 Dec 2026, 22:00): more cities, then usability and graphics. Translations are done for now.** City order:
+- **Current goal: v5.0 = "four cities you can compare" (AGREED by Szymon in the weekend review, 19 Dec 2026).** Szymon: "plan is good, if
+  private offers are covered in Kraków and Katowice. If not, do it first before other towns." Check at review: **they are not covered**
+  (Kraków has only 4 private offers, all Uniwersytet Andrzeja Frycza Modrzewskiego medical courses; the Ignatianum offer has no `private`
+  flag; Katowice i okolice has 0 private offers). So **two private releases come before Warszawa**: v4.13 private Kraków, v4.14 private
+  Katowice i okolice. New release order v4.12–v4.21 in "Cities, usability and graphics" (table replaced 19 Dec). v5.0 = Kraków, Katowice
+  i okolice (public + private), Warszawa, Wrocław live with the city filter and travel times from Kraków. Poznań, Graphics 2, München
+  round 2 (still waits for his yes) and private offers in Warszawa/Wrocław go to v6.0. Details: "v5.0 main improvements: weekend review 19 Dec 2026".
+- Weekend review 12 Dec 2026: v5.0 proposal written below (not yet agreed; replaced by the agreed 19 Dec goals).
+- **Previous goal, kept as the base of the 19 Dec order (Szymon, 18 Dec 2026, 22:00): more cities, then usability and graphics. Translations are done for now.** City order:
   Katowice and surroundings → Warszawa → Wrocław → Poznań, then München round 2 only if he confirms. Usability and graphics releases go between the city releases.
   **Addon 22:10: Katowice and surroundings (GZM) come first, before Warszawa.** Releases v4.11–v4.21, see "Cities, usability and graphics" at the end of Part 3. UJ thresholds are parked until the UJ results files
   are in `kompas/tools/`. The v5.0 proposal of 12 Dec is replaced by this goal (its items 7 "more cities" and 9 "Aleks test" stay welcome).
@@ -1571,11 +1575,13 @@ Set by the weekend review task (it writes this list; planners keep it and plan m
 
 **For v4.0 (set by Szymon 24 Nov 2026):** exact thresholds (item 5, SD5 UJ and UJ CM), GUS 2024 pay (item 6 and ST5), the points estimate (item 8).
 
-#### v5.0 main improvements: weekend review 19 Dec 2026 (PROPOSAL, NOT YET AGREED)
+#### v5.0 main improvements: weekend review 19 Dec 2026 (AGREED 19 Dec 2026)
 
-> **Proposal, not yet agreed.** Sent to Szymon on 19 Dec 2026 (scheduled review) with 7 questions; no answer yet. The active goal stays
-> Szymon's 18 Dec plan (cities, usability, graphics; release table v4.12–v4.21 in "Cities, usability and graphics"). Planners do not
-> change the order because of this list. Items 7 and 8 and München round 2 are NEW and wait for his yes.
+> **Agreed.** Szymon answered on 19 Dec 2026: "plan is good, if private offers are covered in Kraków and Katowice. If not, do it first
+> before other towns." Private offers are not covered (see Major goals), so item 8 is **narrowed to Kraków and Katowice i okolice and moved
+> up, before Warszawa** (v4.13, v4.14). Private universities in Warszawa and Wrocław: v6.0. Not answered, so the plan's own reading stays:
+> München round 2 is v6.0 and still needs his yes (v4.20 München slot removed); item 7 travel times = train or bus time **from Kraków**
+> to each city (option a), computed offline from official timetables. The release order is in "Cities, usability and graphics".
 
 State at review: `appVersion` 4.11.0 (next major v5.0). Offers per city: **Kraków ~132 offers on 42 of 42 cards** (+13 outside Kraków:
 abroad 11, Gdańsk 1, Rzeszów 1); **Katowice i okolice 9 offers on 9 of 42 cards** (edukacja, finanse, historia-sztuki, logistyka,
@@ -1591,12 +1597,16 @@ No UJ results in `kompas/tools/` (UJ thresholds stay parked).
 6. Wrocław ~25 offers (= v4.17). Data · L · Sonnet + Opus
 7. **NEW:** travel times outside Kraków (e.g. train time from Kraków to Katowice, computed offline, no new network call). Functionality · M · Opus
 8. **NEW:** private universities in Katowice and Warsaw (WSB, SWPS, Koźmiński …) with a "niepubliczna · płatna" badge. Data · M · Sonnet
+   **Agreed form (19 Dec):** private offers in **Kraków and Katowice i okolice first, before any other town** (= v4.13, v4.14). The app already
+   has `private: true`, `cost`, the `privateOk` question and the "płatne" flag (`core/scoring.js` line 207), so these are data releases.
 9. Poznań ~25 offers (= v4.19). Data · L · Sonnet + Opus
 10. Aleks test round with cities (fits / does not fit, fixes). UI · S · Opus (needs Aleks)
 
-Proposed split. **This week (20–26 Dec):** 1 → 2 → 3 (part 1) → 4 (same as table v4.12–v4.15). **Next week (27 Dec–2 Jan):** 3 (part 2) → 6 → 5 → 7.
-**v5.0 = "four cities you can compare"**: Kraków, Katowice i okolice, Warszawa, Wrocław live with the city filter (items 1–7; 10 if Aleks has time).
-**v6.0:** 9 Poznań, München round 2, 8 private universities (if he wants them).
+~~Proposed split~~ (replaced). **Agreed order (19 Dec):** **this week (20–26 Dec):** 1 (Katowice part 2, v4.12) → 8 Kraków private (v4.13)
+→ 8 Katowice private (v4.14) → 2 usability (v4.15). **Next week (27 Dec–2 Jan):** 3 Warszawa (v4.16, v4.18) → 4 graphics (v4.17) → 6 Wrocław
+(v4.19) → 5 choosing between cities (v4.20) → 7 travel from Kraków (v4.21).
+**v5.0 = "four cities you can compare"**: Kraków and Katowice i okolice (public + private), Warszawa, Wrocław, with the city filter and travel
+times from Kraków (items 1–8; 10 if Aleks has time). **v6.0:** 9 Poznań, Graphics 2, private offers in Warszawa and Wrocław, München round 2 (only with his yes).
 
 **Questions sent to Szymon (19 Dec):** (1) top items; (2) what to drop; (3) is the split fine; (4) München round 2 yes/no;
 (5) private universities in Katowice and Warsaw yes/no; (6) travel times outside Kraków: train from Kraków / local / both / none;
@@ -1716,16 +1726,18 @@ fits the focus, take the first "next week" item that does.
 | **v4.9** (was v4.8, v4.7, v4.6, v4.5, v4.4, v4.2) | Major, part 3: GUS pay (6) | GUS 2024 pay for the 25 cards on `gus-2020` and the 12 without pay, then delete `gus-2020` (ST5) | Opus + Sonnet (ua group names) | **done 17 Dec 2026 (4.9.0)**, interactive session with Szymon: Table 5 read from Szymon's Google Sheet copy of the GUS XLSX, saved as `tools/gus_pay_2024.tsv`; 42 of 42 cards on `gus-2024`; 9 old cards moved up a band; nothing moved |
 | **v4.10** | Translation check 2: the saved file in UA and EN (Szymon's top priority; machine part of v5.0 proposal item 5) | Export leak test for all 30 test kids in ua and en; fit band in the file through `t()`; other Polish lines in the file (≤ 30 strings); the file saved in ua/en loads back; one test kid with Germany and an UEK offer for `i18n_leaks.py`; Polish file unchanged (planned 17 Dec 2026, see "v4.10 tasks (Translation check 2)") | Opus + Sonnet (strings) | **done 17 Dec 2026 (4.10.0)**: `tests/i18n_export.mjs` (30 kids, ua/en, round trip); 3 leaks in the file fixed (band, resilience level, declaration date), the last two also on the screens; no Sonnet call needed (7 keys copy existing texts); E3 extra file from kid B (not kid 0); nothing moved |
 | **v4.11** | Cities 1: foundation + Katowice part 1 (set by Szymon 18 Dec 2026, 22:00; Katowice added before Warsaw at 22:10) | City folders and loader, `studyCities` chips ("Gdzie chcesz studiować?"), offers grouped by city, scoring from Kraków only; ~12 offers in Katowice (UŚ, UE Katowice, SUM, Politechnika Śląska) (see "Cities, usability and graphics") | Opus + Sonnet | **done 18 Dec 2026 (4.11.0)**: city structure, `studyCities` chips, grouping by city; 9 Katowice offers (UŚ 5, UE Katowice 2, Politechnika Śląska 2); 3 SUM offers moved to v4.12 (course length not on an open official page) |
-| v4.12 | Cities 2: Katowice and surroundings part 2 | the 3 SUM offers moved from v4.11 (lekarski, fizjoterapia, pielęgniarstwo) + ~20 more offers in the GZM metropolis: Gliwice (Politechnika Śląska), Zabrze and Sosnowiec (SUM), Sosnowiec and Chorzów (UŚ), AWF and ASP Katowice; radar column per city | Sonnet + Opus | planned (outline) |
-| v4.13 | Usability 1 | Click-through audit at 375 px, fix the top 5 (U-A list) | Opus | planned (outline) |
-| v4.14 | Cities 3: Warszawa part 1 | ~15 offers (UW, PW, SGH, WUM) | Sonnet + Opus | planned (outline) |
-| v4.15 | Graphics 1 | City line drawings on chips and headings; Gemini brief R04 | Opus | planned (outline) |
-| v4.16 | Cities 4: Warszawa part 2 | ~20 more Warsaw offers | Sonnet + Opus | planned (outline) |
-| v4.17 | Cities 5: Wrocław | ~25 offers (UWr, PWr, UEW, UMW, UPWr) | Sonnet + Opus | planned (outline) |
-| v4.18 | Usability 2: choosing between cities | City filter, city in compare and calendar, rest of U-A | Opus | planned (outline) |
-| v4.19 | Cities 6: Poznań | ~25 offers (UAM, PP, UEP, UMP, UPP) | Sonnet + Opus | planned (outline) |
-| v4.20 | München round 2 (only if Szymon confirms; else Graphics 2 moves up) | More TUM, LMU, HM offers for the top cards | Sonnet + Opus | waits for Szymon |
-| v4.21 | Graphics 2 | Gemini R04 if back, else SVG polish of road and compass | Opus | planned (outline) |
+| v4.12 | Cities 2: Katowice and surroundings part 2 | the 3 SUM offers moved from v4.11 (lekarski, fizjoterapia, pielęgniarstwo) + ~20 more public offers in the GZM metropolis; radar column per city | Sonnet + Opus | planned (outline) |
+| v4.13 | Private 1: Kraków (weekend review 19 Dec) | ~12–15 private offers in Kraków (UAFM beyond medicine, Ignatianum with `private`, WSE Tischner, WSZiB …) | Sonnet + Opus | planned (outline) |
+| v4.14 | Private 2: Katowice i okolice | ~10–12 private offers in the GZM area (SWPS Katowice, Akademia WSB, Akademia Śląska, WSTI, GWSH …) | Sonnet + Opus | planned (outline) |
+| v4.15 | Usability 1 | Click-through audit at 375 px, fix the top 5 (U-A list) | Opus | planned (outline) |
+| v4.16 | Cities 3: Warszawa part 1 | ~15 public offers (UW, PW, SGH, WUM) | Sonnet + Opus | planned (outline) |
+| v4.17 | Graphics 1 | City line drawings on chips and headings; Gemini brief R04 | Opus | planned (outline) |
+| v4.18 | Cities 4: Warszawa part 2 | ~20 more Warsaw public offers | Sonnet + Opus | planned (outline) |
+| v4.19 | Cities 5: Wrocław | ~25 public offers (UWr, PWr, UEW, UMW, UPWr) | Sonnet + Opus | planned (outline) |
+| v4.20 | Usability 2: choosing between cities | City filter, city in compare and calendar, rest of U-A | Opus | planned (outline) |
+| v4.21 | Travel from Kraków | "z Krakowa: pociągiem ok. X min" per city, computed offline; softer Katowice campus line | Opus | planned (outline) |
+| v5.0 | Review: four cities you can compare | Coverage per city, private flag test, weekend review | Opus | planned |
+| v6.0 (later) | Poznań, Graphics 2, private Warszawa/Wrocław, München round 2 (only with Szymon's yes) | see "v5.0 main improvements: weekend review 19 Dec 2026" | — | later |
 | parked (was v4.12, v4.11, v4.10, v4.9, v4.8, v4.7, v4.6, v4.5, v4.3) | Major, part 4: UJ thresholds (5) | UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable. Needs the official UJ results saved in `kompas/tools/` | Opus + Sonnet | split from v4.1 on 6 Dec 2026; renumbered v4.2 → v4.3 the same night (Plan B) (UJ pages do not open for the night runs); renumbered v4.11 → v4.12 on 18 Dec 2026; **parked 18 Dec 2026** (Szymon: cities, usability, graphics first): slotted next only when the UJ results are in `kompas/tools/` |
 
 ### v2.0 tasks (Data, planned 19 Nov 2026)
@@ -4299,17 +4311,24 @@ https://www.otouczelnie.pl/artykul/291/Drzwi-otwarte-na-uczelniach-2027.
 | Release | Topic | Content | Agent |
 |---|---|---|---|
 | v4.11 | Cities 1: foundation + Katowice part 1 | City structure, `studyCities` chips, grouping by city, test loader; ~12 offers in Katowice itself (UŚ, UE Katowice, SUM, Politechnika Śląska) for the cards kids pick most | Opus + Sonnet (research, ua batch) |
-| v4.12 | Cities 2: Katowice and surroundings part 2 | ~20 more offers in the GZM metropolis (Gliwice: Politechnika Śląska; Zabrze, Sosnowiec: SUM; Sosnowiec, Chorzów: UŚ; AWF and ASP Katowice) so every card these teach has at least one; radar column per city | Sonnet (research) + Opus review |
-| v4.13 | Usability 1 | Click-through audit at 375 px (kid 0, kid 7, a Katowice kid): taps, scroll length, long texts, tap targets, typing fields left, results page; fix the top 5 (list U-A) | Opus |
-| v4.14 | Cities 3: Warszawa part 1 | ~15 offers (UW, PW, SGH, WUM) for the cards kids pick most | Sonnet + Opus |
-| v4.15 | Graphics 1 | City line drawings in the Style Book (Wawel, Spodek, PKiN, Ratusz Wrocław, Ratusz Poznań, München) on the city chips and city headings; brief R04 for Gemini (3 screen illustrations) written in `studia/art/TASK_FOR_GEMINI.md` for Szymon to send | Opus |
-| v4.16 | Cities 4: Warszawa part 2 | ~20 more Warsaw offers so every card a big Warsaw public university teaches has at least one | Sonnet + Opus |
-| v4.17 | Cities 5: Wrocław | ~25 offers (UWr, PWr, UEW, UMW, UPWr) | Sonnet + Opus |
-| v4.18 | Usability 2: choosing between cities | City filter chips on the directions list and in "Kierunki"; compare table shows the city; "Moje uczelnie" in the calendar works with the new cities; fixes from U-A not done in v4.13 | Opus |
-| v4.19 | Cities 6: Poznań | ~25 offers (UAM, PP, UEP, UMP, UPP) | Sonnet + Opus |
-| v4.20 | München round 2 (**only if Szymon confirms**; else Graphics 2 moves up) | More TUM, LMU, HM München offers for the top cards, `teachLang` | Sonnet + Opus |
-| v4.21 | Graphics 2 | Put in Gemini R04 if it came back; otherwise SVG polish of the results road and the compass (Style Book) | Opus |
-| v5.0 | Review | Weekend review with Szymon. Proposal of 19 Dec (not yet agreed): v5.0 = "four cities you can compare", see "v5.0 main improvements: weekend review 19 Dec 2026" | Opus |
+
+**Replaced 19 Dec 2026 (weekend review, agreed by Szymon):** private offers in Kraków and Katowice i okolice come before Warszawa;
+Poznań, Graphics 2 and München round 2 move to v6.0; travel times from Kraków join v5.0. Rows below are the active order.
+
+| Release | Topic | Content | Agent |
+|---|---|---|---|
+| v4.12 | Cities 2: Katowice and surroundings part 2 | 3 SUM offers from v4.11 + ~20 more public offers in the GZM metropolis (Gliwice: Politechnika Śląska; Zabrze, Sosnowiec: SUM; Sosnowiec, Chorzów: UŚ; AWF and ASP Katowice) so every card these teach has at least one; radar column per city | Sonnet (research) + Opus review |
+| v4.13 | Private 1: Kraków | Private (niepubliczne) universities in Kraków, official pages only, `private: true` + `cost` (only if the page gives it, else "płatne"): Uniwersytet Andrzeja Frycza Modrzewskiego beyond medicine (e.g. psychologia, prawo, informatyka, architektura), Uniwersytet Ignatianum (check and set `private` on the existing offer + 2–3 more), Wyższa Szkoła Europejska im. ks. Józefa Tischnera, Wyższa Szkoła Zarządzania i Bankowości, others found on the official list of universities (POL-on); ~12–15 offers for the cards kids pick most. `privateOk` "nie" must still hide them all (test) | Sonnet (research) + Opus review |
+| v4.14 | Private 2: Katowice i okolice | Private universities in the GZM area, same rules: e.g. Uniwersytet SWPS (Katowice), Akademia WSB (Dąbrowa Górnicza), Akademia Śląska, Wyższa Szkoła Technologii Informatycznych, Górnośląska Wyższa Szkoła Handlowa (check each on POL-on, only courses for 2027/28); ~10–12 offers | Sonnet (research) + Opus review |
+| v4.15 | Usability 1 | Click-through audit at 375 px (kid 0, kid 7, a Katowice kid, a kid with `privateOk` "tak"): taps, scroll length, long texts, tap targets, typing fields left, results page; fix the top 5 (list U-A) | Opus |
+| v4.16 | Cities 3: Warszawa part 1 | ~15 public offers (UW, PW, SGH, WUM) for the cards kids pick most | Sonnet + Opus |
+| v4.17 | Graphics 1 | City line drawings in the Style Book (Wawel, Spodek, PKiN, Ratusz Wrocław, Ratusz Poznań) on the city chips and city headings; brief R04 for Gemini (3 screen illustrations) written in `studia/art/TASK_FOR_GEMINI.md` for Szymon to send | Opus |
+| v4.18 | Cities 4: Warszawa part 2 | ~20 more Warsaw public offers so every card a big Warsaw public university teaches has at least one | Sonnet + Opus |
+| v4.19 | Cities 5: Wrocław | ~25 public offers (UWr, PWr, UEW, UMW, UPWr) | Sonnet + Opus |
+| v4.20 | Usability 2: choosing between cities | City filter chips on the directions list and in "Kierunki"; compare table shows the city; "Moje uczelnie" in the calendar works with the new cities; fixes from U-A not done in v4.15 | Opus |
+| v4.21 | Travel from Kraków | Per city a "z Krakowa: pociągiem ok. X min" line (Katowice, Warszawa, Wrocław; from official timetables, computed offline, no new network call); softer Katowice line instead of "trzeba się przeprowadzić" (U-A note) | Opus |
+| v5.0 | Review | "Four cities you can compare" checked: card coverage per city, private flag test, weekend review with Szymon | Opus |
+| v6.0 (later) | Poznań, Graphics 2, private Warszawa/Wrocław, München round 2 (only with Szymon's yes) | see "v5.0 main improvements: weekend review 19 Dec 2026" | — |
 
 #### v4.11 tasks (Cities 1: foundation + Katowice part 1; planned 18 Dec 2026, 22:15; Katowice instead of Warszawa at 22:10)
 
