@@ -52,5 +52,113 @@
   "outside": true,
   "status": "outside",
   "region": "katowice"
+ },
+ {
+  "id": "sum-kat-wnm",
+  "name": "Śląski Uniwersytet Medyczny, Wydział Nauk Medycznych w Katowicach",
+  "address": "ul. Medyków 18, 40-752 Katowice",
+  "city": "Katowice",
+  "outside": true,
+  "status": "outside",
+  "region": "katowice"
+ },
+ {
+  "id": "sum-kat-wnoz",
+  "name": "Śląski Uniwersytet Medyczny, Wydział Nauk o Zdrowiu w Katowicach",
+  "address": "ul. Medyków 12, 40-752 Katowice",
+  "city": "Katowice",
+  "outside": true,
+  "status": "outside",
+  "region": "katowice"
+ },
+ {
+  "id": "sum-zab-wnm",
+  "name": "Śląski Uniwersytet Medyczny, Wydział Nauk Medycznych w Zabrzu",
+  "address": "Plac Traugutta 2, 41-800 Zabrze",
+  "city": "Zabrze",
+  "outside": true,
+  "status": "outside",
+  "region": "katowice"
+ },
+ {
+  "id": "sum-sos-wnf",
+  "name": "Śląski Uniwersytet Medyczny, Wydział Nauk Farmaceutycznych w Sosnowcu",
+  "address": "ul. Jedności 8, 41-200 Sosnowiec",
+  "city": "Sosnowiec",
+  "outside": true,
+  "status": "outside",
+  "region": "katowice"
+ },
+ {
+  "id": "sum-byt-wzp",
+  "name": "Śląski Uniwersytet Medyczny, Wydział Zdrowia Publicznego w Bytomiu",
+  "address": "ul. Piekarska 18, 41-902 Bytom",
+  "city": "Bytom",
+  "outside": true,
+  "status": "outside",
+  "region": "katowice"
+ },
+ {
+  "id": "pols-gli-aei",
+  "name": "Politechnika Śląska, Wydział Automatyki, Elektroniki i Informatyki",
+  "address": "ul. Akademicka 16, Gliwice",
+  "city": "Gliwice",
+  "outside": true,
+  "status": "outside",
+  "region": "katowice"
+ },
+ {
+  "id": "pols-gli-ar",
+  "name": "Politechnika Śląska, Wydział Architektury",
+  "address": "ul. Akademicka 7, Gliwice",
+  "city": "Gliwice",
+  "outside": true,
+  "status": "outside",
+  "region": "katowice"
+ },
+ {
+  "id": "pols-gli-wiise",
+  "name": "Politechnika Śląska, Wydział Inżynierii Środowiska i Energetyki",
+  "address": "ul. Konarskiego 18, Gliwice",
+  "city": "Gliwice",
+  "outside": true,
+  "status": "outside",
+  "region": "katowice"
+ },
+ {
+  "id": "pols-zab-ib",
+  "name": "Politechnika Śląska, Wydział Inżynierii Biomedycznej",
+  "address": "ul. Roosevelta 40, Zabrze",
+  "city": "Zabrze",
+  "outside": true,
+  "status": "outside",
+  "region": "katowice"
+ },
+ {
+  "id": "us-sos-wnp",
+  "name": "Uniwersytet Śląski, Wydział Nauk Przyrodniczych",
+  "address": "ul. Będzińska 60, 41-200 Sosnowiec",
+  "city": "Sosnowiec",
+  "outside": true,
+  "status": "outside",
+  "region": "katowice"
+ },
+ {
+  "id": "us-sos-wh",
+  "name": "Uniwersytet Śląski, Wydział Humanistyczny (Sosnowiec)",
+  "address": "ul. Grota-Roweckiego 5, 41-200 Sosnowiec",
+  "city": "Sosnowiec",
+  "outside": true,
+  "status": "outside",
+  "region": "katowice"
+ },
+ {
+  "id": "us-kat-wnst-chemia",
+  "name": "Uniwersytet Śląski, Wydział Nauk Ścisłych i Technicznych, Instytut Chemii",
+  "address": "ul. Szkolna 9, 40-006 Katowice",
+  "city": "Katowice",
+  "outside": true,
+  "status": "outside",
+  "region": "katowice"
  }
 ]

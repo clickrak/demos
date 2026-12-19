@@ -274,5 +274,387 @@
   "sourceId": "pols-kryteria-2027",
   "url": "https://rekrutacja.polsl.pl/kierunek/inzynieriamaterialowarm/",
   "next": "technolog, inżynier procesów, specjalista kontroli jakości w dużym zakładzie"
+ },
+ {
+  "id": "sum-lekarski",
+  "name": "Kierunek lekarski",
+  "institution": "Śląski Uniwersytet Medyczny w Katowicach",
+  "kind": "programme",
+  "level": "jednolite magisterskie",
+  "durationYears": 6,
+  "campus": "sum-kat-wnm",
+  "cards": [
+   "medycyna"
+  ],
+  "requires": {
+   "extended": [
+    "biologia"
+   ],
+   "countFrom": [
+    "chemia",
+    "fizyka",
+    "matematyka"
+   ],
+   "count": 1,
+   "note": "biologia oraz chemia, fizyka albo matematyka, na poziomie rozszerzonym; co najmniej 30 punktów z każdego"
+  },
+  "status": "sourced",
+  "sourceId": "sum-lekarski-2027",
+  "url": "https://kandydat.sum.edu.pl/lekarski-opis-kierunku/",
+  "next": "po dyplomie specjalizacja, praca w szpitalu, przychodni albo na uczelni"
+ },
+ {
+  "id": "sum-fizjoterapia",
+  "name": "Fizjoterapia",
+  "institution": "Śląski Uniwersytet Medyczny w Katowicach",
+  "kind": "programme",
+  "level": "jednolite magisterskie",
+  "durationYears": 5,
+  "campus": "sum-kat-wnoz",
+  "cards": [
+   "rehabilitacja"
+  ],
+  "requires": {
+   "countFrom": [
+    "biologia",
+    "chemia",
+    "fizyka",
+    "matematyka"
+   ],
+   "count": 1,
+   "note": "jeden przedmiot do wyboru: biologia, chemia, fizyka albo matematyka (podstawa albo rozszerzenie)"
+  },
+  "status": "sourced",
+  "sourceId": "sum-fizjoterapia-2027",
+  "url": "https://kandydat.sum.edu.pl/fizjoterapia-opis-kierunku/",
+  "next": "praca w szpitalu, ośrodku rehabilitacji albo klubie sportowym"
+ },
+ {
+  "id": "sum-pielegniarstwo",
+  "name": "Pielęgniarstwo",
+  "institution": "Śląski Uniwersytet Medyczny w Katowicach",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "sum-kat-wnoz",
+  "cards": [
+   "pielegniarstwo"
+  ],
+  "requires": {
+   "countFrom": [
+    "biologia",
+    "chemia",
+    "fizyka",
+    "matematyka"
+   ],
+   "count": 1,
+   "note": "jeden przedmiot do wyboru: biologia, chemia, fizyka albo matematyka (podstawa albo rozszerzenie)"
+  },
+  "status": "sourced",
+  "sourceId": "sum-pielegniarstwo-2027",
+  "url": "https://kandydat.sum.edu.pl/pielegniarstwo-opis-kierunku/",
+  "next": "praca w szpitalu, przychodni, hospicjum albo domu opieki"
+ },
+ {
+  "id": "sum-ratownictwo",
+  "name": "Ratownictwo medyczne",
+  "institution": "Śląski Uniwersytet Medyczny w Katowicach",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "sum-zab-wnm",
+  "cards": [
+   "sluzby",
+   "medycyna"
+  ],
+  "requires": {
+   "countFrom": [
+    "biologia",
+    "chemia",
+    "fizyka",
+    "matematyka"
+   ],
+   "count": 1,
+   "note": "jeden przedmiot do wyboru: biologia, chemia, fizyka albo matematyka (podstawa albo rozszerzenie)"
+  },
+  "status": "sourced",
+  "sourceId": "sum-ratownictwo-2027",
+  "url": "https://kandydat.sum.edu.pl/ratownictwo-medyczne-opis-kierunku/",
+  "next": "praca na SOR, w zespole ratownictwa, w straży pożarnej, WOPR albo GOPR"
+ },
+ {
+  "id": "sum-dietetyka",
+  "name": "Dietetyka",
+  "institution": "Śląski Uniwersytet Medyczny w Katowicach",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "sum-byt-wzp",
+  "cards": [
+   "zywienie"
+  ],
+  "requires": {
+   "countFrom": [
+    "biologia",
+    "chemia",
+    "fizyka",
+    "matematyka"
+   ],
+   "count": 1,
+   "note": "jeden przedmiot do wyboru: biologia, chemia, fizyka albo matematyka (podstawa albo rozszerzenie)"
+  },
+  "status": "sourced",
+  "sourceId": "sum-dietetyka-2027",
+  "url": "https://kandydat.sum.edu.pl/dietetyka-opis-kierunku/",
+  "next": "praca w szpitalu, przychodni albo w żywieniu zbiorowym; albo magisterskie"
+ },
+ {
+  "id": "sum-farmacja",
+  "name": "Farmacja",
+  "institution": "Śląski Uniwersytet Medyczny w Katowicach",
+  "kind": "programme",
+  "level": "jednolite magisterskie",
+  "durationYears": 5.5,
+  "campus": "sum-sos-wnf",
+  "cards": [
+   "farmacja",
+   "laboratorium"
+  ],
+  "requires": {
+   "countFrom": [
+    "biologia",
+    "chemia"
+   ],
+   "count": 1,
+   "note": "dwa przedmioty rozszerzone: biologia albo chemia, a do tego chemia, biologia, fizyka albo matematyka; co najmniej 30 punktów z każdego"
+  },
+  "status": "sourced",
+  "sourceId": "sum-farmacja-2027",
+  "url": "https://kandydat.sum.edu.pl/farmacja-opis-kierunku/",
+  "next": "praca w aptece, hurtowni leków, laboratorium albo przemyśle farmaceutycznym"
+ },
+ {
+  "id": "pols-informatyka",
+  "name": "Informatyka",
+  "institution": "Politechnika Śląska",
+  "kind": "programme",
+  "level": "inżynierskie",
+  "durationYears": 3.5,
+  "campus": "pols-gli-aei",
+  "cards": [
+   "software"
+  ],
+  "requires": {
+   "must": [
+    "matematyka"
+   ],
+   "countFrom": [
+    "matematyka",
+    "biologia",
+    "chemia",
+    "fizyka",
+    "informatyka"
+   ],
+   "count": 1,
+   "note": "matematyka (podstawa) i jeden przedmiot dodatkowy: matematyka rozszerzona, biologia, chemia, fizyka albo informatyka"
+  },
+  "status": "sourced",
+  "sourceId": "pols-informatyka-2027",
+  "url": "https://rekrutacja.polsl.pl/kierunek/informatykaogolno/"
+ },
+ {
+  "id": "pols-automatyka",
+  "name": "Automatyka i robotyka",
+  "institution": "Politechnika Śląska",
+  "kind": "programme",
+  "level": "inżynierskie",
+  "durationYears": 3.5,
+  "campus": "pols-gli-aei",
+  "cards": [
+   "automatyka"
+  ],
+  "requires": {
+   "must": [
+    "matematyka"
+   ],
+   "countFrom": [
+    "matematyka",
+    "biologia",
+    "chemia",
+    "fizyka",
+    "informatyka"
+   ],
+   "count": 1,
+   "note": "matematyka (podstawa) i jeden przedmiot dodatkowy: matematyka rozszerzona, biologia, chemia, fizyka albo informatyka"
+  },
+  "status": "sourced",
+  "sourceId": "pols-automatyka-2027",
+  "url": "https://rekrutacja.polsl.pl/kierunek/automatykairobotyk/"
+ },
+ {
+  "id": "pols-architektura",
+  "name": "Architektura",
+  "institution": "Politechnika Śląska",
+  "kind": "programme",
+  "level": "inżynierskie",
+  "durationYears": 4,
+  "campus": "pols-gli-ar",
+  "cards": [
+   "architektura"
+  ],
+  "requires": {
+   "exam": true,
+   "countFrom": [
+    "historia sztuki",
+    "informatyka",
+    "matematyka"
+   ],
+   "count": 1,
+   "note": "sprawdzian z rysunku (dwie prace w różnych technikach) oraz matura z historii sztuki, informatyki albo matematyki"
+  },
+  "status": "sourced",
+  "sourceId": "pols-architektura-2027",
+  "url": "https://rekrutacja.polsl.pl/kierunek/architektura/",
+  "next": "magisterskie, potem praktyka i egzamin na uprawnienia architekta"
+ },
+ {
+  "id": "pols-energetyka",
+  "name": "Energetyka",
+  "institution": "Politechnika Śląska",
+  "kind": "programme",
+  "level": "inżynierskie",
+  "durationYears": 3.5,
+  "campus": "pols-gli-wiise",
+  "cards": [
+   "energetyka"
+  ],
+  "requires": {
+   "must": [
+    "matematyka"
+   ],
+   "countFrom": [
+    "matematyka",
+    "biologia",
+    "chemia",
+    "fizyka",
+    "informatyka"
+   ],
+   "count": 1,
+   "note": "matematyka (podstawa) i jeden przedmiot dodatkowy: matematyka rozszerzona, biologia, chemia, fizyka albo informatyka"
+  },
+  "status": "sourced",
+  "sourceId": "pols-energetyka-2027",
+  "url": "https://rekrutacja.polsl.pl/kierunek/energetykarie/"
+ },
+ {
+  "id": "pols-inzynieria-biomedyczna",
+  "name": "Inżynieria biomedyczna",
+  "institution": "Politechnika Śląska",
+  "kind": "programme",
+  "level": "inżynierskie",
+  "durationYears": 3.5,
+  "campus": "pols-zab-ib",
+  "cards": [
+   "inz-biomed"
+  ],
+  "requires": {
+   "must": [
+    "matematyka"
+   ],
+   "countFrom": [
+    "matematyka",
+    "biologia",
+    "chemia",
+    "fizyka",
+    "informatyka"
+   ],
+   "count": 1,
+   "note": "matematyka (podstawa) i jeden przedmiot dodatkowy: matematyka rozszerzona, biologia, chemia, fizyka albo informatyka"
+  },
+  "status": "sourced",
+  "sourceId": "pols-inzynieria-biomedyczna-2027",
+  "url": "https://rekrutacja.polsl.pl/kierunek/inzynieriabiomedyczna/"
+ },
+ {
+  "id": "us-geografia",
+  "name": "Geografia",
+  "institution": "Uniwersytet Śląski w Katowicach",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "us-sos-wnp",
+  "cards": [
+   "geografia"
+  ],
+  "requires": {
+   "must": [
+    "geografia"
+   ],
+   "countFrom": [
+    "matematyka",
+    "biologia",
+    "WOS"
+   ],
+   "count": 1,
+   "note": "geografia, jeden przedmiot do wyboru (matematyka, biologia albo WOS) i język obcy"
+  },
+  "status": "sourced",
+  "sourceId": "us-geografia-2027",
+  "url": "https://rekrutacja.us.edu.pl/karta-kierunku/geografia/",
+  "next": "praca z mapami i danymi, ochrona środowiska, planowanie miast, turystyka"
+ },
+ {
+  "id": "us-filologia-angielska",
+  "name": "Filologia angielska",
+  "institution": "Uniwersytet Śląski w Katowicach",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "us-sos-wh",
+  "cards": [
+   "jezyki"
+  ],
+  "requires": {
+   "must": [
+    "angielski",
+    "polski"
+   ],
+   "note": "angielski, polski i jeden dowolny przedmiot"
+  },
+  "status": "sourced",
+  "sourceId": "us-filologia-angielska-2027",
+  "url": "https://rekrutacja.us.edu.pl/karta-kierunku/filologia-angielska/",
+  "next": "tłumaczenia, praca z klientami z zagranicy, nauczanie angielskiego po kwalifikacjach"
+ },
+ {
+  "id": "us-chemia",
+  "name": "Chemia",
+  "institution": "Uniwersytet Śląski w Katowicach",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "us-kat-wnst-chemia",
+  "cards": [
+   "laboratorium"
+  ],
+  "requires": {
+   "must": [
+    "matematyka"
+   ],
+   "countFrom": [
+    "biologia",
+    "chemia",
+    "fizyka",
+    "geografia",
+    "informatyka",
+    "matematyka"
+   ],
+   "count": 1,
+   "note": "matematyka, jeden przedmiot do wyboru (biologia, chemia, fizyka, geografia, informatyka albo matematyka) i język obcy"
+  },
+  "status": "sourced",
+  "sourceId": "us-chemia-2027",
+  "url": "https://rekrutacja.us.edu.pl/karta-kierunku/chemia/",
+  "next": "praca w laboratorium albo w firmie chemicznej, farmaceutycznej, kosmetycznej lub spożywczej"
  }
 ]

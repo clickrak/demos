@@ -1006,5 +1006,103 @@
   "title": "Politechnika Śląska: Kryteria przyjęć - studia I stopnia 2027/2028",
   "asOf": "2026-12",
   "status": "sourced"
+ },
+ {
+  "id": "sum-lekarski-2027",
+  "url": "https://kandydat.sum.edu.pl/lekarski-opis-kierunku/",
+  "title": "SUM: Kierunek lekarski – opis kierunku (rekrutacja 2027/28)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "sum-fizjoterapia-2027",
+  "url": "https://kandydat.sum.edu.pl/fizjoterapia-opis-kierunku/",
+  "title": "SUM: Fizjoterapia – opis kierunku (rekrutacja 2027/28)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "sum-pielegniarstwo-2027",
+  "url": "https://kandydat.sum.edu.pl/pielegniarstwo-opis-kierunku/",
+  "title": "SUM: Pielęgniarstwo – opis kierunku (rekrutacja 2027/28)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "sum-ratownictwo-2027",
+  "url": "https://kandydat.sum.edu.pl/ratownictwo-medyczne-opis-kierunku/",
+  "title": "SUM: Ratownictwo medyczne – opis kierunku (rekrutacja 2027/28)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "sum-dietetyka-2027",
+  "url": "https://kandydat.sum.edu.pl/dietetyka-opis-kierunku/",
+  "title": "SUM: Dietetyka – opis kierunku (rekrutacja 2027/28)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "sum-farmacja-2027",
+  "url": "https://kandydat.sum.edu.pl/farmacja-opis-kierunku/",
+  "title": "SUM: Farmacja – opis kierunku (rekrutacja 2027/28)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "pols-informatyka-2027",
+  "url": "https://rekrutacja.polsl.pl/kierunek/informatykaogolno/",
+  "title": "Politechnika Śląska: Informatyka – strona kierunku (rekrutacja 2027/28)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "pols-automatyka-2027",
+  "url": "https://rekrutacja.polsl.pl/kierunek/automatykairobotyk/",
+  "title": "Politechnika Śląska: Automatyka i robotyka – strona kierunku (rekrutacja 2027/28)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "pols-architektura-2027",
+  "url": "https://rekrutacja.polsl.pl/kierunek/architektura/",
+  "title": "Politechnika Śląska: Architektura – strona kierunku (rekrutacja 2027/28)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "pols-energetyka-2027",
+  "url": "https://rekrutacja.polsl.pl/kierunek/energetykarie/",
+  "title": "Politechnika Śląska: Energetyka – strona kierunku (rekrutacja 2027/28)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "pols-inzynieria-biomedyczna-2027",
+  "url": "https://rekrutacja.polsl.pl/kierunek/inzynieriabiomedyczna/",
+  "title": "Politechnika Śląska: Inżynieria biomedyczna – strona kierunku (rekrutacja 2027/28)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "us-geografia-2027",
+  "url": "https://rekrutacja.us.edu.pl/karta-kierunku/geografia/",
+  "title": "UŚ: Geografia – karta kierunku (rekrutacja 2027/28)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "us-filologia-angielska-2027",
+  "url": "https://rekrutacja.us.edu.pl/karta-kierunku/filologia-angielska/",
+  "title": "UŚ: Filologia angielska – karta kierunku (rekrutacja 2027/28)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "us-chemia-2027",
+  "url": "https://rekrutacja.us.edu.pl/karta-kierunku/chemia/",
+  "title": "UŚ: Chemia – karta kierunku (rekrutacja 2027/28)",
+  "asOf": "2026-12",
+  "status": "sourced"
  }
 ]
