@@ -1479,6 +1479,8 @@ Set by the weekend review task (it writes this list; planners keep it and plan m
   Katowice i okolice. New release order v4.12–v4.21 in "Cities, usability and graphics" (table replaced 19 Dec). v5.0 = Kraków, Katowice
   i okolice (public + private), Warszawa, Wrocław live with the city filter and travel times from Kraków. Poznań, Graphics 2, München
   round 2 (still waits for his yes) and private offers in Warszawa/Wrocław go to v6.0. Details: "v5.0 main improvements: weekend review 19 Dec 2026".
+- **Planner 19 Dec 2026, evening:** 4.11.0 pushed; no mail about Kompas and no spec-doc comments since the review. **v4.12 = Katowice i okolice
+  part 2** planned (see "v4.12 tasks" at the end of Part 3): 15–17 public offers, radar column per city. UJ thresholds still parked.
 - Weekend review 12 Dec 2026: v5.0 proposal written below (not yet agreed; replaced by the agreed 19 Dec goals).
 - **Previous goal, kept as the base of the 19 Dec order (Szymon, 18 Dec 2026, 22:00): more cities, then usability and graphics. Translations are done for now.** City order:
   Katowice and surroundings → Warszawa → Wrocław → Poznań, then München round 2 only if he confirms. Usability and graphics releases go between the city releases.
@@ -1726,7 +1728,7 @@ fits the focus, take the first "next week" item that does.
 | **v4.9** (was v4.8, v4.7, v4.6, v4.5, v4.4, v4.2) | Major, part 3: GUS pay (6) | GUS 2024 pay for the 25 cards on `gus-2020` and the 12 without pay, then delete `gus-2020` (ST5) | Opus + Sonnet (ua group names) | **done 17 Dec 2026 (4.9.0)**, interactive session with Szymon: Table 5 read from Szymon's Google Sheet copy of the GUS XLSX, saved as `tools/gus_pay_2024.tsv`; 42 of 42 cards on `gus-2024`; 9 old cards moved up a band; nothing moved |
 | **v4.10** | Translation check 2: the saved file in UA and EN (Szymon's top priority; machine part of v5.0 proposal item 5) | Export leak test for all 30 test kids in ua and en; fit band in the file through `t()`; other Polish lines in the file (≤ 30 strings); the file saved in ua/en loads back; one test kid with Germany and an UEK offer for `i18n_leaks.py`; Polish file unchanged (planned 17 Dec 2026, see "v4.10 tasks (Translation check 2)") | Opus + Sonnet (strings) | **done 17 Dec 2026 (4.10.0)**: `tests/i18n_export.mjs` (30 kids, ua/en, round trip); 3 leaks in the file fixed (band, resilience level, declaration date), the last two also on the screens; no Sonnet call needed (7 keys copy existing texts); E3 extra file from kid B (not kid 0); nothing moved |
 | **v4.11** | Cities 1: foundation + Katowice part 1 (set by Szymon 18 Dec 2026, 22:00; Katowice added before Warsaw at 22:10) | City folders and loader, `studyCities` chips ("Gdzie chcesz studiować?"), offers grouped by city, scoring from Kraków only; ~12 offers in Katowice (UŚ, UE Katowice, SUM, Politechnika Śląska) (see "Cities, usability and graphics") | Opus + Sonnet | **done 18 Dec 2026 (4.11.0)**: city structure, `studyCities` chips, grouping by city; 9 Katowice offers (UŚ 5, UE Katowice 2, Politechnika Śląska 2); 3 SUM offers moved to v4.12 (course length not on an open official page) |
-| v4.12 | Cities 2: Katowice and surroundings part 2 | the 3 SUM offers moved from v4.11 (lekarski, fizjoterapia, pielęgniarstwo) + ~20 more public offers in the GZM metropolis; radar column per city | Sonnet + Opus | planned (outline) |
+| v4.12 | Cities 2: Katowice and surroundings part 2 | the 3 SUM offers moved from v4.11 (lekarski, fizjoterapia, pielęgniarstwo) + ~20 more public offers in the GZM metropolis; radar column per city | Sonnet + Opus | **planned 19 Dec 2026** (see "v4.12 tasks" at the end of Part 3): 3 SUM + 12–14 more public GZM offers (SUM, Politechnika Śląska Gliwice/Zabrze, UŚ Sosnowiec/Chorzów, AWF, ASP), radar column per city |
 | v4.13 | Private 1: Kraków (weekend review 19 Dec) | ~12–15 private offers in Kraków (UAFM beyond medicine, Ignatianum with `private`, WSE Tischner, WSZiB …) | Sonnet + Opus | planned (outline) |
 | v4.14 | Private 2: Katowice i okolice | ~10–12 private offers in the GZM area (SWPS Katowice, Akademia WSB, Akademia Śląska, WSTI, GWSH …) | Sonnet + Opus | planned (outline) |
 | v4.15 | Usability 1 | Click-through audit at 375 px, fix the top 5 (U-A list) | Opus | planned (outline) |
@@ -4402,3 +4404,76 @@ public universities only, GZM = Katowice i okolice, Kraków stays home, München
 private ones (e.g. WSB, SWPS, Koźmiński) later if he wants. (1b) "Katowice and surroundings" = the GZM metropolis (Gliwice, Zabrze,
 Sosnowiec, Chorzów, Bytom, Tychy)? Safest: yes; Bielsko-Biała, Częstochowa, Opole not included. (2) The kid picks study cities with chips and Kraków stays the home
 (scoring from Kraków)? Safest: yes. (3) München round 2 in v4.20: yes or no? Safest: wait for his yes.
+
+#### v4.12 tasks (Cities 2: Katowice and surroundings part 2; planned 19 Dec 2026, 21:50)
+
+**Planner notes.** `appVersion` 4.11.0 is pushed, so v4.12 is next (the 19 Dec table). No mail about Kompas in the last 2 days and no
+comments in the spec doc; Szymon's answer of 19 Dec morning (private offers before other towns) is already in the table (v4.13, v4.14),
+so tonight stays **public universities only**. No UJ results in `kompas/tools/` (UJ thresholds stay parked).
+**Tests at plan time (6cec291):** `snapshot.mjs` (30 kids unchanged), `syntax.mjs` (only `awf-wf`, `zse1-administracja` without url, as
+allowed), `run.mjs` (42 of 42; most often `zywienie` 6, `edukacja` 5, `historia-sztuki` 4; 9 Katowice offers on 9 cards), `liceum.mjs`,
+`ui_text.py` (60 screens) all pass. Radar: no field below level 3 (radar reads only the Kraków file).
+
+**Size: about 1–1.5 h, light on usage.** Order: **G0 → R1 + R2 (two Sonnet helpers at the same time) → RC → C1 → W2 → SR**.
+Target: **3 SUM offers + 12–14 more = 15–17 new offers** (Katowice i okolice ~25). The "~20" of the outline is a ceiling, not a must.
+If usage gets tight: ship at least 10 new offers (the 3 SUM ones first) and list the rest for a later city release. Never ship half an offer.
+
+Cards first: the ones Katowice i okolice does **not** have yet and that GZM public universities teach, starting with the cards kids pick
+most (`zywienie` is the top card in `run.mjs`). Katowice has today: psychologia, prawo, edukacja, media, historia-sztuki, finanse,
+software, logistyka, mechanika.
+
+Rules for both research helpers (put them in the prompt): copy one Katowice offer as the format (`us-psychologia`) and the card list with
+ids; rule 3 ("no fact without an official page opened tonight; find pages through a web search; otouczelnie, studia.pl and similar only to
+find the official page"); courses for **2027/28** (if only 2026/27 is out: `status: "check"`); per offer `name`, `institution` (official
+Polish name), `kind`, `level`, `durationYears`, `campus`, `cards`, `requires` (matura subjects from the 2027/28 rules), `next` (only if a
+page says it), `url` (official course or recruitment page), `sourceId` (new source in `sources.json`, `asOf` 2026-12). **New campuses**
+in `studia/data/db/pl/katowice/campuses.json`: `city` = the real town (Gliwice, Zabrze, Sosnowiec, Chorzów, Bytom …), `region: "katowice"`,
+official `address`, `status: "outside"` (same shape as the v4.11 campuses). Offer ids with the university prefix, unique across all cities
+(`sum-`, `pols-`, `us-`, `awf-kat-`, `asp-kat-`; **not** `awf-wf`, which is Kraków). Only towns of the GZM metropolis (no Bielsko-Biała,
+Częstochowa, Opole, Rybnik). The helper returns JSON + a list "offer → page opened"; the coder (Opus) writes the files.
+
+- [ ] **G0 (coder, 2 min).** `git pull --rebase`. Check Gmail ("Kompas", last day) and spec doc comments; if Szymon wrote about this plan, follow him.
+- [ ] **R1 (Sonnet research, 30 min) Śląski Uniwersytet Medyczny: 6 offers.** The 3 moved from v4.11: **Kierunek lekarski** (Katowice,
+  `medycyna`), **Fizjoterapia** (`rehabilitacja`), **Pielęgniarstwo** (`pielegniarstwo`); then **Ratownictwo medyczne** (Katowice or
+  Zabrze, cards `sluzby` + `medycyna` like `ujcm-ratownictwo`), **Dietetyka** (Bytom, `zywienie`, top card) and **Farmacja** (Sosnowiec,
+  `farmacja` + `laboratorium` like `ujcm-farmacja`). Matura rules: SUM Senate resolution 40/2026, Załącznik nr 2 (2027/28; values in the
+  v4.11 notes). **Course length** (the blocker in v4.11): first the course page or the study plan / programme page on `sum.edu.pl` or
+  `kandydat.sum.edu.pl`, or the recruitment resolution if it names the length; **if no SUM page opens**, for the regulated courses
+  (lekarski 6 years, farmacja 5.5, fizjoterapia 5, pielęgniarstwo and ratownictwo 3) use the national standards regulation
+  (Rozporządzenie MNiSW z 26 lipca 2019 r. w sprawie standardów kształcenia …, on `isap.sejm.gov.pl`) as the source for `durationYears`
+  and `level`, with a source note "długość z rozporządzenia o standardach kształcenia". Dietetyka is not regulated: no SUM page = no offer
+  tonight (list it). The `url` must still be a SUM page (the recruitment page of the course; if the course page gives a server error, the
+  SUM recruitment page for that course list, as for `awf-wf` only with the allow-list if truly none).
+- [ ] **R2 (Sonnet research, 30 min, at the same time as R1) Politechnika Śląska, Uniwersytet Śląski outside Katowice, AWF, ASP: 9–11 offers.**
+  Politechnika Śląska (Gliwice, Zabrze): **Informatyka** (Gliwice, `software`), **Automatyka i robotyka** (`automatyka`), **Architektura**
+  (`architektura`), **Energetyka** (`energetyka`), **Inżynieria biomedyczna** (Zabrze, `inz-biomed`).
+  Uniwersytet Śląski (Sosnowiec, Chorzów, Katowice; the town is where the page says classes are): **Geografia** (`geografia`), **Filologia
+  angielska** (`jezyki`), **Chemia** or **Biotechnologia** (`laboratorium`), **Informatyka** (`software`, only if time is left: the card
+  already has UE Katowice).
+  **Akademia Wychowania Fizycznego im. Jerzego Kukuczki w Katowicach: Wychowanie fizyczne** (`sport`; it may need a fitness test: put it
+  in `requires.note` only if the page says it). **Akademia Sztuk Pięknych w Katowicach: Projektowanie graficzne** (`projektowanie`;
+  entrance exam: same note style as the Kraków ASP offers).
+- [ ] **RC (Opus, 10 min) Check and write.** Open 5 offers at random against their page (at least 1 SUM with the length, 1 Gliwice/Zabrze
+  campus address, the AWF or ASP note). Drop any offer whose page does not say what the JSON says. Write `offers.json`, `campuses.json`,
+  `sources.json`. Check: `syntax.mjs` (url, sources, cards resolve, ids unique), `run.mjs` (still 42 of 42 with the same top lists; the
+  Katowice line shows the new count). Commit: "Kompas Studia v4.12 W1: Katowice i okolice offers (N)".
+- [ ] **C1 (Opus, 15 min) Radar column per city.** `tools/coverage_radar.py`: read the city list from `studia/data/config.json`
+  (`cities` with `db`) and every city's `offers.json`; add one "items" column per city (Kraków, Katowice i okolice); map the 9 + new
+  Katowice ids to fields with `put(...)` lines (as for Kraków). The Studia **level** column stays counted as today (Kraków file), so the
+  "below level 3" list means the same. Check: the Kraków column equals today's "Studia items" numbers; the Katowice column sums to the
+  Katowice offer count (offers with two fields count once per field, as today). Commit: "Kompas tools: radar column per city".
+- [ ] **W2 (Opus, 10 min, or one short Sonnet batch) ua lines for the new offers.** `studia/i18n/ua/offers.json`: `name`, `requires.note`,
+  `next` per new offer; reuse the Ukrainian names of the same Kraków courses; university names stay Polish. Mechanical, only because
+  `syntax.mjs` requires it. No new UI keys are expected tonight (if one is needed: pl, ua, en). Check: `syntax.mjs`.
+- [ ] **SR (Opus, 20 min) Review and release 4.12.0.** All tests: `syntax`, `run`, `liceum`, `liceum_ui.py`, `snapshot` (**unchanged**: the
+  30 kids have no `studyCities`), `ui_text.py` pl/ua/en (**unchanged**), `i18n_leaks.py`, `i18n_export.mjs`, `parent_print.py`; radar with the
+  new column. Browser at 375 and 1280 px, three looks: kid 0 with Katowice i okolice picked: card detail of `medycyna` and `zywienie` (the
+  SUM offers under "W mieście: Katowice i okolice", campus line shows the real town, e.g. "Zabrze", and "trasa na mapie ↗"), star one
+  offer, compare, `#/rodzic`, "Wszystkie miejsca", save and load the file; no console errors, no page wider than the screen.
+  Version 4.12.0 in the four places, `dataVersion` today. Spec doc "Tab 1": short "Kompas Studia v4.12.0" section. Tick, set the release
+  table row (both tables), push (`git pull --rebase` first).
+
+**Open for Szymon (the coder takes the safest reading if no answer):** (1) If SUM pages do not give the course length, may the national
+standards regulation (official law, isap.sejm.gov.pl) be the source for the length of lekarski, farmacja, fizjoterapia, pielęgniarstwo,
+ratownictwo? Safest: yes, with a source note saying so. (2) Public universities only tonight (private ones are v4.13 Kraków and v4.14
+Katowice i okolice)? Safest: yes.
