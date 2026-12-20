@@ -1104,5 +1104,82 @@
   "title": "UŚ: Chemia – karta kierunku (rekrutacja 2027/28)",
   "asOf": "2026-12",
   "status": "sourced"
+ },
+ {
+  "id": "uafm-prawo-2026",
+  "url": "https://studia.uafm.edu.pl/specjalizacja/prawo/",
+  "title": "UAFM: Prawo, jednolite 5 lat, stacjonarne, czesne 2026/2027",
+  "asOf": "2026-12",
+  "status": "check"
+ },
+ {
+  "id": "uafm-psychologia-2026",
+  "url": "https://studia.uafm.edu.pl/specjalizacja/psychologia-z-przygotowaniem-pedagogicznym/",
+  "title": "UAFM: Psychologia z przygotowaniem pedagogicznym, jednolite 5 lat, czesne 2026/2027",
+  "asOf": "2026-12",
+  "status": "check"
+ },
+ {
+  "id": "uafm-kryteria-2026",
+  "url": "https://studia.uafm.edu.pl/kryteria-przyjec-na-studia-i-stopnia-i-jednolite-studia-magisterskie/",
+  "title": "UAFM: kryteria przyjęć, I stopień i jednolite, semestr letni 2026/2027",
+  "asOf": "2026-12",
+  "status": "check"
+ },
+ {
+  "id": "uafm-informatyka-biznes-2026",
+  "url": "https://studia.uafm.edu.pl/specjalizacja/informatyka-i-biznes/",
+  "title": "UAFM: Informatyka i biznes, inżynierskie 3,5 roku, czesne 2026/2027",
+  "asOf": "2026-12",
+  "status": "check"
+ },
+ {
+  "id": "uafm-architektura-2026",
+  "url": "https://studia.uafm.edu.pl/specjalizacja/architektura/",
+  "title": "UAFM: Architektura, inżynierskie 4 lata, tylko stacjonarne, rozmowa i teczka, czesne 2026/2027",
+  "asOf": "2026-12",
+  "status": "check"
+ },
+ {
+  "id": "uafm-stosunki-miedzynarodowe-2026",
+  "url": "https://studia.uafm.edu.pl/specjalizacja/stosunki-miedzynarodowe/",
+  "title": "UAFM: Stosunki międzynarodowe, licencjat 3 lata, czesne 2026/2027",
+  "asOf": "2026-12",
+  "status": "check"
+ },
+ {
+  "id": "uafm-zarzadzanie-2026",
+  "url": "https://studia.uafm.edu.pl/specjalizacja/zarzadzanie/",
+  "title": "UAFM: Zarządzanie, licencjat 3 lata, czesne 2026/2027",
+  "asOf": "2026-12",
+  "status": "check"
+ },
+ {
+  "id": "uafm-ekonomia-2026",
+  "url": "https://studia.uafm.edu.pl/specjalizacja/ekonomia/",
+  "title": "UAFM: Ekonomia, licencjat 3 lata, czesne 2026/2027",
+  "asOf": "2026-12",
+  "status": "check"
+ },
+ {
+  "id": "swps-psychologia-krk-2026",
+  "url": "https://www.swps.pl/images/Programy-studiow-2026/Krakow_2026_2027_Psychologia_JSM.pdf",
+  "title": "Uniwersytet SWPS: program Psychologia, jednolite, stacjonarne, Kraków, rok rozpoczęcia 2026/2027",
+  "asOf": "2026-12",
+  "status": "check"
+ },
+ {
+  "id": "swps-krakow-adres",
+  "url": "https://english.swps.pl/kontakty",
+  "title": "Uniwersytet SWPS: kontakty, Faculty of Psychology in Kraków, al. Jana Pawła II 39a",
+  "asOf": "2026-12",
+  "status": "check"
+ },
+ {
+  "id": "wszib-informatyka-2026",
+  "url": "https://www.wszib.edu.pl/studia/informatyka/",
+  "title": "WSZiB Kraków: Informatyka I stopnia, inżynierskie 3,5 roku, stacjonarne; adres al. Kijowska 14",
+  "asOf": "2026-12",
+  "status": "check"
  }
 ]

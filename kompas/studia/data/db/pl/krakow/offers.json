@@ -4337,5 +4337,205 @@
   "outside": "Edinburgh",
   "teachLang": "en",
   "cost": "płatne: stała opłata roczna dla studentów z zagranicy, kwotę podaje strona uczelni"
+ },
+ {
+  "id": "uafm-prawo",
+  "name": "Prawo",
+  "institution": "Uniwersytet Andrzeja Frycza Modrzewskiego",
+  "kind": "programme",
+  "level": "jednolite magisterskie",
+  "durationYears": 5,
+  "campus": "uafm",
+  "cards": [
+   "prawo"
+  ],
+  "requires": {
+   "note": "na stronie kierunku nie ma listy przedmiotów maturalnych; zasady na 2027/28 uczelnia jeszcze nie podała"
+  },
+  "status": "check",
+  "statusNote": "strona kierunku podaje tylko rok 2026/27; zasady 2027/28 jeszcze nie ogłoszone",
+  "sourceId": "uafm-prawo-2026",
+  "url": "https://studia.uafm.edu.pl/specjalizacja/prawo/",
+  "private": true,
+  "cost": "ok. 12 200 zł za pierwszy rok (2026/27)",
+  "next": "po dyplomie aplikacja (adwokacka, radcowska, sędziowska…) albo praca w kancelarii, firmie, urzędzie lub sądzie"
+ },
+ {
+  "id": "uafm-psychologia",
+  "name": "Psychologia z przygotowaniem pedagogicznym",
+  "institution": "Uniwersytet Andrzeja Frycza Modrzewskiego",
+  "kind": "programme",
+  "level": "jednolite magisterskie",
+  "durationYears": 5,
+  "campus": "uafm",
+  "cards": [
+   "psychologia"
+  ],
+  "requires": {
+   "note": "liczą się 2 najlepsze przedmioty z listy: polski, biologia, WOS, historia, język obcy; próg 145 pkt (zasady na semestr letni 2026/27)"
+  },
+  "status": "check",
+  "statusNote": "strona kierunku podaje tylko rok 2026/27; zasady 2027/28 jeszcze nie ogłoszone",
+  "sourceId": "uafm-psychologia-2026",
+  "url": "https://studia.uafm.edu.pl/specjalizacja/psychologia-z-przygotowaniem-pedagogicznym/",
+  "private": true,
+  "cost": "ok. 13 000 zł za pierwszy rok (2026/27)",
+  "next": "praca psychologa, także jako nauczyciel psycholog w przedszkolu albo szkole",
+  "requiresSourceId": "uafm-kryteria-2026"
+ },
+ {
+  "id": "uafm-informatyka-biznes",
+  "name": "Informatyka i biznes",
+  "institution": "Uniwersytet Andrzeja Frycza Modrzewskiego",
+  "kind": "programme",
+  "level": "inżynierskie",
+  "durationYears": 3.5,
+  "campus": "uafm",
+  "cards": [
+   "software"
+  ],
+  "requires": {
+   "note": "na stronie kierunku nie ma listy przedmiotów maturalnych; zasady na 2027/28 uczelnia jeszcze nie podała"
+  },
+  "status": "check",
+  "statusNote": "strona kierunku podaje tylko rok 2026/27; zasady 2027/28 jeszcze nie ogłoszone",
+  "sourceId": "uafm-informatyka-biznes-2026",
+  "url": "https://studia.uafm.edu.pl/specjalizacja/informatyka-i-biznes/",
+  "private": true,
+  "cost": "ok. 9600 zł za pierwszy rok (2026/27)",
+  "next": "praca w IT w bankach, firmach ubezpieczeniowych, urzędach i administracji"
+ },
+ {
+  "id": "uafm-architektura",
+  "name": "Architektura",
+  "institution": "Uniwersytet Andrzeja Frycza Modrzewskiego",
+  "kind": "programme",
+  "level": "inżynierskie",
+  "durationYears": 4,
+  "campus": "uafm",
+  "cards": [
+   "architektura"
+  ],
+  "requires": {
+   "exam": true,
+   "note": "rozmowa kwalifikacyjna i teczka: od 6 do 9 własnych rysunków odręcznych"
+  },
+  "status": "check",
+  "statusNote": "strona kierunku podaje tylko rok 2026/27; zasady 2027/28 jeszcze nie ogłoszone",
+  "sourceId": "uafm-architektura-2026",
+  "url": "https://studia.uafm.edu.pl/specjalizacja/architektura/",
+  "private": true,
+  "cost": "ok. 13 000 zł za pierwszy rok (2026/27)",
+  "next": "praca w biurze projektowym albo pracowni urbanistycznej; potem uprawnienia w Izbie Architektów"
+ },
+ {
+  "id": "uafm-stosunki-miedzynarodowe",
+  "name": "Stosunki międzynarodowe",
+  "institution": "Uniwersytet Andrzeja Frycza Modrzewskiego",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "uafm",
+  "cards": [
+   "ue"
+  ],
+  "requires": {
+   "note": "na stronie kierunku nie ma listy przedmiotów maturalnych; zasady na 2027/28 uczelnia jeszcze nie podała"
+  },
+  "status": "check",
+  "statusNote": "strona kierunku podaje tylko rok 2026/27; zasady 2027/28 jeszcze nie ogłoszone",
+  "sourceId": "uafm-stosunki-miedzynarodowe-2026",
+  "url": "https://studia.uafm.edu.pl/specjalizacja/stosunki-miedzynarodowe/",
+  "private": true,
+  "cost": "ok. 9000 zł za pierwszy rok (2026/27)",
+  "next": "praca w administracji państwowej, instytucjach unijnych albo w firmach działających za granicą"
+ },
+ {
+  "id": "uafm-zarzadzanie",
+  "name": "Zarządzanie",
+  "institution": "Uniwersytet Andrzeja Frycza Modrzewskiego",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "uafm",
+  "cards": [
+   "handel"
+  ],
+  "requires": {
+   "note": "na stronie kierunku nie ma listy przedmiotów maturalnych; zasady na 2027/28 uczelnia jeszcze nie podała"
+  },
+  "status": "check",
+  "statusNote": "strona kierunku podaje tylko rok 2026/27; zasady 2027/28 jeszcze nie ogłoszone",
+  "sourceId": "uafm-zarzadzanie-2026",
+  "url": "https://studia.uafm.edu.pl/specjalizacja/zarzadzanie/",
+  "private": true,
+  "cost": "ok. 8400 zł za pierwszy rok (2026/27)",
+  "next": "praca menedżera w firmie albo urzędzie; marketing, controlling, projekty unijne"
+ },
+ {
+  "id": "uafm-ekonomia",
+  "name": "Ekonomia",
+  "institution": "Uniwersytet Andrzeja Frycza Modrzewskiego",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "uafm",
+  "cards": [
+   "finanse"
+  ],
+  "requires": {
+   "note": "na stronie kierunku nie ma listy przedmiotów maturalnych; zasady na 2027/28 uczelnia jeszcze nie podała"
+  },
+  "status": "check",
+  "statusNote": "strona kierunku podaje tylko rok 2026/27; zasady 2027/28 jeszcze nie ogłoszone",
+  "sourceId": "uafm-ekonomia-2026",
+  "url": "https://studia.uafm.edu.pl/specjalizacja/ekonomia/",
+  "private": true,
+  "cost": "ok. 9200 zł za pierwszy rok (2026/27)",
+  "next": "praca jako analityk finansowy, specjalista ds. controllingu albo doradca inwestycyjny"
+ },
+ {
+  "id": "swps-psychologia-krakow",
+  "name": "Psychologia",
+  "institution": "Uniwersytet SWPS",
+  "kind": "programme",
+  "level": "jednolite magisterskie",
+  "durationYears": 5,
+  "campus": "swps-krakow",
+  "cards": [
+   "psychologia"
+  ],
+  "requires": {
+   "note": "zasad przyjęć nie ma w programie studiów; sprawdź na stronie uczelni"
+  },
+  "status": "check",
+  "statusNote": "program dla roku 2026/27; zasady 2027/28 jeszcze nie ogłoszone",
+  "sourceId": "swps-psychologia-krk-2026",
+  "url": "https://www.swps.pl/images/Programy-studiow-2026/Krakow_2026_2027_Psychologia_JSM.pdf",
+  "private": true,
+  "cost": "płatne",
+  "next": "praca psychologa; specjalności: psychologia kliniczna i zdrowia albo psychologia pracy i organizacji"
+ },
+ {
+  "id": "wszib-informatyka",
+  "name": "Informatyka",
+  "institution": "Wyższa Szkoła Zarządzania i Bankowości w Krakowie",
+  "kind": "programme",
+  "level": "inżynierskie",
+  "durationYears": 3.5,
+  "campus": "wszib",
+  "cards": [
+   "software"
+  ],
+  "requires": {
+   "note": "na stronie kierunku nie ma listy przedmiotów maturalnych; zasady na 2027/28 uczelnia jeszcze nie podała"
+  },
+  "status": "check",
+  "statusNote": "strona mówi tylko „Rekrutacja 2027”, bez roku akademickiego",
+  "sourceId": "wszib-informatyka-2026",
+  "url": "https://www.wszib.edu.pl/studia/informatyka/",
+  "private": true,
+  "cost": "płatne",
+  "next": "praca przy tworzeniu oprogramowania albo w administrowaniu systemami komputerowymi"
  }
 ]

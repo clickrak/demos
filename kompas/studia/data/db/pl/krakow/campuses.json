@@ -336,5 +336,19 @@
   "outside": true,
   "status": "outside",
   "country": "Wielka Brytania"
+ },
+ {
+  "id": "swps-krakow",
+  "name": "Uniwersytet SWPS, Wydział Psychologii w Krakowie",
+  "address": "al. Jana Pawła II 39a, 31-864 Kraków",
+  "sourceId": "swps-krakow-adres",
+  "status": "address"
+ },
+ {
+  "id": "wszib",
+  "name": "Wyższa Szkoła Zarządzania i Bankowości w Krakowie",
+  "address": "al. Kijowska 14, 30-079 Kraków",
+  "sourceId": "wszib-informatyka-2026",
+  "status": "address"
  }
 ]
