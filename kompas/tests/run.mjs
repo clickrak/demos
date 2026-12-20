@@ -2,8 +2,9 @@
 import './_i18n.mjs';
 import { allOffers, allCampuses } from './_data.mjs';
 import { readFileSync } from 'node:fs';
-import { scoreAll, subjectFit, declarationHelp, compareIds, estimatePoints, pointOffers } from '../core/scoring.js';
+import { scoreAll, subjectFit, declarationHelp, compareIds, estimatePoints, pointOffers, offerRegion, offerCountry } from '../core/scoring.js';
 import { buildMarkdown, parseSaved } from '../core/export.js';
+import { t } from '../core/i18n.js';
 import { PICTO_IDS } from '../studia/pictos.js';
 
 const j = p => JSON.parse(readFileSync(new URL(p, import.meta.url)));
@@ -91,6 +92,20 @@ ok(hS.basis === 'stars' && hS.total === 2, 'stars are the basis and unknown ids 
 ok(hS.needMore.some(o => o.id === 'ujcm-lekarski'), 'medicine needs two new subjects for maths + physics');
 const aP = { ...structuredClone(pB.answers), privateOk: 'nie', stars: ['uafm-lekarski', 'agh-informatyka'] };
 ok(declarationHelp(scoreAll(aP, data), aP, data).total === 1, 'private offers he ruled out are left out');
+{ // v4.13 T1: "Tylko publiczne" hides every private offer; "Tak" shows each one with the paid flag.
+  const priv = r => r.cards.flatMap(c => c.offers.filter(x => x.offer.private));
+  const aNie = { ...structuredClone(pB.answers), privateOk: 'nie', stars: [] }, aTak = { ...structuredClone(pB.answers), privateOk: 'tak', stars: [] };
+  const rNie = scoreAll(aNie, data), rTak = scoreAll(aTak, data);
+  const nPriv = data.offers.filter(o => o.private && !offerRegion(o, data) && !offerCountry(o, data)).length;
+  const hNie = declarationHelp(rNie, aNie, data);
+  const helpIds = [...hNie.free, ...hNie.gains.flatMap(g => [...g.opens, ...g.better]), ...hNie.needMore].map(o => o.id);
+  ok(priv(rNie).length > 0 && priv(rNie).every(x => x.check.hidden === true && !x.check.reachable), 'private: every private offer is hidden for "nie"');
+  ok(!helpIds.some(id => data.offers.find(o => o.id === id)?.private), 'private: none is in the declaration helper for "nie"');
+  ok(!rNie.slots.quick?.o.offer.private, 'private: the quick start is never a private offer for "nie"');
+  ok(priv(rTak).every(x => x.check.flags.includes(t('core.check.private_paid'))), 'private: every private offer carries the paid flag for "tak"');
+  ok(new Set(priv(rTak).map(x => x.offer.id)).size === nPriv, 'private: all Kraków private offers are listed for "tak"');
+  console.log(`private offers: ${nPriv} in Kraków, all hidden for 'nie'`);
+}
 { // v4.3: offers abroad only for a kid who picked that country; card order, fits and slots never change.
   const pA = j('../studia/data/personas.json').find(p => p.id === 'A');
   const country = o => data.campuses.find(c => c.id === o.campus)?.country;
