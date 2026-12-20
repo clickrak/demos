@@ -49,6 +49,12 @@ put('us-prawo','LAW')
 put('us-filologia-angielska','LNG')
 put('us-historia-sztuki','HUM')
 put('us-dziennikarstwo','MEDIA')
+# v4.13: private Kraków offers
+put('uafm-psychologia swps-psychologia-krakow uafm-stosunki-miedzynarodowe','PSY')
+put('uafm-informatyka-biznes wszib-informatyka','INF')
+put('uafm-architektura','BUD')
+put('uafm-zarzadzanie uafm-ekonomia','ECO')
+put('uafm-prawo','LAW')
 for o in off:
     if o.get('field'): S[o['id']]=o['field']
 miss=[o['id'] for o in off if o['id'] not in S]; assert not miss,miss
