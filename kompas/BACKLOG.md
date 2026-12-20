@@ -1479,6 +1479,8 @@ Set by the weekend review task (it writes this list; planners keep it and plan m
   Katowice i okolice. New release order v4.12–v4.21 in "Cities, usability and graphics" (table replaced 19 Dec). v5.0 = Kraków, Katowice
   i okolice (public + private), Warszawa, Wrocław live with the city filter and travel times from Kraków. Poznań, Graphics 2, München
   round 2 (still waits for his yes) and private offers in Warszawa/Wrocław go to v6.0. Details: "v5.0 main improvements: weekend review 19 Dec 2026".
+- **Planner 20 Dec 2026, evening:** 4.12.0 pushed; no mail about Kompas and no spec-doc comments. **v4.13 = private Kraków** planned
+  (see "v4.13 tasks" at the end of Part 3): 12–15 private offers, a test that "Tylko publiczne" hides them all; no scoring change needed. UJ thresholds still parked.
 - **Planner 19 Dec 2026, evening:** 4.11.0 pushed; no mail about Kompas and no spec-doc comments since the review. **v4.12 = Katowice i okolice
   part 2** planned (see "v4.12 tasks" at the end of Part 3): 15–17 public offers, radar column per city. UJ thresholds still parked.
 - Weekend review 12 Dec 2026: v5.0 proposal written below (not yet agreed; replaced by the agreed 19 Dec goals).
@@ -1729,7 +1731,7 @@ fits the focus, take the first "next week" item that does.
 | **v4.10** | Translation check 2: the saved file in UA and EN (Szymon's top priority; machine part of v5.0 proposal item 5) | Export leak test for all 30 test kids in ua and en; fit band in the file through `t()`; other Polish lines in the file (≤ 30 strings); the file saved in ua/en loads back; one test kid with Germany and an UEK offer for `i18n_leaks.py`; Polish file unchanged (planned 17 Dec 2026, see "v4.10 tasks (Translation check 2)") | Opus + Sonnet (strings) | **done 17 Dec 2026 (4.10.0)**: `tests/i18n_export.mjs` (30 kids, ua/en, round trip); 3 leaks in the file fixed (band, resilience level, declaration date), the last two also on the screens; no Sonnet call needed (7 keys copy existing texts); E3 extra file from kid B (not kid 0); nothing moved |
 | **v4.11** | Cities 1: foundation + Katowice part 1 (set by Szymon 18 Dec 2026, 22:00; Katowice added before Warsaw at 22:10) | City folders and loader, `studyCities` chips ("Gdzie chcesz studiować?"), offers grouped by city, scoring from Kraków only; ~12 offers in Katowice (UŚ, UE Katowice, SUM, Politechnika Śląska) (see "Cities, usability and graphics") | Opus + Sonnet | **done 18 Dec 2026 (4.11.0)**: city structure, `studyCities` chips, grouping by city; 9 Katowice offers (UŚ 5, UE Katowice 2, Politechnika Śląska 2); 3 SUM offers moved to v4.12 (course length not on an open official page) |
 | v4.12 | Cities 2: Katowice and surroundings part 2 | the 3 SUM offers moved from v4.11 (lekarski, fizjoterapia, pielęgniarstwo) + ~20 more public offers in the GZM metropolis; radar column per city | Sonnet + Opus | **done 19 Dec 2026 (4.12.0)**: 14 new public offers (SUM 6, Politechnika Śląska 5, UŚ 3), Katowice i okolice now 23 offers on 22 cards, 12 new campuses in Katowice, Gliwice, Zabrze, Sosnowiec, Bytom; radar column per city. AWF and ASP Katowice moved to a later city release (their sites block automated reading) |
-| v4.13 | Private 1: Kraków (weekend review 19 Dec) | ~12–15 private offers in Kraków (UAFM beyond medicine, Ignatianum with `private`, WSE Tischner, WSZiB …) | Sonnet + Opus | planned (outline) |
+| v4.13 | Private 1: Kraków (weekend review 19 Dec) | ~12–15 private offers in Kraków (UAFM beyond medicine, Ignatianum with `private`, WSE Tischner, WSZiB …) | Sonnet + Opus | **planned 20 Dec 2026** (see "v4.13 tasks" at the end of Part 3): 12–15 offers, test that "Tylko publiczne" hides them; Ignatianum `private` waits for Szymon (free full-time) |
 | v4.14 | Private 2: Katowice i okolice | ~10–12 private offers in the GZM area (SWPS Katowice, Akademia WSB, Akademia Śląska, WSTI, GWSH …) | Sonnet + Opus | planned (outline) |
 | v4.15 | Usability 1 | Click-through audit at 375 px, fix the top 5 (U-A list) | Opus | planned (outline) |
 | v4.16 | Cities 3: Warszawa part 1 | ~15 public offers (UW, PW, SGH, WUM) | Sonnet + Opus | planned (outline) |
@@ -4504,3 +4506,85 @@ Częstochowa, Opole, Rybnik). The helper returns JSON + a list "offer → page o
 standards regulation (official law, isap.sejm.gov.pl) be the source for the length of lekarski, farmacja, fizjoterapia, pielęgniarstwo,
 ratownictwo? Safest: yes, with a source note saying so. (2) Public universities only tonight (private ones are v4.13 Kraków and v4.14
 Katowice i okolice)? Safest: yes.
+
+#### v4.13 tasks (Private 1: Kraków; planned 20 Dec 2026, 21:50)
+
+**Planner notes.** `appVersion` 4.12.0 is pushed, so v4.13 is next (19 Dec table: private Kraków before private Katowice and Warszawa).
+No mail about Kompas in the last 2 days and no comments in the spec doc. No UJ results in `kompas/tools/` (UJ thresholds stay parked).
+**Tests at plan time (5db4fd1):** `snapshot.mjs` (30 kids unchanged), `syntax.mjs` (only `awf-wf`, `zse1-administracja` without url),
+`run.mjs`, `liceum.mjs`, `ui_text.py` (60 screens) all pass. Radar: 145 Kraków offers, 23 Katowice i okolice; no field below level 3.
+**State:** Kraków has 4 private offers, all Uniwersytet Andrzeja Frycza Modrzewskiego (UAFM) medical (`uafm-lekarski`, `-fizjoterapia`,
+`-pielegniarstwo`, `-ratownictwo`), all sourced from otouczelnie pages (not official). `ignatianum-dziennikarstwo` has no `private`
+flag, and its level says "uczelnia niepubliczna, studia stacjonarne bezpłatne".
+**Planner check (simulation, not committed):** 16 fake private offers with "documents only" admission (always reachable) on 16 cards did
+**not** change card order, `reachable` or the slots for any of the 30 kids. So **no scoring change is needed** (rule 4 kept). What will
+change in the Polish snapshot is only the new offer rows (see SR).
+
+**Size: about 1–1.5 h, light on usage.** Order: **G0 → R1 + R2 (two Sonnet helpers at the same time) → RC → T1 → W2 → SR**.
+Target: **12–15 new private offers** in Kraków. If usage gets tight: ship at least 8 and list the rest for v4.14 or later. Never ship half an offer.
+
+Cards first: the ones kids pick most and where a private Kraków offer adds a real choice: psychologia, prawo, software, architektura,
+media, finanse, handel, logistyka, ue, spoleczenstwo, edukacja, turystyka, cyber, zywienie, projektowanie, jezyki.
+Rules for both research helpers (put them in the prompt): copy `uafm-fizjoterapia` as the format and the card list with ids; rule 3 ("no
+fact without an official page of the university opened tonight; find pages through a web search; otouczelnie, studia.pl, perspektywy and
+similar only to find the official page"); check each university is on the official list (POL-on, `polon.nauka.gov.pl`, or the ministry
+list) as an uczelnia niepubliczna in Kraków; courses for **2027/28** (if only 2026/27 is out: `status: "check"`); only full-time
+(stacjonarne) first-cycle or long-cycle studies; per offer `name`, `institution` (official Polish name), `kind: "programme"`, `level`,
+`durationYears`, `campus` (existing `uafm` or `ignatianum`, or a new campus in `studia/data/db/pl/krakow/campuses.json` with the official
+address and `status` like the others; if the GTFS travel time cannot be computed, use the status the coder can support today and say so),
+`cards`, `requires` (matura subjects only if the page says them; "przyjęcie na podstawie dokumentów" as a `note` if that is what the page
+says), `private: true`, `cost` (the yearly fee only if the official fee page gives it for 2026/27 or 2027/28, as "ok. X zł za rok";
+else `"płatne"`), `next` (only if a page says it), `url` (official course page), `sourceId` (new source in `sources.json`, `asOf` 2026-12).
+Offer ids with the university prefix, unique across all cities (`uafm-`, `ignatianum-`, `wse-`, `wszib-`, `wsei-` …). The helper returns
+JSON + a list "offer → page opened"; the coder (Opus) writes the files.
+
+- [ ] **G0 (coder, 2 min).** `git pull --rebase`. Check Gmail ("Kompas", last day) and spec doc comments; if Szymon wrote about this plan
+  (questions below), follow him.
+- [ ] **R1 (Sonnet research, 30 min) UAFM beyond medicine: 6–8 offers.** Official pages on `uafm.edu.pl` / `studia.uafm.edu.pl`:
+  **Psychologia** (`psychologia`), **Prawo** (`prawo`), **Informatyka** (`software`), **Architektura** (`architektura`), **Stosunki
+  międzynarodowe** (`ue`), **Dziennikarstwo i komunikacja społeczna** or the media course they run (`media`), **Zarządzanie** or
+  **Ekonomia** (`finanse` / `handel`), **Bezpieczeństwo narodowe** or **Bezpieczeństwo wewnętrzne** (`sluzby`), only if time is left.
+  Also, for the 4 existing UAFM medical offers: find the official course page and give a new `sourceId` (official) to replace the
+  otouczelnie one; change nothing else unless the official page says something different (then list the difference for RC).
+  Fee: the UAFM fee page ("opłaty") for 2026/27 if it is an official page; the lekarski fee in the data stays as is unless the page differs.
+- [ ] **R2 (Sonnet research, 30 min, at the same time as R1) Other private universities in Kraków: 6–7 offers.**
+  **Uniwersytet Ignatianum w Krakowie:** Psychologia (`psychologia`), Pedagogika (`edukacja`), Turystyka i rekreacja (`turystyka`) or
+  Praca socjalna (`spoleczenstwo`); and check the fee for full-time studies on the official page (see question 1 below).
+  **Wyższa Szkoła Europejska im. ks. Józefa Tischnera:** 1–2 courses (e.g. Psychologia, Filozofia or Zarządzanie, whatever the official
+  2027/28 list has; cards as fits). **Wyższa Szkoła Zarządzania i Bankowości w Krakowie:** Informatyka (`software`) or Logistyka
+  (`logistyka`), Finanse i rachunkowość (`finanse`). **Wyższa Szkoła Ekonomii i Informatyki w Krakowie** (WSEI): Informatyka (`software`)
+  or Cyberbezpieczeństwo (`cyber`), only if the page is official and open. If a university's site refuses automated reading: skip it and
+  list it (as AWF/ASP Katowice in v4.12).
+- [ ] **RC (Opus, 10 min) Check and write.** Open 4 offers at random against their page (at least 1 UAFM, 1 non-UAFM, 1 with a fee in
+  `cost`). Drop any offer whose page does not say what the JSON says. Write `offers.json`, `campuses.json` (only if a new campus),
+  `sources.json` (the otouczelnie sources left without users must be deleted, else `syntax.mjs` fails "every source used").
+  Check: `syntax.mjs` (url, sources, cards resolve, ids unique), `run.mjs` (still 42 of 42 with the same top lists).
+  Commit: "Kompas Studia v4.13 P1: private Kraków offers (N)".
+- [ ] **T1 (Opus, 10 min) Test: "Tylko publiczne" hides every private offer.** In `tests/run.mjs` next to the `aP` kid (line 92): for
+  `privateOk: 'nie'`, every offer with `private: true` on every card has `check.hidden === true`, none is in `declarationHelp` or in the
+  `quick` slot; and for `privateOk: 'tak'` every private offer carries the "uczelnia prywatna: studia są płatne" flag. Print one line
+  "private offers: N, all hidden for 'nie'". Check: `run.mjs` exits 0. Also check the app counter "Uczelnie prywatne ({n}), wybrałeś tylko
+  publiczne" (`app.card.private`) shows the new number on the `psychologia` card for a kid with "nie".
+- [ ] **W2 (Opus, 10 min, or one short Sonnet batch) ua lines for the new offers.** `studia/i18n/ua/offers.json`: `name`,
+  `requires.note`, `next`, `cost` (if the overlay has it) per new offer; reuse the Ukrainian names of the same public courses; university
+  names stay Polish. Mechanical, only because `syntax.mjs` requires it. No new UI keys are expected (if one is needed: pl, ua, en).
+- [ ] **SR (Opus, 20 min) Review and release 4.13.0.** All tests: `syntax`, `run`, `liceum`, `liceum_ui.py`, `i18n_leaks.py`,
+  `i18n_export.mjs`, `parent_print.py`; radar (Kraków column grows, Katowice column unchanged).
+  **Wanted Polish change (say it in the commit):** `snapshot.mjs` will report `result` and `md` changed for kids whose cards get a new
+  private offer (new offer rows; hidden ones are listed as hidden). Before `--update`, check with a short script (as the planner's
+  simulation: per kid card order with `reachable`, and the card ids in `best`, `most`, `surprise`, and the `quick` offer id) that **card
+  order, `reachable` and the slots are identical** to before for all 30 kids; if `decl` changes, check that the best extra subject is the
+  same. If any of these changed: drop the offer that causes it (do not change scoring) and say so. `ui_text.py`: if card screens show the
+  new rows, `--update` only when the diff is only new offer rows. Then update both snapshots.
+  Browser at 375 and 1280 px, three looks: kid with "Tak, jeśli warto": card `psychologia` (UAFM and Ignatianum rows, "płatne" flag,
+  `cost` text), star one private offer, compare (the "prywatna, płatna" cell), `#/rodzic`; same kid switched to "Tylko publiczne": the
+  private rows are gone and the counter line shows; no console errors, no page wider than the screen.
+  Version 4.13.0 in the four places, `dataVersion` today. Spec doc "Tab 1": short "Kompas Studia v4.13.0" section. Tick, set the
+  release table row (both tables), push (`git pull --rebase` first).
+
+**Open for Szymon (the coder takes the safest reading if no answer):**
+(1) **Ignatianum is a private university, but its full-time studies are free** (the data already says "studia stacjonarne bezpłatne").
+`private: true` would show "płatne" and hide it for a kid who picked "Tylko publiczne, bezpłatne". Safest: **do not set `private`** on
+Ignatianum offers whose official page says full-time is free; keep the level text "uczelnia niepubliczna, studia stacjonarne bezpłatne".
+Set `private` only if the official fee page says full-time is paid.
+(2) Replace the 4 otouczelnie sources of the UAFM medical offers with official UAFM pages? Safest: yes, only the `sourceId`, nothing else.
