@@ -106,6 +106,28 @@ ok(declarationHelp(scoreAll(aP, data), aP, data).total === 1, 'private offers he
   ok(new Set(priv(rTak).map(x => x.offer.id)).size === nPriv, 'private: all Kraków private offers are listed for "tak"');
   console.log(`private offers: ${nPriv} in Kraków, all hidden for 'nie'`);
 }
+{ // v4.14 T1: "Tylko publiczne" hides private offers in the other cities too (generic over config.cities).
+  const priv = r => r.cards.flatMap(c => c.offers.filter(x => x.offer.private));
+  for (const city of (data.config.cities || []).filter(x => !x.home)) {
+    const inCity = o => offerRegion(o, data) === city.id;
+    const nCity = data.offers.filter(o => o.private && inCity(o)).length;
+    if (!nCity) continue;
+    const base = { ...structuredClone(pB.answers), studyCities: ['Kraków', city.name], stars: [] };
+    const aNie = { ...base, privateOk: 'nie' }, aTak = { ...base, privateOk: 'tak' };
+    const rNie = scoreAll(aNie, data), rTak = scoreAll(aTak, data);
+    const pNie = priv(rNie).filter(x => inCity(x.offer)), pTak = priv(rTak).filter(x => inCity(x.offer));
+    const hNie = declarationHelp(rNie, aNie, data);
+    const helpIds = [...hNie.free, ...hNie.gains.flatMap(g => [...g.opens, ...g.better]), ...hNie.needMore].map(o => o.id);
+    ok(pNie.length > 0 && pNie.every(x => x.check.hidden === true && !x.check.reachable), `private ${city.id}: every private offer is hidden for "nie"`);
+    ok(!helpIds.some(id => { const o = data.offers.find(x => x.id === id); return o?.private && inCity(o); }), `private ${city.id}: none is in the declaration helper for "nie"`);
+    const mdNie = buildMarkdown(aNie, rNie, { ...data, scenarios: j('../studia/data/scenarios.json') }, '2026-12-21');
+    ok(!data.offers.filter(o => o.private && inCity(o)).some(o => mdNie.includes(`${o.name} (${o.institution})`) || mdNie.includes(o.institution)), `private ${city.id}: no private offer in the saved file for "nie"`);
+    ok(rNie.cards.some(c => c.offers.some(x => inCity(x.offer) && !x.offer.private && !x.check.hidden)), `private ${city.id}: public offers still show for "nie"`);
+    ok(pTak.every(x => x.check.flags.includes(t('core.check.private_paid'))), `private ${city.id}: every private offer carries the paid flag for "tak"`);
+    ok(new Set(pTak.map(x => x.offer.id)).size === nCity, `private ${city.id}: all private offers are listed for "tak"`);
+    console.log(`private offers: ${nCity} in ${city.name}, all hidden for 'nie'`);
+  }
+}
 { // v4.3: offers abroad only for a kid who picked that country; card order, fits and slots never change.
   const pA = j('../studia/data/personas.json').find(p => p.id === 'A');
   const country = o => data.campuses.find(c => c.id === o.campus)?.country;
