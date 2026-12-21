@@ -160,5 +160,55 @@
   "outside": true,
   "status": "outside",
   "region": "katowice"
+ },
+ {
+  "id": "swps-kat",
+  "name": "Uniwersytet SWPS, Wydział Psychologii w Katowicach",
+  "address": "ul. Techników 9, 40-326 Katowice",
+  "city": "Katowice",
+  "outside": true,
+  "status": "outside",
+  "region": "katowice",
+  "sourceId": "swps-kat-adres"
+ },
+ {
+  "id": "ag-kat",
+  "name": "Akademia Górnośląska im. Wojciecha Korfantego w Katowicach",
+  "address": "ul. Harcerzy Września 1939 nr 3, 40-659 Katowice",
+  "city": "Katowice",
+  "outside": true,
+  "status": "outside",
+  "region": "katowice",
+  "sourceId": "ag-kat-adres"
+ },
+ {
+  "id": "asl-kat",
+  "name": "Akademia Śląska (adres uczelni)",
+  "address": "ul. Rolna 43, 40-555 Katowice",
+  "city": "Katowice",
+  "outside": true,
+  "status": "outside",
+  "region": "katowice",
+  "sourceId": "asl-oplaty-wabiss-2026"
+ },
+ {
+  "id": "awsb-dg",
+  "name": "Akademia WSB, Dąbrowa Górnicza",
+  "address": "ul. Cieplaka 1C, 41-300 Dąbrowa Górnicza",
+  "city": "Dąbrowa Górnicza",
+  "outside": true,
+  "status": "outside",
+  "region": "katowice",
+  "sourceId": "awsb-bezpieczenstwo-narodowe"
+ },
+ {
+  "id": "awsb-kat",
+  "name": "Akademia WSB, Katowice",
+  "address": "ul. Wita Stwosza 11, 40-040 Katowice",
+  "city": "Katowice",
+  "outside": true,
+  "status": "outside",
+  "region": "katowice",
+  "sourceId": "awsb-kat-informatyka"
  }
 ]

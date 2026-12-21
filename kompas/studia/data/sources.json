@@ -1181,5 +1181,110 @@
   "title": "WSZiB Kraków: Informatyka I stopnia, inżynierskie 3,5 roku, stacjonarne; adres al. Kijowska 14",
   "asOf": "2026-12",
   "status": "check"
+ },
+ {
+  "id": "swps-kat-psychologia-program",
+  "url": "https://swps.pl/images/STRUKTURA/jednostki-dydaktyczne/wydzial-psychologii-w-katowicach/dokumenty/Jednolite-studia-magisterskie-Wydzial-Psychologii-w-Katowicach-komplet.pdf",
+  "title": "Uniwersytet SWPS, Wydział Psychologii w Katowicach: program jednolitych studiów magisterskich Psychologia (10 semestrów, stacjonarne)",
+  "asOf": "2026-12",
+  "status": "check"
+ },
+ {
+  "id": "swps-zasady-rekrutacji-2026",
+  "url": "https://swps.pl/images/DOKUMENTY/REKRUTACJA/2026/Szczegolowe-zasady-rekrutacji-na-kierunki-w-jezyku-polskim-Uniwersytet-SWPS-2026-2027.pdf",
+  "title": "Uniwersytet SWPS: szczegółowe zasady rekrutacji 2026/27 (Katowice, Psychologia: 2 najlepsze przedmioty pisemne, min. 120 pkt)",
+  "asOf": "2026-12",
+  "status": "check"
+ },
+ {
+  "id": "swps-kat-adres",
+  "url": "https://swps.pl/689-uniwersytet/kontakty/28565-biuro-wydzialu-psychologii-w-katowicach",
+  "title": "Uniwersytet SWPS: Biuro Wydziału Psychologii w Katowicach, ul. Techników 9",
+  "asOf": "2026-12",
+  "status": "check"
+ },
+ {
+  "id": "ag-kat-adres",
+  "url": "https://www.gwsh.pl/katowice/",
+  "title": "Akademia Górnośląska: siedziba główna, ul. Harcerzy Września 1939 nr 3, 40-659 Katowice",
+  "asOf": "2026-12",
+  "status": "check"
+ },
+ {
+  "id": "ag-kat-turystyka-2026",
+  "url": "https://www.gwsh.pl/studia/turystyka.html",
+  "title": "Akademia Górnośląska: Turystyka, I stopnia, 3 lata, stacjonarne",
+  "asOf": "2026-12",
+  "status": "check"
+ },
+ {
+  "id": "ag-kat-prawo-2026",
+  "url": "https://www.gwsh.pl/studia/prawo.html",
+  "title": "Akademia Górnośląska: Prawo, jednolite magisterskie, 5 lat, stacjonarne",
+  "asOf": "2026-12",
+  "status": "check"
+ },
+ {
+  "id": "ag-kat-fizjoterapia-2026",
+  "url": "https://www.gwsh.pl/studia/fizjoterapia.html",
+  "title": "Akademia Górnośląska: Fizjoterapia, jednolite magisterskie, 5 lat, stacjonarne",
+  "asOf": "2026-12",
+  "status": "check"
+ },
+ {
+  "id": "ag-kat-pielegniarstwo-2026",
+  "url": "https://www.gwsh.pl/studia/pielegniarstwo.html",
+  "title": "Akademia Górnośląska: Pielęgniarstwo, I stopnia, 3 lata, stacjonarne",
+  "asOf": "2026-12",
+  "status": "check"
+ },
+ {
+  "id": "ag-kat-informatyka-2026",
+  "url": "https://www.gwsh.pl/studia/informatyka.html",
+  "title": "Akademia Górnośląska: Informatyka, I stopnia, inżynier, 3,5 roku, stacjonarne",
+  "asOf": "2026-12",
+  "status": "check"
+ },
+ {
+  "id": "asl-architektura",
+  "url": "https://akademiaslaska.pl/architektura_I_stopnia",
+  "title": "Akademia Śląska: Architektura, I stopnia, inżynier architekt, 8 semestrów, stacjonarne",
+  "asOf": "2026-12",
+  "status": "check"
+ },
+ {
+  "id": "asl-architektura-wnetrz",
+  "url": "https://akademiaslaska.pl/architektura_wnetrz_i_stopnia",
+  "title": "Akademia Śląska: Architektura wnętrz, I stopnia, licencjat, 6 semestrów, stacjonarne",
+  "asOf": "2026-12",
+  "status": "check"
+ },
+ {
+  "id": "asl-oplaty-wabiss-2026",
+  "url": "https://akademiaslaska.pl/oplaty_wydzial_architektury_budownictwa_i_sztuk_stosowanych",
+  "title": "Akademia Śląska: opłaty semestralne 2026/27 (stacjonarne: Architektura 5500 zł, Architektura wnętrz 4800 zł za semestr); adres ul. Rolna 43, 40-555 Katowice",
+  "asOf": "2026-12",
+  "status": "check"
+ },
+ {
+  "id": "awsb-bezpieczenstwo-narodowe",
+  "url": "https://wsb.edu.pl/kierunki/bezpieczenstwo-narodowe-studia-i-stopnia.html",
+  "title": "Akademia WSB: Bezpieczeństwo narodowe, I stopnia, stacjonarne, Dąbrowa Górnicza, ul. Cieplaka 1C",
+  "asOf": "2026-12",
+  "status": "check"
+ },
+ {
+  "id": "awsb-informator-2026",
+  "url": "https://wsb.edu.pl/files/pages/659/informator_studia_i_stopnia_2026.pdf",
+  "title": "Akademia WSB: informator dla kandydatów 2026 (studia licencjackie 3 lata / 6 semestrów; inżynierskie 3,5 roku / 7 semestrów)",
+  "asOf": "2026-12",
+  "status": "check"
+ },
+ {
+  "id": "awsb-kat-informatyka",
+  "url": "https://wsb.edu.pl/katowice/kierunki/informatyka-studia-i-stopnia-katowice.html",
+  "title": "Akademia WSB Katowice: Informatyka, I stopnia, inżynier, 7 semestrów, stacjonarne, ul. Wita Stwosza 11; specjalność Cyberbezpieczeństwo",
+  "asOf": "2026-12",
+  "status": "check"
  }
 ]

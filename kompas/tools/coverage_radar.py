@@ -55,6 +55,15 @@ put('uafm-informatyka-biznes wszib-informatyka','INF')
 put('uafm-architektura','BUD')
 put('uafm-zarzadzanie uafm-ekonomia','ECO')
 put('uafm-prawo','LAW')
+# v4.14: private Katowice i okolice offers
+put('swps-kat-psychologia','PSY')
+put('ag-kat-informatyka awsb-kat-informatyka','INF')
+put('ag-kat-fizjoterapia ag-kat-pielegniarstwo','MED')
+put('ag-kat-turystyka','TUR')
+put('ag-kat-prawo','LAW')
+put('asl-architektura','BUD')
+put('asl-architektura-wnetrz','ART')
+put('awsb-bezpieczenstwo-narodowe','SEC')
 for o in off:
     if o.get('field'): S[o['id']]=o['field']
 miss=[o['id'] for o in off if o['id'] not in S]; assert not miss,miss

@@ -660,5 +660,230 @@
   "sourceId": "us-chemia-2027",
   "url": "https://rekrutacja.us.edu.pl/karta-kierunku/chemia/",
   "next": "praca w laboratorium albo w firmie chemicznej, farmaceutycznej, kosmetycznej lub spożywczej"
+ },
+ {
+  "id": "swps-kat-psychologia",
+  "name": "Psychologia",
+  "institution": "Uniwersytet SWPS",
+  "kind": "programme",
+  "level": "jednolite magisterskie",
+  "durationYears": 5,
+  "campus": "swps-kat",
+  "cards": [
+   "psychologia"
+  ],
+  "requires": {
+   "note": "liczy się suma wyników z 2 najlepiej zdanych przedmiotów pisemnych matury; minimum 120 pkt (zasady 2026/27)"
+  },
+  "status": "check",
+  "statusNote": "program bez roku akademickiego, zasady przyjęć 2026/27; zasady 2027/28 jeszcze nie ogłoszone",
+  "sourceId": "swps-kat-psychologia-program",
+  "url": "https://swps.pl/images/STRUKTURA/jednostki-dydaktyczne/wydzial-psychologii-w-katowicach/dokumenty/Jednolite-studia-magisterskie-Wydzial-Psychologii-w-Katowicach-komplet.pdf",
+  "private": true,
+  "cost": "płatne",
+  "next": "praca psychologa; specjalności: psychologia w biznesie, kliniczna dorosłych, kliniczna dzieci i młodzieży, sądowa",
+  "requiresSourceId": "swps-zasady-rekrutacji-2026"
+ },
+ {
+  "id": "ag-kat-turystyka",
+  "name": "Turystyka",
+  "institution": "Akademia Górnośląska im. Wojciecha Korfantego w Katowicach",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "ag-kat",
+  "cards": [
+   "turystyka"
+  ],
+  "requires": {
+   "note": "na stronie kierunku nie ma listy przedmiotów maturalnych; zasady na 2027/28 uczelnia jeszcze nie podała"
+  },
+  "status": "check",
+  "statusNote": "strona kierunku bez roku albo dla 2026/27; zasady 2027/28 jeszcze nie ogłoszone",
+  "sourceId": "ag-kat-turystyka-2026",
+  "url": "https://www.gwsh.pl/studia/turystyka.html",
+  "private": true,
+  "cost": "płatne",
+  "next": "praca np. w hotelu, ośrodku wypoczynkowym albo biurze podróży"
+ },
+ {
+  "id": "ag-kat-prawo",
+  "name": "Prawo",
+  "institution": "Akademia Górnośląska im. Wojciecha Korfantego w Katowicach",
+  "kind": "programme",
+  "level": "jednolite magisterskie",
+  "durationYears": 5,
+  "campus": "ag-kat",
+  "cards": [
+   "prawo"
+  ],
+  "requires": {
+   "note": "na stronie kierunku nie ma listy przedmiotów maturalnych; zasady na 2027/28 uczelnia jeszcze nie podała"
+  },
+  "status": "check",
+  "statusNote": "strona kierunku bez roku albo dla 2026/27; zasady 2027/28 jeszcze nie ogłoszone",
+  "sourceId": "ag-kat-prawo-2026",
+  "url": "https://www.gwsh.pl/studia/prawo.html",
+  "private": true,
+  "cost": "płatne",
+  "next": "po dyplomie aplikacja (adwokacka, radcowska, prokuratorska, notarialna, sędziowska, komornicza)"
+ },
+ {
+  "id": "ag-kat-fizjoterapia",
+  "name": "Fizjoterapia",
+  "institution": "Akademia Górnośląska im. Wojciecha Korfantego w Katowicach",
+  "kind": "programme",
+  "level": "jednolite magisterskie",
+  "durationYears": 5,
+  "campus": "ag-kat",
+  "cards": [
+   "rehabilitacja"
+  ],
+  "requires": {
+   "note": "na stronie kierunku nie ma listy przedmiotów maturalnych; zasady na 2027/28 uczelnia jeszcze nie podała"
+  },
+  "status": "check",
+  "statusNote": "strona kierunku bez roku albo dla 2026/27; zasady 2027/28 jeszcze nie ogłoszone",
+  "sourceId": "ag-kat-fizjoterapia-2026",
+  "url": "https://www.gwsh.pl/studia/fizjoterapia.html",
+  "private": true,
+  "cost": "płatne",
+  "next": "samodzielny zawód fizjoterapeuty; zajęcia kliniczne w placówkach medycznych na Śląsku"
+ },
+ {
+  "id": "ag-kat-pielegniarstwo",
+  "name": "Pielęgniarstwo",
+  "institution": "Akademia Górnośląska im. Wojciecha Korfantego w Katowicach",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "ag-kat",
+  "cards": [
+   "pielegniarstwo"
+  ],
+  "requires": {
+   "note": "na stronie kierunku nie ma listy przedmiotów maturalnych; zasady na 2027/28 uczelnia jeszcze nie podała"
+  },
+  "status": "check",
+  "statusNote": "strona kierunku bez roku albo dla 2026/27; zasady 2027/28 jeszcze nie ogłoszone",
+  "sourceId": "ag-kat-pielegniarstwo-2026",
+  "url": "https://www.gwsh.pl/studia/pielegniarstwo.html",
+  "private": true,
+  "cost": "płatne",
+  "next": "praca w publicznej lub prywatnej opiece zdrowotnej"
+ },
+ {
+  "id": "ag-kat-informatyka",
+  "name": "Informatyka",
+  "institution": "Akademia Górnośląska im. Wojciecha Korfantego w Katowicach",
+  "kind": "programme",
+  "level": "inżynierskie",
+  "durationYears": 3.5,
+  "campus": "ag-kat",
+  "cards": [
+   "software"
+  ],
+  "requires": {
+   "note": "na stronie kierunku nie ma listy przedmiotów maturalnych; zasady na 2027/28 uczelnia jeszcze nie podała"
+  },
+  "status": "check",
+  "statusNote": "strona kierunku bez roku albo dla 2026/27; zasady 2027/28 jeszcze nie ogłoszone",
+  "sourceId": "ag-kat-informatyka-2026",
+  "url": "https://www.gwsh.pl/studia/informatyka.html",
+  "private": true,
+  "cost": "płatne",
+  "next": "praca np. jako programista albo specjalista od cyberbezpieczeństwa"
+ },
+ {
+  "id": "asl-architektura",
+  "name": "Architektura",
+  "institution": "Akademia Śląska",
+  "kind": "programme",
+  "level": "inżynierskie",
+  "durationYears": 4,
+  "campus": "asl-kat",
+  "cards": [
+   "architektura"
+  ],
+  "requires": {
+   "note": "na stronie kierunku nie ma listy przedmiotów maturalnych; zasady na 2027/28 uczelnia jeszcze nie podała"
+  },
+  "status": "check",
+  "statusNote": "strona kierunku bez roku albo dla 2026/27; zasady 2027/28 jeszcze nie ogłoszone",
+  "sourceId": "asl-architektura",
+  "url": "https://akademiaslaska.pl/architektura_I_stopnia",
+  "private": true,
+  "cost": "ok. 11 000 zł za rok (2026/27)",
+  "next": "tytuł inżynier architekt; praca jako asystent projektanta",
+  "costSourceId": "asl-oplaty-wabiss-2026"
+ },
+ {
+  "id": "asl-architektura-wnetrz",
+  "name": "Architektura wnętrz",
+  "institution": "Akademia Śląska",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "asl-kat",
+  "cards": [
+   "projektowanie"
+  ],
+  "requires": {
+   "note": "na stronie kierunku nie ma listy przedmiotów maturalnych; zasady na 2027/28 uczelnia jeszcze nie podała"
+  },
+  "status": "check",
+  "statusNote": "strona kierunku bez roku albo dla 2026/27; zasady 2027/28 jeszcze nie ogłoszone",
+  "sourceId": "asl-architektura-wnetrz",
+  "url": "https://akademiaslaska.pl/architektura_wnetrz_i_stopnia",
+  "private": true,
+  "cost": "ok. 9600 zł za rok (2026/27)",
+  "next": "projektowanie wnętrz, praca twórcza w biurze projektowym",
+  "costSourceId": "asl-oplaty-wabiss-2026"
+ },
+ {
+  "id": "awsb-bezpieczenstwo-narodowe",
+  "name": "Bezpieczeństwo narodowe",
+  "institution": "Akademia WSB",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "awsb-dg",
+  "cards": [
+   "sluzby"
+  ],
+  "requires": {
+   "note": "przyjęcie po wysłaniu formularza i dokumentów; na stronie kierunku nie ma listy przedmiotów maturalnych"
+  },
+  "status": "check",
+  "statusNote": "strona kierunku bez roku albo dla 2026/27; zasady 2027/28 jeszcze nie ogłoszone",
+  "sourceId": "awsb-bezpieczenstwo-narodowe",
+  "url": "https://wsb.edu.pl/kierunki/bezpieczenstwo-narodowe-studia-i-stopnia.html",
+  "private": true,
+  "cost": "płatne",
+  "next": "praca w systemie bezpieczeństwa państwa; jest specjalność o cyberzagrożeniach",
+  "durationSourceId": "awsb-informator-2026"
+ },
+ {
+  "id": "awsb-kat-informatyka",
+  "name": "Informatyka",
+  "institution": "Akademia WSB",
+  "kind": "programme",
+  "level": "inżynierskie",
+  "durationYears": 3.5,
+  "campus": "awsb-kat",
+  "cards": [
+   "software",
+   "cyber"
+  ],
+  "requires": {
+   "note": "przyjęcie po wysłaniu formularza i dokumentów; na stronie kierunku nie ma listy przedmiotów maturalnych"
+  },
+  "status": "check",
+  "statusNote": "strona kierunku bez roku albo dla 2026/27; zasady 2027/28 jeszcze nie ogłoszone",
+  "sourceId": "awsb-kat-informatyka",
+  "url": "https://wsb.edu.pl/katowice/kierunki/informatyka-studia-i-stopnia-katowice.html",
+  "private": true,
+  "cost": "płatne",
+  "next": "zajęcia 3 dni w tygodniu (środa–piątek); w Katowicach jest specjalność Cyberbezpieczeństwo"
  }
 ]
