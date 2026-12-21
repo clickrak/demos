@@ -1,4 +1,4 @@
-// Kompas Studia v4.13.0. Screens, navigation, results, export.
+// Kompas Studia v4.14.0. Screens, navigation, results, export.
 import { scoreAll, offerRegion, cityName, studyCities, isHomeOffer, provenStrengths, pathSteps, planFocus, planItems, WHERE, isWhere, proofText, declarationHelp, compareIds, subjectFit, ukraineInResults, estimatePoints, pointOffers, pointSubjects, offerCountry } from '../core/scoring.js';
 import { buildMarkdown, fileName, parseSaved, payLabel, needText } from '../core/export.js';
 import { icon, scenArt, FORCE_ICON } from './icons.js';
@@ -905,12 +905,13 @@ function payHtml(k) {
   return `<span class="pay" aria-label="${t('app.pay.level_aria', { b: b })}"><b>${'$'.repeat(b)}</b><i>${'$'.repeat(3 - b)}</i></span> ${t(PAY_TXT[b])}
     <span class="small muted">${t('app.pay.note', { group: esc(k.pay.group), src: src ? `<a href="${src.url}" target="_blank" rel="noopener">${payLabel(src)}</a>` : 'GUS' })}</span>`;
 }
-// v4.11: offers in other Polish cities, one group per city (order of config.cities); reachable first, ruled-out private ones left out.
+// v4.11: offers in other Polish cities, one group per city (order of config.cities); reachable first.
+// v4.14: ruled-out private ones go into a closed counter, as in the Kraków group (a city with only hidden offers keeps its heading).
 function cityGroups(offers) {
   return (data.config.cities || []).filter(x => !x.home).map(x => {
-    const mine = offers.filter(o => offerRegion(o.offer, data) === x.id && !o.check.hidden);
-    return { city: x.name, list: [...mine.filter(o => o.check.reachable), ...mine.filter(o => !o.check.reachable)] };
-  }).filter(g => g.list.length);
+    const all = offers.filter(o => offerRegion(o.offer, data) === x.id), mine = all.filter(o => !o.check.hidden);
+    return { city: x.name, list: [...mine.filter(o => o.check.reachable), ...mine.filter(o => !o.check.reachable)], hidden: all.filter(o => o.check.hidden) };
+  }).filter(g => g.list.length || g.hidden.length);
 }
 function cardHtml(slot, c, open, scenario) {
   const k = c.card;
@@ -939,7 +940,7 @@ function cardHtml(slot, c, open, scenario) {
       <dt>${t('app.card.why')}</dt><dd>${esc(k.whyNeeded)}${force ? ` <span class="muted small">(${force.name.toLowerCase()})</span>` : ''}${demand}</dd>
       <dt>${t('app.card.need')}</dt><dd>${need}${k.robustnessNote ? ` <span class="muted small">${esc(k.robustnessNote)}</span>` : ''} <span class="muted small">${t('app.card.need_note')}</span></dd></dl></section>
     <section class="grp"><h4>${t('app.card.in_krakow')}</h4>${reach.map(o => offerHtml(o.offer, o.check)).join('')}${blocked.length ? `<p class="small muted">${t('app.card.blocked')}</p>${blocked.map(o => offerHtml(o.offer, o.check)).join('')}` : ''}${hidden.length ? `<details class="small"><summary>${t('app.card.private', { n: hidden.length })}</summary>${hidden.map(o => offerHtml(o.offer, o.check)).join('')}</details>` : ''}${!home.length ? '<span class="muted">' + t('app.card.no_study') + '</span>' : ''}</section>
-    ${cityGroups(c.offers).map(g => `<section class="grp"><h4>${t('app.card.in_city', { city: nm('place', g.city) })}</h4>${g.list.map(o => offerHtml(o.offer, o.check)).join('')}</section>`).join('')}
+    ${cityGroups(c.offers).map(g => `<section class="grp"><h4>${t('app.card.in_city', { city: nm('place', g.city) })}</h4>${g.list.map(o => offerHtml(o.offer, o.check)).join('')}${g.hidden.length ? `<details class="small"><summary>${t('app.card.private', { n: g.hidden.length })}</summary>${g.hidden.map(o => offerHtml(o.offer, o.check)).join('')}</details>` : ''}</section>`).join('')}
     ${abroad.length ? `<section class="grp"><h4>${t('app.card.abroad')}</h4>${abroad.map(o => offerHtml(o.offer, o.check)).join('')}</section>` : ''}
     <section class="grp"><h4>${t('app.card.path')}</h4>${first ? `<ul>${pathSteps(first, campus(first.campus).name).map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
       <p><b>${t('app.card.experiment')}</b> ${esc(k.experiment)}</p></section>
