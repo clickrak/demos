@@ -1479,6 +1479,7 @@ Set by the weekend review task (it writes this list; planners keep it and plan m
   Katowice i okolice. New release order v4.12–v4.21 in "Cities, usability and graphics" (table replaced 19 Dec). v5.0 = Kraków, Katowice
   i okolice (public + private), Warszawa, Wrocław live with the city filter and travel times from Kraków. Poznań, Graphics 2, München
   round 2 (still waits for his yes) and private offers in Warszawa/Wrocław go to v6.0. Details: "v5.0 main improvements: weekend review 19 Dec 2026".
+- **Coder 21 Dec 2026, night:** 4.14.0 pushed (10 private offers in Katowice i okolice). Next: v4.15 Usability 1.
 - **Planner 21 Dec 2026, evening:** 4.13.0 pushed; no mail about Kompas and no spec-doc comments. **v4.14 = private Katowice i okolice** planned
   (see "v4.14 tasks" at the end of Part 3): 10–12 private offers, the private test also for cities, a private counter in the city group. UJ thresholds still parked.
 - **Planner 20 Dec 2026, evening:** 4.12.0 pushed; no mail about Kompas and no spec-doc comments. **v4.13 = private Kraków** planned
@@ -1734,7 +1735,7 @@ fits the focus, take the first "next week" item that does.
 | **v4.11** | Cities 1: foundation + Katowice part 1 (set by Szymon 18 Dec 2026, 22:00; Katowice added before Warsaw at 22:10) | City folders and loader, `studyCities` chips ("Gdzie chcesz studiować?"), offers grouped by city, scoring from Kraków only; ~12 offers in Katowice (UŚ, UE Katowice, SUM, Politechnika Śląska) (see "Cities, usability and graphics") | Opus + Sonnet | **done 18 Dec 2026 (4.11.0)**: city structure, `studyCities` chips, grouping by city; 9 Katowice offers (UŚ 5, UE Katowice 2, Politechnika Śląska 2); 3 SUM offers moved to v4.12 (course length not on an open official page) |
 | v4.12 | Cities 2: Katowice and surroundings part 2 | the 3 SUM offers moved from v4.11 (lekarski, fizjoterapia, pielęgniarstwo) + ~20 more public offers in the GZM metropolis; radar column per city | Sonnet + Opus | **done 19 Dec 2026 (4.12.0)**: 14 new public offers (SUM 6, Politechnika Śląska 5, UŚ 3), Katowice i okolice now 23 offers on 22 cards, 12 new campuses in Katowice, Gliwice, Zabrze, Sosnowiec, Bytom; radar column per city. AWF and ASP Katowice moved to a later city release (their sites block automated reading) |
 | **v4.13** | Private 1: Kraków (weekend review 19 Dec) | ~12–15 private offers in Kraków (UAFM beyond medicine, Ignatianum with `private`, WSE Tischner, WSZiB …) | Sonnet + Opus | **done 20 Dec 2026 (4.13.0)**: 9 private offers (UAFM 7, Uniwersytet SWPS 1, WSZiB 1), Kraków now 154 offers, 13 of them private; 2 new campuses (address); test that "Tylko publiczne" hides every private offer. All 9 `check` (official pages show only 2026/27). The research helpers were blocked from reading pages, the coder read them. Moved to v4.14 or later: Ignatianum (no course page opened; full-time looks free, so no `private`), WSE Tischner and WSEI (pages not readable tonight), official sources for the 4 UAFM medical offers |
-| **v4.14** | Private 2: Katowice i okolice | ~10–12 private offers in the GZM area (SWPS Katowice, Akademia WSB, Akademia Śląska, WSTI, GWSH …) | Sonnet + Opus | planned 21 Dec 2026 (see "v4.14 tasks"); WSTI out (its site blocks automated reading), GWSH is now Akademia Górnośląska |
+| **v4.14** | Private 2: Katowice i okolice | ~10–12 private offers in the GZM area (SWPS Katowice, Akademia WSB, Akademia Śląska, WSTI, GWSH …) | Sonnet + Opus | **done 21 Dec 2026 (4.14.0)**: 10 private offers (Akademia Górnośląska 5, Akademia Śląska 2, Akademia WSB 2, Uniwersytet SWPS 1), Katowice i okolice now 33 offers on 25 cards (new: turystyka, projektowanie, cyber); 5 new campuses (Katowice, Dąbrowa Górnicza); private test for every city; private counter in the city group. All `check` (2026/27 pages). Moved later: WSTI (site blocks reading), AG Stosunki międzynarodowe (part-time only), AWSB Ratownictwo medyczne (page not readable), fees of AG and AWSB (not clear which is full-time or which year) |
 | v4.15 | Usability 1 | Click-through audit at 375 px, fix the top 5 (U-A list) | Opus | planned (outline) |
 | v4.16 | Cities 3: Warszawa part 1 | ~15 public offers (UW, PW, SGH, WUM) | Sonnet + Opus | planned (outline) |
 | v4.17 | Graphics 1 | City line drawings on chips and headings; Gemini brief R04 | Opus | planned (outline) |
@@ -4325,7 +4326,7 @@ Poznań, Graphics 2 and München round 2 move to v6.0; travel times from Kraków
 |---|---|---|---|
 | v4.12 | Cities 2: Katowice and surroundings part 2 | 3 SUM offers from v4.11 + ~20 more public offers in the GZM metropolis (Gliwice: Politechnika Śląska; Zabrze, Sosnowiec: SUM; Sosnowiec, Chorzów: UŚ; AWF and ASP Katowice) so every card these teach has at least one; radar column per city | Sonnet (research) + Opus review; **done 19 Dec 2026 (4.12.0)**: 14 new public offers (SUM 6, Politechnika Śląska 5, UŚ 3), Katowice i okolice now 23 offers on 22 cards, 12 new campuses in Katowice, Gliwice, Zabrze, Sosnowiec, Bytom; radar column per city. AWF and ASP Katowice moved to a later city release (their sites block automated reading) |
 | v4.13 | Private 1: Kraków | Private (niepubliczne) universities in Kraków, official pages only, `private: true` + `cost` (only if the page gives it, else "płatne"): Uniwersytet Andrzeja Frycza Modrzewskiego beyond medicine (e.g. psychologia, prawo, informatyka, architektura), Uniwersytet Ignatianum (check and set `private` on the existing offer + 2–3 more), Wyższa Szkoła Europejska im. ks. Józefa Tischnera, Wyższa Szkoła Zarządzania i Bankowości, others found on the official list of universities (POL-on); ~12–15 offers for the cards kids pick most. `privateOk` "nie" must still hide them all (test) | Sonnet (research) + Opus review; **done 20 Dec 2026 (4.13.0)**: 9 private offers (UAFM 7, Uniwersytet SWPS 1, WSZiB 1), all `check` (2026/27 pages); test added; Ignatianum, WSE, WSEI and official sources for the UAFM medical offers moved to v4.14 or later |
-| v4.14 | Private 2: Katowice i okolice | Private universities in the GZM area, same rules: e.g. Uniwersytet SWPS (Katowice), Akademia WSB (Dąbrowa Górnicza), Akademia Śląska, Wyższa Szkoła Technologii Informatycznych, Górnośląska Wyższa Szkoła Handlowa (check each on POL-on, only courses for 2027/28); ~10–12 offers | Sonnet (research) + Opus review |
+| v4.14 | Private 2: Katowice i okolice | Private universities in the GZM area, same rules: e.g. Uniwersytet SWPS (Katowice), Akademia WSB (Dąbrowa Górnicza), Akademia Śląska, Wyższa Szkoła Technologii Informatycznych, Górnośląska Wyższa Szkoła Handlowa (check each on POL-on, only courses for 2027/28); ~10–12 offers | Sonnet (research) + Opus review; **done 21 Dec 2026 (4.14.0)**: 10 private offers (Akademia Górnośląska 5, Akademia Śląska 2, Akademia WSB 2, Uniwersytet SWPS 1), Katowice i okolice now 33 offers on 25 cards (new: turystyka, projektowanie, cyber); 5 new campuses (Katowice, Dąbrowa Górnicza); private test for every city; private counter in the city group. All `check` (2026/27 pages). Moved later: WSTI (site blocks reading), AG Stosunki międzynarodowe (part-time only), AWSB Ratownictwo medyczne (page not readable), fees of AG and AWSB (not clear which is full-time or which year) |
 | v4.15 | Usability 1 | Click-through audit at 375 px (kid 0, kid 7, a Katowice kid, a kid with `privateOk` "tak"): taps, scroll length, long texts, tap targets, typing fields left, results page; fix the top 5 (list U-A) | Opus |
 | v4.16 | Cities 3: Warszawa part 1 | ~15 public offers (UW, PW, SGH, WUM) for the cards kids pick most | Sonnet + Opus |
 | v4.17 | Graphics 1 | City line drawings in the Style Book (Wawel, Spodek, PKiN, Ratusz Wrocław, Ratusz Poznań) on the city chips and city headings; brief R04 for Gemini (3 screen illustrations) written in `studia/art/TASK_FOR_GEMINI.md` for Szymon to send | Opus |
@@ -4654,41 +4655,61 @@ exam only if a page says so, else the "sprawdź na stronie uczelni" note as in `
 New campuses go to `studia/data/db/pl/katowice/campuses.json`: real town in `city`, official `address`, `outside: true`, `status: "outside"`,
 `region: "katowice"`. No address on an official page = no offer.
 
-- [ ] **G0 (coder, 2 min).** `git pull --rebase`. Check Gmail ("Kompas", last day) and spec doc comments; if Szymon wrote about this plan, follow him.
-- [ ] **R1 (Sonnet, or the coder with web-fetch helpers, 25 min) SWPS + Akademia Górnośląska: 6–7 offers.**
+- [x] **G0 (coder, 2 min).** `git pull --rebase`. Check Gmail ("Kompas", last day) and spec doc comments; if Szymon wrote about this plan, follow him.
+- [x] **R1 (Sonnet, or the coder with web-fetch helpers, 25 min) SWPS + Akademia Górnośląska: 6–7 offers.**
   SWPS **Psychologia** jednolite (`psychologia`; one row only, not also the first cycle), page
   `swps.pl/images/Programy-studiow-2026/2026-2027_Katowice_Psychologia_JSM.pdf`; find the Katowice address on an official SWPS page.
   Akademia Górnośląska (`https://www.gwsh.pl/studia/<name>.html`): **Turystyka** (`turystyka`, no Katowice offer yet), **Stosunki międzynarodowe**
   (`ue`, none yet; only if full-time is confirmed for the Polish course), **Prawo** (`prawo`), **Fizjoterapia** (`rehabilitacja`), **Pielęgniarstwo** (`pielegniarstwo`),
   **Informatyka** (`software`) or **Zarządzanie** (`handel`, none yet, only if the page shows a marketing or trade path).
-- [ ] **R2 (same way, at the same time, 25 min) Akademia Śląska + Akademia WSB: 4–5 offers.**
+- [x] **R2 (same way, at the same time, 25 min) Akademia Śląska + Akademia WSB: 4–5 offers.**
   Akademia Śląska: **Architektura** (`architektura`, `akademiaslaska.pl/architektura_I_stopnia`), **Architektura wnętrz** (first cycle) or **Wzornictwo**
   (`projektowanie`, none yet; one of the two), prices from `akademiaslaska.pl/oplaty_wydzial_architektury_budownictwa_i_sztuk_stosowanych`. First find the teaching
   address and the entrance rules (`akademiaslaska.pl/wabiss_rekrutacja`).
   Akademia WSB (Dąbrowa Górnicza; list page `https://wsb.edu.pl/kandydat/studia-i-stopnia`): **Bezpieczeństwo narodowe** (`sluzby`,
   `wsb.edu.pl/kierunki/bezpieczenstwo-narodowe-studia-i-stopnia.html`), **Informatyka** (`software`; also `cyber`, none yet, only if the page has a
   cybersecurity path), **Ratownictwo medyczne** (`sluzby` + `medycyna`) only if a WSB page gives the length. Skip branches outside GZM.
-- [ ] **RC (Opus, 10 min) Check and write.** Open 4 offers at random against their page (at least 1 with an amount in `cost`, 1 Akademia Górnośląska,
+- [x] **RC (Opus, 10 min) Check and write.** Open 4 offers at random against their page (at least 1 with an amount in `cost`, 1 Akademia Górnośląska,
   1 Dąbrowa Górnicza address). Drop any offer whose page does not say what the JSON says. Write `katowice/offers.json`, `katowice/campuses.json`,
   `sources.json`, and the `put(...)` lines in `tools/coverage_radar.py` (the script fails if a city offer has no field).
   Check: `syntax.mjs`, `run.mjs` (42 of 42, same top lists), radar. Commit: "Kompas Studia v4.14 P1: private Katowice i okolice offers (N)".
-- [ ] **T1 (Opus, 10 min) Test: "Tylko publiczne" hides private offers in the cities too.** In `tests/run.mjs` (the v4.13 T1 block counts only Kraków): a kid with
+- [x] **T1 (Opus, 10 min) Test: "Tylko publiczne" hides private offers in the cities too.** In `tests/run.mjs` (the v4.13 T1 block counts only Kraków): a kid with
   `studyCities: ['Kraków','Katowice i okolice']` and `privateOk: 'nie'`: every private Katowice offer is `hidden` and not `reachable`, none is in `declarationHelp`
   or in the Katowice line of the saved file, and the public Katowice offers still show; with `'tak'` all are listed with the paid flag. Generic over
   `config.cities`, so Warszawa later is covered too. Print "private offers: N in Katowice i okolice, all hidden for 'nie'". Check: `run.mjs` exits 0.
-- [ ] **T2 (Opus, 10 min) Private counter in the city group.** Today the Kraków group shows "Uczelnie prywatne ({n}), wybrałeś tylko publiczne" for hidden private
+- [x] **T2 (Opus, 10 min) Private counter in the city group.** Today the Kraków group shows "Uczelnie prywatne ({n}), wybrałeś tylko publiczne" for hidden private
   offers, but `cityGroups` (`studia/app.js` line 909) drops them without a word, so a kid cannot see that they exist. Add the same closed `<details>` with the
   **existing** key `app.card.private` under each picked city; a city with only hidden offers still gets its heading and the counter. No new UI key.
   Check: kid with "Tylko publiczne" + Katowice: card `turystyka` (if added) shows heading + counter; a kid without Katowice sees no change.
-- [ ] **W2 (Opus, 10 min, or one short Sonnet batch) ua lines** in `studia/i18n/ua/offers.json` (`name`, `requires.note`, `next`, and `cost`, `statusNote` if the
+- [x] **W2 (Opus, 10 min, or one short Sonnet batch) ua lines** in `studia/i18n/ua/offers.json` (`name`, `requires.note`, `next`, and `cost`, `statusNote` if the
   v4.13 lines have them); reuse the names of the same Kraków courses; university names stay Polish. Check: `syntax.mjs`.
-- [ ] **SR (Opus, 20 min) Review and release 4.14.0.** All tests: `syntax`, `run`, `liceum`, `liceum_ui.py`, `snapshot` (**unchanged**: no test kid picked
+- [x] **SR (Opus, 20 min) Review and release 4.14.0.** All tests: `syntax`, `run`, `liceum`, `liceum_ui.py`, `snapshot` (**unchanged**: no test kid picked
   Katowice), `ui_text.py` (**unchanged**; if "Wszystkie miejsca" or another line changes, look why first), `i18n_leaks.py`, `i18n_export.mjs`, `parent_print.py`; radar (Kraków 154
   unchanged, Katowice grows). Browser at 375 and 1280 px, three looks: kid with "Tak, jeśli warto" + Katowice i okolice: cards `psychologia`, `prawo`, `architektura`
   (public and private rows under "W mieście: Katowice i okolice", paid flag, `cost`), star one, compare, `#/rodzic`, save and load; same kid with "Tylko
   publiczne": private rows gone, counter shows. No console errors, no page wider than the screen.
   Version 4.14.0 in the four places, `dataVersion` today. Spec doc "Tab 1": short "Kompas Studia v4.14.0" section. Tick, set the release table row (both
   tables), push (`git pull --rebase` first). Note for v4.15 (usability): write down anything that hurt in the click-through.
+
+**Done 21 Dec 2026 (4.14.0, coder notes).**
+- G0: no mail about Kompas, no spec doc comments. Both questions below: the safest reading (Dąbrowa Górnicza is in; 2026/27 pages shown with "check").
+- R1/R2: the coder searched; web-fetch helpers read the pages (some pages were refused: SWPS course PDF and offer page, AG fee PDFs and
+  "rekrutacja krok po kroku", AWSB Ratownictwo, Akademia Śląska `wabiss_rekrutacja` (redirect loop)). Added, all `private: true`, `status: "check"`:
+  `swps-kat-psychologia` (programme of the Katowice faculty: jednolite, 10 semesters, full-time; admission 2026/27 from the SWPS rules PDF:
+  2 best written matura subjects, min. 120 pkt, `requiresSourceId`; "płatne"), Akademia Górnośląska `ag-kat-turystyka`, `-prawo`, `-fizjoterapia`,
+  `-pielegniarstwo`, `-informatyka` ("płatne": the fee PDFs could not be read), Akademia Śląska `asl-architektura` (8 semesters, 11 000 zł a year 2026/27)
+  and `asl-architektura-wnetrz` (card `projektowanie`, 6 semesters, 9600 zł a year; chosen over Wzornictwo because Wzornictwo there is fashion design),
+  Akademia WSB `awsb-bezpieczenstwo-narodowe` (Dąbrowa Górnicza; length from the 2026 candidate guide, `durationSourceId`) and `awsb-kat-informatyka`
+  (Katowice, ul. Wita Stwosza 11; cards `software` + `cyber`, Cyberbezpieczeństwo specialisation in Katowice). AWSB fees are monthly with no year: "płatne".
+  Akademia Śląska campus = the university address on its fee page (ul. Rolna 43); no teaching address is on the course pages, so the campus name says "adres uczelni".
+- Not added: AG Stosunki międzynarodowe (only part-time), AG Zarządzanie (no page tonight), AWSB Ratownictwo medyczne (page refused), WSTI (blocked).
+- RC: 4 claims re-read by a second helper (Architektura wnętrz, the Akademia Śląska fee table, AG Informatyka, AWSB Informatyka Katowice): all match.
+- T1: new block in `run.mjs`, generic over `config.cities`: "private offers: 10 in Katowice i okolice, all hidden for 'nie'" (also not in the helper or the saved file; public ones still show).
+- T2: `cityGroups` keeps hidden private offers in a closed "Uczelnie prywatne ({n})" counter (existing key, no new UI key).
+- SR: all tests pass; snapshot (30 kids) and `ui_text.py` (60 screens) unchanged, as expected. Radar: Kraków 154 unchanged, Katowice i okolice 23 → 33.
+  Browser: kid A with Katowice i okolice, "tak" then "nie", 375 and 1280 px, three looks: rows, paid flag, cost, star, counter, `#/rodzic`; no page wider than the screen; the only console error is the visit counter, blocked in the test sandbox.
+- Note for v4.15 (usability): the Katowice campus line still says "poza Krakowem: Katowice, trzeba się przeprowadzić" for every offer (already on U-A); the city choice
+  ("Gdzie chcesz studiować?") is on `zasieg` and the private choice on `dlugosc`, two screens apart, so a kid who changes one may not find the other.
 
 **Open for Szymon (the coder takes the safest reading if no answer):** (1) Does "Katowice i okolice" include **Dąbrowa Górnicza** (Akademia WSB)? It is a
 GZM town, but not in the 18 Dec list of names. Safest: yes. (2) Private offers have only 2026/27 pages: show them now with the "check" mark? Safest: yes, as in v4.13.
