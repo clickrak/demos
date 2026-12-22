@@ -737,11 +737,10 @@ function vReach() {
     <div class="chips">${data.questions.neededWhere.map(v => chip(`data-set="neededWhere" data-val="${v}"`, nm('place', v), A.neededWhere === v)).join('')}</div>
     <p>${t('app.reach.home')}</p>
     <div class="chips">${data.questions.homePlaces.map(v => chip(`data-toggle="homePlaces" data-val="${v}"`, nm('place', v), A.homePlaces.includes(v))).join('')}</div>
-    ${studyCityChips()}
     ${abroadCards()}
     <p class="small muted">${t('app.reach.note')}</p>`;
 }
-// v4.11: "Gdzie chcesz studiować?": the home city is always on; other cities show only when they have at least one offer.
+// v4.11: "Gdzie chcesz studiować?" (v4.15 U4: on the `dlugosc` screen, next to the private question): the home city is always on; other cities show only when they have at least one offer.
 function studyCityChips() {
   const home = (data.config.cities || []).find(c => c.home)?.name || 'Kraków', picked = studyCities(A, data);
   const withOffers = new Set(data.offers.map(o => offerRegion(o, data)).filter(Boolean).map(id => cityName(id, data)));
@@ -774,6 +773,7 @@ function vLength() {
     <p class="explain">${t('app.length.explain')}</p>
     <p>${t('app.length.private_q')}</p>
     <div class="chips">${data.questions.privateOk.map(o => chip(`data-set="privateOk" data-val="${o.id}"`, o.label, A.privateOk === o.id)).join('')}</div>
+    ${studyCityChips()}
     <p class="field" id="startq">${t('app.length.start_q')}</p>
     <div class="chips" role="radiogroup" aria-labelledby="startq">${START_FROM.map(v => chip(`data-set="startFrom" data-val="${v}"`, (v === 'rynek' ? t('app.length.start_rynek') : t('app.length.start_dworzec')), startFrom() === v)).join('')}</div>
     ${old != null ? `<p class="small muted">${t('app.length.old_start', { n: esc(old) })}</p>` : ''}
