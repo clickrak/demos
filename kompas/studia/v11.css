@@ -314,3 +314,13 @@ html[data-skin="pop"] .sec-more { border-color: #111; }
 .ptlist li > span { min-width: 0; overflow-wrap: anywhere; }
 .ptlist li .starbtn { position: static; flex: 0 0 44px; }
 @media print { .pts .chips, .pts .ptsbtn { display: none !important; } }
+
+/* v4.15 U1: phones and small tablets. The chapter buttons get their own full row under the logo, save, language and look buttons,
+   so no two header buttons lie on top of each other (was: "Wyniki" under "Zapisz", "EN" under the look button at 375 px). Also Liceum. */
+@media (max-width: 600px) {
+  .top { flex-wrap: wrap; row-gap: 2px; column-gap: 6px; padding: 4px 10px; }
+  .top .brand { margin-right: auto; }
+  .top .chapters { order: 10; flex: 1 0 100%; margin-left: 0; justify-content: space-between; overflow-x: auto; scrollbar-width: none; }
+  .top .chapters::-webkit-scrollbar { display: none; }
+  .top .chapters button { flex: 1 0 auto; white-space: nowrap; }
+}
