@@ -1479,6 +1479,8 @@ Set by the weekend review task (it writes this list; planners keep it and plan m
   Katowice i okolice. New release order v4.12–v4.21 in "Cities, usability and graphics" (table replaced 19 Dec). v5.0 = Kraków, Katowice
   i okolice (public + private), Warszawa, Wrocław live with the city filter and travel times from Kraków. Poznań, Graphics 2, München
   round 2 (still waits for his yes) and private offers in Warszawa/Wrocław go to v6.0. Details: "v5.0 main improvements: weekend review 19 Dec 2026".
+- **Planner 22 Dec 2026, evening:** 4.14.0 pushed; no mail about Kompas and no spec-doc comments. **v4.15 = Usability 1** planned (see "v4.15 tasks"
+  at the end of Part 3) from a 375 px click-through: header overlap, tap targets, other cities on the compass, city + private on one screen, softer Katowice line. UJ thresholds still parked.
 - **Coder 21 Dec 2026, night:** 4.14.0 pushed (10 private offers in Katowice i okolice). Next: v4.15 Usability 1.
 - **Planner 21 Dec 2026, evening:** 4.13.0 pushed; no mail about Kompas and no spec-doc comments. **v4.14 = private Katowice i okolice** planned
   (see "v4.14 tasks" at the end of Part 3): 10–12 private offers, the private test also for cities, a private counter in the city group. UJ thresholds still parked.
@@ -1736,7 +1738,7 @@ fits the focus, take the first "next week" item that does.
 | v4.12 | Cities 2: Katowice and surroundings part 2 | the 3 SUM offers moved from v4.11 (lekarski, fizjoterapia, pielęgniarstwo) + ~20 more public offers in the GZM metropolis; radar column per city | Sonnet + Opus | **done 19 Dec 2026 (4.12.0)**: 14 new public offers (SUM 6, Politechnika Śląska 5, UŚ 3), Katowice i okolice now 23 offers on 22 cards, 12 new campuses in Katowice, Gliwice, Zabrze, Sosnowiec, Bytom; radar column per city. AWF and ASP Katowice moved to a later city release (their sites block automated reading) |
 | **v4.13** | Private 1: Kraków (weekend review 19 Dec) | ~12–15 private offers in Kraków (UAFM beyond medicine, Ignatianum with `private`, WSE Tischner, WSZiB …) | Sonnet + Opus | **done 20 Dec 2026 (4.13.0)**: 9 private offers (UAFM 7, Uniwersytet SWPS 1, WSZiB 1), Kraków now 154 offers, 13 of them private; 2 new campuses (address); test that "Tylko publiczne" hides every private offer. All 9 `check` (official pages show only 2026/27). The research helpers were blocked from reading pages, the coder read them. Moved to v4.14 or later: Ignatianum (no course page opened; full-time looks free, so no `private`), WSE Tischner and WSEI (pages not readable tonight), official sources for the 4 UAFM medical offers |
 | **v4.14** | Private 2: Katowice i okolice | ~10–12 private offers in the GZM area (SWPS Katowice, Akademia WSB, Akademia Śląska, WSTI, GWSH …) | Sonnet + Opus | **done 21 Dec 2026 (4.14.0)**: 10 private offers (Akademia Górnośląska 5, Akademia Śląska 2, Akademia WSB 2, Uniwersytet SWPS 1), Katowice i okolice now 33 offers on 25 cards (new: turystyka, projektowanie, cyber); 5 new campuses (Katowice, Dąbrowa Górnicza); private test for every city; private counter in the city group. All `check` (2026/27 pages). Moved later: WSTI (site blocks reading), AG Stosunki międzynarodowe (part-time only), AWSB Ratownictwo medyczne (page not readable), fees of AG and AWSB (not clear which is full-time or which year) |
-| v4.15 | Usability 1 | Click-through audit at 375 px, fix the top 5 (U-A list) | Opus | planned (outline) |
+| v4.15 | Usability 1 | Click-through audit at 375 px, fix the top 5 (U-A list) | Opus | **planned 22 Dec 2026** (see "v4.15 tasks" at the end of Part 3): header overlap, tap targets, other cities on the compass, city + private on one screen, softer Katowice line |
 | v4.16 | Cities 3: Warszawa part 1 | ~15 public offers (UW, PW, SGH, WUM) | Sonnet + Opus | planned (outline) |
 | v4.17 | Graphics 1 | City line drawings on chips and headings; Gemini brief R04 | Opus | planned (outline) |
 | v4.18 | Cities 4: Warszawa part 2 | ~20 more Warsaw public offers | Sonnet + Opus | planned (outline) |
@@ -4327,7 +4329,7 @@ Poznań, Graphics 2 and München round 2 move to v6.0; travel times from Kraków
 | v4.12 | Cities 2: Katowice and surroundings part 2 | 3 SUM offers from v4.11 + ~20 more public offers in the GZM metropolis (Gliwice: Politechnika Śląska; Zabrze, Sosnowiec: SUM; Sosnowiec, Chorzów: UŚ; AWF and ASP Katowice) so every card these teach has at least one; radar column per city | Sonnet (research) + Opus review; **done 19 Dec 2026 (4.12.0)**: 14 new public offers (SUM 6, Politechnika Śląska 5, UŚ 3), Katowice i okolice now 23 offers on 22 cards, 12 new campuses in Katowice, Gliwice, Zabrze, Sosnowiec, Bytom; radar column per city. AWF and ASP Katowice moved to a later city release (their sites block automated reading) |
 | v4.13 | Private 1: Kraków | Private (niepubliczne) universities in Kraków, official pages only, `private: true` + `cost` (only if the page gives it, else "płatne"): Uniwersytet Andrzeja Frycza Modrzewskiego beyond medicine (e.g. psychologia, prawo, informatyka, architektura), Uniwersytet Ignatianum (check and set `private` on the existing offer + 2–3 more), Wyższa Szkoła Europejska im. ks. Józefa Tischnera, Wyższa Szkoła Zarządzania i Bankowości, others found on the official list of universities (POL-on); ~12–15 offers for the cards kids pick most. `privateOk` "nie" must still hide them all (test) | Sonnet (research) + Opus review; **done 20 Dec 2026 (4.13.0)**: 9 private offers (UAFM 7, Uniwersytet SWPS 1, WSZiB 1), all `check` (2026/27 pages); test added; Ignatianum, WSE, WSEI and official sources for the UAFM medical offers moved to v4.14 or later |
 | v4.14 | Private 2: Katowice i okolice | Private universities in the GZM area, same rules: e.g. Uniwersytet SWPS (Katowice), Akademia WSB (Dąbrowa Górnicza), Akademia Śląska, Wyższa Szkoła Technologii Informatycznych, Górnośląska Wyższa Szkoła Handlowa (check each on POL-on, only courses for 2027/28); ~10–12 offers | Sonnet (research) + Opus review; **done 21 Dec 2026 (4.14.0)**: 10 private offers (Akademia Górnośląska 5, Akademia Śląska 2, Akademia WSB 2, Uniwersytet SWPS 1), Katowice i okolice now 33 offers on 25 cards (new: turystyka, projektowanie, cyber); 5 new campuses (Katowice, Dąbrowa Górnicza); private test for every city; private counter in the city group. All `check` (2026/27 pages). Moved later: WSTI (site blocks reading), AG Stosunki międzynarodowe (part-time only), AWSB Ratownictwo medyczne (page not readable), fees of AG and AWSB (not clear which is full-time or which year) |
-| v4.15 | Usability 1 | Click-through audit at 375 px (kid 0, kid 7, a Katowice kid, a kid with `privateOk` "tak"): taps, scroll length, long texts, tap targets, typing fields left, results page; fix the top 5 (list U-A) | Opus |
+| v4.15 | Usability 1 | Click-through audit at 375 px (kid 0, kid 7, a Katowice kid, a kid with `privateOk` "tak"): taps, scroll length, long texts, tap targets, typing fields left, results page; fix the top 5 (list U-A) | Opus  **planned 22 Dec 2026, 21:50** (see "v4.15 tasks") |
 | v4.16 | Cities 3: Warszawa part 1 | ~15 public offers (UW, PW, SGH, WUM) for the cards kids pick most | Sonnet + Opus |
 | v4.17 | Graphics 1 | City line drawings in the Style Book (Wawel, Spodek, PKiN, Ratusz Wrocław, Ratusz Poznań) on the city chips and city headings; brief R04 for Gemini (3 screen illustrations) written in `studia/art/TASK_FOR_GEMINI.md` for Szymon to send | Opus |
 | v4.18 | Cities 4: Warszawa part 2 | ~20 more Warsaw public offers so every card a big Warsaw public university teaches has at least one | Sonnet + Opus |
@@ -4713,3 +4715,77 @@ New campuses go to `studia/data/db/pl/katowice/campuses.json`: real town in `cit
 
 **Open for Szymon (the coder takes the safest reading if no answer):** (1) Does "Katowice i okolice" include **Dąbrowa Górnicza** (Akademia WSB)? It is a
 GZM town, but not in the 18 Dec list of names. Safest: yes. (2) Private offers have only 2026/27 pages: show them now with the "check" mark? Safest: yes, as in v4.13.
+
+#### v4.15 tasks (Usability 1: click-through at 375 px, top 5 fixes; planned 22 Dec 2026, 21:50)
+
+**Planner notes.** `appVersion` 4.14.0 is pushed, so v4.15 is next. No mail about Kompas in the last 2 days, no comments in the spec doc,
+so the two v4.14 safest readings stay (Dąbrowa Górnicza is in; 2026/27 pages with "check"). No UJ results in `kompas/tools/`.
+**Tests at plan time (f03d9e2):** `snapshot.mjs` (30 kids unchanged), `syntax.mjs`, `run.mjs` (13 private in Kraków, 10 in Katowice i okolice,
+all hidden for "nie"; 33 Katowice offers on 25 cards), `liceum.mjs`, `ui_text.py` (60 screens) all pass. Radar: Kraków 154, Katowice i okolice 33, nothing below level 3.
+**No data change, no scoring change, no new network call.** Screen and style work only.
+
+**What the planner measured tonight (headless Chromium, 375 × 740 px, `?test`, persona A (kid 0), persona 7, persona A + "Katowice i okolice"
++ "tak" for private; all 18 flow screens + `rodzic` + `kalendarz`).** No page errors. Page width 375 on every screen (the old "1–3 px overflow"
+note is **not** reproduced; drop it unless the coder sees it). The old "double back arrow" note is not reproduced either (only "← Pytania" on `kompas`). Found:
+1. **Header overlaps on every screen at 375 px.** Chapter button "Wyniki" (x 168–223) lies under the save button (x 203–241), so it reads "Wyn";
+   "EN" (x 306–336) lies under the look button (x 329–365). A kid cannot read or tap "Wyniki" and "EN" well.
+2. **Tap targets below 44 px on every screen:** logo 28×28, chapter buttons 32 px tall, PL/UA/EN 30 px wide; on `kompas` the sticky tab bar
+   (Kompas, Kierunki, Porównaj, Droga, Deklaracja, Kraków, Przyszłość, Plan, Plik) is 31 px tall and "← Pytania" 35 px.
+3. **A kid who picked Katowice i okolice does not see it on `kompas`.** The compass story (22 800 px, about 31 phone screens) shows only Kraków
+   ("Gdzie to jest" = KRAKÓW). The Katowice offers are only in "Cały raport" (`wyniki`), about 6 000 px down, under "W mieście: Katowice i okolice".
+4. **City and private choices are two screens apart:** "Gdzie chcesz studiować?" is the 3rd chip group on `zasieg`, below the fold at 375 px
+   (under two other chip groups); "Uczelnie prywatne?" is on `dlugosc`. A kid who changes one does not find the other (v4.14 note).
+5. **Every Katowice campus line says "poza Krakowem: Katowice, trzeba się przeprowadzić"** (key `app.commute.outside`). For a city 1 h by train
+   this sounds final and wrong (noted in v4.11, v4.12, v4.14).
+Also seen, **not for tonight** (for v4.20 or later, keep in U-A): `kompas` story is 31 screens long; `wyniki` is 20 screens with 63 folds and
+~200 tap targets below 36 px (mostly inline chips in folds); `sily` is 5 screens with a 780-character list of extra areas in one `.small` line;
+the tab bar has 9 tabs and no hint that it scrolls sideways ("Deklaracja" is cut at the edge).
+
+**Size: about 1–1.5 h, light on usage (no research helpers).** Order: **G0 → A0 → U1 → U2 → U3 → U4 → U5 → SR**. All Opus (one session).
+If usage gets tight: ship U1 + U2 + U3 (the three that every kid or every Katowice kid hits), move U4 and U5 to v4.20 and say so. Never ship half a task.
+**Shared styles:** `style.css`, `v11.css`, `skin-neon.css`, `skin-pop.css` are also used by Liceum, so U1/U2 must keep Liceum right:
+run `liceum.mjs` and `liceum_ui.py` and look at Liceum at 375 px too.
+**Polish app for test kids:** U1, U2 = layout only (texts the same: `ui_text.py` and `snapshot.mjs` **unchanged**). U3, U5 = only for kids with a
+second city (no test kid has one: **unchanged**). **U4 is the one wanted change:** `ui_text.py` changes only on `zasieg` and `dlugosc` for the
+3 kids (the city question moves); look at the diff, then `--update`. `snapshot.mjs` (export) **unchanged**.
+
+- [ ] **G0 (coder, 2 min).** `git pull --rebase`. Check Gmail ("Kompas", last day) and spec doc comments; if Szymon wrote about this plan, follow him.
+- [ ] **A0 (Opus, 10 min) Re-run the click-through.** Small Playwright script in the scratchpad (not in the repo): 375 × 740, `?test`, persona A, persona 7,
+  persona A + Katowice + "tak"; on every route print page height, page width, tap targets below 44 px, and header boxes that overlap. Confirm 1–5
+  above. If something worse shows up, swap it in for U5 (write why). Keep the script for the SR check.
+- [ ] **U1 (Opus, 20 min) Header fits at 320–420 px.** Files: `kompas/studia/style.css` and/or `v11.css` (find the `header.top` rules), skins if they
+  set header sizes. Idea (coder may choose a better one): under ~430 px the chapter buttons (Ja, Świat, Droga, Wyniki) take their own row under
+  the logo/save/language/look row, full width, or the language buttons shrink into one group that does not touch the look button. No text change.
+  Check: no two header boxes overlap at 320, 375, 414 px in the three looks (`?skin=neon`, `?skin=pop`, none) and dark mode; 1280 px looks as
+  before; page width = screen width; Liceum header at 375 px also fine. Commit "Kompas Studia v4.15 U1: header fits on phones".
+- [ ] **U2 (Opus, 10 min) Tap targets at least 44 px.** Same CSS files: logo link, chapter buttons, PL/UA/EN, look and dark buttons, "← Pytania",
+  and the sticky tab bar on `kompas` (`min-height: 44px`, more side padding where width < 44). Do not make chips in the `wyniki` folds bigger tonight.
+  Check: A0 script shows no header or tab-bar target below 44 px; sticky tab bar still one row and still scrolls sideways; nothing wider than the
+  screen. Commit "… U2: bigger tap targets".
+- [ ] **U3 (Opus, 20 min) Other picked cities on `kompas`.** In `studia/story.js`, in the "Gdzie to jest" (KRAKÓW) part, after the Kraków map: for each
+  picked non-home city (use `studyCities(A, data)` and the same `cityGroups` logic as `studia/app.js` line 910, passed in through `ctx`) one short card:
+  "Katowice i okolice: {n} kierunków dla twoich kart" + link "Zobacz w raporcie →" to the matching "W mieście: …" heading in `#/wyniki` (an anchor id on that
+  `<section>` in `cardHtml`, or simply `#/wyniki` if anchors fight with the router). Count only offers that are shown (not hidden private ones). One new key
+  `story.city_more` (pl/ua/en; ua "{city}: {n} напрямів для твоїх карток", en "{city}: {n} study offers for your cards") and one for the link if no existing
+  "zobacz" key fits. A kid with only Kraków sees nothing new. Check: Katowice kid at 375 px sees the card and the link lands on the Katowice rows;
+  persona A without Katowice: `ui_text.py` unchanged; `syntax.mjs` (key parity). Commit "… U3: picked cities shown on the compass".
+- [ ] **U4 (Opus, 15 min) City and private choices on one screen.** Move the "Gdzie chcesz studiować?" chip group from `vReach` (`zasieg`, `studia/app.js` ~line 742)
+  to `vLength` (`dlugosc`, ~line 767), right after the private question ("Uczelnie prywatne?") and before "Skąd liczyć dojazd?". Same keys, same
+  `data-city` handler, same rule (only cities with offers). No answer or scoring change. Check: `ui_text.py` diff = only `zasieg` (group gone) and `dlugosc`
+  (group added) for the 3 kids, then `--update`; `snapshot.mjs` unchanged; `run.mjs` passes; at 375 px the city chips are visible after one short scroll on `dlugosc`.
+  Commit "… U4: study city next to the private choice".
+- [ ] **U5 (Opus, 10 min) Softer line for campuses in other Polish cities.** In `commute(c)` (`studia/app.js` line 836): a campus with `region` (city files)
+  gets a new key `app.commute.region` = "{city} (Katowice i okolice): dojazd albo mieszkanie na miejscu" (region name through `cityName(c.region, data)`;
+  ua "{city} ({region}): доїзд або житло на місці", en "{city} ({region}): commute or live there"). **No travel minutes** (they come with sources in v4.21).
+  Kraków-file `outside` campuses (Rzeszów, Nowy Sącz …) and campuses abroad keep their lines exactly. Check: Katowice kid sees the new line in "Cały raport";
+  `ui_text.py` and `snapshot.mjs` unchanged; `syntax.mjs` key parity. Commit "… U5: softer line for Katowice i okolice".
+- [ ] **SR (Opus, 15 min) Review and release 4.15.0.** All tests: `syntax`, `run`, `liceum`, `liceum_ui.py`, `snapshot` (unchanged), `ui_text.py`
+  (only the U4 change), `i18n_export.mjs`, `parent_print.py`; radar unchanged (no data). A0 script again: items 1–5 fixed or listed. Browser at 375 and
+  1280 px, three looks, dark mode: persona A full flow (start → Pokaż wyniki), Katowice kid on `kompas` and `wyniki`, Liceum start screen at 375 px.
+  No console errors (the visit counter blocked in the sandbox is fine), no page wider than the screen. Version 4.15.0 in the four places; **no `dataVersion`
+  change** (no data). Spec doc "Tab 1": short "Kompas Studia v4.15.0" section. Tick, set the release table row (both tables), write the "not for tonight"
+  items into U-A for v4.20, push (`git pull --rebase` first).
+
+**Open for Szymon (the coder takes the safest reading if no answer):** (1) Move "Gdzie chcesz studiować?" from the `zasieg` screen to the `dlugosc`
+screen, next to "Uczelnie prywatne?" (U4)? Safest: **yes** (it only moves; the answers and results stay the same). (2) Katowice campus line
+"Gliwice (Katowice i okolice): dojazd albo mieszkanie na miejscu" instead of "poza Krakowem: Gliwice, trzeba się przeprowadzić" (U5)? Safest: **yes**, as written.
