@@ -324,3 +324,25 @@ html[data-skin="pop"] .sec-more { border-color: #111; }
   .top .chapters::-webkit-scrollbar { display: none; }
   .top .chapters button { flex: 1 0 auto; white-space: nowrap; }
 }
+
+/* v4.15 U2: finger-sized (44 px) tap targets in the header and in the bar on top of the compass story (phones only; desktop looks as before). */
+@media (max-width: 600px) {
+  .top .brand { min-width: 44px; min-height: 44px; justify-content: center; }
+  .top .chapters button { min-height: 44px; }
+  .top .langsw button { min-width: 44px; }
+  .top .iconbtn { width: 44px; height: 44px; }
+  .top .savebtn { min-width: 44px; min-height: 44px; justify-content: center; }
+}
+@media (max-width: 900px) {
+  .sbar .pill { min-height: 44px; }
+  .sbar .pill.icon { min-width: 44px; }
+  .snav a { min-height: 44px; display: inline-flex; align-items: center; }
+}
+@media (max-width: 900px) {
+  .sbar { row-gap: 4px; padding: 6px 12px; }
+  .scrolly .sticky { padding-top: 124px; }
+  .band { scroll-margin-top: 120px; }
+}
+/* The taller phone header (two rows): the sticky results menu sits right under it. */
+@media (max-width: 600px) { .rmenu { top: 100px; } }
+@media (max-width: 400px) { .sbar { column-gap: 8px; } .sbar .pill:not(.icon) { padding-inline: 10px; } }
