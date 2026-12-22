@@ -839,6 +839,8 @@ const homeCampuses = () => data.campuses.filter(c => !c.country && (!c.region ||
 
 function commute(c) {
   if (c.country) return t('app.commute.abroad', { city: c.city, country: nm('place', c.country) });
+  // v4.15 U5: a campus from a city file (Katowice i okolice) gets a softer line; no minutes yet (they come with sources later).
+  if (c.region) return t('app.commute.region', { city: c.city, region: nm('place', cityName(c.region, data)) });
   if (c.outside) return t('app.commute.outside', { city: c.city });
   const rynek = startFrom() === 'rynek', h = rynek ? c.tr?.fromRynek : c.tr?.fromHub;
   if (!h) return t('app.commute.none');
