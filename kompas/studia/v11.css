@@ -346,3 +346,9 @@ html[data-skin="pop"] .sec-more { border-color: #111; }
 /* The taller phone header (two rows): the sticky results menu sits right under it. */
 @media (max-width: 600px) { .rmenu { top: 100px; } }
 @media (max-width: 400px) { .sbar { column-gap: 8px; } .sbar .pill:not(.icon) { padding-inline: 10px; } }
+/* v4.15 U3: "Zobacz w raporcie" on the compass lands on the city rows, below the sticky header and results menu. */
+.citysec { scroll-margin-top: 130px; }
+@media (max-width: 600px) { .citysec { scroll-margin-top: 160px; } }
+.citymore { display: grid; gap: 12px; margin-top: 28px; }
+.citymore .pcard { margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.citymore .pcard p { margin: 0; }

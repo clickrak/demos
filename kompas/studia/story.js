@@ -1,7 +1,7 @@
 // Kompas Studia results as a scroll story, in the style of the ion-trap demo:
 // a sticky graphic on the left changes state as step cards scroll by on the right.
 // Pure rendering + a small init; all data comes from app.js through ctx.
-import { t, num } from '../core/i18n.js';
+import { t, num, plural } from '../core/i18n.js';
 
 const ANG = { n: 0, nne: 22.5, nnw: -22.5, e: 90, w: -90, s: 135 };
 const rad = d => (d - 90) * Math.PI / 180;
@@ -256,6 +256,7 @@ export function storyHtml(ctx) {
         <p class="small muted">${ctx.transportNote()}</p></div>
       <div class="kmap">${krakowSvg(ctx, pins)}<p class="small muted center">${t(ctx.A?.startFrom === 'dworzec' ? 'story.krakow.caption' : 'story.krakow.caption_rynek')}</p></div>
     </div>
+    ${(cs => cs.length ? `<div class="wrap citymore">${cs.map(c => `<div class="pcard"><p><b>${plural(c.n, 'story.city_more', { city: esc(c.name) })}</b></p><button class="sbtn ghost" data-go="wyniki" data-cityjump="${esc(c.id)}">${t('story.city_more_link')}</button></div>`).join('')}</div>` : '')(ctx.otherCities())}
   </section>
 
   <section class="band" id="s-przyszlosc"><div class="wrap" id="futurewrap">${futureHtml(ctx)}</div></section>

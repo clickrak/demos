@@ -80,7 +80,7 @@ let lastProg = { ch: null, w: 0 };
 let drawOnce = true;    // the path map draws itself the first time the results open
 let notice = '';        // one-time message shown at the top of the next screen
 let prevFile = null;
-let pendingOpen = null;
+let pendingOpen = null, pendingCity = null; // v4.15 U3: city section to open after a jump from the compass
 let storyCtx = null, storyCleanup = null;
 let compassSel = null;  // option picked on the compass (card id or 'quick'); the compass stays on screen
 let kierSel = null;     // option shown as a vertical road in "Twoje kierunki"
@@ -253,6 +253,10 @@ function render() {
   applySkin();
   if (s.id === 'kompas' && !needResults()) { applyTheme(); applySkin(); storyCleanup = storyInit($app, storyCtx); }
   if (s.id === 'rodzic') fitParent();
+  if (s.id === 'wyniki' && pendingCity) {
+    const sec = $app.querySelector(`[data-citysec="${CSS.escape(pendingCity)}"]`); pendingCity = null;
+    if (sec) { for (let p = sec.closest('details'); p; p = p.parentElement?.closest('details')) p.open = true; setTimeout(() => sec.scrollIntoView({ block: 'start' }), 30); }
+  }
   if (s.id === 'wyniki' && pendingOpen) {
     const el = $app.querySelector(`[data-card="${pendingOpen}"]`); pendingOpen = null;
     if (el) { if (el.tagName === 'DETAILS') el.open = true; setTimeout(() => el.scrollIntoView({ block: 'start' }), 30); }
@@ -910,7 +914,7 @@ function payHtml(k) {
 function cityGroups(offers) {
   return (data.config.cities || []).filter(x => !x.home).map(x => {
     const all = offers.filter(o => offerRegion(o.offer, data) === x.id), mine = all.filter(o => !o.check.hidden);
-    return { city: x.name, list: [...mine.filter(o => o.check.reachable), ...mine.filter(o => !o.check.reachable)], hidden: all.filter(o => o.check.hidden) };
+    return { id: x.id, city: x.name, list: [...mine.filter(o => o.check.reachable), ...mine.filter(o => !o.check.reachable)], hidden: all.filter(o => o.check.hidden) };
   }).filter(g => g.list.length || g.hidden.length);
 }
 function cardHtml(slot, c, open, scenario) {
@@ -940,7 +944,7 @@ function cardHtml(slot, c, open, scenario) {
       <dt>${t('app.card.why')}</dt><dd>${esc(k.whyNeeded)}${force ? ` <span class="muted small">(${force.name.toLowerCase()})</span>` : ''}${demand}</dd>
       <dt>${t('app.card.need')}</dt><dd>${need}${k.robustnessNote ? ` <span class="muted small">${esc(k.robustnessNote)}</span>` : ''} <span class="muted small">${t('app.card.need_note')}</span></dd></dl></section>
     <section class="grp"><h4>${t('app.card.in_krakow')}</h4>${reach.map(o => offerHtml(o.offer, o.check)).join('')}${blocked.length ? `<p class="small muted">${t('app.card.blocked')}</p>${blocked.map(o => offerHtml(o.offer, o.check)).join('')}` : ''}${hidden.length ? `<details class="small"><summary>${t('app.card.private', { n: hidden.length })}</summary>${hidden.map(o => offerHtml(o.offer, o.check)).join('')}</details>` : ''}${!home.length ? '<span class="muted">' + t('app.card.no_study') + '</span>' : ''}</section>
-    ${cityGroups(c.offers).map(g => `<section class="grp"><h4>${t('app.card.in_city', { city: nm('place', g.city) })}</h4>${g.list.map(o => offerHtml(o.offer, o.check)).join('')}${g.hidden.length ? `<details class="small"><summary>${t('app.card.private', { n: g.hidden.length })}</summary>${g.hidden.map(o => offerHtml(o.offer, o.check)).join('')}</details>` : ''}</section>`).join('')}
+    ${cityGroups(c.offers).map(g => `<section class="grp citysec" data-citysec="${esc(g.id)}"><h4>${t('app.card.in_city', { city: nm('place', g.city) })}</h4>${g.list.map(o => offerHtml(o.offer, o.check)).join('')}${g.hidden.length ? `<details class="small"><summary>${t('app.card.private', { n: g.hidden.length })}</summary>${g.hidden.map(o => offerHtml(o.offer, o.check)).join('')}</details>` : ''}</section>`).join('')}
     ${abroad.length ? `<section class="grp"><h4>${t('app.card.abroad')}</h4>${abroad.map(o => offerHtml(o.offer, o.check)).join('')}</section>` : ''}
     <section class="grp"><h4>${t('app.card.path')}</h4>${first ? `<ul>${pathSteps(first, campus(first.campus).name).map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
       <p><b>${t('app.card.experiment')}</b> ${esc(k.experiment)}</p></section>
@@ -1505,6 +1509,13 @@ function makeStoryCtx() {
     candoChips: () => candoChips(),
     transportNote: () => data.transport ? t('app.path.transport', { asof: esc(data.transport.asOf), method: transportMethod() }) : '',
     changes: () => changesSince(ctx.r),
+    // v4.15 U3: other picked cities (not the home city) and how many offers he can see there for the cards in his report.
+    otherCities: () => { const s = ctx.r.slots, cards = [...s.best, s.most, s.surprise, ...s.rest].filter(Boolean);
+      return (data.config.cities || []).filter(x => !x.home).map(x => {
+        const ids = new Set();
+        cards.forEach(c => cityGroups(c.offers).filter(g => g.id === x.id).forEach(g => g.list.forEach(o => ids.add(o.offer.id))));
+        return { id: x.id, name: nm('place', x.name), n: ids.size };
+      }).filter(x => x.n > 0); },
     doubtHtml: () => { const d = data.questions.doubts.find(x => x.id === A.doubt);
       return d ? `<div class="pcard"><h3>${t('app.doubt.worry')}</h3><p>${d.card}</p>${A.doubtStrong ? '<p class="small">' + t('app.doubt.help') + '</p>' : ''}</div>` : ''; }
   };
@@ -1726,6 +1737,7 @@ document.addEventListener('click', e => {
   if (tk) tapSel = `[data-${tk}="${CSS.escape(d[tk])}"]` + (d.val !== undefined ? `[data-val="${CSS.escape(d.val)}"]` : '');
   if (d.themetoggle !== undefined) { const dark = theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; theme = dark ? 'light' : 'dark'; applyTheme(); return; }
   if (d.term !== undefined) { const open = t.getAttribute('aria-expanded') !== 'true'; t.setAttribute('aria-expanded', String(open)); t.nextElementSibling.hidden = !open; return; }
+  if (d.cityjump) pendingCity = d.cityjump;
   if (d.go) { location.hash = '#/' + d.go; return; }
   if (d.scroll) { document.getElementById(d.scroll)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return; }
   if (d.sector !== undefined) { sectorSel = sectorSel === d.sector ? null : d.sector; render();
