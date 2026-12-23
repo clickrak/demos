@@ -1479,6 +1479,8 @@ Set by the weekend review task (it writes this list; planners keep it and plan m
   Katowice i okolice. New release order v4.12–v4.21 in "Cities, usability and graphics" (table replaced 19 Dec). v5.0 = Kraków, Katowice
   i okolice (public + private), Warszawa, Wrocław live with the city filter and travel times from Kraków. Poznań, Graphics 2, München
   round 2 (still waits for his yes) and private offers in Warszawa/Wrocław go to v6.0. Details: "v5.0 main improvements: weekend review 19 Dec 2026".
+- **Planner 23 Dec 2026, evening:** 4.15.0 pushed; no mail about Kompas and no spec-doc comments. **v4.16 = Warszawa part 1** planned (see "v4.16 tasks"
+  at the end of Part 3): switch Warszawa on, city tests for every city, fix the "Warszawa (Warszawa)" campus line, 14–16 public offers (UW, SGH, PW, WUM). UJ thresholds still parked.
 - **Coder 22 Dec 2026, night:** 4.15.0 pushed (Usability 1: header in two rows on phones, 44 px tap targets, Katowice card on the compass, city choice on `dlugosc`, softer Katowice line). All five done, nothing moved. Next: v4.16 (Warszawa).
 - **Planner 22 Dec 2026, evening:** 4.14.0 pushed; no mail about Kompas and no spec-doc comments. **v4.15 = Usability 1** planned (see "v4.15 tasks"
   at the end of Part 3) from a 375 px click-through: header overlap, tap targets, other cities on the compass, city + private on one screen, softer Katowice line. UJ thresholds still parked.
@@ -1740,7 +1742,7 @@ fits the focus, take the first "next week" item that does.
 | **v4.13** | Private 1: Kraków (weekend review 19 Dec) | ~12–15 private offers in Kraków (UAFM beyond medicine, Ignatianum with `private`, WSE Tischner, WSZiB …) | Sonnet + Opus | **done 20 Dec 2026 (4.13.0)**: 9 private offers (UAFM 7, Uniwersytet SWPS 1, WSZiB 1), Kraków now 154 offers, 13 of them private; 2 new campuses (address); test that "Tylko publiczne" hides every private offer. All 9 `check` (official pages show only 2026/27). The research helpers were blocked from reading pages, the coder read them. Moved to v4.14 or later: Ignatianum (no course page opened; full-time looks free, so no `private`), WSE Tischner and WSEI (pages not readable tonight), official sources for the 4 UAFM medical offers |
 | **v4.14** | Private 2: Katowice i okolice | ~10–12 private offers in the GZM area (SWPS Katowice, Akademia WSB, Akademia Śląska, WSTI, GWSH …) | Sonnet + Opus | **done 21 Dec 2026 (4.14.0)**: 10 private offers (Akademia Górnośląska 5, Akademia Śląska 2, Akademia WSB 2, Uniwersytet SWPS 1), Katowice i okolice now 33 offers on 25 cards (new: turystyka, projektowanie, cyber); 5 new campuses (Katowice, Dąbrowa Górnicza); private test for every city; private counter in the city group. All `check` (2026/27 pages). Moved later: WSTI (site blocks reading), AG Stosunki międzynarodowe (part-time only), AWSB Ratownictwo medyczne (page not readable), fees of AG and AWSB (not clear which is full-time or which year) |
 | v4.15 | Usability 1 | Click-through audit at 375 px, fix the top 5 (U-A list) | Opus | **done 22 Dec 2026 (4.15.0)**: header overlap, tap targets, other cities on the compass, city + private on one screen, softer Katowice line |
-| v4.16 | Cities 3: Warszawa part 1 | ~15 public offers (UW, PW, SGH, WUM) | Sonnet + Opus | planned (outline) |
+| v4.16 | Cities 3: Warszawa part 1 | ~15 public offers (UW, PW, SGH, WUM); Warszawa switched on, city tests for every city, "Warszawa (Warszawa)" campus line fixed | Sonnet + Opus | **planned 23 Dec 2026** (see "v4.16 tasks" at the end of Part 3) |
 | v4.17 | Graphics 1 | City line drawings on chips and headings; Gemini brief R04 | Opus | planned (outline) |
 | v4.18 | Cities 4: Warszawa part 2 | ~20 more Warsaw public offers | Sonnet + Opus | planned (outline) |
 | v4.19 | Cities 5: Wrocław | ~25 public offers (UWr, PWr, UEW, UMW, UPWr) | Sonnet + Opus | planned (outline) |
@@ -4331,7 +4333,7 @@ Poznań, Graphics 2 and München round 2 move to v6.0; travel times from Kraków
 | v4.13 | Private 1: Kraków | Private (niepubliczne) universities in Kraków, official pages only, `private: true` + `cost` (only if the page gives it, else "płatne"): Uniwersytet Andrzeja Frycza Modrzewskiego beyond medicine (e.g. psychologia, prawo, informatyka, architektura), Uniwersytet Ignatianum (check and set `private` on the existing offer + 2–3 more), Wyższa Szkoła Europejska im. ks. Józefa Tischnera, Wyższa Szkoła Zarządzania i Bankowości, others found on the official list of universities (POL-on); ~12–15 offers for the cards kids pick most. `privateOk` "nie" must still hide them all (test) | Sonnet (research) + Opus review; **done 20 Dec 2026 (4.13.0)**: 9 private offers (UAFM 7, Uniwersytet SWPS 1, WSZiB 1), all `check` (2026/27 pages); test added; Ignatianum, WSE, WSEI and official sources for the UAFM medical offers moved to v4.14 or later |
 | v4.14 | Private 2: Katowice i okolice | Private universities in the GZM area, same rules: e.g. Uniwersytet SWPS (Katowice), Akademia WSB (Dąbrowa Górnicza), Akademia Śląska, Wyższa Szkoła Technologii Informatycznych, Górnośląska Wyższa Szkoła Handlowa (check each on POL-on, only courses for 2027/28); ~10–12 offers | Sonnet (research) + Opus review; **done 21 Dec 2026 (4.14.0)**: 10 private offers (Akademia Górnośląska 5, Akademia Śląska 2, Akademia WSB 2, Uniwersytet SWPS 1), Katowice i okolice now 33 offers on 25 cards (new: turystyka, projektowanie, cyber); 5 new campuses (Katowice, Dąbrowa Górnicza); private test for every city; private counter in the city group. All `check` (2026/27 pages). Moved later: WSTI (site blocks reading), AG Stosunki międzynarodowe (part-time only), AWSB Ratownictwo medyczne (page not readable), fees of AG and AWSB (not clear which is full-time or which year) |
 | v4.15 | Usability 1 | Click-through audit at 375 px (kid 0, kid 7, a Katowice kid, a kid with `privateOk` "tak"): taps, scroll length, long texts, tap targets, typing fields left, results page; fix the top 5 (list U-A) | Opus  **done 22 Dec 2026 (4.15.0)** (see "v4.15 tasks") |
-| v4.16 | Cities 3: Warszawa part 1 | ~15 public offers (UW, PW, SGH, WUM) for the cards kids pick most | Sonnet + Opus |
+| v4.16 | Cities 3: Warszawa part 1 | ~15 public offers (UW, PW, SGH, WUM) for the cards kids pick most | Sonnet + Opus; **planned 23 Dec 2026** (see "v4.16 tasks") |
 | v4.17 | Graphics 1 | City line drawings in the Style Book (Wawel, Spodek, PKiN, Ratusz Wrocław, Ratusz Poznań) on the city chips and city headings; brief R04 for Gemini (3 screen illustrations) written in `studia/art/TASK_FOR_GEMINI.md` for Szymon to send | Opus |
 | v4.18 | Cities 4: Warszawa part 2 | ~20 more Warsaw public offers so every card a big Warsaw public university teaches has at least one | Sonnet + Opus |
 | v4.19 | Cities 5: Wrocław | ~25 public offers (UWr, PWr, UEW, UMW, UPWr) | Sonnet + Opus |
@@ -4811,3 +4813,89 @@ G0: no mail about Kompas, no doc comments. A0 confirmed items 1–5; nothing wor
 - `kompas` tab bar: 9 tabs and no hint that it scrolls sideways ("Deklaracja" is cut at the edge).
 - Phone header is now two rows (~101 px, sticky): check with the kids if it feels too tall; option: hide it on scroll down.
 
+
+#### v4.16 tasks (Cities 3: Warszawa part 1; planned 23 Dec 2026, 21:50)
+
+**Planner notes.** `appVersion` 4.15.0 is pushed, so v4.16 is next (19 Dec table). No mail about Kompas in the last 2 days and no comments in the
+spec doc, so the v4.14 and v4.15 safest readings stay. No UJ results in `kompas/tools/` (UJ thresholds stay parked). München round 2 still waits for his yes.
+**Tests at plan time (004a301):** `snapshot.mjs` (30 kids unchanged), `syntax.mjs` (only `awf-wf`, `zse1-administracja` without url), `run.mjs`
+(42 of 42; most often `zywienie` 6, `edukacja` 5, `historia-sztuki` 4; 13 private in Kraków, 10 in Katowice i okolice, all hidden for "nie"; 33 Katowice
+offers on 25 cards), `liceum.mjs`, `ui_text.py` (60 screens) all pass. Radar: Kraków 154, Katowice i okolice 33, nothing below level 3.
+**Public universities only tonight** (private Warszawa is v6.0). No scoring change (rule 4), no new network call (the city file is static, same origin).
+
+**What the planner checked in the code tonight (so the coder does not have to look again).** The city loader, `tests/_data.mjs`, the radar columns,
+the chip row, the story city card (U3) and the private counter are all generic over `config.cities` with `"db": true`. So Warszawa needs **only**
+`"db": true` + a folder + offers. Two small things are **not** generic:
+1. `tests/run.mjs` lines ~208–227: the v4.11 city block is written for `katowice` only (persona check, "all offers listed", export line, the printed line).
+2. `commute(c)` (`studia/app.js` line 843) prints "{city} ({region}): dojazd albo mieszkanie na miejscu". For Warsaw campuses that reads
+   **"Warszawa (Warszawa): …"** (town = region name). Needs one small rule.
+
+**Lead pages from tonight's web search (the coder opens each page again before writing a fact; otouczelnie only to find pages):**
+- WUM: Senate resolution 42/2026 with annexes on `rekrutacja-info.wum.edu.pl/sites/rekrutacja-info.wum.edu.pl/files/uchwala_senatu_42-2026.pdf`
+  (+ `…_zalacznik.pdf`, `…_zalacznik_zalacznik_4.pdf`, `_9`, `_14`); check that it is for 2027/28 and which annex has which course.
+- UW: resolutions in `monitor.uw.edu.pl` (e.g. `M.2026.176.U.278.pdf`, `M.2026.178.U.280.pdf`, `M.2026.249.U.315.pdf`, and "Załącznik nr 4" of 7830);
+  course pages on `irk.uw.edu.pl` (search per course).
+- PW: Senate resolutions on `bip.pw.edu.pl` (two PDFs found, one is likely 2027/28); the 2026/27 course list PDF on `pw.edu.pl/sites/default/files/2026-05/…`.
+- SGH: `sgh.waw.pl/oferta-edukacyjna/studia-licencjackie` and the recruitment rules PDF (`…/2025-09/informator-zasady-rekrutacji-studia-licencjackie.pdf`
+  is for an older year; find the 2027/28 one). Note: SGH counts matura points the same way for its courses; one rule may serve all SGH offers.
+
+**Size: about 1–1.5 h, light on usage.** Order: **G0 → M1 → R1 + R2 (at the same time) → RC → W2 → SR**.
+Target: **14–16 new public offers.** "~15" is a ceiling, not a must. If usage gets tight: ship at least 10 (one per university at least) and list the rest
+for v4.18. Never ship half an offer.
+
+**How to read pages (lesson from v4.13/v4.14).** Sonnet helpers could not open pages on their own at night. So the **coder** runs the web searches
+(searches limited to the official domain: `uw.edu.pl`, `irk.uw.edu.pl`, `pw.edu.pl`, `bip.pw.edu.pl`, `sgh.waw.pl`, `wum.edu.pl`) and gives the found
+addresses to **web-fetch** helpers (4–6 pages each, several at the same time); a Sonnet helper may turn the read text into offer JSON. If a page is
+refused: do not go around the block, take another official page or skip the offer.
+
+**Rules for every offer.** Format: copy `us-psychologia` (Katowice). Full-time (stacjonarne) first-cycle or long-cycle courses in Warsaw only
+(no PW Płock branch, no UW Białystok/other towns). Per offer: `name`, `institution` (official Polish name), `kind`, `level`, `durationYears`, `campus`, `cards`,
+`requires` (matura subjects from the **2027/28** rules; only 2026/27 out → `status: "check"` + `statusNote`), `next` (only if a page says it), `url`
+(official course or recruitment page), `sourceId` (new source in `sources.json`, `asOf` 2026-12). Length in semesters → years (6 = 3, 7 = 3.5, 8 = 4, 10 = 5,
+12 = 6). For WUM regulated courses, if no WUM page gives the length, the national standards regulation may be the length source (same as v4.12 question 1).
+Ids with prefix `uw-`, `pw-`, `sgh-`, `wum-`, unique across all cities. **New campuses** in `studia/data/db/pl/warszawa/campuses.json`: `city: "Warszawa"`,
+`region: "warszawa"`, official `address`, `outside: true`, `status: "outside"` (same shape as `us-kat-wns`). No address on an official page = no offer.
+Cards first: the ones kids pick most (`zywienie`, `edukacja`, `historia-sztuki`), then big cards with many Kraków offers.
+
+- [ ] **G0 (coder, 2 min).** `git pull --rebase`. Check Gmail ("Kompas", last day) and spec doc comments; if Szymon wrote about this plan, follow him.
+- [ ] **M1 (Opus, 15 min) Warszawa switched on + the two non-generic spots.** Files: `studia/data/config.json` (`"db": true` on `warszawa`),
+  `studia/data/db/pl/warszawa/{offers,campuses}.json` (new, start `[]`), `tests/run.mjs` (turn the v4.11 Katowice block into a loop over every
+  `config.cities` entry with `db` and not `home`: same persona check with `studyCities: ['Kraków', <city>]`, "all offers listed", export line, and one printed
+  line per city, e.g. "cities: N offers in Warszawa, on M cards"; keep the Katowice line text the same), `studia/app.js` `commute(c)`: when `c.city` equals
+  the region name, use a new key `app.commute.region_same` = "{city}: dojazd albo mieszkanie na miejscu" (ua "{city}: доїзд або житло на місці",
+  en "{city}: commute or live there"); Katowice-area lines unchanged. Keys in `studia/i18n/{pl,ua,en}.json` (Opus writes the 3 strings; no Sonnet call).
+  Check: `syntax.mjs` (key parity), `run.mjs` passes with an empty Warszawa file (the loop must skip a city with 0 offers without failing; the chip row
+  shows no Warszawa chip while it has no offers). Commit "Kompas Studia v4.16 M1: Warszawa switched on, city tests for every city".
+- [ ] **R1 (coder + web-fetch helpers, 25 min) Uniwersytet Warszawski + SGH: 8–9 offers.**
+  UW: **Pedagogika** (`edukacja`, top card), **Historia sztuki** (`historia-sztuki`, top card), **Psychologia** (`psychologia`), **Prawo** (`prawo`),
+  **Dziennikarstwo i medioznawstwo** (`media`), **Informatyka** (`software`), **Stosunki międzynarodowe** or **Europeistyka** (`ue`), **Filologia angielska**
+  (`jezyki`, only if time is left). SGH (Szkoła Główna Handlowa w Warszawie): **Finanse i rachunkowość** (`finanse`), **Zarządzanie** or **Ekonomia** (`handel`
+  only if the page shows a trade/marketing path, else skip). Campus addresses from the faculty contact pages (UW Krakowskie Przedmieście 26/28 is the seat,
+  not always where classes are: use the faculty address the course page or faculty page gives).
+- [ ] **R2 (same way, at the same time, 25 min) Politechnika Warszawska + WUM: 6–7 offers.**
+  PW: **Architektura** (`architektura`; drawing exam note like `pols-architektura`), **Automatyka i robotyka** or **Automatyka, robotyka i informatyka przemysłowa**
+  (`automatyka`), **Inżynieria biomedyczna** (`inz-biomed`), **Energetyka** (`energetyka`), **Mechatronika** or **Mechanika i budowa maszyn** (`mechanika`, only if time
+  is left). WUM: **Dietetyka** (`zywienie`, top card), **Kierunek lekarski** (`medycyna`), **Farmacja** (`farmacja` + `laboratorium` like `sum-farmacja`),
+  **Fizjoterapia** (`rehabilitacja`, only if time is left).
+- [ ] **RC (Opus, 10 min) Check and write.** Open 4 offers at random against their page (at least 1 WUM with the length, 1 PW with the matura rule, 1 campus
+  address). Drop any offer whose page does not say what the JSON says. Write `warszawa/offers.json`, `warszawa/campuses.json`, `sources.json`, and the
+  `put(...)` lines in `tools/coverage_radar.py` (fields as for the Katowice twins: `us-…` → same field; the script fails if a city offer has no field; the new
+  "Warszawa items" column comes by itself). Check: `syntax.mjs`, `run.mjs` (42 of 42, same top lists; new line "cities: N offers in Warszawa"), radar.
+  Commit "Kompas Studia v4.16 W1: Warszawa offers (N)".
+- [ ] **W2 (Opus, 10 min, or one short Sonnet batch) ua lines** in `studia/i18n/ua/offers.json` (`name`, `requires.note`, `next`, `statusNote` if set); reuse the
+  Ukrainian names of the same Kraków/Katowice courses; university names stay Polish. Mechanical, only because `syntax.mjs` requires it. Check: `syntax.mjs`.
+- [ ] **SR (Opus, 20 min) Review and release 4.16.0.** All tests: `syntax`, `run`, `liceum`, `liceum_ui.py`, `snapshot` (**unchanged**: no test kid picks a
+  city), `i18n_leaks.py`, `i18n_export.mjs`, `parent_print.py`, radar (Kraków 154 and Katowice 33 unchanged, Warszawa new). **`ui_text.py`: the one wanted
+  change** is the new "Warszawa" chip in "Gdzie chcesz studiować?" on `dlugosc` for the 3 kids (and the "Wszystkie miejsca" count only if it changes;
+  look why first); look at the diff, then `--update`.
+  Browser at 375 and 1280 px, three looks: persona A + Warszawa picked: chip on `dlugosc`, the story card "Warszawa: N kierunków…" on `kompas` (U3) and its
+  link, card `edukacja` and `medycyna` rows under "W mieście: Warszawa", campus line "Warszawa: dojazd albo mieszkanie na miejscu" (not "Warszawa (Warszawa)"),
+  star one, compare, `#/rodzic`, save and load the file (`studyCities` comes back); persona A + Katowice + Warszawa: both city groups. No console errors (the
+  visit counter blocked in the sandbox is fine), no page wider than the screen.
+  Version 4.16.0 in the four places, `dataVersion` today. Spec doc "Tab 1": short "Kompas Studia v4.16.0" section. Tick, set the release table row
+  (both tables), push (`git pull --rebase` first). Note for v4.17/v4.20: write down anything that hurt in the click-through.
+
+**Open for Szymon (the coder takes the safest reading if no answer):**
+(1) Warsaw campus line: "Warszawa: dojazd albo mieszkanie na miejscu" (same words as Katowice, without the bracket)? A daily trip from Kraków to Warsaw is
+long, so another option is "Warszawa: zwykle mieszkanie na miejscu". Safest: **the same words as Katowice** (no new claim; travel minutes come in v4.21).
+(2) Public universities only in Warsaw for now (UW, PW, SGH, WUM; SGGW, UKSW, APS, ASP, AWF later in v4.18)? Safest: **yes**.
