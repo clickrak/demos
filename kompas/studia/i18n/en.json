@@ -387,6 +387,7 @@
  "app.reflection.ideas_aria": "Ideas for an answer",
  "app.reflection.placeholder": "or write your own",
  "app.commute.region": "{city} ({region}): commute or live there",
+ "app.commute.region_same": "{city}: commute or live there",
  "app.commute.outside": "outside Kraków: {city}, you would need to move",
  "app.commute.abroad": "abroad: {city}, {country}, you would need to move",
  "app.commute.none": "travel time: no data",

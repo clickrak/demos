@@ -214,6 +214,7 @@
  "app.reflection.ideas_aria": "Ідеї для відповіді",
  "app.reflection.placeholder": "або напиши по-своєму",
  "app.commute.region": "{city} ({region}): доїзд або житло на місці",
+ "app.commute.region_same": "{city}: доїзд або житло на місці",
  "app.commute.outside": "поза Краковом: {city}, треба переїжджати",
  "app.commute.abroad": "за кордоном: {city}, {country}, треба переїжджати",
  "app.commute.none": "час дороги: немає даних",

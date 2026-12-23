@@ -87,7 +87,8 @@
   },
   {
    "id": "warszawa",
-   "name": "Warszawa"
+   "name": "Warszawa",
+   "db": true
   },
   {
    "id": "wroclaw",

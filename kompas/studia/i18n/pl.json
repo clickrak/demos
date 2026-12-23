@@ -387,6 +387,7 @@
  "app.reflection.ideas_aria": "Pomysły na odpowiedź",
  "app.reflection.placeholder": "albo napisz po swojemu",
  "app.commute.region": "{city} ({region}): dojazd albo mieszkanie na miejscu",
+ "app.commute.region_same": "{city}: dojazd albo mieszkanie na miejscu",
  "app.commute.outside": "poza Krakowem: {city}, trzeba się przeprowadzić",
  "app.commute.abroad": "za granicą: {city}, {country}, trzeba się przeprowadzić",
  "app.commute.none": "czas dojazdu: brak danych",
