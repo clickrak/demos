@@ -1286,5 +1286,138 @@
   "title": "Akademia WSB Katowice: Informatyka, I stopnia, inżynier, 7 semestrów, stacjonarne, ul. Wita Stwosza 11; specjalność Cyberbezpieczeństwo",
   "asOf": "2026-12",
   "status": "check"
+ },
+ {
+  "id": "uw-hs-2026",
+  "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-HS/",
+  "title": "UW IRK: Historia sztuki, stacjonarne, I stopnia (rok 2026/27): 3 lata, Kampus Główny przy Krakowskim Przedmieściu, przedmioty maturalne",
+  "asOf": "2026-12",
+  "status": "check"
+ },
+ {
+  "id": "uw-psych-2026",
+  "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/SJ-PS/",
+  "title": "UW IRK: Psychologia, stacjonarne, jednolite magisterskie (rok 2026/27): 5 lat, ul. S. Banacha 2D, przedmioty maturalne",
+  "asOf": "2026-12",
+  "status": "check"
+ },
+ {
+  "id": "uw-sm-2026",
+  "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-SM/",
+  "title": "UW IRK: Stosunki międzynarodowe, stacjonarne, I stopnia (rok 2026/27): 3 lata, Krakowskie Przedmieście 26/28 i Nowy Świat 69, przedmioty maturalne",
+  "asOf": "2026-12",
+  "status": "check"
+ },
+ {
+  "id": "uw-prawo-2026",
+  "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/SJ-PR/",
+  "title": "UW IRK: Prawo, stacjonarne, jednolite magisterskie (rok 2026/27): 5 lat, kampus centralny albo Powiśle, przedmioty maturalne",
+  "asOf": "2026-12",
+  "status": "check"
+ },
+ {
+  "id": "uw-inf-2026",
+  "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-INF/",
+  "title": "UW IRK: Informatyka, stacjonarne, I stopnia (rok 2026/27): 3 lata, Kampus Ochota, ul. Banacha 2, przedmioty maturalne",
+  "asOf": "2026-12",
+  "status": "check"
+ },
+ {
+  "id": "uw-dz-2026",
+  "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-DM/",
+  "title": "UW IRK: Dziennikarstwo i medioznawstwo, stacjonarne, I stopnia (rok 2026/27): 3 lata, Nowy Świat 69, Krakowskie Przedmieście 26/28, Dobra 55, przedmioty maturalne",
+  "asOf": "2026-12",
+  "status": "check"
+ },
+ {
+  "id": "pw-zasady-2027",
+  "url": "https://www.bip.pw.edu.pl/var/pw/storage/original/application/cb795d397e309dd949d450a52a690266.pdf",
+  "title": "Politechnika Warszawska: Zasady przyjęć na studia I stopnia i jednolite w roku akademickim 2027/2028 (załącznik nr 2 do uchwały nr 294/LI/2026 Senatu PW), §1 Architektura, Tabela 2.1",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "pw-informator-2026",
+  "url": "https://pw.edu.pl/sites/default/files/2026-05/Studia%20stacjonarne%20I%20stopnia%20oraz%20jednolite%20studia%20magisterskie%202026_2027.pdf",
+  "title": "Politechnika Warszawska: Studia stacjonarne I stopnia oraz jednolite 2026/2027 (Inżynieria Biomedyczna: Wydział Elektroniki i Technik Informacyjnych, 7 semestrów, inżynier)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "pw-automatyka-strona",
+  "url": "https://www.pw.edu.pl/studia/studia-i-stopnia/automatyka-i-robotyka",
+  "title": "Politechnika Warszawska: Automatyka i Robotyka, Wydział Elektroniki i Technik Informacyjnych, 7 semestrów, inżynier, stacjonarne",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "pw-arch-jednolite",
+  "url": "https://www.arch.pw.edu.pl/Kandydaci/Studia-jednolite",
+  "title": "Wydział Architektury PW: studia jednolite (sześcioletnie), sprawdzian uzdolnień i predyspozycji, ul. Koszykowa 55",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "pw-eiti",
+  "url": "https://www.pw.edu.pl/uczelnia/wydzial-elektroniki-i-technik-informacyjnych",
+  "title": "Politechnika Warszawska: Wydział Elektroniki i Technik Informacyjnych, ul. Nowowiejska 15/19, 00-665 Warszawa",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "wum-lekarski-strona",
+  "url": "https://www.wum.edu.pl/kierunek/kierunek-lekarski",
+  "title": "WUM: Kierunek lekarski, jednolite stacjonarne, 6 lat; kryteria w rekrutacji 2027/2028",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "wum-uchwala-2027-lekarski",
+  "url": "https://rekrutacja-info.wum.edu.pl/sites/rekrutacja-info.wum.edu.pl/files/uchwala_senatu_42-2026_zalacznik_zalacznik_9.pdf",
+  "title": "WUM: załącznik nr 9 (Kierunek lekarski) do uchwały nr 42/2026 Senatu WUM, rekrutacja 2027/2028",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "wum-farmacja-strona",
+  "url": "https://wf.wum.edu.pl/oferta/studia-jednolite-magisterskie/farmacja",
+  "title": "WUM Wydział Farmaceutyczny: Farmacja, jednolite, 5,5 roku (11 semestrów), magister farmacji",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "wum-uchwala-2027-farmacja",
+  "url": "https://rekrutacja-info.wum.edu.pl/sites/rekrutacja-info.wum.edu.pl/files/uchwala_senatu_42-2026_zalacznik_zalacznik_6.pdf",
+  "title": "WUM: załącznik nr 6 (Farmacja) do uchwały nr 42/2026 Senatu WUM, rekrutacja 2027/2028",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "wum-dietetyka-strona",
+  "url": "https://www.wum.edu.pl/kierunek/kierunek-dietetyka",
+  "title": "WUM: Dietetyka, studia I stopnia stacjonarne, 3 lata; kryteria w rekrutacji 2027/2028",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "wum-wl-kontakt",
+  "url": "https://lekarski.wum.edu.pl/kontakt",
+  "title": "WUM Wydział Lekarski: kontakt, ul. Żwirki i Wigury 61, 02-091 Warszawa",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "wum-wf-kontakt",
+  "url": "https://wf.wum.edu.pl/wydzial-farmaceutyczny/kontakt-dziekanat",
+  "title": "WUM Wydział Farmaceutyczny: kontakt (dziekanat), ul. Banacha 1, 02-097 Warszawa",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "wum-wnoz-kontakt",
+  "url": "https://wnoz.wum.edu.pl/pl/kontakt",
+  "title": "WUM Wydział Nauk o Zdrowiu: kontakt (dziekanat, karta Dietetyka), ul. Żwirki i Wigury 61, 02-091 Warszawa",
+  "asOf": "2026-12",
+  "status": "sourced"
  }
 ]

@@ -1,1 +1,331 @@
-[]
+[
+ {
+  "id": "uw-historia-sztuki",
+  "name": "Historia sztuki",
+  "institution": "Uniwersytet Warszawski",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "uw-kampus-glowny",
+  "cards": [
+   "historia-sztuki"
+  ],
+  "requires": {
+   "note": "polski, matematyka, język obcy i jeden przedmiot rozszerzony z listy UW (m.in. historia sztuki); ten ostatni liczy się najwięcej (45%)"
+  },
+  "status": "check",
+  "statusNote": "przedmioty ze strony IRK na rok 2026/27; zasady 2027/28 (uchwała Senatu UW nr 278) jeszcze nie sprawdzone",
+  "sourceId": "uw-hs-2026",
+  "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-HS/",
+  "next": "praca m.in. w muzeach, np. w Muzeum Narodowym w Warszawie"
+ },
+ {
+  "id": "uw-psychologia",
+  "name": "Psychologia",
+  "institution": "Uniwersytet Warszawski",
+  "kind": "programme",
+  "level": "jednolite magisterskie",
+  "durationYears": 5,
+  "campus": "uw-ochota-psych",
+  "cards": [
+   "psychologia"
+  ],
+  "requires": {
+   "must": [
+    "polski",
+    "matematyka"
+   ],
+   "countFrom": [
+    "biologia",
+    "chemia",
+    "fizyka",
+    "geografia",
+    "historia",
+    "informatyka",
+    "WOS"
+   ],
+   "count": 1,
+   "note": "polski, matematyka, język obcy i jeden przedmiot rozszerzony: biologia, chemia, filozofia, fizyka, geografia, historia, informatyka albo WOS"
+  },
+  "status": "check",
+  "statusNote": "przedmioty ze strony IRK na rok 2026/27; zasady 2027/28 (uchwała Senatu UW nr 278) jeszcze nie sprawdzone",
+  "sourceId": "uw-psych-2026",
+  "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/SJ-PS/",
+  "next": "praca psychologa w sektorze publicznym albo prywatnym"
+ },
+ {
+  "id": "uw-stosunki-miedzynarodowe",
+  "name": "Stosunki międzynarodowe",
+  "institution": "Uniwersytet Warszawski",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "uw-kampus-glowny",
+  "cards": [
+   "ue"
+  ],
+  "requires": {
+   "note": "polski, matematyka, język obcy i jeden przedmiot rozszerzony z listy UW; ten ostatni liczy się najwięcej (35%)"
+  },
+  "status": "check",
+  "statusNote": "przedmioty ze strony IRK na rok 2026/27; zasady 2027/28 (uchwała Senatu UW nr 278) jeszcze nie sprawdzone",
+  "sourceId": "uw-sm-2026",
+  "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-SM/",
+  "next": "praca analityka albo specjalisty w administracji państwowej i samorządowej"
+ },
+ {
+  "id": "uw-prawo",
+  "name": "Prawo",
+  "institution": "Uniwersytet Warszawski",
+  "kind": "programme",
+  "level": "jednolite magisterskie",
+  "durationYears": 5,
+  "campus": "uw-kampus-glowny",
+  "cards": [
+   "prawo"
+  ],
+  "requires": {
+   "must": [
+    "polski",
+    "matematyka"
+   ],
+   "countFrom": [
+    "biologia",
+    "chemia",
+    "fizyka",
+    "geografia",
+    "historia",
+    "informatyka",
+    "WOS"
+   ],
+   "count": 2,
+   "note": "polski, matematyka, język obcy i dwa różne przedmioty rozszerzone, np. historia, WOS, geografia, biologia, filozofia albo łacina"
+  },
+  "status": "check",
+  "statusNote": "przedmioty ze strony IRK na rok 2026/27; zasady 2027/28 (uchwała Senatu UW nr 278) jeszcze nie sprawdzone",
+  "sourceId": "uw-prawo-2026",
+  "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/SJ-PR/",
+  "next": "po studiach egzamin na aplikację prawniczą (np. adwokat, radca prawny)"
+ },
+ {
+  "id": "uw-informatyka",
+  "name": "Informatyka",
+  "institution": "Uniwersytet Warszawski",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "uw-ochota-mim",
+  "cards": [
+   "software"
+  ],
+  "requires": {
+   "extended": [
+    "matematyka"
+   ],
+   "countFrom": [
+    "matematyka",
+    "informatyka"
+   ],
+   "count": 1,
+   "note": "matematyka rozszerzona obowiązkowo; najwięcej (50%) liczy się matematyka albo informatyka rozszerzona; do tego polski, język obcy i jeden przedmiot do wyboru"
+  },
+  "status": "check",
+  "statusNote": "przedmioty ze strony IRK na rok 2026/27; zasady 2027/28 (uchwała Senatu UW nr 278) jeszcze nie sprawdzone",
+  "sourceId": "uw-inf-2026",
+  "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-INF/",
+  "next": "praca programisty, a z czasem analityka i projektanta systemów komputerowych"
+ },
+ {
+  "id": "uw-dziennikarstwo",
+  "name": "Dziennikarstwo i medioznawstwo",
+  "institution": "Uniwersytet Warszawski",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "uw-kampus-glowny",
+  "cards": [
+   "media"
+  ],
+  "requires": {
+   "must": [
+    "polski"
+   ],
+   "countFrom": [
+    "historia",
+    "WOS",
+    "geografia",
+    "informatyka"
+   ],
+   "count": 1,
+   "note": "polski (liczy się najwięcej), matematyka, język obcy i jeden przedmiot rozszerzony: historia, WOS, geografia, informatyka albo filozofia"
+  },
+  "status": "check",
+  "statusNote": "przedmioty ze strony IRK na rok 2026/27; zasady 2027/28 (uchwała Senatu UW nr 278) jeszcze nie sprawdzone",
+  "sourceId": "uw-dz-2026",
+  "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-DM/",
+  "next": "praca w mediach tradycyjnych i cyfrowych"
+ },
+ {
+  "id": "pw-architektura",
+  "name": "Architektura",
+  "institution": "Politechnika Warszawska",
+  "kind": "programme",
+  "level": "jednolite magisterskie",
+  "durationYears": 6,
+  "campus": "pw-arch",
+  "cards": [
+   "architektura"
+  ],
+  "requires": {
+   "exam": true,
+   "countFrom": [
+    "fizyka",
+    "informatyka",
+    "chemia",
+    "biologia",
+    "geografia",
+    "historia",
+    "historia sztuki",
+    "polski"
+   ],
+   "count": 2,
+   "note": "sprawdzian uzdolnień (rysunek, dwa zadania po 90 min, co najmniej 30%) oraz matura: matematyka, język obcy, jeden z: fizyka, informatyka, chemia, biologia, geografia i jeden z: historia, historia sztuki, polski, filozofia"
+  },
+  "status": "sourced",
+  "sourceId": "pw-arch-jednolite",
+  "requiresSourceId": "pw-zasady-2027",
+  "url": "https://www.arch.pw.edu.pl/Kandydaci/Studia-jednolite",
+  "next": "jeden dyplom daje tytuł inżyniera i magistra (magister inżynier architekt)"
+ },
+ {
+  "id": "pw-automatyka",
+  "name": "Automatyka i robotyka",
+  "institution": "Politechnika Warszawska",
+  "kind": "programme",
+  "level": "inżynierskie",
+  "durationYears": 3.5,
+  "campus": "pw-eiti",
+  "cards": [
+   "automatyka"
+  ],
+  "requires": {
+   "must": [
+    "matematyka"
+   ],
+   "countFrom": [
+    "matematyka",
+    "fizyka",
+    "informatyka",
+    "chemia",
+    "biologia"
+   ],
+   "count": 1,
+   "note": "matematyka, język obcy i jeden przedmiot do wyboru: matematyka albo fizyka (liczą się najwięcej), informatyka, chemia albo biologia"
+  },
+  "status": "sourced",
+  "sourceId": "pw-automatyka-strona",
+  "requiresSourceId": "pw-zasady-2027",
+  "url": "https://www.pw.edu.pl/studia/studia-i-stopnia/automatyka-i-robotyka",
+  "next": "praca w firmach i instytucjach, które używają automatyki i robotyki, albo na uczelni i w instytucie badawczym"
+ },
+ {
+  "id": "pw-inz-biomed",
+  "name": "Inżynieria biomedyczna",
+  "institution": "Politechnika Warszawska",
+  "kind": "programme",
+  "level": "inżynierskie",
+  "durationYears": 3.5,
+  "campus": "pw-eiti",
+  "cards": [
+   "inz-biomed"
+  ],
+  "requires": {
+   "must": [
+    "matematyka"
+   ],
+   "countFrom": [
+    "matematyka",
+    "fizyka",
+    "informatyka",
+    "chemia",
+    "biologia"
+   ],
+   "count": 1,
+   "note": "matematyka, język obcy i jeden przedmiot do wyboru: matematyka albo fizyka (liczą się najwięcej), chemia, informatyka albo biologia"
+  },
+  "status": "sourced",
+  "sourceId": "pw-informator-2026",
+  "requiresSourceId": "pw-zasady-2027",
+  "url": "https://pw.edu.pl/sites/default/files/2026-05/Studia%20stacjonarne%20I%20stopnia%20oraz%20jednolite%20studia%20magisterskie%202026_2027.pdf",
+  "next": "specjalności: aparatura medyczna albo informatyka biomedyczna"
+ },
+ {
+  "id": "wum-lekarski",
+  "name": "Kierunek lekarski",
+  "institution": "Warszawski Uniwersytet Medyczny",
+  "kind": "programme",
+  "level": "jednolite magisterskie",
+  "durationYears": 6,
+  "campus": "wum-wl",
+  "cards": [
+   "medycyna"
+  ],
+  "requires": {
+   "extended": [
+    "biologia",
+    "chemia"
+   ],
+   "note": "biologia i chemia rozszerzone oraz fizyka rozszerzona albo matematyka (podstawa albo rozszerzenie)"
+  },
+  "status": "sourced",
+  "sourceId": "wum-lekarski-strona",
+  "requiresSourceId": "wum-uchwala-2027-lekarski",
+  "url": "https://www.wum.edu.pl/kierunek/kierunek-lekarski",
+  "next": "praca w szpitalach i przychodniach albo na uczelni medycznej"
+ },
+ {
+  "id": "wum-farmacja",
+  "name": "Farmacja",
+  "institution": "Warszawski Uniwersytet Medyczny",
+  "kind": "programme",
+  "level": "jednolite magisterskie",
+  "durationYears": 5.5,
+  "campus": "wum-wf",
+  "cards": [
+   "farmacja",
+   "laboratorium"
+  ],
+  "requires": {
+   "countFrom": [
+    "biologia",
+    "chemia"
+   ],
+   "count": 1,
+   "note": "biologia albo chemia rozszerzona, a do tego biologia, chemia albo fizyka rozszerzona albo matematyka (podstawa albo rozszerzenie)"
+  },
+  "status": "sourced",
+  "sourceId": "wum-farmacja-strona",
+  "requiresSourceId": "wum-uchwala-2027-farmacja",
+  "url": "https://wf.wum.edu.pl/oferta/studia-jednolite-magisterskie/farmacja",
+  "next": "praca w aptece ogólnodostępnej albo szpitalnej"
+ },
+ {
+  "id": "wum-dietetyka",
+  "name": "Dietetyka",
+  "institution": "Warszawski Uniwersytet Medyczny",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "wum-wnoz",
+  "cards": [
+   "zywienie"
+  ],
+  "requires": {
+   "note": "język obcy (podstawa albo rozszerzenie) i dowolny przedmiot dodatkowy na poziomie rozszerzonym"
+  },
+  "status": "sourced",
+  "sourceId": "wum-dietetyka-strona",
+  "url": "https://www.wum.edu.pl/kierunek/kierunek-dietetyka",
+  "next": "praca w szpitalach i przychodniach, w żywieniu zbiorowym (np. catering) albo w placówkach sportowych"
+ }
+]

@@ -64,6 +64,15 @@ put('ag-kat-prawo','LAW')
 put('asl-architektura','BUD')
 put('asl-architektura-wnetrz','ART')
 put('awsb-bezpieczenstwo-narodowe','SEC')
+# v4.16: Warszawa (twins of the Kraków/Katowice offers)
+put('wum-lekarski wum-farmacja wum-dietetyka','MED')
+put('uw-psychologia uw-stosunki-miedzynarodowe','PSY')
+put('uw-informatyka','INF')
+put('pw-automatyka pw-inz-biomed','ENG')
+put('pw-architektura','BUD')
+put('uw-historia-sztuki','HUM')
+put('uw-prawo','LAW')
+put('uw-dziennikarstwo','MEDIA')
 for o in off:
     if o.get('field'): S[o['id']]=o['field']
 miss=[o['id'] for o in off if o['id'] not in S]; assert not miss,miss

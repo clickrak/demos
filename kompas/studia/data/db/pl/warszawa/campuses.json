@@ -1,1 +1,82 @@
-[]
+[
+ {
+  "id": "uw-kampus-glowny",
+  "name": "Uniwersytet Warszawski, Kampus Główny",
+  "address": "ul. Krakowskie Przedmieście 26/28, Warszawa",
+  "city": "Warszawa",
+  "outside": true,
+  "status": "outside",
+  "region": "warszawa",
+  "sourceId": "uw-hs-2026"
+ },
+ {
+  "id": "uw-ochota-psych",
+  "name": "Uniwersytet Warszawski, Wydział Psychologii (Kampus Ochota)",
+  "address": "ul. Stefana Banacha 2D, Warszawa",
+  "city": "Warszawa",
+  "outside": true,
+  "status": "outside",
+  "region": "warszawa",
+  "sourceId": "uw-psych-2026"
+ },
+ {
+  "id": "uw-ochota-mim",
+  "name": "Uniwersytet Warszawski, Wydział Matematyki, Informatyki i Mechaniki (Kampus Ochota)",
+  "address": "ul. Banacha 2, Warszawa",
+  "city": "Warszawa",
+  "outside": true,
+  "status": "outside",
+  "region": "warszawa",
+  "sourceId": "uw-inf-2026"
+ },
+ {
+  "id": "pw-arch",
+  "name": "Politechnika Warszawska, Wydział Architektury",
+  "address": "ul. Koszykowa 55, Warszawa",
+  "city": "Warszawa",
+  "outside": true,
+  "status": "outside",
+  "region": "warszawa",
+  "sourceId": "pw-arch-jednolite"
+ },
+ {
+  "id": "pw-eiti",
+  "name": "Politechnika Warszawska, Wydział Elektroniki i Technik Informacyjnych",
+  "address": "ul. Nowowiejska 15/19, 00-665 Warszawa",
+  "city": "Warszawa",
+  "outside": true,
+  "status": "outside",
+  "region": "warszawa",
+  "sourceId": "pw-eiti"
+ },
+ {
+  "id": "wum-wl",
+  "name": "Warszawski Uniwersytet Medyczny, Wydział Lekarski",
+  "address": "ul. Żwirki i Wigury 61, 02-091 Warszawa",
+  "city": "Warszawa",
+  "outside": true,
+  "status": "outside",
+  "region": "warszawa",
+  "sourceId": "wum-wl-kontakt"
+ },
+ {
+  "id": "wum-wf",
+  "name": "Warszawski Uniwersytet Medyczny, Wydział Farmaceutyczny",
+  "address": "ul. Banacha 1, 02-097 Warszawa",
+  "city": "Warszawa",
+  "outside": true,
+  "status": "outside",
+  "region": "warszawa",
+  "sourceId": "wum-wf-kontakt"
+ },
+ {
+  "id": "wum-wnoz",
+  "name": "Warszawski Uniwersytet Medyczny, Wydział Nauk o Zdrowiu",
+  "address": "ul. Żwirki i Wigury 61, 02-091 Warszawa",
+  "city": "Warszawa",
+  "outside": true,
+  "status": "outside",
+  "region": "warszawa",
+  "sourceId": "wum-wnoz-kontakt"
+ }
+]
