@@ -256,7 +256,7 @@ export function storyHtml(ctx) {
         <p class="small muted">${ctx.transportNote()}</p></div>
       <div class="kmap">${krakowSvg(ctx, pins)}<p class="small muted center">${t(ctx.A?.startFrom === 'dworzec' ? 'story.krakow.caption' : 'story.krakow.caption_rynek')}</p></div>
     </div>
-    ${(cs => cs.length ? `<div class="wrap citymore">${cs.map(c => `<div class="pcard"><p><b>${plural(c.n, 'story.city_more', { city: esc(c.name) })}</b></p><button class="sbtn ghost" data-go="wyniki" data-cityjump="${esc(c.id)}">${t('story.city_more_link')}</button></div>`).join('')}</div>` : '')(ctx.otherCities())}
+    ${(cs => cs.length ? `<div class="wrap citymore">${cs.map(c => `<div class="pcard">${c.art || ''}<p><b>${plural(c.n, 'story.city_more', { city: esc(c.name) })}</b></p><button class="sbtn ghost" data-go="wyniki" data-cityjump="${esc(c.id)}">${t('story.city_more_link')}</button></div>`).join('')}</div>` : '')(ctx.otherCities())}
   </section>
 
   <section class="band" id="s-przyszlosc"><div class="wrap" id="futurewrap">${futureHtml(ctx)}</div></section>

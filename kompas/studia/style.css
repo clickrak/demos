@@ -632,3 +632,14 @@ html[data-skin] .themelink { display: none !important; }
 .cal-open li { margin: 4px 0; overflow-wrap: anywhere; }
 @media (max-width: 520px) { .cal-list li { grid-template-columns: 1fr; gap: 0; } }
 .ps-cal { margin: 0; padding-left: 1.1em; }
+
+/* v4.17 (Graphics 1): city line drawings (cityart.js). Only inside Studia classes, so Liceum (shares this file) is unchanged.
+   The line is currentColor (a pressed chip turns it to the chip text colour); the wash is the city colour at 20 %. */
+.cityart { display: inline-block; flex: none; overflow: visible; }
+.cityart .cw { fill-opacity: .2; }
+.chip .cityart { height: 20px; width: 30px; vertical-align: -5px; margin-right: 6px; }
+.chip[aria-pressed="true"] .cityart .cw { fill: currentColor !important; fill-opacity: .25; }
+.cityh { display: flex; align-items: center; gap: 8px; }
+.cityh .cityart { height: 24px; width: 36px; }
+.citymore .pcard .cityart { height: 40px; width: 60px; }
+@media print { .cityart { display: none; } }
