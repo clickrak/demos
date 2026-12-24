@@ -1479,6 +1479,8 @@ Set by the weekend review task (it writes this list; planners keep it and plan m
   Katowice i okolice. New release order v4.12–v4.21 in "Cities, usability and graphics" (table replaced 19 Dec). v5.0 = Kraków, Katowice
   i okolice (public + private), Warszawa, Wrocław live with the city filter and travel times from Kraków. Poznań, Graphics 2, München
   round 2 (still waits for his yes) and private offers in Warszawa/Wrocław go to v6.0. Details: "v5.0 main improvements: weekend review 19 Dec 2026".
+- **Planner 24 Dec 2026, evening:** 4.16.0 pushed; no mail about Kompas and no spec-doc comments. **v4.17 = Graphics 1** planned (see "v4.17 tasks"
+  at the end of Part 3): five city line drawings on the city chips, city headings and story city cards; Gemini brief R04 for 3 screens. No data or scoring change. UJ thresholds still parked.
 - **Planner 23 Dec 2026, evening:** 4.15.0 pushed; no mail about Kompas and no spec-doc comments. **v4.16 = Warszawa part 1** planned (see "v4.16 tasks"
   at the end of Part 3): switch Warszawa on, city tests for every city, fix the "Warszawa (Warszawa)" campus line, 14–16 public offers (UW, SGH, PW, WUM). UJ thresholds still parked.
 - **Coder 22 Dec 2026, night:** 4.15.0 pushed (Usability 1: header in two rows on phones, 44 px tap targets, Katowice card on the compass, city choice on `dlugosc`, softer Katowice line). All five done, nothing moved. Next: v4.16 (Warszawa).
@@ -1743,7 +1745,7 @@ fits the focus, take the first "next week" item that does.
 | **v4.14** | Private 2: Katowice i okolice | ~10–12 private offers in the GZM area (SWPS Katowice, Akademia WSB, Akademia Śląska, WSTI, GWSH …) | Sonnet + Opus | **done 21 Dec 2026 (4.14.0)**: 10 private offers (Akademia Górnośląska 5, Akademia Śląska 2, Akademia WSB 2, Uniwersytet SWPS 1), Katowice i okolice now 33 offers on 25 cards (new: turystyka, projektowanie, cyber); 5 new campuses (Katowice, Dąbrowa Górnicza); private test for every city; private counter in the city group. All `check` (2026/27 pages). Moved later: WSTI (site blocks reading), AG Stosunki międzynarodowe (part-time only), AWSB Ratownictwo medyczne (page not readable), fees of AG and AWSB (not clear which is full-time or which year) |
 | v4.15 | Usability 1 | Click-through audit at 375 px, fix the top 5 (U-A list) | Opus | **done 22 Dec 2026 (4.15.0)**: header overlap, tap targets, other cities on the compass, city + private on one screen, softer Katowice line |
 | v4.16 | Cities 3: Warszawa part 1 | ~15 public offers (UW, PW, SGH, WUM); Warszawa switched on, city tests for every city, "Warszawa (Warszawa)" campus line fixed | Sonnet + Opus | **done 23 Dec 2026 (4.16.0)**: Warszawa switched on; 12 public offers (UW 6, PW 3, WUM 3) on 13 cards, 8 campuses; city tests loop over every city; campus line "Warszawa: dojazd albo mieszkanie na miejscu". UW offers `check` (IRK pages are 2026/27). Moved to v4.18: UW Pedagogika (page did not open), SGH Finanse i rachunkowość (no year and no clear matura rule on a readable page), PW Energetyka (faculty address not confirmed) |
-| v4.17 | Graphics 1 | City line drawings on chips and headings; Gemini brief R04 | Opus | planned (outline) |
+| v4.17 | Graphics 1 | City line drawings on chips and headings; Gemini brief R04 | Opus | **planned 24 Dec 2026** (see "v4.17 tasks" at the end of Part 3): 5 drawings (Wawel, Spodek, PKiN, Ratusz Wrocław, Ratusz Poznań) on city chips and headings, R04 brief (dlugosc, pewnosc, wartosci) |
 | v4.18 | Cities 4: Warszawa part 2 | ~20 more Warsaw public offers | Sonnet + Opus | planned (outline) |
 | v4.19 | Cities 5: Wrocław | ~25 public offers (UWr, PWr, UEW, UMW, UPWr) | Sonnet + Opus | planned (outline) |
 | v4.20 | Usability 2: choosing between cities | City filter, city in compare and calendar, rest of U-A | Opus | planned (outline) |
@@ -4930,3 +4932,74 @@ campus words as Katowice, without the bracket; public universities only). The co
 (1) Warsaw campus line: "Warszawa: dojazd albo mieszkanie na miejscu" (same words as Katowice, without the bracket)? A daily trip from Kraków to Warsaw is
 long, so another option is "Warszawa: zwykle mieszkanie na miejscu". Safest: **the same words as Katowice** (no new claim; travel minutes come in v4.21).
 (2) Public universities only in Warsaw for now (UW, PW, SGH, WUM; SGGW, UKSW, APS, ASP, AWF later in v4.18)? Safest: **yes**.
+
+
+#### v4.17 tasks (Graphics 1: city line drawings + Gemini brief R04; planned 24 Dec 2026, 21:50)
+
+**Planner notes.** `appVersion` 4.16.0 is pushed, so v4.17 is next (19 Dec table). No mail about Kompas in the last 2 days and no comments in the
+spec doc, so the v4.16 safest readings stay (Warsaw campus line = same words as Katowice; public universities only). No UJ results in `kompas/tools/`
+(UJ thresholds stay parked). München round 2 still waits for his yes.
+**Tests at plan time (81e7aa0):** `snapshot.mjs` (30 kids unchanged), `syntax.mjs` (only `awf-wf`, `zse1-administracja` without url), `run.mjs`
+("cities: 12 offers in Warszawa, on 13 cards"), `liceum.mjs`, `ui_text.py` (60 screens unchanged) all pass. Radar: nothing below level 3.
+**No data change, no scoring change, no new network call** (drawings are inline SVG in a JS file, like `illus.js`; no image download, no font).
+No Sonnet call needed (the only possible new text is aria-free; see G2). Opus does all of it.
+
+**What the planner checked in the code tonight (so the coder does not have to look again).**
+- City chips: `studyCityChips()` in `studia/app.js` (~line 744), on the `dlugosc` screen. Kraków is a disabled pressed chip; other cities show only when
+  they have offers (today Katowice i okolice, Warszawa). Chips are `.chip` (`style.css` line 46: `min-height: 44px`, padding 9 px 14 px).
+- City headings: "W Krakowie" = `app.card.in_krakow` at `app.js` ~949 (card detail / `wyniki`), ~1567 and ~1596 (side panel);
+  other cities = `app.card.in_city` at ~950 in `<section class="grp citysec" data-citysec="…">`.
+- Story city card (v4.15 U3): `story.js` ~259, `.citymore .pcard` ("Katowice i okolice: 33 kierunki…").
+- Existing line style: `studia/illus.js` (helpers `draw`, `P`; stroke colours `var(--ink)`, `var(--l0)`…; class `dl` draws itself once, reduced motion
+  shows it at once). Hero CSS: `style.css` ~428 ("Hero art": calm skin shows the painted image, neon/pop keep the line drawing).
+- Export (`core/export.js` line 60) and the parent print page are text only: **drawings stay out of both** (snapshot and `parent_print.py` unchanged).
+
+**Style for the drawings (from the Style Book in `studia/art/TASK_FOR_GEMINI.md`, made small):** one uniform ink line with rounded ends and corners,
+no hatching, no tiny parallel lines, no text or letters, lots of empty space. Colours only from the app tokens (`var(--ink)` for the line, one accent
+fill at 15–20 % like the "wash" layer; Kraków teal `--l0`-style, others from the existing line palette), so dark theme and the neon/pop skins recolour
+by themselves. Each drawing must still read at **20 px tall** (test it at that size): 3–7 paths, no detail under 1.5 px.
+
+**Size: about 1–1.5 h, light on usage.** Order: **G0 → G1 → G2 → G3 → G4 → SR**. If usage gets tight: ship G1 + G2 + G4 (chips + brief) and move G3
+(headings) to v4.20; never ship a half-drawn city (all 5 drawings or the chips stay plain).
+
+- [ ] **G0 (coder, 2 min).** `git pull --rebase`. Check Gmail ("Kompas", last day) and spec doc comments; if Szymon wrote about this plan, follow him.
+- [ ] **G1 (Opus, 25 min) Five city drawings.** New file `studia/cityart.js`: `export const CITYART = { 'Kraków': …, 'Katowice i okolice': …,
+  'Warszawa': …, 'Wrocław': …, 'Poznań': … }` keyed by the city `name` in `data/config.json` → `cities` (so a new city needs one entry). Each value is a small
+  inline SVG string (`viewBox="0 0 48 32"`, `aria-hidden="true"`, `focusable="false"`, `class="cityart"`, `stroke="currentColor"` or token vars,
+  `fill="none"` except one wash shape). Subjects: **Kraków = Wawel** (cathedral domes + castle wall on the hill), **Katowice i okolice = Spodek**
+  (the flying-saucer hall: a flat dish on a cone), **Warszawa = PKiN** (stepped tower with the spire), **Wrocław = Ratusz** (Gothic town hall: steep
+  gable + slim tower), **Poznań = Ratusz** (Renaissance town hall: tall tower over a long arcaded front). Draw them by hand from the general shape
+  (these are public buildings; no copied photo or artwork). All 5 now, so v4.19 (Wrocław) and v6.0 (Poznań) only add data.
+  A small helper `cityArt(name)` returns `''` for an unknown name (abroad, Gdańsk, Rzeszów: no drawing, no error).
+  Check: `node kompas/tests/syntax.mjs` (the new file must parse; add it to the script list if `syntax.mjs` keeps one). Look at all 5 in the browser at
+  20 px and 40 px tall, light and dark. Commit "Kompas Studia v4.17 G1: five city line drawings".
+- [ ] **G2 (Opus, 15 min) Drawings on the city chips.** `studyCityChips()`: put `cityArt(v)` before the city name inside each chip (also the disabled
+  Kraków chip). CSS in `style.css` (shared file: Liceum uses it too, so scope it: `.chip .cityart { height: 20px; width: 30px; vertical-align: -5px;
+  margin-right: 6px; }`); a pressed chip has `color: var(--bg)` on the accent, so the line must use `currentColor` there to stay visible.
+  **No new text**: the drawing is `aria-hidden`, the chip name and `aria-pressed` stay as they are, so `ui_text.py` must stay **unchanged** (if it changes,
+  find why before any `--update`). Chip height stays ≥ 44 px; at 320 and 375 px the three chips wrap, nothing wider than the screen.
+  Commit "Kompas Studia v4.17 G2: city drawings on the study city chips".
+- [ ] **G3 (Opus, 15 min) Drawings on the city headings.** The `<h4>` at `app.js` ~949 ("W Krakowie") and ~950 ("W mieście: …") get the drawing at the
+  left (`.grp h4 .cityart { height: 24px; … }`, flex with a gap); the side panel headings (~1567, ~1596) too. The story city card (`story.js` ~259) gets
+  a bigger one (~40 px) above its line. Heading text stays exactly as today (Polish snapshot and `ui_text.py` unchanged). Not in the export, not in print
+  (`@media print { .cityart { display: none } }` if the print page shows these headings). Commit "Kompas Studia v4.17 G3: city drawings on city headings".
+- [ ] **G4 (Opus, 15 min) Gemini brief R04.** In `studia/art/TASK_FOR_GEMINI.md`: replace "Current task — none open" with **"Current task — R04:
+  three screen illustrations"**, written for Szymon to send (the coder does **not** mail Gemini). The three screens: **`dlugosc`** (where and how long to
+  study: now holds the city and private choice; theme: a few roads to distant town silhouettes, no real landmark copied), **`pewnosc`** (how sure you are:
+  a path in light fog), **`wartosci`** (what matters to you: a few objects on a table/shelf). For each: what the screen asks (1 line), the mood, the size
+  (PNG, 2× display: about 1040 × 600, light background `#f6f3ee`; dark versions in a later round), the Style Book rules (they apply as written), "no text,
+  no letters", and where it will go (it replaces the line drawing from `illus.js` in the calm skin only, like the start hero). Mail subject
+  `[Kompas×Gemini] R04 screen illustrations`. Add a line to "Next rounds" (R04 = these 3; the other 7 question screens in R04b) and one to "Log"
+  ("2026-12-2x — R04 written by Claude (v4.17), waiting for Szymon to send"). Commit "Kompas Studia v4.17 G4: Gemini brief R04".
+- [ ] **SR (Opus, 15 min) Review and release 4.17.0.** All tests: `syntax`, `run`, `liceum`, `liceum_ui.py` (shared CSS: Liceum must be unchanged),
+  `snapshot` (**unchanged**), `ui_text.py` (**unchanged**: no wanted text change in this release), `i18n_leaks.py`, `i18n_export.mjs`, `parent_print.py`, radar.
+  Browser at 320, 375 and 1280 px, three looks (`?skin=neon`, `?skin=pop`, none) and dark: persona A + Katowice + Warszawa picked: chips on `dlugosc`
+  (drawings visible on pressed and unpressed chips, ≥ 44 px), story city cards on `kompas`, "W Krakowie" / "W mieście: …" headings on `wyniki` and in the
+  side panel, UA and EN once (no layout break). Persona A alone (Kraków only): only the Wawel drawing. No console errors (the visit counter blocked in the
+  sandbox is fine), no page wider than the screen. Save one 375 px screenshot of the chip row for the spec doc note (not in the repo).
+  Version 4.17.0 in the four places (`dataVersion` unchanged: no data change). Spec doc "Tab 1": short "Kompas Studia v4.17.0" section. Tick, set the
+  release table row (both tables), push (`git pull --rebase` first). Note for v4.20: anything that hurt in the click-through.
+
+**Open for Szymon (the coder takes the safest reading if no answer):**
+(1) Landmarks: Wawel, Spodek, Pałac Kultury, and the town halls of Wrocław and Poznań? Safest: **yes, these five**.
+(2) R04 screens: `dlugosc` (cities), `pewnosc` (certainty), `wartosci` (values)? Safest: **these three**; he sends the mail to Gemini when he likes.
