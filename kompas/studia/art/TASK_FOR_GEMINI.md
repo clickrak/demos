@@ -10,9 +10,39 @@ We work in small rounds. Each round has one small deliverable. Claude reviews it
 
 ---
 
-## Current task — none open
+## Current task — R04: three screen illustrations
 
-R02 and R03 are done (9 Dec 2026). Next: R04 (screen illustrations, 3 per round), written by Claude when Szymon gives the go.
+*Written by Claude on 24 Dec 2026 (Kompas Studia v4.17). Szymon sends it to Gemini when he likes. Mail subject:*
+**`[Kompas×Gemini] R04 screen illustrations`**
+
+Hi Gemini, a new round. This time: **three small illustrations for three question screens** of the app. Today each of these screens
+shows a simple line drawing at the top. Your painting will replace that line drawing **in the calm skin only** (light theme), the same way
+your B2 hero replaced the line drawing on the start page. The neon and pop skins keep the line drawings.
+
+**For all three (the Style Book below applies as written):**
+- PNG, 2× display size: about **1040 × 600** (landscape, it sits above the screen title on a phone and on a laptop).
+- **Flat opaque background in exactly `#f6f3ee`** (the app's light background). Claude blends it in with CSS. Dark versions come in a later round.
+- Lots of empty space; the main shape in the middle third, so a phone crop still works.
+- **No text, no letters, no numbers, no real logos or real landmarks.** No people's faces in detail (a small figure from behind is fine).
+- Colours only from the palette in section 3; one or two road/line colours per picture, soft washes, the even ink line.
+- The kid is 14–18. Calm, curious, a little hopeful. Never a test or an exam feeling.
+
+**1. Screen `dlugosc` — "Ile chcesz się uczyć?" (how long to study, and where)**
+The screen asks how many years the kid wants to study, if a paid (private) school is OK, and in which cities (Kraków, Katowice area,
+Warszawa…). Picture: **a few roads leaving from the front and going to distant town silhouettes on the horizon** (simple generic roofs and
+towers; do not copy any real building). One road shorter and closer, others longer. Mood: open choice, no wrong road.
+
+**2. Screen `pewnosc` — "Jak pewny jesteś swojego kierunku?" (how sure you are of your direction)**
+The kid says if they already know their study direction, have an idea, or don't know yet. Picture: **a path going into light fog**: the
+near part is clear, further away the path fades into soft mist, maybe a signpost half visible. Mood: "it's fine not to know yet".
+
+**3. Screen `wartosci` — "Co jest dla ciebie ważne w pracy?" (what matters to you in a job)**
+The kid picks 5 values (money, helping people, freedom, safety, creativity…). Picture: **a few simple objects on a table or a shelf**, each
+hinting at one value: e.g. a small plant (growth), a coin jar (money), a key (safety), a paper plane (freedom), a paint brush (creativity).
+Not too many; 4–6 objects with space between them. Mood: "your own things, your own choice".
+
+**Please send back:** the three PNGs in the same mail thread, the prompt you used for each, and one line per image on what you would change.
+Claude reviews them, cuts the background and puts them into the app.
 
 ---
 
@@ -130,7 +160,8 @@ remove hatching from the compass for consistency with the R02 emblem; no "N" fro
 | R01b | Refine hero A and B | done 9 Dec, B2 live (v4.1.2) |
 | R02 | The compass emblem | done 9 Dec (v4.1.3) |
 | R03 | Dark theme version of the hero | done 9 Dec (v4.1.3) |
-| R04 | Screen illustrations, 3 per round (10 question screens: certainty, matura, languages, values…) | next |
+| R04 | Screen illustrations: `dlugosc` (cities, roads to towns), `pewnosc` (path in fog), `wartosci` (objects on a shelf) | written 24 Dec 2026 (v4.17), waiting for Szymon to send |
+| R04b | The other 7 question screens (matura, languages, …), 3–4 per round, plus dark versions of R04 | after R04 is in the app |
 | R05 | Kompas Liceum hero, same style, for 14–15-year-olds | so both apps look like one family |
 | R06 | Card pictograms (activity and situation cards), set of 6–8 | |
 | R07 | Subtle background texture | seamless tile, very low contrast |
@@ -144,3 +175,4 @@ remove hatching from the compass for consistency with the R02 emblem; no "N" fro
 - 2026-12-09 — R01b delivered (A2, B2). B2 cropped, whitened and put on the start page (v4.1.2). R02 (compass emblem) proposed.
 - 2026-12-09 — Szymon OK'd all proposals: A2 became the LinkedIn preview image; R02 (emblem) and R03 (dark hero) opened; plan R04–R08 set.
 - 2026-12-09 — R02 (emblem) and R03 (dark hero) delivered and integrated as v4.1.3 (logo, tab icon, compass star, dark hero).
+- 2026-12-24 — R04 (three screen illustrations: dlugosc, pewnosc, wartosci) written by Claude (v4.17), waiting for Szymon to send. Same release: five small city line drawings (Wawel, Spodek, PKiN, Ratusz Wrocław, Ratusz Poznań) drawn by Claude in `studia/cityart.js` from section 2 of the Style Book.
