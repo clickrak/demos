@@ -327,5 +327,388 @@
   "sourceId": "wum-dietetyka-strona",
   "url": "https://www.wum.edu.pl/kierunek/kierunek-dietetyka",
   "next": "praca w szpitalach i przychodniach, w żywieniu zbiorowym (np. catering) albo w placówkach sportowych"
+ },
+ {
+  "id": "uw-pedagogika",
+  "name": "Pedagogika opiekuńczo-wychowawcza i szkolna",
+  "institution": "Uniwersytet Warszawski",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "uw-pedagogiczny",
+  "cards": [
+   "edukacja"
+  ],
+  "requires": {
+   "must": [
+    "polski",
+    "matematyka"
+   ],
+   "countFrom": [
+    "biologia",
+    "chemia",
+    "fizyka",
+    "geografia",
+    "historia",
+    "historia sztuki",
+    "informatyka",
+    "WOS",
+    "polski",
+    "matematyka",
+    "angielski",
+    "niemiecki"
+   ],
+   "count": 1,
+   "note": "polski (liczy się najbardziej), matematyka, język obcy i jeden przedmiot rozszerzony z długiej listy (m.in. biologia, geografia, historia, WOS, język obcy, polski, matematyka)"
+  },
+  "status": "check",
+  "statusNote": "przedmioty ze strony IRK na rok 2026/27; zasady 2027/28 (uchwała Senatu UW nr 278) jeszcze nie sprawdzone",
+  "sourceId": "uw-ped-2026",
+  "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-PE-POWS/",
+  "next": "praca w pomocy społecznej, w placówkach opiekuńczo-wychowawczych (np. jako wychowawca) albo w administracji; pedagog szkolny po studiach II stopnia"
+ },
+ {
+  "id": "uw-socjologia",
+  "name": "Socjologia",
+  "institution": "Uniwersytet Warszawski",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "uw-socjologia",
+  "cards": [
+   "spoleczenstwo"
+  ],
+  "requires": {
+   "must": [
+    "polski",
+    "matematyka"
+   ],
+   "countFrom": [
+    "biologia",
+    "chemia",
+    "fizyka",
+    "geografia",
+    "historia",
+    "historia sztuki",
+    "informatyka",
+    "WOS"
+   ],
+   "count": 1,
+   "note": "polski, matematyka, język obcy i jeden przedmiot rozszerzony (np. biologia, geografia, historia, informatyka, WOS albo filozofia); potem test kompetencyjny UW (40% wyniku)"
+  },
+  "status": "check",
+  "statusNote": "przedmioty ze strony IRK na rok 2026/27; zasady 2027/28 (uchwała Senatu UW nr 278) jeszcze nie sprawdzone",
+  "sourceId": "uw-soc-2026",
+  "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-SC/",
+  "next": "przygotowanie do pracy socjologa"
+ },
+ {
+  "id": "uw-historia",
+  "name": "Historia",
+  "institution": "Uniwersytet Warszawski",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "uw-kampus-glowny",
+  "cards": [
+   "historia"
+  ],
+  "requires": {
+   "must": [
+    "polski",
+    "matematyka"
+   ],
+   "countFrom": [
+    "historia",
+    "historia sztuki"
+   ],
+   "count": 1,
+   "note": "polski, matematyka, język obcy i jeden przedmiot rozszerzony, który liczy się najbardziej (60%): historia, historia sztuki, historia muzyki, łacina albo greka"
+  },
+  "status": "check",
+  "statusNote": "przedmioty ze strony IRK na rok 2026/27; zasady 2027/28 (uchwała Senatu UW nr 278) jeszcze nie sprawdzone",
+  "sourceId": "uw-hi-2026",
+  "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-HI/",
+  "next": "praca w edukacji i popularyzacji historii, w mediach, wydawnictwach albo w administracji"
+ },
+ {
+  "id": "uw-geografia",
+  "name": "Geografia",
+  "institution": "Uniwersytet Warszawski",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "uw-wgsr",
+  "cards": [
+   "geografia"
+  ],
+  "requires": {
+   "must": [
+    "polski",
+    "matematyka"
+   ],
+   "extended": [
+    "geografia"
+   ],
+   "note": "polski, matematyka, język obcy, geografia rozszerzona (liczy się najbardziej, 40%) i jeden przedmiot dodatkowy (np. biologia, historia, informatyka, WOS)"
+  },
+  "status": "check",
+  "statusNote": "przedmioty ze strony IRK na rok 2026/27; zasady 2027/28 (uchwała Senatu UW nr 278) jeszcze nie sprawdzone",
+  "sourceId": "uw-gf-2026",
+  "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-GF/",
+  "next": "praca w planowaniu przestrzennym, monitoringu środowiska, administracji albo firmach doradczych"
+ },
+ {
+  "id": "uw-filologia-angielska",
+  "name": "Filologia angielska",
+  "institution": "Uniwersytet Warszawski",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "uw-neofilologia",
+  "cards": [
+   "jezyki"
+  ],
+  "requires": {
+   "must": [
+    "polski",
+    "matematyka"
+   ],
+   "extended": [
+    "angielski"
+   ],
+   "note": "angielski rozszerzony (liczy się najbardziej, 70%), polski i matematyka; UW chce potwierdzenia angielskiego co najmniej na poziomie B2; zajęcia po angielsku"
+  },
+  "status": "check",
+  "statusNote": "przedmioty ze strony IRK na rok 2026/27; zasady 2027/28 (uchwała Senatu UW nr 278) jeszcze nie sprawdzone",
+  "sourceId": "uw-fla-2026",
+  "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-FLAJLK/",
+  "next": "po 2. semestrze wybierasz ścieżkę: językoznawstwo albo literatura i kultura"
+ },
+ {
+  "id": "pw-energetyka",
+  "name": "Energetyka",
+  "institution": "Politechnika Warszawska",
+  "kind": "programme",
+  "level": "inżynierskie",
+  "durationYears": 3.5,
+  "campus": "pw-meil",
+  "cards": [
+   "energetyka"
+  ],
+  "requires": {
+   "must": [
+    "matematyka"
+   ],
+   "countFrom": [
+    "matematyka",
+    "fizyka",
+    "chemia",
+    "informatyka",
+    "biologia"
+   ],
+   "count": 1,
+   "note": "matematyka, język obcy i jeden przedmiot do wyboru: matematyka albo fizyka (liczą się najwięcej), chemia, informatyka albo biologia"
+  },
+  "status": "sourced",
+  "sourceId": "pw-energetyka-strona",
+  "requiresSourceId": "pw-zasady-2027",
+  "url": "https://www.pw.edu.pl/studia/studia-i-stopnia/energetyka",
+  "next": "praca w firmach energetycznych (wytwarzanie, dystrybucja i obrót energią), u dostawców urządzeń albo w doradztwie energetycznym"
+ },
+ {
+  "id": "pw-lotnictwo",
+  "name": "Lotnictwo i kosmonautyka",
+  "institution": "Politechnika Warszawska",
+  "kind": "programme",
+  "level": "inżynierskie",
+  "durationYears": 3.5,
+  "campus": "pw-meil",
+  "cards": [
+   "lotnictwo"
+  ],
+  "requires": {
+   "must": [
+    "matematyka"
+   ],
+   "countFrom": [
+    "matematyka",
+    "fizyka",
+    "chemia",
+    "informatyka",
+    "biologia"
+   ],
+   "count": 1,
+   "note": "matematyka, język obcy i jeden przedmiot do wyboru: matematyka albo fizyka (liczą się najwięcej), chemia, informatyka albo biologia"
+  },
+  "status": "sourced",
+  "sourceId": "pw-lotnictwo-strona",
+  "requiresSourceId": "pw-zasady-2027",
+  "url": "https://www.pw.edu.pl/studia/studia-i-stopnia/lotnictwo-i-kosmonautyka",
+  "next": "praca w polskich i zagranicznych firmach lotniczych i kosmicznych albo w ośrodkach badawczych"
+ },
+ {
+  "id": "pw-mibm",
+  "name": "Mechanika i budowa maszyn",
+  "institution": "Politechnika Warszawska",
+  "kind": "programme",
+  "level": "inżynierskie",
+  "durationYears": 3.5,
+  "campus": "pw-wmt",
+  "cards": [
+   "mechanika"
+  ],
+  "requires": {
+   "must": [
+    "matematyka"
+   ],
+   "countFrom": [
+    "matematyka",
+    "fizyka",
+    "informatyka",
+    "chemia",
+    "biologia"
+   ],
+   "count": 1,
+   "note": "matematyka, język obcy i jeden przedmiot do wyboru: matematyka albo fizyka (liczą się najwięcej), informatyka, chemia albo biologia"
+  },
+  "status": "sourced",
+  "sourceId": "pw-mibm-strona",
+  "requiresSourceId": "pw-zasady-2027",
+  "url": "https://www.pw.edu.pl/studia/studia-i-stopnia/mechanika-i-budowa-maszyn",
+  "next": "praca jako inżynier produkcji albo projektant procesów technologicznych i konstrukcji"
+ },
+ {
+  "id": "pw-inz-srodowiska",
+  "name": "Inżynieria środowiska",
+  "institution": "Politechnika Warszawska",
+  "kind": "programme",
+  "level": "inżynierskie",
+  "durationYears": 3.5,
+  "campus": "pw-wis",
+  "cards": [
+   "woda"
+  ],
+  "requires": {
+   "must": [
+    "matematyka"
+   ],
+   "countFrom": [
+    "matematyka",
+    "fizyka",
+    "chemia",
+    "informatyka",
+    "biologia",
+    "geografia"
+   ],
+   "count": 1,
+   "note": "matematyka, język obcy i jeden przedmiot do wyboru: matematyka, fizyka albo chemia (liczą się najwięcej), informatyka, biologia albo geografia"
+  },
+  "status": "sourced",
+  "sourceId": "pw-is-strona",
+  "requiresSourceId": "pw-zasady-2027",
+  "url": "https://www.pw.edu.pl/studia/studia-i-stopnia/inzynieria-srodowiska",
+  "next": "praca w firmach budowlanych, energetycznych, infrastrukturalnych i ochrony środowiska; można zdobyć uprawnienia budowlane"
+ },
+ {
+  "id": "sgh-finanse-i-rachunkowosc",
+  "name": "Finanse i rachunkowość",
+  "institution": "Szkoła Główna Handlowa w Warszawie",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "sgh",
+  "cards": [
+   "finanse"
+  ],
+  "requires": {
+   "extended": [
+    "matematyka"
+   ],
+   "countFrom": [
+    "fizyka",
+    "informatyka",
+    "geografia",
+    "historia",
+    "WOS"
+   ],
+   "count": 1,
+   "note": "matematyka rozszerzona, jeden przedmiot rozszerzony (fizyka, informatyka, geografia, historia, WOS, ekonomia albo biznes i zarządzanie), język obcy rozszerzony i drugi język obcy; do tego test SGH z przedsiębiorczości (do 100 pkt). SGH przyjmuje na uczelnię, kierunek wybierasz w czasie studiów"
+  },
+  "status": "sourced",
+  "sourceId": "sgh-fir-strona",
+  "requiresSourceId": "sgh-zasady-2027",
+  "url": "https://www.sgh.waw.pl/studia-licencjackie/studia-licencjackie-finanse-i-rachunkowosc",
+  "next": "praca w bankach, ubezpieczeniach, funduszach inwestycyjnych, biurach rachunkowych albo administracji publicznej"
+ },
+ {
+  "id": "wum-fizjoterapia",
+  "name": "Fizjoterapia",
+  "institution": "Warszawski Uniwersytet Medyczny",
+  "kind": "programme",
+  "level": "jednolite magisterskie",
+  "durationYears": 5,
+  "campus": "wum-wls",
+  "cards": [
+   "rehabilitacja"
+  ],
+  "requires": {
+   "extended": [
+    "biologia"
+   ],
+   "countFrom": [
+    "fizyka",
+    "chemia",
+    "matematyka"
+   ],
+   "count": 1,
+   "note": "biologia rozszerzona (liczy się najbardziej, mnożnik 1,4), język obcy i jeden przedmiot rozszerzony: fizyka, chemia albo matematyka"
+  },
+  "status": "sourced",
+  "sourceId": "wum-fizjoterapia-strona",
+  "requiresSourceId": "wum-uchwala-2027-fizjoterapia",
+  "url": "https://www.wum.edu.pl/kierunek/kierunek-fizjoterapia",
+  "next": "praca z osobami chorymi i z niepełnosprawnością w szpitalach, sanatoriach, ośrodkach sportowych albo hospicjach"
+ },
+ {
+  "id": "wum-pielegniarstwo",
+  "name": "Pielęgniarstwo",
+  "institution": "Warszawski Uniwersytet Medyczny",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "wum-wnoz",
+  "cards": [
+   "pielegniarstwo"
+  ],
+  "requires": {
+   "note": "język obcy (podstawa albo rozszerzenie) i dowolny przedmiot dodatkowy na poziomie rozszerzonym"
+  },
+  "status": "sourced",
+  "sourceId": "wum-pielegniarstwo-strona",
+  "requiresSourceId": "wum-uchwala-2027-pielegniarstwo",
+  "url": "https://www.wum.edu.pl/kierunek/kierunek-pielegniarstwo",
+  "next": "praca w szpitalach, przychodniach, domach opieki długoterminowej i hospicjach"
+ },
+ {
+  "id": "sggw-weterynaria",
+  "name": "Weterynaria",
+  "institution": "Szkoła Główna Gospodarstwa Wiejskiego w Warszawie",
+  "kind": "programme",
+  "level": "jednolite magisterskie",
+  "durationYears": 5.5,
+  "campus": "sggw-wmw",
+  "cards": [
+   "weterynaria"
+  ],
+  "requires": {
+   "note": "przedmioty główne: biologia i chemia (wynik rozszerzony liczy się pełniej niż podstawowy)"
+  },
+  "status": "check",
+  "statusNote": "zasady SGGW 2027/28 (uchwała nr 96, załącznik 1a) wymieniają biologię i chemię; dokładny sposób liczenia jeszcze nie sprawdzony",
+  "sourceId": "sggw-weterynaria-sylabus",
+  "requiresSourceId": "sggw-zasady-2027",
+  "url": "https://sylabus.sggw.edu.pl/pl/1/22/3/7/40/2/41",
+  "next": "praca w lecznicach weterynaryjnych, Inspekcji Weterynaryjnej, stacjach sanitarno-epidemiologicznych albo laboratoriach"
  }
 ]

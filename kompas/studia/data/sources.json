@@ -1419,5 +1419,180 @@
   "title": "WUM Wydział Nauk o Zdrowiu: kontakt (dziekanat, karta Dietetyka), ul. Żwirki i Wigury 61, 02-091 Warszawa",
   "asOf": "2026-12",
   "status": "sourced"
+ },
+ {
+  "id": "uw-ped-2026",
+  "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-PE-POWS/",
+  "title": "UW IRK: Pedagogika opiekuńczo-wychowawcza i szkolna, stacjonarne I stopnia, 3 lata, rekrutacja 2026/27; zajęcia przy ul. Mokotowskiej 16/20",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "uw-ped-lokalizacja",
+  "url": "https://www.pedagog.uw.edu.pl/wydzial-i-pracownicy/o-wydziale/lokalizacja/",
+  "title": "UW Wydział Pedagogiczny: lokalizacja, ul. Mokotowska 16/20, 00-561 Warszawa",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "uw-soc-2026",
+  "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-SC/",
+  "title": "UW IRK: Socjologia, stacjonarne I stopnia, 3 lata, rekrutacja 2026/27; matura + test kompetencyjny; zajęcia przy ul. Karowej 18",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "uw-hi-2026",
+  "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-HI/",
+  "title": "UW IRK: Historia, stacjonarne I stopnia, 3 lata, rekrutacja 2026/27",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "uw-gf-2026",
+  "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-GF/",
+  "title": "UW IRK: Geografia, stacjonarne I stopnia, 3 lata, rekrutacja 2026/27; zajęcia przy Krakowskim Przedmieściu 30",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "uw-wgsr-wydzial",
+  "url": "https://www.uw.edu.pl/uniwersytet/wydzialy-i-jednostki/wydzial-geografii-i-studiow-regionalnych/",
+  "title": "UW: Wydział Geografii i Studiów Regionalnych, Krakowskie Przedmieście 30, 00-927 Warszawa",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "uw-fla-2026",
+  "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-FLAJLK/",
+  "title": "UW IRK: Filologia angielska, stacjonarne I stopnia, 3 lata, rekrutacja 2026/27; zajęcia przy ul. Dobrej 55",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "pw-energetyka-strona",
+  "url": "https://www.pw.edu.pl/studia/studia-i-stopnia/energetyka",
+  "title": "Politechnika Warszawska: Energetyka, Wydział MEiL, stacjonarne I stopnia, 7 semestrów",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "pw-lotnictwo-strona",
+  "url": "https://www.pw.edu.pl/studia/studia-i-stopnia/lotnictwo-i-kosmonautyka",
+  "title": "Politechnika Warszawska: Lotnictwo i Kosmonautyka, Wydział MEiL, stacjonarne I stopnia, 7 semestrów",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "pw-mibm-strona",
+  "url": "https://www.pw.edu.pl/studia/studia-i-stopnia/mechanika-i-budowa-maszyn",
+  "title": "Politechnika Warszawska: Mechanika i Budowa Maszyn, Wydział Mechaniczny Technologiczny, stacjonarne I stopnia, 7 semestrów",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "pw-is-strona",
+  "url": "https://www.pw.edu.pl/studia/studia-i-stopnia/inzynieria-srodowiska",
+  "title": "Politechnika Warszawska: Inżynieria Środowiska, Wydział Inżynierii Środowiska, stacjonarne I stopnia, 7 semestrów",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "pw-meil-kontakt",
+  "url": "https://www.meil.pw.edu.pl/MEiL/Kontakt",
+  "title": "PW Wydział Mechaniczny Energetyki i Lotnictwa: kontakt, ul. Nowowiejska 24, 00-665 Warszawa",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "pw-wmt-adres",
+  "url": "https://wip.pw.edu.pl/index.php/Kontakt/Adres-WMT",
+  "title": "PW Wydział Mechaniczny Technologiczny: adres, ul. Narbutta 85, 02-524 Warszawa",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "pw-wis-kontakt",
+  "url": "https://is.pw.edu.pl/kontakt/",
+  "title": "PW Wydział Inżynierii Środowiska: kontakt, ul. Nowowiejska 20, 00-653 Warszawa",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "sgh-fir-strona",
+  "url": "https://www.sgh.waw.pl/studia-licencjackie/studia-licencjackie-finanse-i-rachunkowosc",
+  "title": "SGH: studia licencjackie Finanse i rachunkowość (opis, praca po studiach)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "sgh-zasady-2027",
+  "url": "https://www.sgh.waw.pl/en/admissions-step-step-undergraduate-studies-polish-citizens",
+  "title": "SGH: admissions step by step, undergraduate studies, Polish citizens (matura categories I–IV, SGH test; rok 2027/2028; studia 6 semestrów)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "sgh-kontakt",
+  "url": "https://www.sgh.waw.pl/en/sgh-warsaw-school-of-economics-contact",
+  "title": "SGH: contact, al. Niepodległości 162, 02-554 Warszawa",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "wum-fizjoterapia-strona",
+  "url": "https://www.wum.edu.pl/kierunek/kierunek-fizjoterapia",
+  "title": "WUM: Fizjoterapia, jednolite stacjonarne, 5 lat; kryteria w rekrutacji 2027/2028",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "wum-uchwala-2027-fizjoterapia",
+  "url": "https://rekrutacja-info.wum.edu.pl/sites/rekrutacja-info.wum.edu.pl/files/uchwala_senatu_42-2026_zalacznik_zalacznik_7.pdf",
+  "title": "WUM: załącznik nr 7 (Fizjoterapia) do uchwały nr 42/2026 Senatu WUM, rekrutacja 2027/2028",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "wum-wls-kandydaci",
+  "url": "https://wls.wum.edu.pl/kandydaci",
+  "title": "WUM Wydział Lekarsko-Stomatologiczny: kandydaci (kierunek Fizjoterapia), ul. Żwirki i Wigury 61, 02-091 Warszawa",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "wum-pielegniarstwo-strona",
+  "url": "https://www.wum.edu.pl/kierunek/kierunek-pielegniarstwo",
+  "title": "WUM: Pielęgniarstwo, studia I stopnia stacjonarne, 3 lata; kryteria w rekrutacji 2027/2028",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "wum-uchwala-2027-pielegniarstwo",
+  "url": "https://rekrutacja-info.wum.edu.pl/sites/rekrutacja-info.wum.edu.pl/files/uchwala_senatu_42-2026_zalacznik_zalacznik_12.pdf",
+  "title": "WUM: załącznik nr 12 (Pielęgniarstwo) do uchwały nr 42/2026 Senatu WUM, rekrutacja 2027/2028",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "sggw-weterynaria-sylabus",
+  "url": "https://sylabus.sggw.edu.pl/pl/1/22/3/7/40/2/41",
+  "title": "SGGW: weterynaria 2026/27, jednolite stacjonarne, 11 semestrów (5,5 roku)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "sggw-zasady-2027",
+  "url": "https://www.sggw.edu.pl/wp-content/uploads/2026/08/Uchwala_Nr_96a_rek_2027_28_zal_1a.pdf",
+  "title": "SGGW: załącznik nr 1a do uchwały nr 96 Senatu, zasady kwalifikacji 2027/2028 (weterynaria: biologia i chemia, po 0,5)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "sggw-wmw-kontakt",
+  "url": "https://wmw.sggw.edu.pl/wydzial/kontakt/",
+  "title": "SGGW Wydział Medycyny Weterynaryjnej: kontakt, ul. Nowoursynowska 159, budynek 24, 02-776 Warszawa",
+  "asOf": "2026-12",
+  "status": "sourced"
  }
 ]

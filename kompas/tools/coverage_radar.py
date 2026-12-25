@@ -73,6 +73,15 @@ put('pw-architektura','BUD')
 put('uw-historia-sztuki','HUM')
 put('uw-prawo','LAW')
 put('uw-dziennikarstwo','MEDIA')
+put('wum-fizjoterapia wum-pielegniarstwo','MED')  # v4.18
+put('uw-socjologia','PSY')
+put('uw-pedagogika','EDU')
+put('pw-energetyka pw-lotnictwo pw-mibm','ENG')
+put('uw-geografia','BUD')
+put('pw-inz-srodowiska sggw-weterynaria','BIO')
+put('sgh-finanse-i-rachunkowosc','ECO')
+put('uw-filologia-angielska','LNG')
+put('uw-historia','HUM')
 for o in off:
     if o.get('field'): S[o['id']]=o['field']
 miss=[o['id'] for o in off if o['id'] not in S]; assert not miss,miss

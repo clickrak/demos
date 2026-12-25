@@ -78,5 +78,105 @@
   "status": "outside",
   "region": "warszawa",
   "sourceId": "wum-wnoz-kontakt"
+ },
+ {
+  "id": "uw-pedagogiczny",
+  "name": "Uniwersytet Warszawski, Wydział Pedagogiczny",
+  "address": "ul. Mokotowska 16/20, 00-561 Warszawa",
+  "city": "Warszawa",
+  "outside": true,
+  "status": "outside",
+  "region": "warszawa",
+  "sourceId": "uw-ped-lokalizacja"
+ },
+ {
+  "id": "uw-socjologia",
+  "name": "Uniwersytet Warszawski, Wydział Socjologii",
+  "address": "ul. Karowa 18, Warszawa",
+  "city": "Warszawa",
+  "outside": true,
+  "status": "outside",
+  "region": "warszawa",
+  "sourceId": "uw-soc-2026"
+ },
+ {
+  "id": "uw-wgsr",
+  "name": "Uniwersytet Warszawski, Wydział Geografii i Studiów Regionalnych",
+  "address": "ul. Krakowskie Przedmieście 30, 00-927 Warszawa",
+  "city": "Warszawa",
+  "outside": true,
+  "status": "outside",
+  "region": "warszawa",
+  "sourceId": "uw-wgsr-wydzial"
+ },
+ {
+  "id": "uw-neofilologia",
+  "name": "Uniwersytet Warszawski, Wydział Neofilologii",
+  "address": "ul. Dobra 55, Warszawa",
+  "city": "Warszawa",
+  "outside": true,
+  "status": "outside",
+  "region": "warszawa",
+  "sourceId": "uw-fla-2026"
+ },
+ {
+  "id": "pw-meil",
+  "name": "Politechnika Warszawska, Wydział Mechaniczny Energetyki i Lotnictwa",
+  "address": "ul. Nowowiejska 24, 00-665 Warszawa",
+  "city": "Warszawa",
+  "outside": true,
+  "status": "outside",
+  "region": "warszawa",
+  "sourceId": "pw-meil-kontakt"
+ },
+ {
+  "id": "pw-wmt",
+  "name": "Politechnika Warszawska, Wydział Mechaniczny Technologiczny",
+  "address": "ul. Narbutta 85, 02-524 Warszawa",
+  "city": "Warszawa",
+  "outside": true,
+  "status": "outside",
+  "region": "warszawa",
+  "sourceId": "pw-wmt-adres"
+ },
+ {
+  "id": "pw-wis",
+  "name": "Politechnika Warszawska, Wydział Inżynierii Środowiska",
+  "address": "ul. Nowowiejska 20, 00-653 Warszawa",
+  "city": "Warszawa",
+  "outside": true,
+  "status": "outside",
+  "region": "warszawa",
+  "sourceId": "pw-wis-kontakt"
+ },
+ {
+  "id": "sgh",
+  "name": "Szkoła Główna Handlowa w Warszawie",
+  "address": "al. Niepodległości 162, 02-554 Warszawa",
+  "city": "Warszawa",
+  "outside": true,
+  "status": "outside",
+  "region": "warszawa",
+  "sourceId": "sgh-kontakt"
+ },
+ {
+  "id": "wum-wls",
+  "name": "Warszawski Uniwersytet Medyczny, Wydział Lekarsko-Stomatologiczny",
+  "address": "ul. Żwirki i Wigury 61, 02-091 Warszawa",
+  "city": "Warszawa",
+  "outside": true,
+  "status": "outside",
+  "region": "warszawa",
+  "sourceId": "wum-wls-kandydaci"
+ },
+ {
+  "id": "sggw-wmw",
+  "name": "SGGW, Wydział Medycyny Weterynaryjnej (budynek 24)",
+  "address": "ul. Nowoursynowska 159, 02-776 Warszawa",
+  "city": "Warszawa",
+  "outside": true,
+  "status": "outside",
+  "region": "warszawa",
+  "sourceId": "sggw-wmw-kontakt"
  }
 ]
