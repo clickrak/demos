@@ -1749,7 +1749,7 @@ fits the focus, take the first "next week" item that does.
 | v4.15 | Usability 1 | Click-through audit at 375 px, fix the top 5 (U-A list) | Opus | **done 22 Dec 2026 (4.15.0)**: header overlap, tap targets, other cities on the compass, city + private on one screen, softer Katowice line |
 | v4.16 | Cities 3: Warszawa part 1 | ~15 public offers (UW, PW, SGH, WUM); Warszawa switched on, city tests for every city, "Warszawa (Warszawa)" campus line fixed | Sonnet + Opus | **done 23 Dec 2026 (4.16.0)**: Warszawa switched on; 12 public offers (UW 6, PW 3, WUM 3) on 13 cards, 8 campuses; city tests loop over every city; campus line "Warszawa: dojazd albo mieszkanie na miejscu". UW offers `check` (IRK pages are 2026/27). Moved to v4.18: UW Pedagogika (page did not open), SGH Finanse i rachunkowość (no year and no clear matura rule on a readable page), PW Energetyka (faculty address not confirmed) |
 | v4.17 | Graphics 1 | City line drawings on chips and headings; Gemini brief R04 | Opus | **done 24 Dec 2026 (4.17.0)**: 5 city line drawings (Wawel, Spodek, PKiN, Ratusz Wrocław, Ratusz Poznań) in `studia/cityart.js` on the city chips, the "W Krakowie" / "W mieście: …" headings (card detail and side panel) and the story city cards; R04 brief (dlugosc, pewnosc, wartosci) in `TASK_FOR_GEMINI.md` for Szymon to send; Polish text unchanged; nothing moved |
-| v4.18 | Cities 4: Warszawa part 2 | 14–16 more Warsaw public offers (3 moved from v4.16 first; UW, PW, SGH, WUM, SGGW); UW 2027/28 rules for the 6 `check` offers if time is left | Sonnet + Opus | **planned 25 Dec 2026** (see "v4.18 tasks") |
+| v4.18 | Cities 4: Warszawa part 2 | 14–16 more Warsaw public offers (3 moved from v4.16 first; UW, PW, SGH, WUM, SGGW); UW 2027/28 rules for the 6 `check` offers if time is left | Sonnet + Opus | **done 25 Dec 2026 (4.18.0)**: 13 public offers (UW 5, PW 4, SGH 1, WUM 2, SGGW 1); Warszawa now 25 offers on 26 cards, 10 new campuses. Moved to a later city release: Transport/Logistyka (faculty address not on a page read), UW Ukrainistyka (time), U278 (UW 2027/28 rules; the 7 UW offers stay `check`) |
 | v4.19 | Cities 5: Wrocław | ~25 public offers (UWr, PWr, UEW, UMW, UPWr) | Sonnet + Opus | planned (outline) |
 | v4.20 | Usability 2: choosing between cities | City filter, city in compare and calendar, rest of U-A | Opus | planned (outline) |
 | v4.21 | Travel from Kraków | "z Krakowa: pociągiem ok. X min" per city, computed offline; softer Katowice campus line | Opus | planned (outline) |
@@ -4340,7 +4340,7 @@ Poznań, Graphics 2 and München round 2 move to v6.0; travel times from Kraków
 | v4.15 | Usability 1 | Click-through audit at 375 px (kid 0, kid 7, a Katowice kid, a kid with `privateOk` "tak"): taps, scroll length, long texts, tap targets, typing fields left, results page; fix the top 5 (list U-A) | Opus  **done 22 Dec 2026 (4.15.0)** (see "v4.15 tasks") |
 | v4.16 | Cities 3: Warszawa part 1 | ~15 public offers (UW, PW, SGH, WUM) for the cards kids pick most | Sonnet + Opus; **done 23 Dec 2026 (4.16.0)**: 12 offers (UW 6, PW 3, WUM 3); UW Pedagogika, SGH and PW Energetyka moved to v4.18 |
 | v4.17 | Graphics 1 | City line drawings in the Style Book (Wawel, Spodek, PKiN, Ratusz Wrocław, Ratusz Poznań) on the city chips and city headings; brief R04 for Gemini (3 screen illustrations) written in `studia/art/TASK_FOR_GEMINI.md` for Szymon to send | Opus; **done 24 Dec 2026 (4.17.0)**: 5 city line drawings (Wawel, Spodek, PKiN, Ratusz Wrocław, Ratusz Poznań) in `studia/cityart.js` on the city chips, the "W Krakowie" / "W mieście: …" headings (card detail and side panel) and the story city cards; R04 brief (dlugosc, pewnosc, wartosci) in `TASK_FOR_GEMINI.md` for Szymon to send; Polish text unchanged; nothing moved |
-| v4.18 | Cities 4: Warszawa part 2 | ~20 more Warsaw public offers so every card a big Warsaw public university teaches has at least one; first the 3 moved from v4.16 (UW Pedagogika, SGH Finanse i rachunkowość, PW Energetyka) and the UW 2027/28 rules (Senate resolution 278) for the 6 UW `check` offers | Sonnet + Opus; **planned 25 Dec 2026** (see "v4.18 tasks": 14–16 offers, SGGW Weterynaria added, U278 optional) |
+| v4.18 | Cities 4: Warszawa part 2 | ~20 more Warsaw public offers so every card a big Warsaw public university teaches has at least one; first the 3 moved from v4.16 (UW Pedagogika, SGH Finanse i rachunkowość, PW Energetyka) and the UW 2027/28 rules (Senate resolution 278) for the 6 UW `check` offers | Sonnet + Opus; **done 25 Dec 2026 (4.18.0)**: 13 public offers (UW 5, PW 4, SGH 1, WUM 2, SGGW 1); Warszawa now 25 offers on 26 cards, 10 new campuses. Moved to a later city release: Transport/Logistyka (faculty address not on a page read), UW Ukrainistyka (time), U278 (UW 2027/28 rules; the 7 UW offers stay `check`) |
 | v4.19 | Cities 5: Wrocław | ~25 public offers (UWr, PWr, UEW, UMW, UPWr) | Sonnet + Opus |
 | v4.20 | Usability 2: choosing between cities | City filter chips on the directions list and in "Kierunki"; compare table shows the city; "Moje uczelnie" in the calendar works with the new cities; fixes from U-A not done in v4.15 | Opus |
 | v4.21 | Travel from Kraków | Per city a "z Krakowa: pociągiem ok. X min" line (Katowice, Warszawa, Wrocław; from official timetables, computed offline, no new network call); softer Katowice line: done early in v4.15 (U5); v4.21 adds the minutes | Opus |
@@ -5059,32 +5059,32 @@ rules; only 2026/27 out → `status: "check"` + `statusNote`), `next` (only if a
 `warszawa/campuses.json` with `city: "Warszawa"`, `region: "warszawa"`, official `address`, `outside: true`, `status: "outside"`. No address on an official page = no offer.
 Reuse an existing campus if the address is the same (e.g. WUM Żwirki i Wigury 61, UW Kampus Główny).
 
-- [ ] **G0 (coder, 2 min).** `git pull --rebase`. Check Gmail ("Kompas", last day) and spec doc comments; if Szymon wrote about this plan, follow him.
-- [ ] **R1 (coder + web-fetch helpers, 25 min) Uniwersytet Warszawski: 5–6 offers.** **Pedagogika** (`edukacja`, top card, moved from v4.16: if the IRK link
+- [x] **G0 (coder, 2 min).** `git pull --rebase`. Check Gmail ("Kompas", last day) and spec doc comments; if Szymon wrote about this plan, follow him.
+- [x] **R1 (coder + web-fetch helpers, 25 min) Uniwersytet Warszawski: 5–6 offers.** **Pedagogika** (`edukacja`, top card, moved from v4.16: if the IRK link
   gives the general listing again, find the faculty page of Wydział Pedagogiczny or the course in the 2027/28 acts), **Filologia angielska** or **Anglistyka**
   (`jezyki`, moved), **Socjologia** (`spoleczenstwo`), **Historia** (`historia`), **Geografia** (`geografia`), **Ukrainistyka** / Filologia ukraińska (`ukraina`
   + `jezyki` like the UKEN offer; type A in the Ukraine stream only if the page says so; only if time is left). Campus = the faculty address on the faculty page.
-- [ ] **R2 (same way, at the same time, 25 min) Politechnika Warszawska + SGH: 5–6 offers.** PW (MEiL): **Energetyka** (`energetyka`, moved; MEiL address
+- [x] **R2 (same way, at the same time, 25 min) Politechnika Warszawska + SGH: 5–6 offers.** PW (MEiL): **Energetyka** (`energetyka`, moved; MEiL address
   from the Kontakt page), **Lotnictwo i kosmonautyka** (`lotnictwo`), **Mechanika i budowa maszyn** or **Mechatronika** (`mechanika`, moved); PW, only if time:
   **Inżynieria środowiska** (`woda`) or **Logistyka** (Wydział Transportu, `logistyka`). SGH (Szkoła Główna Handlowa w Warszawie): **Finanse i rachunkowość**
   (`finanse`, moved; one SGH rule page with the year is enough for `requires`, else `check`), **Zarządzanie** (`handel` only if the page shows a trade or marketing
   path, else skip). SGH campus: al. Niepodległości 162 only if an official page gives it.
-- [ ] **R3 (same way, at the same time, 20 min) WUM + SGGW: 3–4 offers.** WUM: **Fizjoterapia** (`rehabilitacja`, moved; jednolite, length from the WUM page or
+- [x] **R3 (same way, at the same time, 20 min) WUM + SGGW: 3–4 offers.** WUM: **Fizjoterapia** (`rehabilitacja`, moved; jednolite, length from the WUM page or
   the national standard as in v4.12), **Pielęgniarstwo** (`pielegniarstwo`, 1st cycle). SGGW (Szkoła Główna Gospodarstwa Wiejskiego w Warszawie, new source):
   **Weterynaria** (`weterynaria`, jednolite; rule from resolution 96 and its annexes), **Dietetyka** or **Technologia żywności i żywienie człowieka** only if time is
   left (`zywienie` already has WUM, so last). SGGW campus: ul. Nowoursynowska 166 only if an official page gives it.
-- [ ] **U278 (Opus, 10 min, only if time is left after R1–R3) UW 2027/28 rules for the 6 UW `check` offers.** Open annex 1 of resolution 278 (link above), or the
+- [ ] **U278 (moved to a later release) (Opus, 10 min, only if time is left after R1–R3) UW 2027/28 rules for the 6 UW `check` offers.** Open annex 1 of resolution 278 (link above), or the
   per-course pages in `rekrutacja.uw.edu.pl/akty-prawne/akty-prawne-2027-2028/`. For each of the 6 offers where the 2027/28 matura subjects are read: set `requires`
   from it, `status: "sourced"`, drop `statusNote`, `requiresSourceId` = the new source. If not read in 10 minutes: leave all 6 as they are (no half change).
   Note: a changed `requires` can change the subject check only for kids who pick Warszawa; no test kid does, so the snapshot stays unchanged.
-- [ ] **RC (Opus, 10 min) Check and write.** Open 4 offers at random against their page (at least 1 moved offer, 1 SGGW rule, 1 MEiL or WUM length, 1 campus
+- [x] **RC (Opus, 10 min) Check and write.** Open 4 offers at random against their page (at least 1 moved offer, 1 SGGW rule, 1 MEiL or WUM length, 1 campus
   address). Drop any offer whose page does not say what the JSON says. Write `warszawa/offers.json`, `warszawa/campuses.json`, `sources.json`, and the `put(...)`
   lines in `tools/coverage_radar.py` (same field as the Kraków twin; the script fails if a city offer has no field). Check: `syntax.mjs`, `run.mjs` (42 of 42, same
   top lists; "cities: N offers in Warszawa, on M cards" grows), radar. Commit "Kompas Studia v4.18 W1: Warszawa offers (N)".
-- [ ] **W2 (Opus, 10 min, or one short Sonnet batch) ua lines** in `studia/i18n/ua/offers.json` (`name`, `requires.note`, `next`, `statusNote` if set); reuse the Ukrainian
+- [x] **W2 (Opus, 10 min, or one short Sonnet batch) ua lines** in `studia/i18n/ua/offers.json` (`name`, `requires.note`, `next`, `statusNote` if set); reuse the Ukrainian
   names of the same Kraków/Katowice courses; university names stay Polish. Mechanical, only because `syntax.mjs` requires it. No new UI key is expected (if one is
   needed: pl, ua, en). Check: `syntax.mjs`. (W1 and W2 may be one commit, as in v4.16.)
-- [ ] **SR (Opus, 15 min) Review and release 4.18.0.** All tests: `syntax`, `run`, `liceum`, `liceum_ui.py`, `snapshot` (**unchanged**: no test kid picks a city),
+- [x] **SR (Opus, 15 min) Review and release 4.18.0.** All tests: `syntax`, `run`, `liceum`, `liceum_ui.py`, `snapshot` (**unchanged**: no test kid picks a city),
   `i18n_leaks.py`, `i18n_export.mjs`, `parent_print.py`, radar (Kraków 154 and Katowice 33 unchanged, Warszawa grows). **`ui_text.py`: expected unchanged**
   (the Warszawa chip is already there; the 3 kids pick no city). If it changes, find why before any `--update`.
   Browser at 375 and 1280 px, plain look + one skin: persona A + Warszawa picked: story card "Warszawa: N kierunków…" on `kompas`, card `edukacja` and
@@ -5096,3 +5096,32 @@ Reuse an existing campus if the address is the same (e.g. WUM Żwirki i Wigury 6
 **Open for Szymon (the coder takes the safest reading if no answer):**
 (1) SGGW (life sciences: weterynaria, food, forestry) as the 5th Warsaw public university tonight? Safest: **yes, Weterynaria only** (one more card for Warsaw).
 (2) Other Warsaw public universities (UKSW, APS, ASP, AWF, Akademia Sztuki Wojennej) wait for a later city release, after Wrocław? Safest: **yes, wait**.
+
+**Done 25 Dec 2026 (night run, 4.18.0).** G0: no mail about Kompas in the last 2 days and no spec-doc comments, so the safest readings
+(SGGW Weterynaria only; other Warsaw public universities wait). The coder ran the searches on the official domains and gave the pages to
+web-fetch helpers (11 helpers, all key pages opened tonight); no Sonnet call was needed (ua lines written by Opus).
+- R1 (UW, 5 offers, all `check`: IRK pages are 2026/27): **Pedagogika opiekuńczo-wychowawcza i szkolna** (`edukacja`; the "studia nad edukacją"
+  field has only a 2nd-cycle course, so this first-cycle Pedagogika was taken; Mokotowska 16/20), **Socjologia** (`spoleczenstwo`; matura + test
+  kompetencyjny; Karowa 18), **Historia** (`historia`; Kampus Główny), **Geografia** (`geografia`; Krakowskie Przedmieście 30), **Filologia angielska**
+  (`jezyki`; taught in English, B2 needed; Dobra 55). Subject lists use only the app's subject names (filozofia, łacina, greka, historia muzyki stay in the note).
+- R2 (PW 4 + SGH 1, `sourced`, 2027/28 rules): PW **Energetyka** and **Lotnictwo i kosmonautyka** (MEiL, Nowowiejska 24), **Mechanika i budowa maszyn**
+  (Wydział Mechaniczny Technologiczny, Narbutta 85), **Inżynieria środowiska** (`woda`; Nowowiejska 20); 7 semesters each; weights from Tabela 2.1 of
+  annex 2 to resolution 294/LI/2026 (rows 12, 30, 31, 27; same column reading as `pw-automatyka`). **SGH Finanse i rachunkowość**: rule from the 2027/28
+  "admissions step by step" page (categories I–IV + SGH test); note: the Polish course page (no year) lists "matematyka lub fizyka" as the first
+  subject, the dated page lists only mathematics: the dated page was used. Campus al. Niepodległości 162.
+- R3 (WUM 2 `sourced` + SGGW 1 `check`): **Fizjoterapia** (5 years; annex 7, biologia ×1,4; Wydział Lekarsko-Stomatologiczny, Żwirki i Wigury 61: new
+  campus `wum-wls`, same address as `wum-wl`), **Pielęgniarstwo** (3 years; annex 12; WNoZ campus reused). **SGGW Weterynaria** (5,5 years from the 2026/27
+  syllabus; annex 1a to resolution 96 for 2027/28 lists biologia and chemia in the main-subject column, formula PKG × 0,5 + PKD × 0,5: two readers saw it,
+  but the column use is not clear, so `check` with only a note and no subject check; Nowoursynowska 159, budynek 24).
+- RC: re-checked against the pages by a second reader: SGGW year and row, PW Energetyka length and faculty, SGH year and categories (from a summary of a
+  long page). The UW Geografia page was refused on the re-check (permission timeout); its facts come from the first read. `run.mjs` caught a missing
+  `next` on Filologia angielska: filled with a page fact (path chosen after semester 2).
+- SR: all tests pass (syntax, run 42 of 42 with the same top lists, "cities: 25 offers in Warszawa, on 26 cards", liceum, liceum_ui unchanged, snapshot
+  unchanged, ui_text unchanged, i18n_leaks, i18n_export, parent_print). Radar: Kraków 154 and Katowice i okolice 33 unchanged, Warszawa 25, nothing below
+  level 3. Browser (persona 0 and 18 with Warszawa, persona 0 with Katowice + Warszawa) at 375 and 1280 px, calm / neon / pop: story card "Warszawa: 25
+  kierunków dla twoich kart", 26 "W mieście: Warszawa" groups with the PKiN drawing, campus lines without a bracket, star works, official links present,
+  no console errors (only the blocked visit counter), no page wider than the screen.
+- **Moved to a later city release:** PW Transport (Logistyka, `logistyka`; the Wydział Transportu page shows no faculty address), UW Ukrainistyka (time),
+  U278 (UW 2027/28 rules; now 7 UW offers wait on resolution 278 + SGGW Weterynaria on the SGGW formula), WUM Pielęgniarstwo criteria page on
+  `rekrutacja-info2` was refused (the annex was used instead).
+- Note for v4.20: with Warszawa picked the results page lists 46 Warsaw campus lines; the city filter will help.
