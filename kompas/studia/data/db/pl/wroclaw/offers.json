@@ -1,0 +1,237 @@
+[
+ {
+  "id": "uwr-pedagogika",
+  "name": "Pedagogika",
+  "institution": "Uniwersytet Wrocławski",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "uwr-pedagogika",
+  "cards": [
+   "edukacja"
+  ],
+  "requires": {
+   "note": "język polski (obowiązkowy), język obcy nowożytny i jeden dowolny inny przedmiot; wynik z poziomu rozszerzonego liczy się podwójnie"
+  },
+  "status": "sourced",
+  "sourceId": "uwr-zasady-2027",
+  "url": "https://rekrutacja.uwr.edu.pl/kierunek/152",
+  "next": "po licencjacie można iść na Pedagogikę II stopnia (studia magisterskie) na UWr"
+ },
+ {
+  "id": "uwr-historia-sztuki",
+  "name": "Historia sztuki",
+  "institution": "Uniwersytet Wrocławski",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "uwr-historia-sztuki",
+  "cards": [
+   "historia-sztuki"
+  ],
+  "requires": {
+   "note": "język polski, język obcy nowożytny i jeden inny przedmiot (liczy się słabiej); wynik z poziomu rozszerzonego liczy się podwójnie"
+  },
+  "status": "sourced",
+  "sourceId": "uwr-zasady-2027",
+  "url": "https://rekrutacja.uwr.edu.pl/kierunek/103",
+  "next": "3-letnie studia licencjackie w Instytucie Historii Sztuki przy ul. Szewskiej"
+ },
+ {
+  "id": "uwr-psychologia",
+  "name": "Psychologia",
+  "institution": "Uniwersytet Wrocławski",
+  "kind": "programme",
+  "level": "jednolite magisterskie",
+  "durationYears": 5,
+  "campus": "uwr-psychologia",
+  "cards": [
+   "psychologia"
+  ],
+  "requires": {
+   "note": "język polski, język obcy nowożytny i jeden przedmiot: biologia, chemia, fizyka, geografia, historia, historia sztuki, informatyka albo WOS na poziomie rozszerzonym, albo matematyka"
+  },
+  "status": "sourced",
+  "sourceId": "uwr-zasady-2027",
+  "url": "https://rekrutacja.uwr.edu.pl/kierunek/168",
+  "next": "5-letnie studia jednolite: od razu kończą się tytułem magistra"
+ },
+ {
+  "id": "uwr-prawo",
+  "name": "Prawo",
+  "institution": "Uniwersytet Wrocławski",
+  "kind": "programme",
+  "level": "jednolite magisterskie",
+  "durationYears": 5,
+  "campus": "uwr-prawo",
+  "cards": [
+   "prawo"
+  ],
+  "requires": {
+   "note": "matematyka albo historia (rozszerzona), do tego jeden inny przedmiot: geografia, historia, WOS (rozszerzone), polski albo matematyka; język obcy jako przedmiot dodatkowy"
+  },
+  "status": "sourced",
+  "sourceId": "uwr-zasady-2027",
+  "url": "https://prawo.uwr.edu.pl/zasady-rekrutacji/",
+  "next": "5-letnie studia jednolite: od razu kończą się tytułem magistra"
+ },
+ {
+  "id": "uwr-dziennikarstwo",
+  "name": "Dziennikarstwo i komunikacja społeczna",
+  "institution": "Uniwersytet Wrocławski",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "uwr-wksm",
+  "cards": [
+   "media"
+  ],
+  "requires": {
+   "note": "język polski (obowiązkowy), jeden przedmiot: biologia, chemia, filozofia, fizyka, geografia, historia, historia sztuki, WOS (rozszerzone) albo matematyka, do tego język obcy nowożytny"
+  },
+  "status": "sourced",
+  "sourceId": "uwr-zasady-2027",
+  "url": "https://wksm.uwr.edu.pl/adres/",
+  "next": "po licencjacie można iść na Dziennikarstwo i komunikację społeczną II stopnia na UWr"
+ },
+ {
+  "id": "uwr-informatyka",
+  "name": "Informatyka",
+  "institution": "Uniwersytet Wrocławski",
+  "kind": "programme",
+  "level": "inżynierskie",
+  "durationYears": 3.5,
+  "campus": "uwr-wmi",
+  "cards": [
+   "software"
+  ],
+  "requires": {
+   "extended": [
+    "matematyka"
+   ],
+   "countFrom": [
+    "fizyka",
+    "informatyka",
+    "matematyka"
+   ],
+   "count": 1,
+   "note": "matematyka na poziomie rozszerzonym i jeden przedmiot rozszerzony: fizyka, informatyka albo matematyka (najwyższa waga); język obcy jako przedmiot dodatkowy; co najmniej 250 punktów"
+  },
+  "status": "sourced",
+  "sourceId": "uwr-zasady-2027",
+  "url": "https://studia-wmi.uwr.edu.pl/informatyka/",
+  "next": "3,5-letnie studia inżynierskie; na UWr jest potem też informatyka II stopnia"
+ },
+ {
+  "id": "pwr-architektura",
+  "name": "Architektura",
+  "institution": "Politechnika Wrocławska",
+  "kind": "programme",
+  "level": "inżynierskie",
+  "durationYears": 4,
+  "campus": "pwr-wa",
+  "cards": [
+   "architektura"
+  ],
+  "requires": {
+   "exam": true,
+   "note": "egzamin z rysunku (dwa zadania ołówkiem: z natury i z wyobraźni, co najmniej 240 punktów) oraz matura: matematyka, fizyka jako przedmiot dodatkowy, język obcy i polski (mniejsza waga)"
+  },
+  "status": "check",
+  "statusNote": "wzór i egzamin z rysunku z zasad PWr 2027/28; fizyka jako przedmiot dodatkowy ze strony kierunku (bez roku), załącznik nr 3 nie sprawdzony",
+  "sourceId": "pwr-architektura-strona",
+  "requiresSourceId": "pwr-zasady-2027",
+  "url": "https://rekrutacja.pwr.edu.pl/wyszukiwarka-kierunkow-studiow/architektura/",
+  "next": "praca w pracowniach architektonicznych i urbanistycznych, w biurach inwestycyjnych, na budowie albo w administracji"
+ },
+ {
+  "id": "umw-lekarski",
+  "name": "Kierunek lekarski",
+  "institution": "Uniwersytet Medyczny im. Piastów Śląskich we Wrocławiu",
+  "kind": "programme",
+  "level": "jednolite magisterskie",
+  "durationYears": 6,
+  "campus": "umw-wl",
+  "cards": [
+   "medycyna"
+  ],
+  "requires": {
+   "extended": [
+    "biologia"
+   ],
+   "countFrom": [
+    "chemia",
+    "fizyka",
+    "matematyka"
+   ],
+   "count": 1,
+   "note": "biologia oraz chemia, matematyka albo fizyka, obie na poziomie rozszerzonym; co najmniej 100 punktów z dwóch przedmiotów i nie mniej niż 30% z każdego"
+  },
+  "status": "sourced",
+  "sourceId": "umw-warunki",
+  "requiresSourceId": "umw-zasady-2027",
+  "url": "https://rekrutacja.umw.edu.pl/oferta-kierunek-lekarski/",
+  "next": "6-letnie studia jednolite; ten sam kierunek UMW prowadzi też w filii w Wałbrzychu"
+ },
+ {
+  "id": "umw-farmacja",
+  "name": "Farmacja",
+  "institution": "Uniwersytet Medyczny im. Piastów Śląskich we Wrocławiu",
+  "kind": "programme",
+  "level": "jednolite magisterskie",
+  "durationYears": 5,
+  "campus": "umw-wf",
+  "cards": [
+   "farmacja",
+   "laboratorium"
+  ],
+  "requires": {
+   "note": "dwa przedmioty z trzech: biologia, chemia, matematyka (podstawa liczy się ×0,8, rozszerzenie ×1); co najmniej 30% z każdego"
+  },
+  "status": "sourced",
+  "sourceId": "umw-farmacja-strona",
+  "requiresSourceId": "umw-zasady-2027",
+  "url": "https://rekrutacja.umw.edu.pl/oferta-kierunek-farmacja/",
+  "next": "praca głównie w aptekach ogólnodostępnych i szpitalnych"
+ },
+ {
+  "id": "umw-dietetyka",
+  "name": "Dietetyka",
+  "institution": "Uniwersytet Medyczny im. Piastów Śląskich we Wrocławiu",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "umw-wf",
+  "cards": [
+   "zywienie"
+  ],
+  "requires": {
+   "note": "dwa przedmioty do wyboru: biologia, chemia, matematyka albo język obcy nowożytny (podstawa ×0,8, rozszerzenie ×1)"
+  },
+  "status": "check",
+  "statusNote": "przedmioty ze strony warunków rekrutacji UMW bez roku; zasady 2027/28 dla dietetyki jeszcze nie sprawdzone",
+  "sourceId": "umw-dietetyka-strona",
+  "url": "https://rekrutacja.umw.edu.pl/oferta-kierunek-dietetyka/",
+  "next": "dietetycy mogą prowadzić własną praktykę; potem 2-letnie studia II stopnia"
+ },
+ {
+  "id": "umw-fizjoterapia",
+  "name": "Fizjoterapia",
+  "institution": "Uniwersytet Medyczny im. Piastów Śląskich we Wrocławiu",
+  "kind": "programme",
+  "level": "jednolite magisterskie",
+  "durationYears": 5,
+  "campus": "umw-wnz",
+  "cards": [
+   "rehabilitacja"
+  ],
+  "requires": {
+   "note": "biologia (obowiązkowo) oraz chemia, matematyka albo fizyka (podstawa ×0,8, rozszerzenie ×1); co najmniej 30% z każdego"
+  },
+  "status": "sourced",
+  "sourceId": "umw-fizjoterapia-strona",
+  "requiresSourceId": "umw-zasady-2027",
+  "url": "https://rekrutacja.umw.edu.pl/oferta-kierunek-fizjoterapia/",
+  "next": "praca w szpitalach, klinikach i ośrodkach rehabilitacyjnych"
+ }
+]

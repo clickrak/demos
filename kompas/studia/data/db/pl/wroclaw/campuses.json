@@ -1,0 +1,102 @@
+[
+ {
+  "id": "uwr-pedagogika",
+  "name": "Uniwersytet Wrocławski, Instytut Pedagogiki",
+  "address": "ul. Dawida 1, Wrocław",
+  "city": "Wrocław",
+  "outside": true,
+  "status": "outside",
+  "region": "wroclaw",
+  "sourceId": "uwr-pedagogika-kontakt"
+ },
+ {
+  "id": "uwr-psychologia",
+  "name": "Uniwersytet Wrocławski, Instytut Psychologii",
+  "address": "ul. J. W. Dawida 1, Wrocław",
+  "city": "Wrocław",
+  "outside": true,
+  "status": "outside",
+  "region": "wroclaw",
+  "sourceId": "uwr-psychologia-kontakt"
+ },
+ {
+  "id": "uwr-historia-sztuki",
+  "name": "Uniwersytet Wrocławski, Instytut Historii Sztuki",
+  "address": "ul. Szewska 36, Wrocław",
+  "city": "Wrocław",
+  "outside": true,
+  "status": "outside",
+  "region": "wroclaw",
+  "sourceId": "uwr-ihs-kontakt"
+ },
+ {
+  "id": "uwr-prawo",
+  "name": "Uniwersytet Wrocławski, Wydział Prawa, Administracji i Ekonomii (budynek A)",
+  "address": "ul. Uniwersytecka 22/26, Wrocław",
+  "city": "Wrocław",
+  "outside": true,
+  "status": "outside",
+  "region": "wroclaw",
+  "sourceId": "uwr-prawo-lokalizacja"
+ },
+ {
+  "id": "uwr-wksm",
+  "name": "Uniwersytet Wrocławski, Wydział Komunikacji Społecznej i Mediów",
+  "address": "ul. św. Jadwigi 3/4, Wrocław",
+  "city": "Wrocław",
+  "outside": true,
+  "status": "outside",
+  "region": "wroclaw",
+  "sourceId": "uwr-wksm-adres"
+ },
+ {
+  "id": "uwr-wmi",
+  "name": "Uniwersytet Wrocławski, Wydział Matematyki i Informatyki",
+  "address": "ul. Joliot-Curie 15, Wrocław",
+  "city": "Wrocław",
+  "outside": true,
+  "status": "outside",
+  "region": "wroclaw",
+  "sourceId": "uwr-wmi-adres"
+ },
+ {
+  "id": "pwr-wa",
+  "name": "Politechnika Wrocławska, Wydział Architektury",
+  "address": "ul. Bolesława Prusa 53/55, Wrocław",
+  "city": "Wrocław",
+  "outside": true,
+  "status": "outside",
+  "region": "wroclaw",
+  "sourceId": "pwr-wa-adres"
+ },
+ {
+  "id": "umw-wl",
+  "name": "Uniwersytet Medyczny we Wrocławiu, Wydział Lekarski",
+  "address": "ul. J. Mikulicza-Radeckiego 5, Wrocław",
+  "city": "Wrocław",
+  "outside": true,
+  "status": "outside",
+  "region": "wroclaw",
+  "sourceId": "umw-kontakt"
+ },
+ {
+  "id": "umw-wf",
+  "name": "Uniwersytet Medyczny we Wrocławiu, Wydział Farmaceutyczny (budynek I)",
+  "address": "ul. Borowska 211, Wrocław",
+  "city": "Wrocław",
+  "outside": true,
+  "status": "outside",
+  "region": "wroclaw",
+  "sourceId": "umw-adresy"
+ },
+ {
+  "id": "umw-wnz",
+  "name": "Uniwersytet Medyczny we Wrocławiu, Wydział Nauk o Zdrowiu i Wydział Fizjoterapii",
+  "address": "ul. T. Chałubińskiego 3, Wrocław",
+  "city": "Wrocław",
+  "outside": true,
+  "status": "outside",
+  "region": "wroclaw",
+  "sourceId": "umw-kontakt"
+ }
+]

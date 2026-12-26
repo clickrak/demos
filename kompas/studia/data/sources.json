@@ -1594,5 +1594,124 @@
   "title": "SGGW Wydział Medycyny Weterynaryjnej: kontakt, ul. Nowoursynowska 159, budynek 24, 02-776 Warszawa",
   "asOf": "2026-12",
   "status": "sourced"
+ },
+ {
+  "id": "uwr-zasady-2027",
+  "url": "https://bip.uni.wroc.pl/download/attachment/52537/uchwala-nr-75-_2026-senatu-uwr-z-2026-06-24-w-sprawie-zasad-i-trybu-rekrutacji-na-studia-w-uniwersytecie-wroclawskim-rozpoczynajace-sie-w-roku-akademickim-2027_2028.pdf",
+  "title": "Uniwersytet Wrocławski: uchwała nr 75/2026 Senatu z 24 czerwca 2026, zasady rekrutacji 2027/2028, załącznik (Pedagogika s. 112–113, Historia sztuki s. 80, Psychologia s. 125–126, Prawo s. 122, Dziennikarstwo i KS s. 38, Informatyka s. 85)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "uwr-pedagogika-kontakt",
+  "url": "https://pedagogika.uwr.edu.pl/kontakt/",
+  "title": "UWr, Instytut Pedagogiki: kontakt (adres)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "uwr-psychologia-kontakt",
+  "url": "https://psychologia.uwr.edu.pl/kontakt/",
+  "title": "UWr, Instytut Psychologii: kontakt (adres)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "uwr-ihs-kontakt",
+  "url": "https://historiasztuki.uwr.edu.pl/kontakt-3/",
+  "title": "UWr, Instytut Historii Sztuki: kontakt (adres)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "uwr-prawo-lokalizacja",
+  "url": "https://prawo.uwr.edu.pl/lokalizacja-i-kontakt/",
+  "title": "UWr, Wydział Prawa, Administracji i Ekonomii: lokalizacja i kontakt (budynki A–D)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "uwr-wksm-adres",
+  "url": "https://wksm.uwr.edu.pl/adres/",
+  "title": "UWr, Wydział Komunikacji Społecznej i Mediów: adres",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "uwr-wmi-adres",
+  "url": "https://wmi.uwr.edu.pl/dziekanat/godziny-otwarcia-i-adres/",
+  "title": "UWr, Wydział Matematyki i Informatyki: godziny otwarcia i adres dziekanatu",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "pwr-zasady-2027",
+  "url": "https://rekrutacja.pwr.edu.pl/wp-content/uploads/2026/06/WIR-2027_2028-Zalacznik-nr-1-dokument-glowny.pdf",
+  "title": "Politechnika Wrocławska: Warunki i tryb rekrutacji 2027/2028, załącznik nr 1 (dokument główny) do uchwały nr 384/26/2024-2028, §9 (wskaźnik WI) i §12 (egzamin z rysunku)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "pwr-architektura-strona",
+  "url": "https://rekrutacja.pwr.edu.pl/wyszukiwarka-kierunkow-studiow/architektura/",
+  "title": "PWr Rekrutacja: Architektura, studia I stopnia stacjonarne, 8 semestrów, inżynier architekt",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "pwr-wa-adres",
+  "url": "https://wa.pwr.edu.pl/studenci/studia-i-stopnia-2/222",
+  "title": "PWr, Wydział Architektury: przyjęci na studia I stopnia (adres wydziału)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "umw-zasady-2027",
+  "url": "https://rekrutacja.umw.edu.pl/wp-content/uploads/2026/06/2918_1.pdf",
+  "title": "Uniwersytet Medyczny we Wrocławiu: załącznik nr 1 do uchwały nr 2918/2026 Senatu z 27 maja 2026, zasady przyjęć 2027/2028 (lekarski, farmacja, fizjoterapia)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "umw-warunki",
+  "url": "https://rekrutacja.umw.edu.pl/warunki-rekrutacji/",
+  "title": "UMW: warunki rekrutacji (czas trwania studiów, przedmioty; lekarski 6 lat, fizjoterapia 5 lat, dietetyka 3 lata)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "umw-farmacja-strona",
+  "url": "https://rekrutacja.umw.edu.pl/oferta-kierunek-farmacja/",
+  "title": "UMW: oferta, kierunek Farmacja (5-letnie jednolite stacjonarne)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "umw-dietetyka-strona",
+  "url": "https://rekrutacja.umw.edu.pl/en/oferta-kierunek-dietetyka/",
+  "title": "UMW: oferta, kierunek Dietetyka (3-letnie studia I stopnia stacjonarne)",
+  "asOf": "2026-12",
+  "status": "check"
+ },
+ {
+  "id": "umw-fizjoterapia-strona",
+  "url": "https://rekrutacja.umw.edu.pl/oferta-kierunek-fizjoterapia/",
+  "title": "UMW: oferta, kierunek Fizjoterapia (5-letnie jednolite stacjonarne)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "umw-kontakt",
+  "url": "https://rekrutacja.umw.edu.pl/kontakt/",
+  "title": "UMW: kontakt do biura rekrutacji, komisji i dziekanatów (adresy dziekanatów)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "umw-adresy",
+  "url": "https://rekrutacja.umw.edu.pl/adresy-komisji-rekrutacyjnych/",
+  "title": "UMW: adresy komisji rekrutacyjnych (Wydział Farmaceutyczny, ul. Borowska 211)",
+  "asOf": "2026-12",
+  "status": "sourced"
  }
 ]

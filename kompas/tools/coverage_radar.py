@@ -82,6 +82,15 @@ put('pw-inz-srodowiska sggw-weterynaria','BIO')
 put('sgh-finanse-i-rachunkowosc','ECO')
 put('uw-filologia-angielska','LNG')
 put('uw-historia','HUM')
+# v4.19: Wrocław (twins of the Kraków/Katowice/Warszawa offers)
+put('uwr-pedagogika','EDU')
+put('uwr-historia-sztuki','HUM')
+put('uwr-psychologia','PSY')
+put('uwr-prawo','LAW')
+put('uwr-dziennikarstwo','MEDIA')
+put('uwr-informatyka','INF')
+put('pwr-architektura','BUD')
+put('umw-lekarski umw-farmacja umw-dietetyka umw-fizjoterapia','MED')
 for o in off:
     if o.get('field'): S[o['id']]=o['field']
 miss=[o['id'] for o in off if o['id'] not in S]; assert not miss,miss
