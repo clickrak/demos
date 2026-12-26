@@ -1479,6 +1479,9 @@ Set by the weekend review task (it writes this list; planners keep it and plan m
   Katowice i okolice. New release order v4.12–v4.21 in "Cities, usability and graphics" (table replaced 19 Dec). v5.0 = Kraków, Katowice
   i okolice (public + private), Warszawa, Wrocław live with the city filter and travel times from Kraków. Poznań, Graphics 2, München
   round 2 (still waits for his yes) and private offers in Warszawa/Wrocław go to v6.0. Details: "v5.0 main improvements: weekend review 19 Dec 2026".
+- **Weekend review 26 Dec 2026: PROPOSAL, NOT YET AGREED.** Sent to Szymon at review time (4.18.0); no answer yet. The 18/19 Dec goals stay
+  active: planners keep the 19 Dec release order (next: v4.19 Wrocław, v4.20 choosing between cities, v4.21 travel from Kraków, then v5.0).
+  Do not plan the proposed v4.22 or move items until Szymon answers. Details: "v5.0 main improvements: weekend review 26 Dec 2026".
 - **Planner 25 Dec 2026, evening:** 4.17.0 pushed; no mail about Kompas and no spec-doc comments. **v4.18 = Warszawa part 2** planned (see "v4.18 tasks"
   at the end of Part 3): data only, 14–16 public offers (the 3 moved from v4.16 first: UW Pedagogika, SGH Finanse i rachunkowość, PW Energetyka; then UW, PW MEiL,
   WUM, and SGGW Weterynaria), UW 2027/28 rules for the 6 `check` offers only if time is left. UJ thresholds still parked.
@@ -1591,6 +1594,35 @@ Set by the weekend review task (it writes this list; planners keep it and plan m
     nearest stops). Also in the compare table, "Kraków" map section and export.
 
 **For v4.0 (set by Szymon 24 Nov 2026):** exact thresholds (item 5, SD5 UJ and UJ CM), GUS 2024 pay (item 6 and ST5), the points estimate (item 8).
+
+#### v5.0 main improvements: weekend review 26 Dec 2026 (PROPOSAL, NOT YET AGREED)
+
+> **Proposal only.** Sent to Szymon on 26 Dec 2026; no answer yet. Until he answers, the 19 Dec order below stays the active plan.
+
+State at review: `appVersion` 4.18.0 (next major v5.0). This week shipped v4.12–v4.18 (all pushed). Offers per city:
+**Kraków 154 offers on 42 of 42 cards** (13 private); **Katowice i okolice 33 offers on 25 cards** (10 private); **Warszawa 25 offers on
+26 cards** (public only); Wrocław, Poznań 0. 36 offers are `check` (12 per city; 2026/27 pages only). Private condition of 19 Dec met
+(v4.13, v4.14). Usability 1 (v4.15) done; open U-A items: results page ~20 phone screens (46 Warsaw campus lines with Warszawa picked),
+9-tab bar without a scroll hint, two-row header. Graphics 1 (v4.17) done; Gemini brief R04 waits for Szymon to send. No UJ results in
+`kompas/tools/` (UJ thresholds stay parked). No spec-doc comments.
+
+1. Wrocław ~25 public offers (UWr, PWr, UEW, UMW, UPWr) (= v4.19). Data · L · Sonnet + Opus
+2. Choosing between cities: city filter chips, city in compare and calendar (= v4.20). UI · M · Opus
+3. Travel from Kraków: "z Krakowa pociągiem ok. X min" per city, offline (= v4.21). Functionality · M · Opus
+4. **NEW:** shorter results page on phones: group by city, fold long campus lists (with v4.20). UI · M · Opus
+5. **NEW:** small usability fixes from U-A: tab-bar scroll hint, shorter `sily`, header hides on scroll (= proposed v4.22). UI · S · Opus
+6. **NEW:** `check` clean-up: 2027/28 rules for the 36 `check` offers where pages are out (UW resolution 278 first). Data · M · Sonnet + Opus
+7. **NEW:** gaps: PW Logistyka, UW Ukrainistyka, AWF and ASP Katowice. Data · S · Sonnet
+8. Graphics 2: Gemini R04 pictures in the app (only after Szymon sends the brief and saves the images). Graphics · S · Opus
+9. Private universities in Warszawa (Koźmiński, SWPS, Vistula …) (needs his yes). Data · M · Sonnet
+10. Aleks test round with cities. UI · S · Opus (needs Aleks)
+
+**Proposed split.** This week (27 Dec–2 Jan): 1 (v4.19) → 2 + 4 (v4.20) → 3 (v4.21) → 5 (v4.22) → v5.0 review.
+Next week (towards v6.0): 6, 7, 8, 9, 10, then Poznań; München round 2 only with his yes.
+
+**Questions sent to Szymon (26 Dec):** (1) top items; (2) what to drop; (3) is the split fine; (4) München round 2 yes/no;
+(5) private universities in Warszawa (and later Wrocław) yes/no; (6) travel times outside Kraków: train from Kraków / also local / both / none;
+(7) is "four cities you can compare" still the right v5.0.
 
 #### v5.0 main improvements: weekend review 19 Dec 2026 (AGREED 19 Dec 2026)
 
