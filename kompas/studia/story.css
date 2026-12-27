@@ -260,3 +260,10 @@ body.story input[type=text] { font-size: 17px; padding: 14px 16px; border-radius
 @media (prefers-reduced-motion: no-preference) { .sdet { animation: kfadeup .35s ease-out; } }
 .vroad .vstudy:focus, .scene .opt:focus, .krk .kpin:focus { outline: none; }
 .vroad .vstudy:focus-visible rect { stroke: var(--ink); stroke-width: 3; }
+
+/* v4.20 U1: "Pokaż miasto" chips (wyniki and the story "Kierunki" panel); the other city groups are hidden, nothing re-renders */
+.cityview { margin: 10px 0 14px; } .cityview .cvlab { margin: 0 0 6px; font-weight: 600; }
+.cv-off { display: none !important; }
+/* v4.20 U4: the tab bar on phones fades out on the right while there is more to scroll */
+.snav.more { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+.cmp-city { display: inline-flex; align-items: center; gap: 6px; } .cmp-city .cityart { height: 20px; width: 30px; }

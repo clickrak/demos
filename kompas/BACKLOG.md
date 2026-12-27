@@ -1790,7 +1790,7 @@ fits the focus, take the first "next week" item that does.
 | v4.17 | Graphics 1 | City line drawings on chips and headings; Gemini brief R04 | Opus | **done 24 Dec 2026 (4.17.0)**: 5 city line drawings (Wawel, Spodek, PKiN, Ratusz Wrocław, Ratusz Poznań) in `studia/cityart.js` on the city chips, the "W Krakowie" / "W mieście: …" headings (card detail and side panel) and the story city cards; R04 brief (dlugosc, pewnosc, wartosci) in `TASK_FOR_GEMINI.md` for Szymon to send; Polish text unchanged; nothing moved |
 | v4.18 | Cities 4: Warszawa part 2 | 14–16 more Warsaw public offers (3 moved from v4.16 first; UW, PW, SGH, WUM, SGGW); UW 2027/28 rules for the 6 `check` offers if time is left | Sonnet + Opus | **done 25 Dec 2026 (4.18.0)**: 13 public offers (UW 5, PW 4, SGH 1, WUM 2, SGGW 1); Warszawa now 25 offers on 26 cards, 10 new campuses. Moved to a later city release: Transport/Logistyka (faculty address not on a page read), UW Ukrainistyka (time), U278 (UW 2027/28 rules; the 7 UW offers stay `check`) |
 | v4.19 | Cities 5: Wrocław | ~25 public offers (UWr, PWr, UEW, UMW, UPWr) | Sonnet + Opus | **done 26 Dec 2026 (4.19.0)**: Wrocław switched on; 11 public offers (UWr 6, PWr 1, UMW 4) on 12 cards, 10 campuses. Moved to v6.0: UEW, UPWr (pages refused), PWr Automatyka/Inż. biomedyczna/Energetyka/Lotnictwo (first-cycle pages not reached) |
-| v4.20 | Usability 2: choosing between cities | City filter chips (results, story panel), city row in compare, calendar note for other cities, tab-bar scroll hint; shorter city groups if time | Opus | **planned 27 Dec 2026** (see "v4.20 tasks") |
+| v4.20 | Usability 2: choosing between cities | City filter chips (results, story panel), city row in compare, calendar note for other cities, tab-bar scroll hint; shorter city groups if time | Opus | **done 27 Dec 2026 (4.20.0)**: "Pokaż miasto" chips on `wyniki` and in the story "Kierunki" panel (not saved), "Miasto" row in compare, calendar note for picked cities with no dates, tab-bar fade + active tab in view, city groups show 2 offers + "+N więcej"; Polish text for the test kids unchanged; nothing moved |
 | v4.21 | Travel from Kraków | "z Krakowa: pociągiem ok. X min" per city, computed offline; softer Katowice campus line | Opus | planned (outline) |
 | v5.0 | Review: four cities you can compare | Coverage per city, private flag test, weekend review | Opus | planned |
 | v6.0 (later) | Poznań, Graphics 2, private Warszawa/Wrocław, München round 2 (only with Szymon's yes) | see "v5.0 main improvements: weekend review 19 Dec 2026" | — | later |
@@ -4381,7 +4381,7 @@ Poznań, Graphics 2 and München round 2 move to v6.0; travel times from Kraków
 | v4.17 | Graphics 1 | City line drawings in the Style Book (Wawel, Spodek, PKiN, Ratusz Wrocław, Ratusz Poznań) on the city chips and city headings; brief R04 for Gemini (3 screen illustrations) written in `studia/art/TASK_FOR_GEMINI.md` for Szymon to send | Opus; **done 24 Dec 2026 (4.17.0)**: 5 city line drawings (Wawel, Spodek, PKiN, Ratusz Wrocław, Ratusz Poznań) in `studia/cityart.js` on the city chips, the "W Krakowie" / "W mieście: …" headings (card detail and side panel) and the story city cards; R04 brief (dlugosc, pewnosc, wartosci) in `TASK_FOR_GEMINI.md` for Szymon to send; Polish text unchanged; nothing moved |
 | v4.18 | Cities 4: Warszawa part 2 | ~20 more Warsaw public offers so every card a big Warsaw public university teaches has at least one; first the 3 moved from v4.16 (UW Pedagogika, SGH Finanse i rachunkowość, PW Energetyka) and the UW 2027/28 rules (Senate resolution 278) for the 6 UW `check` offers | Sonnet + Opus; **done 25 Dec 2026 (4.18.0)**: 13 public offers (UW 5, PW 4, SGH 1, WUM 2, SGGW 1); Warszawa now 25 offers on 26 cards, 10 new campuses. Moved to a later city release: Transport/Logistyka (faculty address not on a page read), UW Ukrainistyka (time), U278 (UW 2027/28 rules; the 7 UW offers stay `check`) |
 | v4.19 | Cities 5: Wrocław | ~25 public offers (UWr, PWr, UEW, UMW, UPWr) | Sonnet + Opus; **done 26 Dec 2026 (4.19.0)**: 11 public offers (UWr 6, PWr 1, UMW 4) on 12 cards; UEW, UPWr and 4 PWr courses moved to v6.0 |
-| v4.20 | Usability 2: choosing between cities | City filter chips on the directions list and in "Kierunki"; compare table shows the city; "Moje uczelnie" in the calendar works with the new cities; fixes from U-A not done in v4.15 | Opus; **planned 27 Dec 2026** (see "v4.20 tasks"): filter chips, compare city row, calendar note, tab-bar hint, shorter city groups if time |
+| v4.20 | Usability 2: choosing between cities | City filter chips on the directions list and in "Kierunki"; compare table shows the city; "Moje uczelnie" in the calendar works with the new cities; fixes from U-A not done in v4.15 | Opus; **done 27 Dec 2026 (4.20.0)**: filter chips, compare city row, calendar note, tab-bar hint, shorter city groups (all 5 tasks, nothing moved) |
 | v4.21 | Travel from Kraków | Per city a "z Krakowa: pociągiem ok. X min" line (Katowice, Warszawa, Wrocław; from official timetables, computed offline, no new network call); softer Katowice line: done early in v4.15 (U5); v4.21 adds the minutes | Opus |
 | v5.0 | Review | "Four cities you can compare" checked: card coverage per city, private flag test, weekend review with Szymon | Opus |
 | v6.0 (later) | Poznań, Graphics 2, private Warszawa/Wrocław, München round 2 (only with Szymon's yes) | see "v5.0 main improvements: weekend review 19 Dec 2026" | — |
@@ -4850,11 +4850,10 @@ G0: no mail about Kompas, no doc comments. A0 confirmed items 1–5; nothing wor
 - Note: the "1–3 px wider" on `wyniki` shows only during the 0.3 s slide-in of a new screen (transform), not after; not a bug.
 - Note: in a loaded test file `zajecia` keeps "Dalej" off (the card sort position is not in the file); old behaviour, not changed.
 
-#### U-A list (usability audit, open items for v4.20 or later)
+#### U-A list (usability audit, open items for later usability releases; tab-bar item done in v4.20)
 - `kompas` story is about 31 phone screens long (22 800 px); `wyniki` is about 20 screens with 63 folds.
 - `wyniki`: about 200 tap targets below 36 px, mostly inline chips in the folds (not made bigger in v4.15).
 - `sily`: 5 screens, the list of extra areas is one 780-character `.small` line.
-- `kompas` tab bar: 9 tabs and no hint that it scrolls sideways ("Deklaracja" is cut at the edge).
 - Phone header is now two rows (~101 px, sticky): check with the kids if it feels too tall; option: hide it on scroll down.
 
 
@@ -5315,11 +5314,11 @@ All Opus (one session). If usage gets tight: ship U1 + U2 + U3 and move U4/U5 to
 (U1, U2, U3) or is CSS only (U4, no text). So `ui_text.py` (60 screens) and `snapshot.mjs` (export) stay **unchanged**. The export is not filtered.
 **Shared styles:** U4 touches `story.css` (Studia only); if anything goes into `style.css` / `v11.css`, run `liceum.mjs` + `liceum_ui.py` and look at Liceum at 375 px.
 
-- [ ] **G0 (coder, 2 min).** `git pull --rebase`. Check Gmail ("Kompas", last day) and spec doc comments; if Szymon wrote about this plan, follow him.
-- [ ] **A0 (Opus, 10 min) Re-run the click-through.** Small Playwright script in the scratchpad (not in the repo): build the three kid files with
+- [x] **G0 (coder, 2 min).** `git pull --rebase`. Check Gmail ("Kompas", last day) and spec doc comments; if Szymon wrote about this plan, follow him.
+- [x] **A0 (Opus, 10 min) Re-run the click-through.** Small Playwright script in the scratchpad (not in the repo): build the three kid files with
   `buildMarkdown` + `tests/_data.mjs` (`allOffers()`, `allCampuses()`), with `studyCities` / `privateOk` set in the answers as above; load each through
   `[data-load]` at 375 × 740, `?test`; per route print page height, width, `.citysec` count, targets below 36 px. Confirm 1–4. Keep it for SR.
-- [ ] **U1 (Opus, 30 min) City filter chips: "Pokaż miasto".** Files: `studia/app.js` (`cityGroups`, `cardHtml`, `panelHtml`, results view near `#r-opcje` ~line 1644),
+- [x] **U1 (Opus, 30 min) City filter chips: "Pokaż miasto".** Files: `studia/app.js` (`cityGroups`, `cardHtml`, `panelHtml`, results view near `#r-opcje` ~line 1644),
   `studia/story.js` (`s-kierunki`, above `.explore`), CSS in `story.css` / `v11.css` if needed. Only when the kid picked **2 or more cities that have offers**:
   one chip row "Pokaż miasto:" → "Wszystkie" (on by default) + one chip per picked city (home first, order of `config.cities`, with the `cityArt` drawing as on `dlugosc`).
   One choice at a time (radio-like, `aria-pressed`). How: give the Kraków group (`<section class="grp">` with "W Krakowie") and each `citysec` a `data-city="<id>"`;
@@ -5332,31 +5331,41 @@ All Opus (one session). If usage gets tight: ship U1 + U2 + U3 and move U4/U5 to
   Check: persona A + 3 cities at 375 px: tap "Wrocław" → only "W mieście: Wrocław" groups left in `wyniki` and in the story panel; page height of `wyniki` clearly lower
   (write the number); tap "Wszystkie" → as before. Persona A (Kraków only): no chip row, `ui_text.py` unchanged. `syntax.mjs` key parity.
   Commit "Kompas Studia v4.20 U1: city filter chips".
-- [ ] **U2 (Opus, 10 min) City row in compare.** `compareRows` (`studia/app.js` ~line 1381): when the kid picked ≥ 2 cities, a first row "Miasto" with the city
+- [x] **U2 (Opus, 10 min) City row in compare.** `compareRows` (`studia/app.js` ~line 1381): when the kid picked ≥ 2 cities, a first row "Miasto" with the city
   name (`cityName(offerRegion(o))`, home = "Kraków", abroad = country name as today) and the small `cityArt` drawing. New key `app.compare.row_city` "Miasto"
   (ua "Місто", en "City"). Kids with Kraków only: no row (test kids unchanged). Check: star one Kraków and one Wrocław offer (persona A + 3 cities), compare at 375 px
   (table still scrolls inside its box, nothing wider than the screen) and 1280 px; also the story compare (`#cmpwrap`). Commit "… U2: city row in compare".
-- [ ] **U3 (Opus, 10 min) Calendar says which cities have no dates yet.** `vCalendar` (~line 341): when "Moje uczelnie" is on and the kid picked non-home cities,
+- [x] **U3 (Opus, 10 min) Calendar says which cities have no dates yet.** `vCalendar` (~line 341): when "Moje uczelnie" is on and the kid picked non-home cities,
   one muted line under the basis line: "Dla uczelni w: Katowice i okolice, Warszawa, Wrocław nie mamy jeszcze dat. Sprawdź na stronie uczelni (link przy studiach)."
   List only picked cities whose institutions have no calendar entry (computed, so it fixes itself when dates are added later). No new dates, no new facts.
   New key `app.cal.mine_nocity` (ua "Для університетів у: {list} ще немає дат. Перевір на сторінці університету (посилання біля навчання).",
   en "No dates yet for universities in: {list}. Check the university page (link next to the course)."). Check: persona A + 3 cities shows the line; persona A not;
   `ui_text.py` unchanged. Commit "… U3: calendar note for other cities".
-- [ ] **U4 (Opus, 10 min) Tab bar on `kompas` shows that it scrolls.** `story.css` (`.snav`): a soft fade on the right edge (mask or gradient over the bar
+- [x] **U4 (Opus, 10 min) Tab bar on `kompas` shows that it scrolls.** `story.css` (`.snav`): a soft fade on the right edge (mask or gradient over the bar
   background, in all three looks and dark mode) while there is more to scroll; it goes away at the end (small `scroll` listener in `story.js` toggling a class, or
   `scroll-snap` + fade, coder chooses). The active tab scrolls into view (`scrollIntoView({inline:'nearest'})` where the active link is set, ~line 337).
   No text change. Check: 375 px, three looks + dark: fade visible at start, gone at the end; tap "Plik" → bar shows it; 1280 px unchanged. Commit "… U4: tab bar scroll hint".
-- [ ] **U5 (Opus, 15 min, only if time) Shorter city groups.** In `cityGroups` output: when "Wszystkie" is chosen and a city group has more than 2 offers, show the
+- [x] **U5 (Opus, 15 min, only if time) Shorter city groups.** In `cityGroups` output: when "Wszystkie" is chosen and a city group has more than 2 offers, show the
   first 2 (reachable first, as today) and the rest in `<details class="small"><summary>+{n} więcej w mieście: {city}</summary>`. Key `app.card.city_more` with
   one/few/many (ua/en). Only city groups, never "W Krakowie". Check: persona A + 3 cities, `wyniki` height lower again (write it); `ui_text.py` unchanged.
   Commit "… U5: shorter city groups". If not done: move to U-A.
-- [ ] **SR (Opus, 15 min) Review and release 4.20.0.** All tests: `syntax`, `run`, `liceum`, `liceum_ui.py` (unchanged), `snapshot` (unchanged), `ui_text.py`
+- [x] **SR (Opus, 15 min) Review and release 4.20.0.** All tests: `syntax`, `run`, `liceum`, `liceum_ui.py` (unchanged), `snapshot` (unchanged), `ui_text.py`
   (**unchanged**), `i18n_leaks.py`, `i18n_export.mjs`, `parent_print.py`; radar unchanged (no data). A0 script again: write the new `wyniki` heights.
   Browser at 375 and 1280 px, calm / neon / pop and dark: persona A full flow (start → Pokaż wyniki), persona A + 3 cities on `kompas` (Kierunki panel, chips,
   compare) and `wyniki` (chips, filter, compare), `kalendarz` with "Moje uczelnie"; switch to `?lang=ua` and `?lang=en` once to see the new keys. No console errors
   (blocked visit counter is fine), no page wider than the screen. Version 4.20.0 in the four places; **no `dataVersion` change**. Spec doc "Tab 1": short
   "Kompas Studia v4.20.0" section. Tick, set the release table row (both tables), update U-A (remove the tab-bar item; keep story length, `sily`, header), push
   (`git pull --rebase` first).
+
+**Done 27 Dec 2026 (4.20.0), coder notes.** No mail, no doc comments, so the safest readings were taken: (1) the filter is not saved, (2) U5 was done (time was left).
+Measured (headless Chromium, `?test`, persona A + Katowice i okolice + Warszawa + Wrocław + private "tak"): `wyniki` at 375 px 17 412 px with "Wszystkie",
+15 161 px with "Wrocław" (cards closed as on load); with every card opened 240 502 px → 126 625 px. Page width 375 on every screen, three looks + dark, no page errors.
+U1: groups carry `data-cvcity`; the chip toggles a `cv-off` class (no render); the story road shows only that city's studies and its caption says "W mieście: …";
+a story city card always resets the filter so its group shows. U2: "Miasto" row (home offers: campus city; abroad: country). U3: computed per picked city.
+U4: `.snav.more` mask fade in `story.css`, active tab scrolled into the bar (bar only, never the page). U5: for persona A + 3 cities only 1 city group has
+more than 2 offers among his cards, so the gain is small (~850 px with all cards open); choosing one city opens the fold. Tests: syntax, run, liceum,
+snapshot (30 kids unchanged), ui_text (60 screens unchanged), liceum_ui (79 unchanged), i18n_leaks, i18n_export, parent_print all pass; radar unchanged.
+Not done: separate commits per task (one release commit tonight).
 
 **Open for Szymon (the coder takes the safest reading if no answer):**
 (1) The city filter is not saved (back to "Wszystkie" after reload, not in the file), because the app keeps no browser storage. Safest: **yes, not saved**.

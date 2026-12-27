@@ -216,6 +216,7 @@ export function storyHtml(ctx) {
       <span class="kicker">${t('story.dirs.kicker')}</span><h2>${t('story.dirs.title')}</h2>
       <p class="lead">${t('story.dirs.lead')}</p>
       ${ctx.confLine(r.profile.confidence)}
+      ${ctx.cityChips()}
       <div class="explore">
         <div class="elist" role="tablist" aria-label="${t('story.dirs.aria')}">${opts.map((o, i) => `<button role="tab" class="eitem" data-pickopt="${esc(o.key)}" aria-selected="${i === 0}" style="--c:${o.color}">${badge(o)}<span><b>${esc(o.quick ? t('story.quick_start') : o.c.card.name)}</b><span class="small muted">${esc(o.slot)}</span></span></button>`).join('')}</div>
         <div class="epanel" id="epanel" role="tabpanel" aria-live="polite">${ctx.panelHtml(opts[0])}</div>
@@ -334,8 +335,16 @@ export function storyInit(root, ctx) {
   const bar = root.querySelector('#sprog');
   const onScroll = () => { const h = document.documentElement; bar.style.width = (100 * h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) + '%'; };
   window.addEventListener('scroll', onScroll, { passive: true });
-  const links = [...root.querySelectorAll('.snav a')];
-  const secIo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.dataset.jump === e.target.id)); }), { rootMargin: '-50% 0px -50% 0px' });
+  const links = [...root.querySelectorAll('.snav a')], snav = root.querySelector('.snav');
+  // v4.20 U4: on phones the tab bar scrolls sideways; a soft fade on the right says there is more, and the active tab scrolls into view.
+  const navFade = () => { if (snav) snav.classList.toggle('more', snav.scrollLeft + snav.clientWidth < snav.scrollWidth - 2); };
+  const navShow = a => { if (!snav || snav.scrollWidth <= snav.clientWidth) return;
+    const l = a.getBoundingClientRect().left - snav.getBoundingClientRect().left + snav.scrollLeft, r = l + a.offsetWidth;
+    if (l < snav.scrollLeft || r > snav.scrollLeft + snav.clientWidth) snav.scrollTo({ left: Math.max(0, l - 24), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  snav?.addEventListener('scroll', navFade, { passive: true });
+  window.addEventListener('resize', navFade, { passive: true });
+  requestAnimationFrame(navFade);
+  const secIo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => { const on = a.dataset.jump === e.target.id; a.classList.toggle('on', on); if (on) navShow(a); }); }), { rootMargin: '-50% 0px -50% 0px' });
   root.querySelectorAll('section[id]').forEach(s => secIo.observe(s));
   ios.push(secIo);
   // Kraków: dots and list highlight each other.
@@ -348,7 +357,7 @@ export function storyInit(root, ctx) {
   // Keyboard: Enter or Space on the SVG buttons (compass directions, studies, map pins).
   const onKey = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('[data-study],[data-explore],[data-pin]')) { e.preventDefault(); storyClick(e.target, root, ctx); } };
   root.addEventListener('keydown', onKey);
-  return () => { ios.forEach(io => io.disconnect()); window.removeEventListener('scroll', onScroll); root.removeEventListener('keydown', onKey); };
+  return () => { ios.forEach(io => io.disconnect()); window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', navFade); root.removeEventListener('keydown', onKey); };
 }
 
 // Clicks inside the story that only change part of the page (no full re-render, so the scroll stays put).
