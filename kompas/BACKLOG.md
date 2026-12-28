@@ -1482,6 +1482,10 @@ Set by the weekend review task (it writes this list; planners keep it and plan m
 - **Weekend review 26 Dec 2026: PROPOSAL, NOT YET AGREED.** Sent to Szymon at review time (4.18.0); no answer yet. The 18/19 Dec goals stay
   active: planners keep the 19 Dec release order (next: v4.19 Wrocław, v4.20 choosing between cities, v4.21 travel from Kraków, then v5.0).
   Do not plan the proposed v4.22 or move items until Szymon answers. Details: "v5.0 main improvements: weekend review 26 Dec 2026".
+- **Planner 28 Dec 2026, evening:** 4.20.0 pushed; no mail about Kompas and no spec-doc comments (the 26 Dec proposal is still not answered, so the 19 Dec
+  order stays). **v4.21 = Travel from Kraków** planned (see "v4.21 tasks" at the end of Part 3): train time Kraków → Katowice, Warszawa, Wrocław from official
+  timetable pages only (no official rail GTFS found; community feeds not used), shown on city headings, compare, story city cards, the file and under the `zasieg`
+  city chips (the one wanted change for the test kids). No scoring change. UJ thresholds still parked.
 - **Planner 27 Dec 2026, evening:** 4.19.0 pushed; no mail about Kompas and no spec-doc comments (the 26 Dec proposal is still not answered, so the 19 Dec
   order stays). **v4.20 = Usability 2: choosing between cities** planned (see "v4.20 tasks" at the end of Part 3) from a 375 px click-through with 3 cities picked
   (`wyniki` 23 phone screens, 63 city groups): city filter chips, city row in compare, calendar note for cities without dates, tab-bar scroll hint; shorter city
@@ -1791,7 +1795,7 @@ fits the focus, take the first "next week" item that does.
 | v4.18 | Cities 4: Warszawa part 2 | 14–16 more Warsaw public offers (3 moved from v4.16 first; UW, PW, SGH, WUM, SGGW); UW 2027/28 rules for the 6 `check` offers if time is left | Sonnet + Opus | **done 25 Dec 2026 (4.18.0)**: 13 public offers (UW 5, PW 4, SGH 1, WUM 2, SGGW 1); Warszawa now 25 offers on 26 cards, 10 new campuses. Moved to a later city release: Transport/Logistyka (faculty address not on a page read), UW Ukrainistyka (time), U278 (UW 2027/28 rules; the 7 UW offers stay `check`) |
 | v4.19 | Cities 5: Wrocław | ~25 public offers (UWr, PWr, UEW, UMW, UPWr) | Sonnet + Opus | **done 26 Dec 2026 (4.19.0)**: Wrocław switched on; 11 public offers (UWr 6, PWr 1, UMW 4) on 12 cards, 10 campuses. Moved to v6.0: UEW, UPWr (pages refused), PWr Automatyka/Inż. biomedyczna/Energetyka/Lotnictwo (first-cycle pages not reached) |
 | v4.20 | Usability 2: choosing between cities | City filter chips (results, story panel), city row in compare, calendar note for other cities, tab-bar scroll hint; shorter city groups if time | Opus | **done 27 Dec 2026 (4.20.0)**: "Pokaż miasto" chips on `wyniki` and in the story "Kierunki" panel (not saved), "Miasto" row in compare, calendar note for picked cities with no dates, tab-bar fade + active tab in view, city groups show 2 offers + "+N więcej"; Polish text for the test kids unchanged; nothing moved |
-| v4.21 | Travel from Kraków | "z Krakowa: pociągiem ok. X min" per city, computed offline; softer Katowice campus line | Opus | planned (outline) |
+| v4.21 | Travel from Kraków | "Z Krakowa pociągiem: zwykle ok. X, najszybciej Y" per city from official timetables (typed as data, no network call), on city headings, compare, story city cards, file and the `zasieg` chips | Opus + Sonnet (research) | **planned 28 Dec 2026** (see "v4.21 tasks" at the end of Part 3) |
 | v5.0 | Review: four cities you can compare | Coverage per city, private flag test, weekend review | Opus | planned |
 | v6.0 (later) | Poznań, Graphics 2, private Warszawa/Wrocław, München round 2 (only with Szymon's yes) | see "v5.0 main improvements: weekend review 19 Dec 2026" | — | later |
 | parked (was v4.12, v4.11, v4.10, v4.9, v4.8, v4.7, v4.6, v4.5, v4.3) | Major, part 4: UJ thresholds (5) | UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable. Needs the official UJ results saved in `kompas/tools/` | Opus + Sonnet | split from v4.1 on 6 Dec 2026; renumbered v4.2 → v4.3 the same night (Plan B) (UJ pages do not open for the night runs); renumbered v4.11 → v4.12 on 18 Dec 2026; **parked 18 Dec 2026** (Szymon: cities, usability, graphics first): slotted next only when the UJ results are in `kompas/tools/` |
@@ -4382,7 +4386,7 @@ Poznań, Graphics 2 and München round 2 move to v6.0; travel times from Kraków
 | v4.18 | Cities 4: Warszawa part 2 | ~20 more Warsaw public offers so every card a big Warsaw public university teaches has at least one; first the 3 moved from v4.16 (UW Pedagogika, SGH Finanse i rachunkowość, PW Energetyka) and the UW 2027/28 rules (Senate resolution 278) for the 6 UW `check` offers | Sonnet + Opus; **done 25 Dec 2026 (4.18.0)**: 13 public offers (UW 5, PW 4, SGH 1, WUM 2, SGGW 1); Warszawa now 25 offers on 26 cards, 10 new campuses. Moved to a later city release: Transport/Logistyka (faculty address not on a page read), UW Ukrainistyka (time), U278 (UW 2027/28 rules; the 7 UW offers stay `check`) |
 | v4.19 | Cities 5: Wrocław | ~25 public offers (UWr, PWr, UEW, UMW, UPWr) | Sonnet + Opus; **done 26 Dec 2026 (4.19.0)**: 11 public offers (UWr 6, PWr 1, UMW 4) on 12 cards; UEW, UPWr and 4 PWr courses moved to v6.0 |
 | v4.20 | Usability 2: choosing between cities | City filter chips on the directions list and in "Kierunki"; compare table shows the city; "Moje uczelnie" in the calendar works with the new cities; fixes from U-A not done in v4.15 | Opus; **done 27 Dec 2026 (4.20.0)**: filter chips, compare city row, calendar note, tab-bar hint, shorter city groups (all 5 tasks, nothing moved) |
-| v4.21 | Travel from Kraków | Per city a "z Krakowa: pociągiem ok. X min" line (Katowice, Warszawa, Wrocław; from official timetables, computed offline, no new network call); softer Katowice line: done early in v4.15 (U5); v4.21 adds the minutes | Opus |
+| v4.21 | Travel from Kraków | Per city a "z Krakowa: pociągiem ok. X min" line (Katowice, Warszawa, Wrocław; from official timetables, computed offline, no new network call); softer Katowice line: done early in v4.15 (U5); v4.21 adds the minutes | Opus  **planned 28 Dec 2026** (see "v4.21 tasks") |
 | v5.0 | Review | "Four cities you can compare" checked: card coverage per city, private flag test, weekend review with Szymon | Opus |
 | v6.0 (later) | Poznań, Graphics 2, private Warszawa/Wrocław, München round 2 (only with Szymon's yes) | see "v5.0 main improvements: weekend review 19 Dec 2026" | — |
 
@@ -5371,3 +5375,68 @@ Not done: separate commits per task (one release commit tonight).
 (1) The city filter is not saved (back to "Wszystkie" after reload, not in the file), because the app keeps no browser storage. Safest: **yes, not saved**.
 (2) Shorter city groups (show 2 per city, the rest behind "+N więcej") only if time is left after U1–U4? Safest: **yes, only if time**.
 (3) The weekend proposal of 26 Dec is still not answered; until he answers, v4.21 = travel from Kraków, then v5.0 review.
+
+#### v4.21 tasks (Travel from Kraków; planned 28 Dec 2026, 21:50)
+
+**Planner notes.** `appVersion` 4.20.0 is pushed, so v4.21 is next (19 Dec table; the 26 Dec weekend proposal is still not answered, and it keeps
+v4.21 = travel from Kraków too). No mail about Kompas in the last 2 days, no comments in the spec doc. No UJ results in `kompas/tools/`
+(UJ thresholds stay parked). München round 2 still waits for his yes.
+**Tests at plan time (2113ae6):** `snapshot.mjs` (30 kids unchanged), `syntax.mjs` (13 scripts, 53 data files; only `awf-wf`, `zse1-administracja` without url),
+`run.mjs` (Warszawa 25 on 26 cards, Wrocław 11 on 12 cards), `liceum.mjs`, `ui_text.py` (60 screens unchanged) all pass. Radar: nothing below level 3 (no data change since v4.19).
+**No scoring change, no new network call, no browser storage.** The minutes are data (typed once from official timetables), not computed in the app.
+
+**What the planner found about sources tonight (so the coder does not search again).** There is **no official rail GTFS** that is easy to reach:
+the PKP Intercity feed on mobilitydatabase.org (mdb-2088) is a community feed from mkuran.pl (third party, expired Aug 2026); the Koleje Śląskie feed (mdb-3122)
+is a community proxy on GitHub (gtfs-proxies). **Do not use them as sources** (rule 3; see question 1 for Szymon). The PKP Intercity press release for the
+2026/2027 timetable (intercity.pl, 12 Oct 2026) gives only frequency for Kraków–Warszawa (32 trains a day, 14 express), **no minutes**. So the minutes must come
+from the operators' or the rail manager's own timetable pages: **portalpasazera.pl** (PKP PLK, official timetable search and station posters "rozkład plakatowy"
+for Kraków Główny), **intercity.pl** (timetable PDFs / connection search), **kolejeslaskie.com** and **polregio.pl** (regional Kraków–Katowice). Many of these pages are
+built with JavaScript; a station poster PDF is the most likely page to open.
+
+**Design (decided, so the coder does not choose again).**
+- One line per non-home city: **"Z Krakowa pociągiem: zwykle ok. 2 h 30 min, najszybciej 2 h 15 min"** (to the city's main station: Katowice, Warszawa Centralna, Wrocław Główny).
+  "zwykle" = median of the direct trains leaving Kraków Główny between 6:00 and 10:00 on a weekday (Tuesday) in the 2026/27 timetable; "najszybciej" = fastest direct train
+  of the whole day. If the source gives only one train or only the fastest, show only "najszybciej …". Times round to 5 min.
+- Data in `studia/data/config.json` → each city in `cities` gets `"fromHome": {"mode": "train", "station": "Katowice", "typMin": 125, "fastMin": 110, "sourceId": "…"}`.
+  New sources in `studia/data/sources.json` (`asOf` 2026-12, the timetable valid from 14 Dec 2026). `dataVersion` = release date.
+- Shown **only to a kid who picked that city** (so the test kids, who pick only Kraków, see nothing new), except the `zasieg` chips (T2, the one wanted change).
+- A city with no confirmed source gets **no line** (no `fromHome`); the code must handle that.
+
+**Size: about 1–1.5 h, light on usage (one Sonnet research call, ≤ 4 new keys, Opus writes pl/ua/en).** Order: **G0 → R1 → D1 → T1 → T2 → SR**.
+If R1 confirms **no city at all**: do not ship an empty release; instead v4.21 = shorter `sily` screen on phones (U-A item, Opus, same night), and travel moves to v6.0; say so.
+Never ship half a task.
+
+- [ ] **G0 (coder, 2 min).** `git pull --rebase`. Check Gmail ("Kompas", last day) and spec doc comments; if Szymon wrote about this plan, follow him.
+- [ ] **R1 (Sonnet research, 20 min; Opus checks).** One Sonnet subagent (web-fetch) for the three trips Kraków Główny → Katowice, → Warszawa Centralna, → Wrocław Główny,
+  timetable 2026/27. **Official pages only** (portalpasazera.pl, intercity.pl, kolejeslaskie.com, polregio.pl; not koleo, e-podroznik, mkuran, Google, Wikipedia).
+  Per trip it returns: fastest direct train (number, departure, arrival, minutes), the direct trains leaving 6:00–10:00 on a weekday with minutes, the exact URL,
+  the page date or timetable period, and a short quote. Opus then opens **one URL per city itself** and checks one train; only checked cities go into D1.
+  Write what was not confirmed in the coder notes.
+- [ ] **D1 (Opus, 15 min) Data + test.** `fromHome` in `config.json` for each confirmed city, sources in `sources.json`. `tests/syntax.mjs`: `fromHome.sourceId`
+  resolves, `fastMin ≤ typMin` when both are there, minutes between 30 and 600, only on cities with `"db": true`; "every source used" stays true. `tests/run.mjs`: print
+  one line per city ("from Kraków: Katowice typ 125, fast 110"). `dataVersion`. Commit "Kompas Studia v4.21 D1: train times from Kraków (data)".
+- [ ] **T1 (Opus, 25 min) Show the line where the kid compares cities.** One helper in `studia/app.js` (e.g. `fromHomeLine(cityId)`, returns '' when no data) and
+  a minutes formatter (`75` → "1 h 15 min"). Places: (a) under every "W mieście: …" heading: card detail / `wyniki` city groups (`citysec`, ~line 991) and `cityHead` in
+  the story panel (~line 1613); (b) the compare "Miasto" row (~line 1426), small line under the city name; (c) the story city cards `citymore` (`studia/story.js` ~line 260);
+  (d) the saved file: one line under each city in `core/export.js` (~line 60) through a `core.export.from_home` key. Not on the campus line (it stays as in v4.20).
+  New keys (pl/ua/en): `app.city.from_home` "Z Krakowa pociągiem: zwykle ok. {typ}, najszybciej {fast}" (ua "З Кракова потягом: зазвичай близько {typ}, найшвидше {fast}",
+  en "From Kraków by train: usually about {typ}, fastest {fast}"), `app.city.from_home_fast` "Z Krakowa pociągiem: najszybciej {fast}" (ua "З Кракова потягом: найшвидше {fast}",
+  en "From Kraków by train: fastest {fast}"), `app.time.hm` "{h} h {m} min" (ua "{h} год {m} хв", en "{h} h {m} min"), `core.export.from_home` (same words as `app.city.from_home`).
+  Check: persona A + Katowice i okolice + Warszawa + Wrocław at 375 px and 1280 px: line under each city heading, in compare (star one Kraków and one Wrocław offer), on the story city
+  cards, in the saved file; persona A (Kraków only): nothing new. `snapshot.mjs` **unchanged**, `i18n_export.mjs` passes, `syntax.mjs` key parity.
+  Commit "Kompas Studia v4.21 T1: train time from Kraków on city headings, compare and file".
+- [ ] **T2 (Opus, 10 min) Time under the city chips on `zasieg`.** Under each non-home chip of "Gdzie chcesz studiować?" (~line 761) a small muted line with the fastest
+  time only ("najszybciej 2 h 15 min" → key `app.city.chip_time` "pociągiem od {fast}", ua "потягом від {fast}", en "by train from {fast}"), so the kid sees the distance
+  **while choosing**. **This is the one wanted change for the test kids:** `ui_text.py` changes on the `zasieg` screen only (run `--update` and check the diff shows only
+  these lines); `snapshot.mjs` unchanged. Chips keep 44 px tap targets; 375 px, three looks, no overflow. Commit "… T2: train time under the city chips".
+- [ ] **SR (Opus, 15 min) Review and release 4.21.0.** All tests: `syntax`, `run`, `liceum`, `liceum_ui.py` (unchanged), `snapshot` (unchanged), `ui_text.py`
+  (only the `zasieg` change from T2), `i18n_leaks.py`, `i18n_export.mjs`, `parent_print.py`; radar unchanged. Browser at 375 and 1280 px, calm / neon / pop and dark:
+  persona A full flow; persona A + 3 cities on `zasieg`, `kompas` (Kierunki panel, city cards, compare) and `wyniki`; `?lang=ua` and `?lang=en` once. No console errors
+  (blocked visit counter is fine), no page wider than the screen. Version 4.21.0 in the four places; `dataVersion` set in D1. Spec doc "Tab 1": short
+  "Kompas Studia v4.21.0" section. Tick, set the release table row (both tables), push (`git pull --rebase` first).
+
+**Open for Szymon (the coder takes the safest reading if no answer):**
+(1) If the official timetable pages do not open for the night run, may the coder use a community timetable copy (mkuran.pl or the GitHub copy of Koleje Śląskie data)
+as the source? Safest: **no**, only official pages; a city without a confirmed time gets no line.
+(2) T2 puts the train time under the city chips on `zasieg`, the only change the test kids will see. Safest: **yes, do it** (it helps exactly when choosing a city).
+(3) The weekend proposal of 26 Dec is still not answered; after v4.21 comes the v5.0 review.
