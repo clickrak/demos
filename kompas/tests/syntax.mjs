@@ -102,6 +102,15 @@ const refs = (what, wanted, known) => { for (const id of wanted) if (id && !know
       if (c.db && (!Array.isArray(json[`studia/data/db/pl/${c.id}/offers.json`]) || !Array.isArray(json[`studia/data/db/pl/${c.id}/campuses.json`]))) fail(`studia city "${c.id}": db/pl/${c.id}/offers.json and campuses.json must exist`);
     }
     for (const v of sc) if (!cfgC.some(c => c.name === v)) fail(`studia studyCities "${v}" is not in config.cities`);
+    // v4.21 D1: train time from the home city. Only on a non-home city with "db"; sourceId resolves; minutes 30–600; fastest ≤ usual.
+    const srcIds = new Set((json['studia/data/sources.json'] || []).map(s => s.id));
+    for (const c of cfgC.filter(x => x.fromHome)) {
+      const f = c.fromHome, w = `studia city "${c.id}" fromHome`;
+      if (c.home || !c.db) fail(`${w}: only on a non-home city with "db"`);
+      if (f.mode !== 'train' || !f.station || !srcIds.has(f.sourceId)) fail(`${w}: needs mode "train", station and a known sourceId`);
+      if (!(f.fastMin >= 30 && f.fastMin <= 600) || (f.typMin !== undefined && !(f.typMin >= 30 && f.typMin <= 600))) fail(`${w}: minutes must be 30–600 (fastMin required)`);
+      if (f.typMin !== undefined && f.fastMin > f.typMin) fail(`${w}: fastMin must be ≤ typMin`);
+    }
     const dbIds = cfgC.filter(c => c.db && !c.home).map(c => c.id);
     for (const [k, list] of [['offer', OFFERS], ['campus', CAMPUSES]]) { const seen = new Set(); for (const x of list) { if (seen.has(x.id)) fail(`studia ${k} "${x.id}" twice across cities`); seen.add(x.id); } }
     for (const c of CAMPUSES) if (c.region !== undefined && (!dbIds.includes(c.region) || !c.outside || !c.city)) fail(`studia campus "${c.id}": region must be a city id with db, with outside and city`);

@@ -1713,5 +1713,19 @@
   "title": "UMW: adresy komisji rekrutacyjnych (Wydział Farmaceutyczny, ul. Borowska 211)",
   "asOf": "2026-12",
   "status": "sourced"
+ },
+ {
+  "id": "ks-s3-rj-2026-27",
+  "url": "https://www.kolejeslaskie.pl/app/uploads/2026/12/s3-do-16-ii.pdf",
+  "title": "Koleje Śląskie: rozkład jazdy linii S3 Kraków Główny – Katowice, ważny 13 XII 2026 – 13 III 2027 (do 16 lutego). Z Krakowa 6:00–10:00: 78, 71, 94, 62 min (zwykle ok. 75 min); najszybciej 21:44 → 22:44 (60 min). Tylko Koleje Śląskie (bez PKP Intercity i Polregio).",
+  "asOf": "2026-12",
+  "status": "check"
+ },
+ {
+  "id": "plk-rj-2026-27",
+  "url": "https://www.plk-sa.pl/o-nas/dla-mediow/informacja-prasowa/nowy-rozklad-jazdy-2026-2027-wiecej-polaczen-krotsze-podroze-i-powroty-pociagow-na-kolejne-linie/",
+  "title": "PKP PLK, 16.10.2026: nowy rozkład jazdy 2026/2027 (od 13 grudnia 2026): „podróż z Krakowa do Warszawy zajmie najszybszym pociągiem 2 godz. 15 min”",
+  "asOf": "2026-12",
+  "status": "sourced"
  }
 ]

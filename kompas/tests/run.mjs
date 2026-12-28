@@ -229,6 +229,7 @@ console.log(`reachability: ${Object.keys(topCount).length} of ${data.opportuniti
     ok([...rK.slots.best, rK.slots.most, rK.slots.surprise].filter(Boolean).some(c => c.offers.some(o => regionOf(o.offer) === city.id && o.check.reachable)) ? mdK.includes(city.name + ': ') : true, `export has the ${city.name} line when a shown card has a reachable ${city.name} offer`);
     ok(JSON.stringify(parseSaved(mdK).answers.studyCities) === JSON.stringify(aK.studyCities), `studyCities with ${city.name} survive save and load`);
     console.log(`cities: ${cOffers.length} offers in ${city.name}, on ${new Set(cOffers.flatMap(o => o.cards)).size} cards`);
+    if (city.fromHome) { const f = city.fromHome; console.log(`from Kraków: ${f.station} ${f.typMin ? 'typ ' + f.typMin + ', ' : ''}fast ${f.fastMin}`); }
   }
 }
 

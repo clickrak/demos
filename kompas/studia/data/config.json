@@ -33,7 +33,7 @@
  "languageBoost": 3,
  "languageBoostCap": 6,
  "appVersion": "4.20.0",
- "dataVersion": "2026-12-26",
+ "dataVersion": "2026-12-28",
  "pointRules": {
   "agh": {
    "sourceId": "agh-2027",
@@ -83,12 +83,25 @@
   {
    "id": "katowice",
    "name": "Katowice i okolice",
-   "db": true
+   "db": true,
+   "fromHome": {
+    "mode": "train",
+    "station": "Katowice",
+    "typMin": 75,
+    "fastMin": 60,
+    "sourceId": "ks-s3-rj-2026-27"
+   }
   },
   {
    "id": "warszawa",
    "name": "Warszawa",
-   "db": true
+   "db": true,
+   "fromHome": {
+    "mode": "train",
+    "station": "Warszawa",
+    "fastMin": 135,
+    "sourceId": "plk-rj-2026-27"
+   }
   },
   {
    "id": "wroclaw",
