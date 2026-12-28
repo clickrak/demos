@@ -188,5 +188,10 @@
  "core.export.points_threshold": " · 2026 threshold: {th} ({round})",
  "core.export.points_missing_line": "- {name}: no result: {list}",
  "core.export.points_note": "This is only an estimate: thresholds change every year, and the matura is not until May 2027. Olympiad points are not included.",
- "core.export.points_missing_group": "{list} ({level})"
+ "core.export.points_missing_group": "{list} ({level})",
+ "core.time.hm": "{h} h {m} min",
+ "core.time.h": "{h} h",
+ "core.time.m": "{m} min",
+ "core.export.from_home": "{city}: from Kraków by train usually about {typ}, fastest {fast}",
+ "core.export.from_home_fast": "{city}: from Kraków by train fastest {fast}"
 }

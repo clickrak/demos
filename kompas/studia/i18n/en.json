@@ -825,5 +825,8 @@
  "app.cal.note": "For admissions we show the whole period from the university's decision. The university will announce the exact application days later. Check the website again before an important date.",
  "app.cal.unknown_title": "Dates not known yet",
  "app.cal.unknown": "date not announced yet, check the university's website",
- "app.cal.next_title": "Coming up next"
+ "app.cal.next_title": "Coming up next",
+ "app.city.from_home": "From Kraków by train: usually about {typ}, fastest {fast}",
+ "app.city.from_home_fast": "From Kraków by train: fastest {fast}",
+ "app.city.chip_time": "by train from {fast}"
 }

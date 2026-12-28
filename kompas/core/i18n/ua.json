@@ -189,5 +189,10 @@
  "core.export.points_threshold": " · прохідний бал 2026: {th} ({round})",
  "core.export.points_missing_line": "- {name}: немає результату: {list}",
  "core.export.points_note": "Це лише приблизна оцінка: прохідні бали щороку різні, а матура буде тільки в травні 2027. Без додаткових балів за олімпіади.",
- "core.export.points_missing_group": "{list} ({level})"
+ "core.export.points_missing_group": "{list} ({level})",
+ "core.time.hm": "{h} год {m} хв",
+ "core.time.h": "{h} год",
+ "core.time.m": "{m} хв",
+ "core.export.from_home": "{city}: з Кракова потягом зазвичай близько {typ}, найшвидше {fast}",
+ "core.export.from_home_fast": "{city}: з Кракова потягом найшвидше {fast}"
 }

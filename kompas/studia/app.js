@@ -1,6 +1,6 @@
 // Kompas Studia v4.20.0. Screens, navigation, results, export.
 import { scoreAll, offerRegion, cityName, studyCities, isHomeOffer, provenStrengths, pathSteps, planFocus, planItems, WHERE, isWhere, proofText, declarationHelp, compareIds, subjectFit, ukraineInResults, estimatePoints, pointOffers, pointSubjects, offerCountry } from '../core/scoring.js';
-import { buildMarkdown, fileName, parseSaved, payLabel, needText } from '../core/export.js';
+import { buildMarkdown, fileName, parseSaved, payLabel, needText, fromHomeText, hm } from '../core/export.js';
 import { icon, scenArt, FORCE_ICON } from './icons.js';
 import { storyHtml, storyInit, storyClick } from './story.js';
 import { ILLUS } from './illus.js';
@@ -751,6 +751,10 @@ function vReach() {
 }
 // v4.17: the home city name (Kraków) for its drawing on the chips and headings.
 const homeCity = () => (data.config.cities || []).find(c => c.home)?.name || 'Kraków';
+// v4.21: train time from the home city to a non-home city (config.cities[].fromHome, typed from official timetables). '' when there is no data.
+const cityConf = idOrName => (data.config.cities || []).find(c => c.id === idOrName || c.name === idOrName);
+const fromHomeLine = idOrName => { const s = fromHomeText(cityConf(idOrName), 'app.city.from_home', 'app.city.from_home_fast'); return s ? `<p class="small muted fromhome">${esc(s)}</p>` : ''; };
+const chipTime = name => { const f = cityConf(name)?.fromHome; return f?.fastMin > 0 ? `<span class="chiptime">${esc(t('app.city.chip_time', { fast: hm(f.fastMin) }))}</span>` : ''; };
 // v4.11: "Gdzie chcesz studiować?" (v4.15 U4: on the `dlugosc` screen, next to the private question): the home city is always on; other cities show only when they have at least one offer.
 function studyCityChips() {
   const home = (data.config.cities || []).find(c => c.home)?.name || 'Kraków', picked = studyCities(A, data);
@@ -758,7 +762,7 @@ function studyCityChips() {
   const list = (data.questions.studyCities || []).filter(v => v === home || withOffers.has(v));
   if (list.length < 2) return '';
   return `<p id="cityq">${t('app.reach.cities')}</p>
-    <div class="chips" role="group" aria-labelledby="cityq">${list.map(v => v === home ? `<button class="chip" disabled aria-pressed="true">${cityArt(v)}${nm('place', v)}</button>` : chip(`data-city="${esc(v)}"`, cityArt(v) + nm('place', v), picked.includes(v))).join('')}</div>`;
+    <div class="chips" role="group" aria-labelledby="cityq">${list.map(v => v === home ? `<button class="chip" disabled aria-pressed="true">${cityArt(v)}${nm('place', v)}</button>` : chip(`data-city="${esc(v)}"`, cityArt(v) + nm('place', v) + chipTime(v), picked.includes(v))).join('')}</div>`;
 }
 // v4.2: a country picked in either list (Niemcy, Wielka Brytania) opens a short card: 3 facts, each with its source (opens only on tap).
 // Information only: neither answer changes the results.
@@ -988,7 +992,7 @@ function cardHtml(slot, c, open, scenario) {
       <dt>${t('app.card.why')}</dt><dd>${esc(k.whyNeeded)}${force ? ` <span class="muted small">(${force.name.toLowerCase()})</span>` : ''}${demand}</dd>
       <dt>${t('app.card.need')}</dt><dd>${need}${k.robustnessNote ? ` <span class="muted small">${esc(k.robustnessNote)}</span>` : ''} <span class="muted small">${t('app.card.need_note')}</span></dd></dl></section>
     <section class="grp" data-cvcity="${esc(homeId())}"><h4 class="cityh">${cityArt(homeCity())}${t('app.card.in_krakow')}</h4>${reach.map(o => offerHtml(o.offer, o.check)).join('')}${blocked.length ? `<p class="small muted">${t('app.card.blocked')}</p>${blocked.map(o => offerHtml(o.offer, o.check)).join('')}` : ''}${hidden.length ? `<details class="small"><summary>${t('app.card.private', { n: hidden.length })}</summary>${hidden.map(o => offerHtml(o.offer, o.check)).join('')}</details>` : ''}${!home.length ? '<span class="muted">' + t('app.card.no_study') + '</span>' : ''}</section>
-    ${cityGroups(c.offers).map(g => `<section class="grp citysec" data-citysec="${esc(g.id)}" data-cvcity="${esc(g.id)}"><h4 class="cityh">${cityArt(g.city)}${t('app.card.in_city', { city: nm('place', g.city) })}</h4>${cityList(g)}${g.hidden.length ? `<details class="small"><summary>${t('app.card.private', { n: g.hidden.length })}</summary>${g.hidden.map(o => offerHtml(o.offer, o.check)).join('')}</details>` : ''}</section>`).join('')}
+    ${cityGroups(c.offers).map(g => `<section class="grp citysec" data-citysec="${esc(g.id)}" data-cvcity="${esc(g.id)}"><h4 class="cityh">${cityArt(g.city)}${t('app.card.in_city', { city: nm('place', g.city) })}</h4>${fromHomeLine(g.id)}${cityList(g)}${g.hidden.length ? `<details class="small"><summary>${t('app.card.private', { n: g.hidden.length })}</summary>${g.hidden.map(o => offerHtml(o.offer, o.check)).join('')}</details>` : ''}</section>`).join('')}
     ${viewCities().length >= 2 ? `<p class="small muted cvnone" hidden>${t('app.cityview.none')}</p>` : ''}
     ${abroad.length ? `<section class="grp"><h4>${t('app.card.abroad')}</h4>${abroad.map(o => offerHtml(o.offer, o.check)).join('')}</section>` : ''}
     <section class="grp"><h4>${t('app.card.path')}</h4>${first ? `<ul>${pathSteps(first, campus(first.campus).name).map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
@@ -1423,7 +1427,7 @@ function compareRows(offs = []) {
   // v4.20 U2: a first "Miasto" row when he picked 2 or more cities (home offers: the campus city, abroad: the country).
   const cityOf = o => { const r = offerRegion(o, data); if (r) return cityName(r, data); const c = campus(o.campus); return offerCountry(o, data) || c?.city || homeCity(); };
   return [
-    ...(viewCities().length >= 2 ? [[t('app.compare.row_city'), o => { const n = cityOf(o); return `<span class="cmp-city">${cityArt(n)}<b>${esc(nm('place', n))}</b></span>`; }]] : []),
+    ...(viewCities().length >= 2 ? [[t('app.compare.row_city'), o => { const n = cityOf(o); return `<span class="cmp-city">${cityArt(n)}<b>${esc(nm('place', n))}</b></span>${fromHomeLine(n)}`; }]] : []),
     [t('app.compare.row_inst'), o => { const c = campus(o.campus); return `${esc(o.institution)}${c ? `<br><span class="small muted">${esc(c.name)}, ${esc(c.address)}</span>` : ''}${o.teachLang ? `<br><span class="badge slot">${teachTxt(o)}</span>` : ''}`; }],
     [t('app.compare.row_length'), o => `${plural(o.durationYears, 'app.years', { n: num(o.durationYears) })} · ${esc(nm('level', o.level))}`],
     [t('app.compare.row_subjects'), o => { const f = subjectFit(o, ext); return `<b>${f === null ? (o.requires?.noMatura ? t('app.decl.no_matura') : o.requires?.exam ? t('app.compare.exam') : t('app.compare.indep')) : t(FIT_TXT[f])}</b><br><span class="small muted">${esc(o.requires?.note || '')}</span>`; }],
@@ -1563,7 +1567,7 @@ function makeStoryCtx() {
       return (data.config.cities || []).filter(x => !x.home).map(x => {
         const ids = new Set();
         cards.forEach(c => cityGroups(c.offers).filter(g => g.id === x.id).forEach(g => g.list.forEach(o => ids.add(o.offer.id))));
-        return { id: x.id, name: nm('place', x.name), art: cityArt(x.name), n: ids.size };
+        return { id: x.id, name: nm('place', x.name), art: cityArt(x.name), n: ids.size, from: fromHomeLine(x.id) };
       }).filter(x => x.n > 0); },
     doubtHtml: () => { const d = data.questions.doubts.find(x => x.id === A.doubt);
       return d ? `<div class="pcard"><h3>${t('app.doubt.worry')}</h3><p>${d.card}</p>${A.doubtStrong ? '<p class="small">' + t('app.doubt.help') + '</p>' : ''}</div>` : ''; }
@@ -1611,7 +1615,7 @@ function planHtml(r) {
 }
 
 const cityHead = (id = 'all') => { const nmx = id === 'all' || id === homeId() ? null : cityName(id, data);
-  return `<h4 class="cityh">${nmx ? cityArt(nmx) + t('app.card.in_city', { city: nm('place', nmx) }) : cityArt(homeCity()) + t('app.card.in_krakow')}</h4>`; };
+  return `<h4 class="cityh">${nmx ? cityArt(nmx) + t('app.card.in_city', { city: nm('place', nmx) }) : cityArt(homeCity()) + t('app.card.in_krakow')}</h4>${nmx ? fromHomeLine(nmx) : ''}`; };
 const studyHint = (id = 'all') => `${cityHead(id)}<p class="small muted">${t('app.panel.study_hint')}</p>`;
 // Details of one study, shown under the road only after he clicks it.
 function studyHtml(id) {

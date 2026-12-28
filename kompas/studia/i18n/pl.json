@@ -825,5 +825,8 @@
  "app.cal.note": "Przy rekrutacji podajemy cały okres z uchwały uczelni. Dokładne dni zapisów uczelnia poda później. Przed ważną datą zajrzyj jeszcze na stronę.",
  "app.cal.unknown_title": "Terminy jeszcze nieznane",
  "app.cal.unknown": "termin jeszcze nieogłoszony, sprawdź stronę uczelni",
- "app.cal.next_title": "Najbliższe terminy"
+ "app.cal.next_title": "Najbliższe terminy",
+ "app.city.from_home": "Z Krakowa pociągiem: zwykle ok. {typ}, najszybciej {fast}",
+ "app.city.from_home_fast": "Z Krakowa pociągiem: najszybciej {fast}",
+ "app.city.chip_time": "pociągiem od {fast}"
 }

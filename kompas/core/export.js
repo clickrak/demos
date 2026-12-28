@@ -10,6 +10,14 @@ export function payLabel(src) {
 
 const bar = v => '█'.repeat(Math.round(v / 10)) + '░'.repeat(10 - Math.round(v / 10));
 
+// v4.21: minutes as "1 h 15 min" / "1 h" / "45 min", and the train time from the home city (config.cities[].fromHome; '' when there is none).
+// `key` is the long text (usual + fastest); `keyFast` is used when the source gives only the fastest train.
+export function hm(min) { const h = Math.floor(min / 60), m = min % 60; return h ? (m ? t('core.time.hm', { h, m }) : t('core.time.h', { h })) : t('core.time.m', { m }); }
+export function fromHomeText(city, key, keyFast, params = {}) {
+  const f = city?.fromHome;
+  if (!f || !(f.fastMin > 0)) return '';
+  return f.typMin ? t(key, { ...params, typ: hm(f.typMin), fast: hm(f.fastMin) }) : t(keyFast, { ...params, fast: hm(f.fastMin) });
+}
 export function fileName(answers, today) {
   const n = (answers.name || 'ja').trim().toLowerCase().replace(/[^a-z0-9ąćęłńóśźż]+/gi, '-') || 'ja';
   return `kompas-${n}-${today}.md`;
@@ -41,6 +49,7 @@ export function buildMarkdown(answers, result, data, today) {
   L.push('');
 
   L.push(t('core.export.h_where'));
+  const fhDone = new Set(); // v4.21: the train time of a city only once in the file (under its first line)
   const card = (title, c) => {
     if (!c) return;
     // v4.10: the band label in the file's language (config.json keeps the Polish labels; core.band.N has the same order).
@@ -57,7 +66,8 @@ export function buildMarkdown(answers, result, data, today) {
     // v4.11: offers in other Polish cities (only when he picked that city), one line per city.
     for (const city of (data.config.cities || []).filter(x => !x.home)) {
       const list = c.offers.filter(o => o.check.reachable && offerRegion(o.offer, data) === city.id).map(o => t('core.export.offer_label', { name: o.offer.name, institution: o.offer.institution }));
-      if (list.length) L.push(t('core.export.in_city', { city: nm('place', city.name), list: list.join('; ') }));
+      if (list.length) { L.push(t('core.export.in_city', { city: nm('place', city.name), list: list.join('; ') }));
+        const fh = fromHomeText(city, 'core.export.from_home', 'core.export.from_home_fast', { city: nm('place', city.name) }); if (fh && !fhDone.has(city.id)) { L.push(fh); fhDone.add(city.id); } }
     }
     // v4.3: offers abroad (only when he picked that country) on their own line, with the city and the language of the classes.
     const abroad = c.offers.filter(o => offerCountry(o.offer, data)).map(o => t('core.export.abroad_label', { name: o.offer.name, institution: o.offer.institution, city: camp(o.offer.campus)?.city || '', lang: ({ de: t('core.export.teach_de'), en: t('core.export.teach_en') })[o.offer.teachLang] || '' }));

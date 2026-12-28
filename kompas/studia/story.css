@@ -267,3 +267,8 @@ body.story input[type=text] { font-size: 17px; padding: 14px 16px; border-radius
 /* v4.20 U4: the tab bar on phones fades out on the right while there is more to scroll */
 .snav.more { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
 .cmp-city { display: inline-flex; align-items: center; gap: 6px; } .cmp-city .cityart { height: 20px; width: 30px; }
+/* v4.21: train time from Kraków under a city heading, in compare and on the story city cards; small line inside the city chips. */
+.fromhome { margin: 2px 0 8px; }
+.cityh + .fromhome { margin-top: -4px; }
+.cmp-city + .fromhome, .pcard .fromhome { margin: 4px 0 0; }
+.chip .chiptime { display: block; font-size: .78em; opacity: .75; font-weight: 400; margin: 1px 0 0 36px; }
