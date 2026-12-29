@@ -170,3 +170,20 @@ for o in out: print(f"| {o['name']} | {o['studia_n']} | "+''.join(f"{city_sc[n].
 low=[o['name'] for o in out if min(o['studia_level'],o['liceum_level'])<3]
 print()
 print('Below level 3 in at least one app:',', '.join(low))
+# v5.0: city summary (read-only). One row per city with its own data folder (home city first).
+print()
+print('Cities')
+print()
+CARDS=[c['id'] for c in json.load(open(R+'studia/data/opportunities.json'))]
+ALLC=[c for c in json.load(open(R+'studia/data/config.json')).get('cities',[]) if c.get('db') or c.get('home')]
+print('| City | Offers | Private | check | Without url | Cards with an offer (of %d) | Campuses | Train time from Kraków |'%len(CARDS))
+print('|---|---|---|---|---|---|---|---|')
+gaps=[]
+for c in ALLC:
+    os_=json.load(open(R+f"studia/data/db/pl/{c['id']}/offers.json")); cp=json.load(open(R+f"studia/data/db/pl/{c['id']}/campuses.json"))
+    have={k for o in os_ for k in o.get('cards',[])}
+    tt='home' if c.get('home') else ('yes' if c.get('fromHome') else 'no')
+    print(f"| {c['name']} | {len(os_)} | {sum(1 for o in os_ if o.get('private'))} | {sum(1 for o in os_ if o.get('status')=='check')} | {sum(1 for o in os_ if not o.get('url'))} | {sum(1 for k in CARDS if k in have)} | {len(cp)} | {tt} |")
+    if not c.get('home'): gaps.append((c['name'],[k for k in CARDS if k not in have]))
+print()
+for n,g in gaps: print(f'{n}: cards with no offer ({len(g)}): '+', '.join(g))
