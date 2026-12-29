@@ -1482,6 +1482,9 @@ Set by the weekend review task (it writes this list; planners keep it and plan m
 - **Weekend review 26 Dec 2026: PROPOSAL, NOT YET AGREED.** Sent to Szymon at review time (4.18.0); no answer yet. The 18/19 Dec goals stay
   active: planners keep the 19 Dec release order (next: v4.19 Wrocław, v4.20 choosing between cities, v4.21 travel from Kraków, then v5.0).
   Do not plan the proposed v4.22 or move items until Szymon answers. Details: "v5.0 main improvements: weekend review 26 Dec 2026".
+- **Planner 29 Dec 2026, evening:** 4.21.0 pushed; no mail about Kompas and no spec-doc comments (the 26 Dec proposal is still not answered, so the 19 Dec
+  order stays and v4.22 is not planned). **v5.0 = Review** planned (see "v5.0 tasks" at the end of Part 3): city summary in the radar, a four-cities test, a click-through
+  with all 4 cities (bugs only), the v5.0 result and a v6.0 candidate list for the weekend review. No new data, no scoring change, Polish app unchanged. UJ thresholds still parked.
 - **Planner 28 Dec 2026, evening:** 4.20.0 pushed; no mail about Kompas and no spec-doc comments (the 26 Dec proposal is still not answered, so the 19 Dec
   order stays). **v4.21 = Travel from Kraków** planned (see "v4.21 tasks" at the end of Part 3): train time Kraków → Katowice, Warszawa, Wrocław from official
   timetable pages only (no official rail GTFS found; community feeds not used), shown on city headings, compare, story city cards, the file and under the `zasieg`
@@ -1796,7 +1799,7 @@ fits the focus, take the first "next week" item that does.
 | v4.19 | Cities 5: Wrocław | ~25 public offers (UWr, PWr, UEW, UMW, UPWr) | Sonnet + Opus | **done 26 Dec 2026 (4.19.0)**: Wrocław switched on; 11 public offers (UWr 6, PWr 1, UMW 4) on 12 cards, 10 campuses. Moved to v6.0: UEW, UPWr (pages refused), PWr Automatyka/Inż. biomedyczna/Energetyka/Lotnictwo (first-cycle pages not reached) |
 | v4.20 | Usability 2: choosing between cities | City filter chips (results, story panel), city row in compare, calendar note for other cities, tab-bar scroll hint; shorter city groups if time | Opus | **done 27 Dec 2026 (4.20.0)**: "Pokaż miasto" chips on `wyniki` and in the story "Kierunki" panel (not saved), "Miasto" row in compare, calendar note for picked cities with no dates, tab-bar fade + active tab in view, city groups show 2 offers + "+N więcej"; Polish text for the test kids unchanged; nothing moved |
 | v4.21 | Travel from Kraków | "Z Krakowa pociągiem: zwykle ok. X, najszybciej Y" per city from official timetables (typed as data, no network call), on city headings, compare, story city cards, file and the `zasieg` chips | Opus + Sonnet (research) | **done 28 Dec 2026 (4.21.0)**: train times from Kraków for Katowice i okolice (Koleje Śląskie S3: usually about 1 h 15 min, fastest 1 h) and Warszawa (PKP PLK: fastest 2 h 15 min); shown on city headings, compare, story city cards, the file (once per city) and under the city chips; Wrocław moved to v6.0 (no official time could be read) |
-| v5.0 | Review: four cities you can compare | Coverage per city, private flag test, weekend review | Opus | planned |
+| v5.0 | Review: four cities you can compare | Coverage per city, private flag test, weekend review; **plan 29 Dec 2026**: city summary in the radar, four-cities test, click-through with all 4 cities (bugs only), v5.0 result + v6.0 candidate list (see "v5.0 tasks"); the weekend review itself stays with the weekend review task | Opus | planned (29 Dec 2026) |
 | v6.0 (later) | Poznań, Graphics 2, private Warszawa/Wrocław, München round 2 (only with Szymon's yes); from v4.21: Wrocław train time, usual time for Warszawa, other operators for Katowice, S3 times from 17 Feb 2027 | see "v5.0 main improvements: weekend review 19 Dec 2026" | — | later |
 | parked (was v4.12, v4.11, v4.10, v4.9, v4.8, v4.7, v4.6, v4.5, v4.3) | Major, part 4: UJ thresholds (5) | UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable. Needs the official UJ results saved in `kompas/tools/` | Opus + Sonnet | split from v4.1 on 6 Dec 2026; renumbered v4.2 → v4.3 the same night (Plan B) (UJ pages do not open for the night runs); renumbered v4.11 → v4.12 on 18 Dec 2026; **parked 18 Dec 2026** (Szymon: cities, usability, graphics first): slotted next only when the UJ results are in `kompas/tools/` |
 
@@ -5457,3 +5460,62 @@ Not done: separate commits for T1 and T2 (one commit).
 as the source? Safest: **no**, only official pages; a city without a confirmed time gets no line.
 (2) T2 puts the train time under the city chips on `zasieg`, the only change the test kids will see. Safest: **yes, do it** (it helps exactly when choosing a city).
 (3) The weekend proposal of 26 Dec is still not answered; after v4.21 comes the v5.0 review.
+
+#### v5.0 tasks (Review: four cities you can compare; planned 29 Dec 2026, 21:50)
+
+**Planner notes.** `appVersion` 4.21.0 is pushed, so the next row of the release table is **v5.0 = Review** (19 Dec order; the 26 Dec weekend
+proposal is still not answered, so its extra v4.22 is **not** planned). No mail about Kompas in the last 2 days, no comments in the spec doc.
+No UJ results in `kompas/tools/` (UJ thresholds stay parked). München round 2 still waits for his yes.
+**Tests at plan time (6864a50):** `snapshot.mjs` (30 kids unchanged), `syntax.mjs` (13 scripts, 53 data files; only `awf-wf`, `zse1-administracja` without url),
+`run.mjs` (Katowice typ 75 / fast 60, Warszawa fast 135; Warszawa 25 offers on 26 cards, Wrocław 11 on 12; private tests for Kraków and every city pass),
+`liceum.mjs`, `ui_text.py` (60 screens unchanged) all pass. Radar: nothing below level 3.
+**State the planner counted (offers / private / `check` / cards with at least one offer, of 42):** Kraków 154 / 13 / 12 / 42; Katowice i okolice 33 / 10 / 12 / 25;
+Warszawa 25 / 0 / 12 / 26; Wrocław 11 / 0 / 2 / 12. So a kid who picks Wrocław sees nothing there for 30 of 42 cards.
+
+**What v5.0 is (decided, so the coder does not choose again).** A **check and tidy-up release, no new data and no new feature.** It proves the v5.0 goal
+("Kraków and Katowice i okolice with public + private, Warszawa, Wrocław, city filter, train times from Kraków") with numbers and tests, fixes only real bugs
+found on the way, writes the result down, and gives the weekend review a clean list for v6.0. **The weekend review itself (new goals with Szymon) is not part of
+tonight**: the weekend review task does it as usual. No scoring change, no new network call, Polish app for the test kids unchanged (`snapshot.mjs` and `ui_text.py`
+must stay unchanged; the only allowed exception is V3-b below, and only for kids who picked another city, which no test kid does).
+
+**Size: about 1–1.25 h, light on usage (Opus only, no research subagent, at most 1 new UI key).** Order: **G0 → V1 → V2 → V3 → V4 → SR**. Never ship half a task;
+if time runs out, drop V3-b first, then V4's spec-doc table (keep the BACKLOG part).
+
+- [ ] **G0 (coder, 2 min).** `git pull --rebase`. Check Gmail ("Kompas", last day) and spec doc comments; if Szymon answered the 26 Dec proposal or wrote about
+  this plan, follow him (if he asks for the v4.22 usability fixes first, do v4.22 tonight instead and move this plan down one number; say so).
+- [ ] **V1 (Opus, 15 min) City summary in the radar.** `tools/coverage_radar.py`: after the field table, a second small table "Cities" with one row per city in
+  `config.cities` (`db: true`): offers, private, `check`, without `url`, cards with at least one offer (of 42), campuses, train time from Kraków (yes/no). Then one line
+  per non-home city: "cards with no offer: …" (card ids). Read-only tool, no data change. Check: numbers match the planner's counts above.
+  Commit "Kompas Studia v5.0 V1: city summary in the coverage radar".
+- [ ] **V2 (Opus, 15 min) "Four cities" test.** In `tests/run.mjs`, one block (generic over `config.cities` with `db`): (a) every city has ≥ 10 offers and every offer has
+  `url`, `sourceId`, `requires` and level/length (the url allow-list stays as it is); (b) a kid who picks **all** cities (`studyCities` = every city name, built from persona A,
+  not a new persona) gets a city group for every city that has an offer on one of his top cards, and his Kraków cards, order and slots are the same as persona A's
+  (scoring from Kraków only, rule 4); (c) `privateOk: "nie"` with all cities: no private offer anywhere (screen result, declaration helper, saved file); (d) every city with
+  `fromHome` shows its train line in the saved file of that kid, a city without it (Wrocław) shows none. Print one summary line per city. The per-city private tests of v4.14
+  stay. Check: `run.mjs` passes, snapshot unchanged. Commit "Kompas Studia v5.0 V2: four cities test".
+- [ ] **V3 (Opus, 25 min) End-to-end click-through, bugs only.** Headless Chromium, `?test`, 375 px and 1280 px, calm / neon / pop and dark, persona A + all 4 cities with
+  `privateOk` "tak", then the same with "nie"; once `?lang=ua` and once `?lang=en`. Walk: `zasieg`/`dlugosc` chips (train times), `kompas` story (Kierunki panel, city cards,
+  "Pokaż miasto" chips), `wyniki` (city groups, folds, filter), compare (star one offer each in Kraków, Katowice, Warszawa, Wrocław: "Miasto" row and train lines), calendar
+  (city note), the saved file, `#/rodzic`. Look for: page errors, page wider than the screen, wrong city name, a private offer for "nie", Polish text in ua/en on the new
+  city lines, a city group that is empty or says "+0 więcej".
+  - **V3-a (always):** fix real bugs found (≤ 3 small fixes, one commit). A bigger problem goes to the v6.0 list in V4, not fixed tonight.
+  - **V3-b (only if the click-through shows it and time is left):** when the city filter or a city heading shows a city with **no offer for this card**, show one muted line
+    instead of nothing: key `app.city.none_yet` "W tym mieście Kompas nie ma jeszcze kierunków dla tej karty" (ua "У цьому місті Kompas ще не має напрямів для цієї картки",
+    en "Kompas has no courses for this card in this city yet"). Only for kids who picked that city (test kids: no change). If the screen already handles this well, skip V3-b.
+  Commit "Kompas Studia v5.0 V3: fixes from the four-city click-through" (skip the commit if nothing was found; write "no bugs found" in the notes).
+- [ ] **V4 (Opus, 15 min) Write the result down.** (a) BACKLOG Part 3, under "Major goals": a short **"v5.0 result (4 cities), <date>"** paragraph like the v3.0 result:
+  the V1 numbers per city, what the tests prove, what V3 found and fixed. (b) Under it a **"v6.0 candidates (from v4.11–v5.0, for the weekend review)"** list, one line each,
+  with where it was moved from: Poznań; Graphics 2 (R04 waits for Szymon); private Warszawa/Wrocław (needs his yes); München round 2 (needs his yes); Wrocław more public
+  offers (UEW, UPWr, PWr Automatyka/Inż. biomedyczna/Energetyka/Lotnictwo; v4.19); Wrocław train time, usual time for Warszawa, other operators for Katowice, S3 from 17 Feb 2027
+  (v4.21); Warszawa Transport/Logistyka, UW Ukrainistyka, U278 UW 2027/28 rules (v4.18); AWF and ASP Katowice, WSTI, AG Stosunki międzynarodowe, AWSB Ratownictwo, AG/AWSB fees
+  (v4.12, v4.14); Ignatianum, WSE Tischner, WSEI, UAFM medical sources (v4.13); `check` clean-up (36 city offers + Kraków 12); U-A items (long `kompas` and `wyniki`, small
+  chips in folds, `sily`, tall header); bugs from V3 not fixed; UJ thresholds (parked). **Do not set v6.0 goals or order**: that is for the weekend review with Szymon.
+  (c) Spec doc "Tab 1": section "Kompas Studia v5.0.0" with the city table from V1 (3–5 lines + table). Commit with SR.
+- [ ] **SR (Opus, 10 min) Release 5.0.0.** All tests: `syntax`, `run`, `liceum`, `liceum_ui.py` (unchanged), `snapshot` (unchanged), `ui_text.py` (unchanged),
+  `i18n_leaks.py`, `i18n_export.mjs`, `parent_print.py`; radar runs. Version **5.0.0** in the four places (`appVersion`, two in `index.html`, line 1 of `app.js`);
+  search "4.21.0" in `kompas/studia` so none is left. `dataVersion` unchanged (no data change). Tick, set the release table row v5.0 (both tables) to done with a short
+  result, push (`git pull --rebase` first). Commit "Kompas Studia v5.0.0: review, four cities you can compare".
+
+**Open for Szymon (the coder takes the safest reading if no answer by 22:45):**
+(1) The 26 Dec weekend proposal is still not answered. Tonight = v5.0 review (no new data), v4.22 small usability fixes not planned. Safest: **go ahead with v5.0**.
+(2) V3-b: a short "no courses here yet" line when a picked city has nothing for a card (Wrocław: 30 of 42 cards). Safest: **yes, only if the screen is confusing without it**.
