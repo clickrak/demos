@@ -3,7 +3,7 @@ import './_i18n.mjs';
 import { allOffers, allCampuses } from './_data.mjs';
 import { readFileSync } from 'node:fs';
 import { scoreAll, subjectFit, declarationHelp, compareIds, estimatePoints, pointOffers, offerRegion, offerCountry } from '../core/scoring.js';
-import { buildMarkdown, parseSaved } from '../core/export.js';
+import { buildMarkdown, parseSaved, fromHomeText } from '../core/export.js';
 import { t } from '../core/i18n.js';
 import { PICTO_IDS } from '../studia/pictos.js';
 
@@ -230,6 +230,44 @@ console.log(`reachability: ${Object.keys(topCount).length} of ${data.opportuniti
     ok(JSON.stringify(parseSaved(mdK).answers.studyCities) === JSON.stringify(aK.studyCities), `studyCities with ${city.name} survive save and load`);
     console.log(`cities: ${cOffers.length} offers in ${city.name}, on ${new Set(cOffers.flatMap(o => o.cards)).size} cards`);
     if (city.fromHome) { const f = city.fromHome; console.log(`from Kraków: ${f.station} ${f.typMin ? 'typ ' + f.typMin + ', ' : ''}fast ${f.fastMin}`); }
+  }
+}
+
+// v5.0 V2: four cities you can compare. One block over every city in config.cities with `db`:
+// (a) data is complete, (b) a kid who picks all cities keeps his Kraków result and gets every city group,
+// (c) "Tylko publiczne" with all cities hides every private offer, (d) the train line is in the file only for a city with `fromHome`.
+{
+  const regionOf = o => data.campuses.find(c => c.id === o.campus)?.region;
+  const cities = (data.config.cities || []).filter(c => c.db && !c.home);
+  const pA = personas.find(p => p.id === 'A');
+  const all = ['Kraków', ...cities.map(c => c.name)];
+  const aA = structuredClone(pA.answers), aAll = { ...structuredClone(pA.answers), studyCities: all, privateOk: 'tak', stars: [] };
+  const rA = scoreAll(aA, data), rAll = scoreAll(aAll, data);
+  const ord = r => JSON.stringify([r.cards.map(c => c.card.id + c.fit.toFixed(3) + c.reachable), r.slots.best.map(c => c.card.id), r.slots.most?.card.id, r.slots.surprise?.card.id, r.slots.quick?.o.offer.id]);
+  ok(ord(rA) === ord(rAll), 'four cities: persona A with all cities keeps cards, order and slots');
+  const homeIds = r => JSON.stringify(r.cards.map(c => c.offers.filter(o => !regionOf(o.offer)).map(o => o.offer.id)));
+  ok(homeIds(rA) === homeIds(rAll), 'four cities: persona A keeps the same Kraków offers on every card');
+  const top = [...rAll.slots.best, rAll.slots.most, rAll.slots.surprise].filter(Boolean);
+  const mdAll = buildMarkdown(aAll, rAll, sc, '2026-12-29');
+  const aNie = { ...aAll, privateOk: 'nie' }, rNie = scoreAll(aNie, data), mdNie = buildMarkdown(aNie, rNie, sc, '2026-12-29');
+  const hNie = declarationHelp(rNie, aNie, data);
+  const helpIds = [...hNie.free, ...hNie.gains.flatMap(g => [...g.opens, ...g.better]), ...hNie.needMore].map(o => o.id);
+  const privAll = data.offers.filter(o => o.private);
+  ok(rNie.cards.flatMap(c => c.offers).filter(x => x.offer.private).every(x => x.check.hidden === true && !x.check.reachable), 'four cities "nie": every private offer is hidden on the screen');
+  ok(!helpIds.some(id => data.offers.find(o => o.id === id)?.private), 'four cities "nie": no private offer in the declaration helper');
+  ok(!privAll.some(o => mdNie.includes(t('core.export.offer_label', { name: o.name, institution: o.institution }))), 'four cities "nie": no private offer in the saved file');
+  for (const city of cities) {
+    const cOffers = data.offers.filter(o => regionOf(o) === city.id);
+    ok(cOffers.length >= 10, `four cities: ${city.name} has at least 10 offers (${cOffers.length})`);
+    for (const o of cOffers) ok(o.url && o.sourceId && o.requires && o.level && o.durationYears > 0, `four cities: ${o.id} has url, sourceId, requires, level and length`);
+    const want = top.filter(c => data.offers.some(o => regionOf(o) === city.id && o.cards.includes(c.card.id)));
+    ok(want.every(c => c.offers.some(o => regionOf(o.offer) === city.id)), `four cities: a city group in ${city.name} for each of his top cards that has an offer there`);
+    const hasLine = mdAll.includes(t('core.export.in_city', { city: city.name, list: '' }).trim().split(':')[0] + ':');
+    const fh = fromHomeText(city, 'core.export.from_home', 'core.export.from_home_fast', { city: city.name });
+    if (city.fromHome) ok(!hasLine || (fh && mdAll.includes(fh)), `four cities: ${city.name} train line is in the file`);
+    else ok(!mdAll.includes(t('core.export.from_home_fast', { city: city.name, fast: '' }).split(':')[0] + ': z Krakowa'), `four cities: no train line for ${city.name} (no timetable data)`);
+    const nTop = want.length, nShown = rAll.cards.flatMap(c => c.offers).filter(o => regionOf(o.offer) === city.id).length;
+    console.log(`four cities: ${city.name} ${cOffers.length} offers, ${cOffers.filter(o => o.private).length} private, groups on ${nTop} of his top cards, ${nShown} offer lines for persona A, train line ${city.fromHome ? (hasLine ? 'in file' : 'no city line in file') : 'none'}`);
   }
 }
 
