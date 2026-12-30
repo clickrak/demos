@@ -1835,6 +1835,7 @@ fits the focus, take the first "next week" item that does.
 | v4.20 | Usability 2: choosing between cities | City filter chips (results, story panel), city row in compare, calendar note for other cities, tab-bar scroll hint; shorter city groups if time | Opus | **done 27 Dec 2026 (4.20.0)**: "Pokaż miasto" chips on `wyniki` and in the story "Kierunki" panel (not saved), "Miasto" row in compare, calendar note for picked cities with no dates, tab-bar fade + active tab in view, city groups show 2 offers + "+N więcej"; Polish text for the test kids unchanged; nothing moved |
 | v4.21 | Travel from Kraków | "Z Krakowa pociągiem: zwykle ok. X, najszybciej Y" per city from official timetables (typed as data, no network call), on city headings, compare, story city cards, file and the `zasieg` chips | Opus + Sonnet (research) | **done 28 Dec 2026 (4.21.0)**: train times from Kraków for Katowice i okolice (Koleje Śląskie S3: usually about 1 h 15 min, fastest 1 h) and Warszawa (PKP PLK: fastest 2 h 15 min); shown on city headings, compare, story city cards, the file (once per city) and under the city chips; Wrocław moved to v6.0 (no official time could be read) |
 | v5.0 | Review: four cities you can compare | Coverage per city, private flag test, weekend review; **plan 29 Dec 2026**: city summary in the radar, four-cities test, click-through with all 4 cities (bugs only), v5.0 result + v6.0 candidate list (see "v5.0 tasks"); the weekend review itself stays with the weekend review task | Opus | **done 29 Dec 2026 (5.0.0)**: radar city table, four-cities test, click-through with 4 cities (no bugs found; V3-b not needed, the "none yet" line exists), v5.0 result + v6.0 candidates under Major goals; nothing moved |
+| **v5.1** | Cities 6: Poznań part 1 (first step toward v6.0; planned 30 Dec 2026, 21:50, before the weekend review sets v6.0 goals) | Poznań switched on; 12–15 public offers (UAM, PP, UMP, UEP, UPP) for the cards kids pick most; "Poznań" chip with the Ratusz drawing (see "v5.1 tasks") | Opus + web-fetch helpers (Sonnet only for the ua batch if needed) | planned |
 | v6.0 (later) | Poznań, Graphics 2, private Warszawa/Wrocław, München round 2 (only with Szymon's yes); from v4.21: Wrocław train time, usual time for Warszawa, other operators for Katowice, S3 times from 17 Feb 2027 | see "v5.0 main improvements: weekend review 19 Dec 2026" | — | later |
 | parked (was v4.12, v4.11, v4.10, v4.9, v4.8, v4.7, v4.6, v4.5, v4.3) | Major, part 4: UJ thresholds (5) | UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable. Needs the official UJ results saved in `kompas/tools/` | Opus + Sonnet | split from v4.1 on 6 Dec 2026; renumbered v4.2 → v4.3 the same night (Plan B) (UJ pages do not open for the night runs); renumbered v4.11 → v4.12 on 18 Dec 2026; **parked 18 Dec 2026** (Szymon: cities, usability, graphics first): slotted next only when the UJ results are in `kompas/tools/` |
 
@@ -4426,6 +4427,7 @@ Poznań, Graphics 2 and München round 2 move to v6.0; travel times from Kraków
 | v4.20 | Usability 2: choosing between cities | City filter chips on the directions list and in "Kierunki"; compare table shows the city; "Moje uczelnie" in the calendar works with the new cities; fixes from U-A not done in v4.15 | Opus; **done 27 Dec 2026 (4.20.0)**: filter chips, compare city row, calendar note, tab-bar hint, shorter city groups (all 5 tasks, nothing moved) |
 | v4.21 | Travel from Kraków | Per city a "z Krakowa: pociągiem ok. X min" line (Katowice, Warszawa, Wrocław; from official timetables, computed offline, no new network call); softer Katowice line: done early in v4.15 (U5); v4.21 adds the minutes | Opus; **done 28 Dec 2026 (4.21.0)**: train times from Kraków for Katowice i okolice (Koleje Śląskie S3: usually about 1 h 15 min, fastest 1 h) and Warszawa (PKP PLK: fastest 2 h 15 min); shown on city headings, compare, story city cards, the file (once per city) and under the city chips; Wrocław moved to v6.0 (no official time could be read) |
 | v5.0 | Review | "Four cities you can compare" checked: card coverage per city, private flag test, weekend review with Szymon | Opus; **done 29 Dec 2026 (5.0.0)**: radar city table, four-cities test, click-through with 4 cities (no bugs found; V3-b not needed, the "none yet" line exists), v5.0 result + v6.0 candidates under Major goals; nothing moved |
+| v5.1 | Cities 6: Poznań part 1 | Poznań switched on; 12–15 public offers (UAM, PP, UMP, UEP, UPP); rest of Poznań in a later city release | Opus + web-fetch helpers; **planned 30 Dec 2026** (see "v5.1 tasks") |
 | v6.0 (later) | Poznań, Graphics 2, private Warszawa/Wrocław, München round 2 (only with Szymon's yes); from v4.21: Wrocław train time, usual time for Warszawa, other operators for Katowice, S3 times from 17 Feb 2027 | see "v5.0 main improvements: weekend review 19 Dec 2026" | — |
 
 #### v4.11 tasks (Cities 1: foundation + Katowice part 1; planned 18 Dec 2026, 22:15; Katowice instead of Warszawa at 22:10)
@@ -5561,3 +5563,87 @@ because `wyniki` (`app.cityview.none`, v4.20) and the story "Kierunki" panel alr
 nothing for the card; no new UI key. V1: numbers match the planner's counts (`check` in the 3 other cities is 26, not 36 as in the V4 list). V2: block "four cities"
 in `run.mjs`. V3: 9 looks × 6 screens + calendar "Moje uczelnie" and compare in pl/ua/en: **no bugs found**, so no V3 commit. The only flags were the blocked
 visit counter (test only), wide strips that scroll inside their box, and the "Szybki start" card (school after matura, not a city card). Nothing moved.
+
+----
+#### v5.1 tasks (Cities 6: Poznań part 1; planned 30 Dec 2026, 21:50)
+
+**Planner notes.** `appVersion` 5.0.0 is pushed and the release table had no planned row after v5.0 (v6.0 goals are for the weekend review, 2 Jan).
+Szymon's goal of 18 Dec is "more cities, then usability and graphics", city order Katowice → Warszawa → Wrocław → **Poznań**, and the rhythm after a
+review starts with a city. Poznań is the first item on the v6.0 candidate list (agreed for v6.0 on 19 Dec), so **v5.1 = first Poznań night**, a step toward
+v6.0 that does not set v6.0 goals. Graphics 2 still waits (no R04 pictures in `studia/art/`, only r01–r03), UJ results are not in `kompas/tools/`
+(UJ thresholds stay parked), München round 2 still waits for his yes. No mail about Kompas in the last 2 days, no comments in the spec doc.
+**Tests at plan time (a68aaef):** `snapshot.mjs` (30 kids unchanged), `syntax.mjs` (13 scripts, 53 data files; only `awf-wf`, `zse1-administracja` without url),
+`run.mjs` (incl. "four cities" block), `liceum.mjs`, `ui_text.py` (60 screens unchanged) all pass. Radar runs: Kraków 154, Katowice i okolice 33, Warszawa 25, Wrocław 11.
+**Public universities only** (private Poznań, like private Warszawa/Wrocław, needs his yes). No scoring change (rule 4), no new network call (static city file, same origin).
+
+**What the planner checked in the code tonight (so the coder does not look again).** Poznań is in `config.cities` (`{"id":"poznan","name":"Poznań"}`) but has
+**no `"db": true`** and no folder `studia/data/db/pl/poznan/`. Ready and generic since v4.19: loader, `tests/_data.mjs`, city loops in `run.mjs` (incl. the v5.0
+"four cities" block, which then covers 5 cities: Poznań needs **≥ 10 offers** or that block fails), radar column and "Cities" table, story city card, private counter,
+`commute(c)` ("Poznań: dojazd albo mieszkanie na miejscu"), the Ratusz Poznań drawing in `cityart.js`, place names "Познань" / "Poznan" in `i18n/{ua,en}/questions.json`.
+No `fromHome` for Poznań tonight (no train line; same as Wrocław). So the only code-ish change is `"db": true` + two new files. **No new UI key expected.**
+Cards kids pick most, with today's city coverage, to aim at first: `edukacja`, `zywienie`, `historia-sztuki`, `psychologia`, `prawo`, `software`, `medycyna`, `finanse`.
+
+**Lead pages from tonight's web search (the coder opens each page again before writing a fact; use only to find pages):**
+- UAM (prefix `uam-`, Uniwersytet im. Adama Mickiewicza w Poznaniu): `amu.edu.pl/wiadomosci/aktualnosci/kandydaci/rekrutacja-na-uam-zasady-rekrutacji`;
+  Senate resolutions on `bip.amu.edu.pl` (look for the 2027/2028 "warunki, tryb oraz termin rozpoczęcia i zakończenia rekrutacji" resolution and its annex with the subjects per course).
+- PP (prefix `pp-`, Politechnika Poznańska): `put.poznan.pl/sites/default/files/2026-09/Poradnik_kandydata_2027-2028.pdf` (guide for 2027/28, per course),
+  `put.poznan.pl/rekrutacja/przed-rekrutacja/akty-prawne`, `www.put.poznan.pl/zasady-rekrutacji/uchwaly`.
+- UMP (prefix `ump-`, Uniwersytet Medyczny im. Karoli Marcinkowskiego w Poznaniu): resolution 113/2026 `www.ump.edu.pl/media/uid/84798bd5fee76f2a629_/cb284a.pdf`
+  (check it is the 2027/28 rule), course pages `www.ump.edu.pl/rekrutacja/lekarski`, `/farmacja`, `/pielegniarstwo`, `/analityka-medyczna`.
+- UEP (prefix `uep-`, Uniwersytet Ekonomiczny w Poznaniu): `ue.poznan.pl/kandydaci/informacje-dla-kandydatow-studia-i-i-ii-stopnia/zasady-rekrutacji/`,
+  Senate resolution 40 (2025/2026) `ue.poznan.pl/pobierz/fl9EUl9RWVdVXHwJFgMIDgcBAwg/` (check which year it covers), course list `ue.poznan.pl/kandydaci/kierunki-studiow/opisy-kierunkow-studiow/`.
+- UPP (prefix `upp-`, Uniwersytet Przyrodniczy w Poznaniu): find the 2027/28 rules on `up.poznan.pl` (search limited to that domain).
+- Also free (no address = no offer): UAP (Uniwersytet Artystyczny, `uap.edu.pl`) and AWF Poznań only if time is left; they are not targets tonight.
+
+**Size: about 1–1.5 h, light on usage.** Order: **G0 → M1 → R1 + R2 + R3 (at the same time) → RC → W2 → SR**.
+Target: **12–15 new public offers** (ceiling 16; **minimum 10**, else the "four cities" test fails: then keep `"db"` off, ship nothing for Poznań and say so).
+The rest of Poznań goes to a later city release. If usage gets tight: stop at 10–12 with at least one offer per big university (UAM, PP, UMP). Never ship half an offer.
+
+**How to read pages (same as v4.19, it worked).** The **coder** runs web searches limited to the official domains (`amu.edu.pl`, `bip.amu.edu.pl`, `put.poznan.pl`,
+`bip.put.poznan.pl`, `ump.edu.pl`, `ue.poznan.pl`, `up.poznan.pl`) and gives the found addresses to **web-fetch** helpers (4–6 pages each, several at the same time);
+ask each helper for the exact subjects, weights, semesters, year and address, with the URL each came from. If a page is refused: do not go around the block,
+take another official page of the same university or skip the offer. No Sonnet research subagent tonight unless the helpers cannot be used (it costs more and
+was not needed in v4.19).
+
+**Rules for every offer (same as v4.19).** Copy the shape of `uwr-pedagogika` / `umw-farmacja`. Full-time (stacjonarne) first-cycle or long-cycle courses in
+Poznań only (no branches: UAM Kalisz, Gniezno, Piła, Słubice; PP and UPP outside Poznań). Per offer: `name`, `institution` (official Polish name), `kind`,
+`level`, `durationYears`, `campus`, `cards`, `requires` (from the **2027/28** rules; only 2026/27 out → `status: "check"` + `statusNote`), `next` (a page fact, as in v4.19),
+`url` (official course or recruitment page), `sourceId` (+ `requiresSourceId` for a rule document), `asOf` 2026-12. Semesters → years (6 = 3, 7 = 3.5, 8 = 4, 10 = 5,
+11 = 5.5, 12 = 6). Subject lists use only the app's subject names (others stay in the note). New campuses in `poznan/campuses.json` with `city: "Poznań"`,
+`region: "poznan"`, official `address`, `outside: true`, `status: "outside"`. No address on an official page = no offer. Reuse one campus when the address is the same.
+
+- [ ] **G0 (coder, 2 min).** `git pull --rebase`. Check Gmail ("Kompas", last day) and spec doc comments; if Szymon wrote about this plan, follow him
+  (if he asks for Wrocław part 2 instead, use the same steps with the v4.19 moved list: UEW, UPWr, PWr Automatyka/Inż. biomedyczna/Energetyka/Lotnictwo; say so).
+- [ ] **M1 (Opus, 5 min) Poznań switched on.** Files: `studia/data/config.json` (`"db": true` on `poznan`, **only after RC has ≥ 10 offers**), `studia/data/db/pl/poznan/{offers,campuses}.json`
+  (new). Check: `syntax.mjs`, `run.mjs`. May be one commit with W1.
+- [ ] **R1 (coder + web-fetch helpers, 25 min) UAM: 5–6 offers.** **Pedagogika** (`edukacja`), **Historia sztuki** (`historia-sztuki`), **Psychologia** (`psychologia`, jednolite),
+  **Prawo** (`prawo`, jednolite), **Informatyka** (`software`), only if time is left **Dziennikarstwo i komunikacja społeczna** (`media`). Rules from the 2027/28 UAM
+  resolution annex if it reads; else course page (2026/27) → `check`. Campus = the faculty address on the faculty page (Morasko, Szamarzewskiego, Collegium Novum …).
+- [ ] **R2 (same way, at the same time, 20 min) PP: 3–4 offers.** **Architektura** (`architektura`; drawing exam note like `pwr-architektura`), **Automatyka i robotyka**
+  (`automatyka`), **Inżynieria biomedyczna** (`inz-biomed`), **Logistyka** (`logistyka`; Warszawa and Wrocław have none). Rules and semesters from the 2027/28
+  "Poradnik kandydata" + the rule resolution (`sourced` if year and subject rows read clearly). Campus: Piotrowo 3 only where the faculty page says so.
+- [ ] **R3 (same way, at the same time, 20 min) UMP + UEP + UPP: 4–5 offers.** UMP: **Kierunek lekarski** (`medycyna`, 6 years), **Farmacja** (`farmacja` + `laboratorium`),
+  **Dietetyka** (`zywienie`, top card; only with a UMP page for 2027/28 or 2026/27 → `check`). UEP: **Finanse i rachunkowość** (`finanse`). UPP: **Weterynaria** (`weterynaria`,
+  jednolite) or **Technologia żywności i żywienie człowieka** (`zywienie`) if the UPP pages open.
+- [ ] **RC (Opus, 10 min) Check and write.** Open 4 offers at random against their page (at least 1 UAM rule, 1 PP semester count, 1 UMP length, 1 campus address).
+  Drop any offer whose page does not say what the JSON says. Write `poznan/offers.json`, `poznan/campuses.json`, `sources.json`, and the `put(...)` lines in
+  `tools/coverage_radar.py` (same field as the Wrocław twin, e.g. `ump-…` like `umw-…`; the script fails if a city offer has no field). Check: `syntax.mjs`, `run.mjs`
+  (42 of 42, same top lists; new line "cities: N offers in Poznań, on M cards"; "four cities" block now loops over 5 cities and passes), radar.
+  Commit "Kompas Studia v5.1 P1: Poznań offers (N)".
+- [ ] **W2 (Opus, 10 min, or one short Sonnet batch) ua lines** in `studia/i18n/ua/offers.json` (`name`, `requires.note`, `next`, `statusNote` if set); reuse the
+  Ukrainian names of the same Kraków/Wrocław/Warsaw courses; university names stay Polish. Mechanical, only because `syntax.mjs` requires it. Check: `syntax.mjs`.
+- [ ] **SR (Opus, 15 min) Review and release 5.1.0.** All tests: `syntax`, `run`, `liceum`, `liceum_ui.py`, `snapshot` (**unchanged**: no test kid picks a city),
+  `i18n_leaks.py`, `i18n_export.mjs`, `parent_print.py`, radar (Kraków 154, Katowice 33, Warszawa 25, Wrocław 11 unchanged; Poznań new).
+  **`ui_text.py`: the one wanted change** is the new "Poznań" chip (with the Ratusz drawing) in "Gdzie chcesz studiować?" on `dlugosc` for the 3 kids (as the Wrocław chip
+  in v4.19); look at the diff, nothing else may change, then `--update`.
+  Headless browser at 375 and 1280 px, calm + one skin: persona A + Poznań: chip on `dlugosc`, story card "Poznań: N kierunków…", "W mieście: Poznań" groups with the
+  Ratusz drawing, campus lines "Poznań: dojazd albo mieszkanie na miejscu", official links, "Pokaż miasto" chip for Poznań on `wyniki`, star one Poznań offer → compare
+  "Miasto" row; persona A + all 5 cities: no page wider than the screen, no console errors (blocked visit counter is fine).
+  Version 5.1.0 in the four places (`appVersion`, two in `index.html`, line 1 of `app.js`; search "5.0.0" in `kompas/studia`), `dataVersion` today. Spec doc "Tab 1":
+  short "Kompas Studia v5.1.0" section. Tick, set the release table row v5.1 (both tables), push (`git pull --rebase` first). Write moved offers into the notes and the
+  v6.0 candidate list (rest of Poznań).
+
+**Open for Szymon (the coder takes the safest reading if no answer by 22:45):**
+(1) Tonight Poznań part 1 (new city, his order), or Wrocław part 2 first (Wrocław has nothing for 30 of 42 cards)? Safest: **Poznań** (his city order; the
+v4.19 Wrocław pages that were refused may still be refused).
+(2) Public universities only in Poznań (UAM, PP, UMP, UEP, UPP), no branches outside Poznań? Safest: **yes**.
