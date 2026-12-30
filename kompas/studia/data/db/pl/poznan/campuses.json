@@ -1,0 +1,82 @@
+[
+ {
+  "id": "uam-wpik",
+  "name": "Uniwersytet im. Adama Mickiewicza, Wydział Psychologii i Kognitywistyki (Kampus Ogrody)",
+  "address": "ul. A. Szamarzewskiego 89/AB, Poznań",
+  "city": "Poznań",
+  "outside": true,
+  "status": "outside",
+  "region": "poznan",
+  "sourceId": "uam-wpik-kontakt"
+ },
+ {
+  "id": "uam-wpia",
+  "name": "Uniwersytet im. Adama Mickiewicza, Wydział Prawa i Administracji (Collegium Rubrum)",
+  "address": "al. Niepodległości 53, Poznań",
+  "city": "Poznań",
+  "outside": true,
+  "status": "outside",
+  "region": "poznan",
+  "sourceId": "uam-wpia-kontakt"
+ },
+ {
+  "id": "uam-wmi",
+  "name": "Uniwersytet im. Adama Mickiewicza, Wydział Matematyki i Informatyki",
+  "address": "ul. Uniwersytetu Poznańskiego 4, Poznań",
+  "city": "Poznań",
+  "outside": true,
+  "status": "outside",
+  "region": "poznan",
+  "sourceId": "uam-wmi-kontakt"
+ },
+ {
+  "id": "uam-wnpid",
+  "name": "Uniwersytet im. Adama Mickiewicza, Wydział Nauk Politycznych i Dziennikarstwa",
+  "address": "ul. Uniwersytetu Poznańskiego 5, Poznań",
+  "city": "Poznań",
+  "outside": true,
+  "status": "outside",
+  "region": "poznan",
+  "sourceId": "uam-wnpid-kontakt"
+ },
+ {
+  "id": "pp-warie",
+  "name": "Politechnika Poznańska, Wydział Automatyki, Robotyki i Elektrotechniki",
+  "address": "ul. Piotrowo 3A, Poznań",
+  "city": "Poznań",
+  "outside": true,
+  "status": "outside",
+  "region": "poznan",
+  "sourceId": "pp-warie-kontakt"
+ },
+ {
+  "id": "ump-bukowska",
+  "name": "Uniwersytet Medyczny w Poznaniu, dziekanaty wydziałów (Collegium Stomatologicum)",
+  "address": "ul. Bukowska 70, Poznań",
+  "city": "Poznań",
+  "outside": true,
+  "status": "outside",
+  "region": "poznan",
+  "sourceId": "ump-dziekanaty"
+ },
+ {
+  "id": "ump-cp",
+  "name": "Uniwersytet Medyczny w Poznaniu, Wydział Farmaceutyczny (Collegium Pharmaceuticum)",
+  "address": "ul. Rokietnicka 3, Poznań",
+  "city": "Poznań",
+  "outside": true,
+  "status": "outside",
+  "region": "poznan",
+  "sourceId": "ump-wf-jednostki"
+ },
+ {
+  "id": "uep",
+  "name": "Uniwersytet Ekonomiczny w Poznaniu",
+  "address": "al. Niepodległości 10, Poznań",
+  "city": "Poznań",
+  "outside": true,
+  "status": "outside",
+  "region": "poznan",
+  "sourceId": "uep-fai-irk"
+ }
+]

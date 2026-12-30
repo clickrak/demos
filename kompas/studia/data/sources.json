@@ -1727,5 +1727,145 @@
   "title": "PKP PLK, 16.10.2026: nowy rozkład jazdy 2026/2027 (od 13 grudnia 2026): „podróż z Krakowa do Warszawy zajmie najszybszym pociągiem 2 godz. 15 min”",
   "asOf": "2026-12",
   "status": "sourced"
+ },
+ {
+  "id": "uam-psychologia-2027",
+  "url": "https://rekrutacja2027.amu.edu.pl/kierunki-studiow/psychologia,380",
+  "title": "UAM: Psychologia, rekrutacja 2027/2028 (jednolite magisterskie, 5 lat, przedmioty i wagi)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "uam-prawo-2027",
+  "url": "https://rekrutacja2027.amu.edu.pl/kierunki-studiow/prawo,374",
+  "title": "UAM: Prawo, rekrutacja 2027/2028 (jednolite magisterskie, 5 lat, przedmioty i wagi)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "uam-informatyka-2027",
+  "url": "https://rekrutacja2027.amu.edu.pl/kierunki-studiow/informatyka,263",
+  "title": "UAM: Informatyka, rekrutacja 2027/2028 (I stopnia, 3,5 roku, inżynier, przedmioty i wagi)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "uam-dziennikarstwo-2027",
+  "url": "https://rekrutacja2027.amu.edu.pl/kierunki-studiow/dziennikarstwo-i-komunikacja-spoleczna,57",
+  "title": "UAM: Dziennikarstwo i komunikacja społeczna, rekrutacja 2027/2028 (I stopnia, 3 lata, przedmioty i wagi)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "uam-wpik-kontakt",
+  "url": "https://psychologia.amu.edu.pl/kontakt/kontakt",
+  "title": "UAM Wydział Psychologii i Kognitywistyki: kontakt, ul. A. Szamarzewskiego 89/AB, 60-568 Poznań",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "uam-wpia-kontakt",
+  "url": "https://prawo.amu.edu.pl/en/contact/",
+  "title": "UAM Wydział Prawa i Administracji: kontakt, al. Niepodległości 53, 61-714 Poznań",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "uam-wmi-kontakt",
+  "url": "https://wmi.amu.edu.pl/kandydaci/rekrutacja-krok-po-kroku",
+  "title": "UAM Wydział Matematyki i Informatyki: rekrutacja krok po kroku, kontakt ul. Uniwersytetu Poznańskiego 4, 61-614 Poznań",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "uam-wnpid-kontakt",
+  "url": "https://wnpid.amu.edu.pl/strona-glowna/kontakt",
+  "title": "UAM Wydział Nauk Politycznych i Dziennikarstwa: kontakt, ul. Uniwersytetu Poznańskiego 5, 61-614 Poznań",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "pp-automatyka-strona",
+  "url": "https://put.poznan.pl/kierunek/automatyka-i-robotyka-1",
+  "title": "Politechnika Poznańska: Automatyka i robotyka, I stopnia stacjonarne (7 semestrów, inżynier, Wydział Automatyki, Robotyki i Elektrotechniki)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "pp-wzory-2027",
+  "url": "https://put.poznan.pl/rekrutacja/wzory-rankingowe",
+  "title": "Politechnika Poznańska: wzory rankingowe, rok akademicki 2027/2028 (W = 0,5JP + 0,5JO + 2,5M + 2X; co najmniej 200 punktów)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "pp-warie-kontakt",
+  "url": "https://creef.put.poznan.pl/artykul/kontakt",
+  "title": "Politechnika Poznańska, Wydział Automatyki, Robotyki i Elektrotechniki: kontakt, siedziba ul. Piotrowo 3A, Poznań",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "ump-zasady-2027",
+  "url": "https://www.ump.edu.pl/media/uid/84798bd5fee76f2a629_/cb284a.pdf",
+  "title": "UMP: uchwała nr 113/2026 Senatu z 20 maja 2026, rekrutacja na studia w języku polskim 2027/2028 (lekarski § 27, farmacja § 22, analityka § 14, dietetyka § 17, fizjoterapia § 23)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "ump-lekarski-strona",
+  "url": "https://www.ump.edu.pl/rekrutacja/lekarski",
+  "title": "UMP: Kierunek lekarski, zasady rekrutacji 2027/2028 (6 lat, biologia rozszerzona, co najmniej 60%)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "ump-farmacja-strona",
+  "url": "https://www.ump.edu.pl/rekrutacja/farmacja",
+  "title": "UMP: Farmacja, zasady rekrutacji 2027/2028 (5 lat i praktyka w aptece)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "ump-analityka-strona",
+  "url": "https://www.ump.edu.pl/rekrutacja/analityka-medyczna",
+  "title": "UMP: Analityka medyczna, zasady rekrutacji 2027/2028 (5 lat)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "ump-dziekanaty",
+  "url": "https://www.ump.edu.pl/uniwersytet/wydzialy-jednostki",
+  "title": "UMP: wydziały i jednostki, dziekanaty wszystkich wydziałów przy ul. Bukowskiej 70, 60-812 Poznań",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "ump-wf-jednostki",
+  "url": "https://wf.ump.edu.pl/wydzial/jednostki-wydzialowe",
+  "title": "UMP Wydział Farmaceutyczny: jednostki, Collegium Pharmaceuticum, ul. Rokietnicka 3, 60-806 Poznań",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "ump-wm-kierunki",
+  "url": "https://wm.ump.edu.pl/informacje-wydzialowe/osb",
+  "title": "UMP Wydział Medyczny: kierunki studiów (Dietetyka I stopnia 3 lata, II stopnia 2 lata)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "uep-fai-irk",
+  "url": "https://e-rekrutacja.ue.poznan.pl/pl/offer/S1_PL_SZ_202627/programme/S1-FAI/",
+  "title": "UEP: Finanse, audyt, inwestycje, rekrutacja 2026/27 (I stopnia stacjonarne, 6 semestrów, przedmioty; adres al. Niepodległości 10, 61-875 Poznań)",
+  "asOf": "2026-12",
+  "status": "sourced"
+ },
+ {
+  "id": "uep-zasady-2027",
+  "url": "https://ue.poznan.pl/pobierz/fl9EUl9RWVdVXHwJFgMIDgcBAwg/",
+  "title": "UEP: uchwała nr 40 (2025/2026) Senatu z 19 czerwca 2026, rekrutacja na I stopień 2027/2028 (przedmioty w załączniku nr 1, nie sprawdzony)",
+  "asOf": "2026-12",
+  "status": "sourced"
  }
 ]

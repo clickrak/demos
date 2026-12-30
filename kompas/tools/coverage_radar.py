@@ -91,6 +91,14 @@ put('uwr-dziennikarstwo','MEDIA')
 put('uwr-informatyka','INF')
 put('pwr-architektura','BUD')
 put('umw-lekarski umw-farmacja umw-dietetyka umw-fizjoterapia','MED')
+# v5.1: Poznań part 1 (public: UAM, PP, UMP, UEP)
+put('uam-psychologia','PSY')
+put('uam-prawo','LAW')
+put('uam-informatyka','INF')
+put('uam-dziennikarstwo','MEDIA')
+put('pp-automatyka','ENG')
+put('ump-lekarski ump-farmacja ump-analityka ump-dietetyka ump-fizjoterapia','MED')
+put('uep-finanse','ECO')
 for o in off:
     if o.get('field'): S[o['id']]=o['field']
 miss=[o['id'] for o in off if o['id'] not in S]; assert not miss,miss

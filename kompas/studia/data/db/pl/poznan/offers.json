@@ -1,0 +1,251 @@
+[
+ {
+  "id": "uam-psychologia",
+  "name": "Psychologia",
+  "institution": "Uniwersytet im. Adama Mickiewicza w Poznaniu",
+  "kind": "programme",
+  "level": "jednolite magisterskie",
+  "durationYears": 5,
+  "campus": "uam-wpik",
+  "cards": [
+   "psychologia"
+  ],
+  "requires": {
+   "note": "język polski i język obcy nowożytny oraz jeden przedmiot, np. biologia, chemia, filozofia, fizyka, geografia, historia, informatyka, matematyka albo WOS; poziom rozszerzony liczy się wyżej niż podstawowy"
+  },
+  "status": "sourced",
+  "sourceId": "uam-psychologia-2027",
+  "url": "https://rekrutacja2027.amu.edu.pl/kierunki-studiow/psychologia,380",
+  "next": "5-letnie studia jednolite na Wydziale Psychologii i Kognitywistyki: od razu kończą się tytułem magistra",
+  "asOf": "2026-12"
+ },
+ {
+  "id": "uam-prawo",
+  "name": "Prawo",
+  "institution": "Uniwersytet im. Adama Mickiewicza w Poznaniu",
+  "kind": "programme",
+  "level": "jednolite magisterskie",
+  "durationYears": 5,
+  "campus": "uam-wpia",
+  "cards": [
+   "prawo"
+  ],
+  "requires": {
+   "note": "język polski i język obcy nowożytny oraz jeden przedmiot: historia, matematyka albo WOS (ten liczy się najmocniej); poziom rozszerzony liczy się podwójnie"
+  },
+  "status": "sourced",
+  "sourceId": "uam-prawo-2027",
+  "url": "https://rekrutacja2027.amu.edu.pl/kierunki-studiow/prawo,374",
+  "next": "5-letnie studia jednolite na Wydziale Prawa i Administracji: od razu kończą się tytułem magistra",
+  "asOf": "2026-12"
+ },
+ {
+  "id": "uam-informatyka",
+  "name": "Informatyka",
+  "institution": "Uniwersytet im. Adama Mickiewicza w Poznaniu",
+  "kind": "programme",
+  "level": "inżynierskie",
+  "durationYears": 3.5,
+  "campus": "uam-wmi",
+  "cards": [
+   "software"
+  ],
+  "requires": {
+   "extended": [
+    "matematyka"
+   ],
+   "countFrom": [
+    "chemia",
+    "fizyka",
+    "informatyka"
+   ],
+   "count": 1,
+   "note": "matematyka na poziomie rozszerzonym (najwyższa waga) i jeden przedmiot rozszerzony: informatyka, fizyka albo chemia"
+  },
+  "status": "sourced",
+  "sourceId": "uam-informatyka-2027",
+  "url": "https://rekrutacja2027.amu.edu.pl/kierunki-studiow/informatyka,263",
+  "next": "3,5-letnie studia inżynierskie na Wydziale Matematyki i Informatyki",
+  "asOf": "2026-12"
+ },
+ {
+  "id": "uam-dziennikarstwo",
+  "name": "Dziennikarstwo i komunikacja społeczna",
+  "institution": "Uniwersytet im. Adama Mickiewicza w Poznaniu",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "uam-wnpid",
+  "cards": [
+   "media"
+  ],
+  "requires": {
+   "note": "język polski i język obcy nowożytny oraz jeden przedmiot: WOS (liczy się najmocniej), historia albo dowolny inny przedmiot"
+  },
+  "status": "sourced",
+  "sourceId": "uam-dziennikarstwo-2027",
+  "url": "https://rekrutacja2027.amu.edu.pl/kierunki-studiow/dziennikarstwo-i-komunikacja-spoleczna,57",
+  "next": "3-letnie studia licencjackie na Wydziale Nauk Politycznych i Dziennikarstwa",
+  "asOf": "2026-12"
+ },
+ {
+  "id": "pp-automatyka",
+  "name": "Automatyka i robotyka",
+  "institution": "Politechnika Poznańska",
+  "kind": "programme",
+  "level": "inżynierskie",
+  "durationYears": 3.5,
+  "campus": "pp-warie",
+  "cards": [
+   "automatyka"
+  ],
+  "requires": {
+   "note": "matematyka (podstawa + rozszerzenie, największa waga) i jeden przedmiot: biologia, chemia, fizyka albo informatyka; do tego polski i język obcy (mała waga); co najmniej 200 punktów"
+  },
+  "status": "sourced",
+  "sourceId": "pp-automatyka-strona",
+  "requiresSourceId": "pp-wzory-2027",
+  "url": "https://put.poznan.pl/kierunek/automatyka-i-robotyka-1",
+  "next": "7 semestrów na Wydziale Automatyki, Robotyki i Elektrotechniki, kończy się tytułem inżyniera",
+  "asOf": "2026-12"
+ },
+ {
+  "id": "ump-lekarski",
+  "name": "Kierunek lekarski",
+  "institution": "Uniwersytet Medyczny im. Karola Marcinkowskiego w Poznaniu",
+  "kind": "programme",
+  "level": "jednolite magisterskie",
+  "durationYears": 6,
+  "campus": "ump-bukowska",
+  "cards": [
+   "medycyna"
+  ],
+  "requires": {
+   "extended": [
+    "biologia"
+   ],
+   "countFrom": [
+    "chemia",
+    "fizyka",
+    "matematyka"
+   ],
+   "count": 1,
+   "note": "biologia oraz chemia, fizyka albo matematyka, obie na poziomie rozszerzonym; trzeba mieć co najmniej 60% możliwych punktów"
+  },
+  "status": "sourced",
+  "sourceId": "ump-lekarski-strona",
+  "requiresSourceId": "ump-zasady-2027",
+  "url": "https://www.ump.edu.pl/rekrutacja/lekarski",
+  "next": "6-letnie studia jednolite; w 2027/28 UMP prowadzi ten kierunek też jako płatne studia niestacjonarne",
+  "asOf": "2026-12"
+ },
+ {
+  "id": "ump-farmacja",
+  "name": "Farmacja",
+  "institution": "Uniwersytet Medyczny im. Karola Marcinkowskiego w Poznaniu",
+  "kind": "programme",
+  "level": "jednolite magisterskie",
+  "durationYears": 5,
+  "campus": "ump-cp",
+  "cards": [
+   "farmacja",
+   "laboratorium"
+  ],
+  "requires": {
+   "note": "dwa przedmioty, a jednym z nich musi być biologia albo chemia: biologia i chemia rozszerzone, albo jedna z nich i matematyka, fizyka albo informatyka (matematyka podstawowa liczy się połową)"
+  },
+  "status": "sourced",
+  "sourceId": "ump-farmacja-strona",
+  "requiresSourceId": "ump-zasady-2027",
+  "url": "https://www.ump.edu.pl/rekrutacja/farmacja",
+  "next": "5 lat studiów i praktyka zawodowa w aptece jako część programu",
+  "asOf": "2026-12"
+ },
+ {
+  "id": "ump-analityka",
+  "name": "Analityka medyczna",
+  "institution": "Uniwersytet Medyczny im. Karola Marcinkowskiego w Poznaniu",
+  "kind": "programme",
+  "level": "jednolite magisterskie",
+  "durationYears": 5,
+  "campus": "ump-bukowska",
+  "cards": [
+   "laboratorium"
+  ],
+  "requires": {
+   "note": "dwa przedmioty, a jednym z nich musi być biologia albo chemia: biologia i chemia rozszerzone, albo jedna z nich i matematyka, fizyka albo informatyka"
+  },
+  "status": "sourced",
+  "sourceId": "ump-analityka-strona",
+  "requiresSourceId": "ump-zasady-2027",
+  "url": "https://www.ump.edu.pl/rekrutacja/analityka-medyczna",
+  "next": "5-letnie studia jednolite: od razu kończą się tytułem magistra",
+  "asOf": "2026-12"
+ },
+ {
+  "id": "ump-dietetyka",
+  "name": "Dietetyka",
+  "institution": "Uniwersytet Medyczny im. Karola Marcinkowskiego w Poznaniu",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "ump-bukowska",
+  "cards": [
+   "zywienie"
+  ],
+  "requires": {
+   "note": "jeden przedmiot: biologia, chemia, fizyka albo matematyka, na poziomie rozszerzonym albo podstawowym (podstawa liczy się połową)"
+  },
+  "status": "sourced",
+  "sourceId": "ump-wm-kierunki",
+  "requiresSourceId": "ump-zasady-2027",
+  "url": "https://wm.ump.edu.pl/informacje-wydzialowe/osb",
+  "next": "po 3-letnich studiach licencjackich na UMP są 2-letnie studia magisterskie z dietetyki",
+  "asOf": "2026-12"
+ },
+ {
+  "id": "ump-fizjoterapia",
+  "name": "Fizjoterapia",
+  "institution": "Uniwersytet Medyczny im. Karola Marcinkowskiego w Poznaniu",
+  "kind": "programme",
+  "level": "jednolite magisterskie",
+  "durationYears": 5,
+  "campus": "ump-bukowska",
+  "cards": [
+   "rehabilitacja"
+  ],
+  "requires": {
+   "extended": [
+    "biologia"
+   ],
+   "note": "biologia na poziomie rozszerzonym"
+  },
+  "status": "sourced",
+  "sourceId": "ump-zasady-2027",
+  "url": "https://www.ump.edu.pl/rekrutacja/zasady-rekrutacji",
+  "next": "5 lat studiów i praktyka zawodowa jako część programu",
+  "asOf": "2026-12"
+ },
+ {
+  "id": "uep-finanse",
+  "name": "Finanse, audyt, inwestycje",
+  "institution": "Uniwersytet Ekonomiczny w Poznaniu",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "uep",
+  "cards": [
+   "finanse"
+  ],
+  "requires": {
+   "note": "matematyka, język obcy nowożytny i jeden przedmiot: fizyka, geografia, historia albo informatyka"
+  },
+  "status": "check",
+  "statusNote": "przedmioty ze strony rekrutacji 2026/27; zasady 2027/28 (uchwała nr 40) są, ale załącznik z przedmiotami nie sprawdzony",
+  "sourceId": "uep-fai-irk",
+  "requiresSourceId": "uep-zasady-2027",
+  "url": "https://e-rekrutacja.ue.poznan.pl/pl/offer/S1_PL_SZ_202627/programme/S1-FAI/",
+  "next": "6 semestrów; w 2026/27 było 210 miejsc na studiach stacjonarnych",
+  "asOf": "2026-12"
+ }
+]
