@@ -32,7 +32,7 @@
  "situationWeight": 0.3,
  "languageBoost": 3,
  "languageBoostCap": 6,
- "appVersion": "5.1.0",
+ "appVersion": "5.1.1",
  "dataVersion": "2026-12-30",
  "pointRules": {
   "agh": {
@@ -82,6 +82,7 @@
   },
   {
    "id": "katowice",
+   "live": false,
    "name": "Katowice i okolice",
    "db": true,
    "fromHome": {
@@ -94,6 +95,7 @@
   },
   {
    "id": "warszawa",
+   "live": true,
    "name": "Warszawa",
    "db": true,
    "fromHome": {
@@ -105,11 +107,13 @@
   },
   {
    "id": "wroclaw",
+   "live": false,
    "name": "Wrocław",
    "db": true
   },
   {
    "id": "poznan",
+   "live": false,
    "name": "Poznań",
    "db": true
   }

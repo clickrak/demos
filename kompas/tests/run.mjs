@@ -271,6 +271,16 @@ console.log(`reachability: ${Object.keys(topCount).length} of ${data.opportuniti
   }
 }
 
+// v5.1.1: city switch (Szymon, 30 Dec 2026). Users see only the home city and cities with "live": true; the rest load only with ?cities=all.
+{
+  const cs = data.config.cities || [], live = cs.filter(c => c.home || c.live).map(c => c.name);
+  ok(cs.every(c => c.home || typeof c.live === 'boolean'), 'city switch: every non-home city has "live" true or false');
+  ok(cs.every(c => !c.live || c.db), 'city switch: a live city has its data ("db": true)');
+  const app = readFileSync(new URL('../studia/app.js', import.meta.url), 'utf8');
+  ok(/filter\(c => c\.db && !c\.home && cityOn\(c\)\)/.test(app), 'city switch: the app loads only switched-on cities');
+  console.log(`city switch: live ${live.join(', ')}; hidden ${cs.filter(c => !c.home && !c.live).map(c => c.name).join(', ') || 'none'} (preview: ?cities=all)`);
+}
+
 // v2.5: every activity and situation card has its pictogram.
 for (const a of data.questions.activities) ok(PICTO_IDS.act.includes(a.id), `activity ${a.id} has a pictogram`);
 for (const q of data.questions.situations) ok(PICTO_IDS.sit.includes(q.id), `situation ${q.id} has a pictogram`);

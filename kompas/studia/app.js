@@ -1,4 +1,4 @@
-// Kompas Studia v5.1.0. Screens, navigation, results, export.
+// Kompas Studia v5.1.1. Screens, navigation, results, export.
 import { scoreAll, offerRegion, cityName, studyCities, isHomeOffer, provenStrengths, pathSteps, planFocus, planItems, WHERE, isWhere, proofText, declarationHelp, compareIds, subjectFit, ukraineInResults, estimatePoints, pointOffers, pointSubjects, offerCountry } from '../core/scoring.js';
 import { buildMarkdown, fileName, parseSaved, payLabel, needText, fromHomeText, hm } from '../core/export.js';
 import { icon, scenArt, FORCE_ICON } from './icons.js';
@@ -11,6 +11,10 @@ import { overlay } from '../core/overlay.js';
 
 const $app = document.getElementById('app');
 const TEST = new URLSearchParams(location.search).has('test');
+// v5.1.1: city switch. Only cities with "live": true in config.cities show for users; the others keep their data and tests,
+// and show only with ?cities=all (preview while a city is being built). The home city is always on.
+const ALL_CITIES = new URLSearchParams(location.search).get('cities') === 'all';
+const cityOn = c => c.home || (c.db && (c.live || ALL_CITIES));
 let data, A, glossary = [], ukrPage = { lines: [] }, calendar = [], calMine = false, dataPl = null, dataOv = {}; // dataOv[lang][kind] = overlay file
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -26,7 +30,7 @@ async function load() {
     'data/opportunities.json', 'data/db/pl/krakow/offers.json', 'data/db/pl/krakow/campuses.json', 'data/sources.json', 'data/personas.json'
   ].map(get));
   // v4.11: other Polish cities (config.cities with "db": true), same shape as the Kraków files, same origin: no new network call.
-  for (const city of (config.cities || []).filter(c => c.db && !c.home)) {
+  for (const city of (config.cities || []).filter(c => c.db && !c.home && cityOn(c))) {
     const [co, cc] = await Promise.all([`data/db/pl/${city.id}/offers.json`, `data/db/pl/${city.id}/campuses.json`].map(p => fetch(p).then(r => (r.ok ? r.json() : [])).catch(() => [])));
     offers.push(...co); campuses.push(...cc);
   }
@@ -1885,7 +1889,7 @@ function loadFile(text) {
   for (const k of Object.keys(a.situations || {})) if (!has(data.questions.situations, k)) { delete a.situations[k]; missing.push(t('app.file.missing_situation', { id: k })); }
   a.stars = (Array.isArray(a.stars) ? a.stars : []).filter(id => has(data.offers, id) || (missing.push(t('app.file.missing_star', { id: id })), false));
   a.compare = (Array.isArray(a.compare) ? a.compare : []).filter(id => a.stars.includes(id));
-  a.studyCities = Array.isArray(obj.answers.studyCities) ? [...new Set(['Kraków', ...obj.answers.studyCities.filter(v => (data.questions.studyCities || []).includes(v))])] : ['Kraków']; // v4.11; old files: Kraków only
+  a.studyCities = Array.isArray(obj.answers.studyCities) ? [...new Set(['Kraków', ...obj.answers.studyCities.filter(v => (data.questions.studyCities || []).includes(v) && (data.config.cities || []).some(c => c.name === v && cityOn(c)))])] : ['Kraków']; // v4.11; old files: Kraków only
   // v4.0: expected matura % (only known subjects, levels p/r, whole numbers 0–100); old files have none.
   if (a.expected && typeof a.expected === 'object') {
     const ex = {};

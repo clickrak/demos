@@ -1327,6 +1327,7 @@ Liceum jobs (D2–D6, U6) are now scheduled in Part 1; Studia jobs stay here.
 | Studia forces and sectors | `kompas/studia/data/scenarios.json` |
 | Studia questions | `kompas/studia/data/questions.json` |
 | Liceum schools and classes | `kompas/liceum/data/db/pl/krakow/schools.json` |
+| Studia city switch (v5.1.1) | `kompas/studia/data/config.json` → `cities[].live`: only the home city and cities with `"live": true` load and show for users (set by Szymon 30 Dec 2026: Kraków + Warszawa). A city with `"live": false` keeps its data and tests and shows only with `?cities=all` (preview). Turn a city on only when Szymon says so. |
 | Liceum waiting schools (P9, v2.9) | same `schools.json` files: a new school without a checked map point gets `"geoPending": true` and `"geoPendingSince": "YYYY-MM-DD"` and no `geo`. The app and tests skip it until the "Geocode schools" Action sets `geo` + `geoChecked` (and Kraków travel times) and removes the flag. Tests fail if the flag is left behind or older than 30 days. |
 | Sources | `kompas/studia/data/sources.json`, `kompas/liceum/data/sources.json` |
 | Screens | `kompas/studia/app.js`, `kompas/studia/story.js`, `kompas/liceum/app.js` |
@@ -5661,3 +5662,10 @@ W2: 11 ua lines written by Opus (no Sonnet batch needed). Tests: `syntax`, `run`
 Poznań chip, story card "Poznań: 11 kierunków dla twoich kart", "Pokaż miasto: Poznań" filter, campus lines "Poznań: dojazd albo mieszkanie na miejscu", official links, star → compare; no page errors, nothing wider than the screen.
 **Moved to v6.0 (rest of Poznań):** UAM Pedagogika (the 2027/28 list has only specialty entries in Poznań and plain Pedagogika in Kalisz), UAM Historia sztuki (page refused), PP Architektura, Logistyka (course pages refused),
 PP Inżynieria biomedyczna (2027/28 formula and 7 semesters read, but no faculty address read), UPP (not reached), UEP 2027/28 subjects (annex 1 to resolution 40), PP amendment 143/2024-2028 of 23 Dec 2026 (not read; it may change resolution 114).
+
+**Fix 5.1.1 (30 Dec 2026, Szymon's request in chat): city switch.** Szymon wants only **Kraków and Warszawa** for users for now and the other cities added
+one by one later. `config.cities[].live` (Warszawa `true`; Katowice i okolice, Wrocław, Poznań `false`); `app.js` loads a city's files only when it is on
+(`cityOn`), or with `?cities=all` for a preview; a loaded file keeps only cities that are on. New test block "city switch" in `run.mjs`. `ui_text.py`: the one wanted
+change (the Katowice, Wrocław and Poznań chips gone from `dlugosc`), then `--update`. Browser at 375/1280 px, three looks, pl/ua/en: only the Warszawa chip,
+no hidden city files fetched, no hidden city on any screen; `?cities=all` shows all 5. **Rule for city nights from now on:** build a city with `"live": false`,
+check it with `?cities=all`, and switch it on only with Szymon's yes.
