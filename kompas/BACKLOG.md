@@ -1518,6 +1518,11 @@ calendar note for the 3 cities under "Moje uczelnie". V3-b skipped: the "no cour
 - **Weekend review 26 Dec 2026: PROPOSAL, NOT YET AGREED.** Sent to Szymon at review time (4.18.0); no answer yet. The 18/19 Dec goals stay
   active: planners keep the 19 Dec release order (next: v4.19 Wrocław, v4.20 choosing between cities, v4.21 travel from Kraków, then v5.0).
   Do not plan the proposed v4.22 or move items until Szymon answers. Details: "v5.0 main improvements: weekend review 26 Dec 2026".
+- **Planner 31 Dec 2026, evening:** 5.1.1 pushed (city switch: only Kraków and Warszawa for users, Szymon 30 Dec). No mail about Kompas in the last 2 days, no spec-doc comments,
+  no UJ results in `kompas/tools/` (UJ thresholds stay parked), no R04 pictures in `studia/art/` (Graphics 2 still waits). Rhythm after the v5.0 review is city, city, usability,
+  so **v5.2 = Cities 7: Warszawa part 3** (see "v5.2 tasks" at the end of Part 3). Reason: after 5.1.1 only Warszawa is a city kids can see, and it has nothing for 16 of 42 cards;
+  more hidden Poznań work would not reach any user tonight. The UW 2027/28 rules (resolution 278) are now on `rekrutacja.uw.edu.pl`, so the 11 UW `check` offers can be fixed too.
+  Next after v5.2: v5.3 Usability (rhythm), unless the weekend review (2 Jan) sets v6.0 goals first.
 - **Planner 29 Dec 2026, evening:** 4.21.0 pushed; no mail about Kompas and no spec-doc comments (the 26 Dec proposal is still not answered, so the 19 Dec
   order stays and v4.22 is not planned). **v5.0 = Review** planned (see "v5.0 tasks" at the end of Part 3): city summary in the radar, a four-cities test, a click-through
   with all 4 cities (bugs only), the v5.0 result and a v6.0 candidate list for the weekend review. No new data, no scoring change, Polish app unchanged. UJ thresholds still parked.
@@ -1837,6 +1842,7 @@ fits the focus, take the first "next week" item that does.
 | v4.21 | Travel from Kraków | "Z Krakowa pociągiem: zwykle ok. X, najszybciej Y" per city from official timetables (typed as data, no network call), on city headings, compare, story city cards, file and the `zasieg` chips | Opus + Sonnet (research) | **done 28 Dec 2026 (4.21.0)**: train times from Kraków for Katowice i okolice (Koleje Śląskie S3: usually about 1 h 15 min, fastest 1 h) and Warszawa (PKP PLK: fastest 2 h 15 min); shown on city headings, compare, story city cards, the file (once per city) and under the city chips; Wrocław moved to v6.0 (no official time could be read) |
 | v5.0 | Review: four cities you can compare | Coverage per city, private flag test, weekend review; **plan 29 Dec 2026**: city summary in the radar, four-cities test, click-through with all 4 cities (bugs only), v5.0 result + v6.0 candidate list (see "v5.0 tasks"); the weekend review itself stays with the weekend review task | Opus | **done 29 Dec 2026 (5.0.0)**: radar city table, four-cities test, click-through with 4 cities (no bugs found; V3-b not needed, the "none yet" line exists), v5.0 result + v6.0 candidates under Major goals; nothing moved |
 | **v5.1** | Cities 6: Poznań part 1 (first step toward v6.0; planned 30 Dec 2026, 21:50, before the weekend review sets v6.0 goals) | Poznań switched on; 12–15 public offers (UAM, PP, UMP, UEP, UPP) for the cards kids pick most; "Poznań" chip with the Ratusz drawing (see "v5.1 tasks") | Opus + web-fetch helpers (Sonnet only for the ua batch if needed) | **done 30 Dec 2026 (5.1.0)**: Poznań on, 11 public offers on 11 cards (UAM 4, PP 1, UMP 5, UEP 1), 8 campuses, 20 sources; Poznań chip on `dlugosc`; moved: UAM Pedagogika/Historia sztuki, PP Architektura/Logistyka/Inż. biomedyczna, UPP (see "v5.1 tasks") |
+| **v5.2** | Cities 7: Warszawa part 3 (planned 31 Dec 2026, 21:50; Warszawa is live, Szymon 30 Dec: only Kraków and Warszawa for users) | 10–12 public offers for Warszawa cards with no offer yet (ukraina, nauka, atom, dane-medyczne, handel, sport, turystyka, logistyka, cyber, sluzby) from UW, AWF, PW, SGH, WUM; UW 2027/28 rules (resolution 278) for the 11 UW `check` offers (see "v5.2 tasks") | Opus + web-fetch helpers (Sonnet only for the ua batch if needed) | planned |
 | v6.0 (later) | Poznań, Graphics 2, private Warszawa/Wrocław, München round 2 (only with Szymon's yes); from v4.21: Wrocław train time, usual time for Warszawa, other operators for Katowice, S3 times from 17 Feb 2027 | see "v5.0 main improvements: weekend review 19 Dec 2026" | — | later |
 | parked (was v4.12, v4.11, v4.10, v4.9, v4.8, v4.7, v4.6, v4.5, v4.3) | Major, part 4: UJ thresholds (5) | UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable. Needs the official UJ results saved in `kompas/tools/` | Opus + Sonnet | split from v4.1 on 6 Dec 2026; renumbered v4.2 → v4.3 the same night (Plan B) (UJ pages do not open for the night runs); renumbered v4.11 → v4.12 on 18 Dec 2026; **parked 18 Dec 2026** (Szymon: cities, usability, graphics first): slotted next only when the UJ results are in `kompas/tools/` |
 
@@ -4429,6 +4435,7 @@ Poznań, Graphics 2 and München round 2 move to v6.0; travel times from Kraków
 | v4.21 | Travel from Kraków | Per city a "z Krakowa: pociągiem ok. X min" line (Katowice, Warszawa, Wrocław; from official timetables, computed offline, no new network call); softer Katowice line: done early in v4.15 (U5); v4.21 adds the minutes | Opus; **done 28 Dec 2026 (4.21.0)**: train times from Kraków for Katowice i okolice (Koleje Śląskie S3: usually about 1 h 15 min, fastest 1 h) and Warszawa (PKP PLK: fastest 2 h 15 min); shown on city headings, compare, story city cards, the file (once per city) and under the city chips; Wrocław moved to v6.0 (no official time could be read) |
 | v5.0 | Review | "Four cities you can compare" checked: card coverage per city, private flag test, weekend review with Szymon | Opus; **done 29 Dec 2026 (5.0.0)**: radar city table, four-cities test, click-through with 4 cities (no bugs found; V3-b not needed, the "none yet" line exists), v5.0 result + v6.0 candidates under Major goals; nothing moved |
 | v5.1 | Cities 6: Poznań part 1 | Poznań switched on; 12–15 public offers (UAM, PP, UMP, UEP, UPP); rest of Poznań in a later city release | Opus + web-fetch helpers; **done 30 Dec 2026 (5.1.0)**: Poznań on, 11 public offers on 11 cards (UAM 4, PP 1, UMP 5, UEP 1); rest of Poznań moved to v6.0 |
+| v5.2 | Cities 7: Warszawa part 3 | 10–12 public offers for empty Warszawa cards + UW 2027/28 rules for the 11 UW `check` offers; built live (Warszawa is on) | Opus + web-fetch helpers; planned 31 Dec 2026 |
 | v6.0 (later) | Poznań, Graphics 2, private Warszawa/Wrocław, München round 2 (only with Szymon's yes); from v4.21: Wrocław train time, usual time for Warszawa, other operators for Katowice, S3 times from 17 Feb 2027 | see "v5.0 main improvements: weekend review 19 Dec 2026" | — |
 
 #### v4.11 tasks (Cities 1: foundation + Katowice part 1; planned 18 Dec 2026, 22:15; Katowice instead of Warszawa at 22:10)
@@ -5669,3 +5676,81 @@ one by one later. `config.cities[].live` (Warszawa `true`; Katowice i okolice, W
 change (the Katowice, Wrocław and Poznań chips gone from `dlugosc`), then `--update`. Browser at 375/1280 px, three looks, pl/ua/en: only the Warszawa chip,
 no hidden city files fetched, no hidden city on any screen; `?cities=all` shows all 5. **Rule for city nights from now on:** build a city with `"live": false`,
 check it with `?cities=all`, and switch it on only with Szymon's yes.
+
+#### v5.2 tasks (Cities 7: Warszawa part 3; planned 31 Dec 2026, 21:50)
+
+**Planner notes.** `appVersion` 5.1.1 is pushed and the release table had no planned row after v5.1. Since fix 5.1.1 (Szymon, 30 Dec) only **Kraków and Warszawa**
+are live; Katowice i okolice, Wrocław and Poznań are hidden (`"live": false`, preview `?cities=all`). The rhythm after the v5.0 review is city, city, usability, so v5.2 is
+a city night. **Warszawa part 3** is the city night that kids can actually see: Warszawa has nothing for 16 of 42 cards (radar). Poznań part 2 would stay hidden.
+Graphics 2 still waits (no R04 pictures in `studia/art/`), UJ results are not in `kompas/tools/` (UJ thresholds parked), München round 2 still waits for his yes,
+private Warszawa still needs his yes. No mail about Kompas in the last 2 days, no spec-doc comments.
+**Tests at plan time (1006a66):** `snapshot.mjs` (30 kids unchanged), `syntax.mjs` (13 scripts, 55 data files; only `awf-wf`, `zse1-administracja` without url),
+`run.mjs` (incl. "four cities" and "city switch"), `liceum.mjs`, `ui_text.py` (60 screens unchanged) all pass. Radar: Kraków 154, Katowice i okolice 33, Warszawa 25
+(12 `check`: 11 UW + SGGW), Wrocław 11, Poznań 11.
+**Public universities only.** No scoring change (rule 4), no new network call (same static `warszawa/` files), no new UI key expected. Warszawa is already live,
+so the new offers show for users tonight (the "build hidden" rule of 5.1.1 is for new cities).
+
+**Empty Warszawa cards and the target offer for each** (Kraków twin in brackets, copy its `cards` and shape):
+`ukraina` → UW **Ukrainistyka** (moved from v4.18; twin `uj-filologia-ukrainska…`); `nauka` → UW **Fizyka** (twin UJ Fizyka); `atom` → UW **Energetyka i chemia jądrowa**
+(twin AGH Energetyka / Fizyka techniczna); `dane-medyczne` → UW **Bioinformatyka i biologia systemów** (twin UJ Informatyka analityczna); `handel` → SGH **Zarządzanie**
+or UW **Zarządzanie** (twin UEK Marketing / Zarządzanie); `sport` → AWF **Wychowanie fizyczne**; `turystyka` → AWF **Turystyka i rekreacja**; `logistyka` → PW **Transport**
+(Wydział Transportu; twin PK Transport i logistyka; moved from v4.18 because the faculty address was not read); `cyber` → PW **Cyberbezpieczeństwo** (EiTI); `sluzby` → WUM
+**Ratownictwo medyczne** (twin UJ CM Ratownictwo medyczne). Only if time is left: `mowa` (UW or APS Logopedia, only if a first-cycle or long-cycle full-time course exists),
+`obronnosc` (WAT civil studies), `projektowanie` (ASP Warszawa Architektura wnętrz, exam note). `morze`, `media-cyfrowe`, `sztuka-scena` not tonight.
+
+**Lead pages from tonight's web search (the coder opens each page again before writing a fact; use only to find pages):**
+- UW 2027/28: `rekrutacja.uw.edu.pl/akty-prawne/akty-prawne-2027-2028/` and annex 1 to Senate resolution 278 `monitor.uw.edu.pl/Lists/Uchway/Attachments/7830/Za%C5%82%C4%85cznik%20nr%201.pdf`
+  (check it is the 2027/28 rule and has a row per course); course pages on `irk.uw.edu.pl`.
+- AWF Warszawa (prefix `awfw-`, so it does not clash with Kraków `awf-wf`): 2027/28 rule `www.awf.edu.pl/__data/assets/pdf_file/0004/71455/U_8_zasady-i-tryb-przyjec-2728.pdf`,
+  `www.awf.edu.pl/kandydat/Studia-I-stopnia-i-jednolite-magisterskie/Rekrutacja`, `www.awf.edu.pl/wtir/rekrutacja/oferta-edukacyjna/studia-i-stopnia`. Fitness tests: put them in the note, as for AKF Kraków.
+- PW Transport: `www.pw.edu.pl/studia/studia-i-stopnia/transport`, `www.wt.pw.edu.pl/Kandydaci/Studia-I-stopnia`, `www.wt.pw.edu.pl/Kandydaci/Rekrutacja` (the found rule PDF is 2025/26: only use a 2027/28 rule; else `check`).
+  PW Cyberbezpieczeństwo: find the course page under `www.pw.edu.pl/studia/studia-i-stopnia/`; PW rules as for `pw-automatyka` (same source if it is the 2027/28 one).
+- WUM Ratownictwo medyczne: `rekrutacja-info.wum.edu.pl/uchwala-rekrutacyjna-2027-2028-0`, `www.wum.edu.pl/kierunek/kierunek-ratownictwo-medyczne`
+  (reuse the WUM rule source of `wum-lekarski` if it is the same resolution).
+- SGH Zarządzanie: same SGH rule source as `sgh-finanse-i-rachunkowosc` if it lists Zarządzanie; campus as that offer if the page gives the same address.
+
+**Size: about 1–1.5 h, light on usage.** Order: **G0 → R1 + R2 + R3 (at the same time) → U278 → RC → W2 → SR**.
+Target: **10–12 new public offers** (ceiling 14). If usage gets tight: stop at 8 with at least one offer each from UW, AWF, PW and WUM. Never ship half an offer.
+**U278 is a must this time, but no half change:** if annex 1 does not give a row for an offer, that offer stays `check`.
+
+**How to read pages (same as v4.19 and v5.1, it worked).** The **coder** runs web searches limited to the official domains (`uw.edu.pl`, `irk.uw.edu.pl`, `rekrutacja.uw.edu.pl`,
+`monitor.uw.edu.pl`, `awf.edu.pl`, `pw.edu.pl`, `wt.pw.edu.pl`, `elka.pw.edu.pl`, `sgh.waw.pl`, `wum.edu.pl`, `rekrutacja-info.wum.edu.pl`) and gives the found addresses to **web-fetch** helpers
+(4–6 pages each, several at the same time); ask each helper for the exact subjects, weights, semesters, year and address, with the URL each came from. A PDF the helper saves:
+read it from the file the harness note names. If a page is refused: do not go around the block, take another official page of the same university or skip the offer.
+
+**Rules for every offer (same as v4.18).** Copy the shape of `uw-historia` / `pw-automatyka` / `wum-fizjoterapia`. Full-time (stacjonarne) first-cycle or long-cycle courses in Warszawa only
+(no branches: AWF Biała Podlaska, PW Płock). Per offer: `name`, `institution` (official Polish name), `kind`, `level`, `durationYears`, `campus`, `cards`, `requires` (from the **2027/28**
+rules; only 2026/27 out → `status: "check"` + `statusNote`), `next` (a page fact), `url` (official course or recruitment page), `sourceId` (+ `requiresSourceId` for a rule document),
+`asOf` 2026-12. Semesters → years (6 = 3, 7 = 3.5, 8 = 4, 10 = 5, 12 = 6). Subject lists use only the app's subject names (others stay in the note). New campuses in
+`warszawa/campuses.json` as the existing ones (official `address`). No address on an official page = no offer. Reuse one campus when the address is the same (UW Pasteur campus, PW Koszykowa/Nowowiejska …).
+
+- [ ] **G0 (coder, 2 min).** `git pull --rebase`. Check Gmail ("Kompas", last day) and spec-doc comments; if Szymon wrote about this plan, follow him
+  (if he asks for Poznań part 2 instead: build it hidden, `"live"` stays `false`, check with `?cities=all`, with the v6.0 Poznań list; say so).
+- [ ] **R1 (coder + web-fetch helpers, 25 min) UW: 4–5 offers** from annex 1 of resolution 278: Ukrainistyka (`ukraina`), Fizyka (`nauka`), Energetyka i chemia jądrowa (`atom`),
+  Bioinformatyka i biologia systemów (`dane-medyczne`), Zarządzanie (`handel`) if SGH Zarządzanie is not read in R3. Campus = the faculty address on the faculty page.
+- [ ] **R2 (same way, at the same time, 20 min) AWF + PW: 4 offers.** AWF Wychowanie fizyczne (`sport`) and Turystyka i rekreacja (`turystyka`) from rule U_8 2027/28 (campus
+  ul. Marymoncka 34 only if an AWF page says it); PW Transport (`logistyka`) and Cyberbezpieczeństwo (`cyber`), semesters from the course page.
+- [ ] **R3 (same way, at the same time, 15 min) WUM + SGH: 2 offers.** WUM Ratownictwo medyczne (`sluzby`, 3 years) from the 2027/28 rule; SGH Zarządzanie (`handel`).
+- [ ] **U278 (Opus, 15 min) UW 2027/28 rules for the 11 UW `check` offers** (`uw-historia-sztuki`, `uw-psychologia`, `uw-stosunki-miedzynarodowe`, `uw-prawo`, `uw-informatyka`,
+  `uw-dziennikarstwo`, `uw-pedagogika`, `uw-socjologia`, `uw-historia`, `uw-geografia`, `uw-filologia-angielska`). For each offer whose row in annex 1 reads clearly: set `requires`
+  from it, `status: "sourced"`, drop `statusNote` (and its ua line), `requiresSourceId` = the new source. A row that changes subjects: say which in the commit message.
+  Note: a changed `requires` changes the subject check only for kids who pick Warszawa; no test kid does, so the snapshot stays unchanged.
+- [ ] **RC (Opus, 10 min) Check and write.** Open 4 facts at random against their page (at least 1 UW rule row, 1 AWF subject or fitness test, 1 PW semester count, 1 campus address).
+  Drop any offer whose page does not say what the JSON says. Write `warszawa/offers.json`, `warszawa/campuses.json`, `sources.json`, and the `put(...)` lines in
+  `tools/coverage_radar.py` (same field as the Kraków twin). Check: `syntax.mjs`, `run.mjs` (42 of 42, same top lists; "cities: N offers in Warszawa, on M cards"; "four cities"
+  and "city switch" blocks pass), radar. Commit "Kompas Studia v5.2 W1: Warszawa offers (N) + UW 2027/28 rules".
+- [ ] **W2 (Opus, 10 min, or one short Sonnet batch) ua lines** in `studia/i18n/ua/offers.json` for every new offer (`name`, `requires.note`, `next`, `statusNote` if set), and remove the ua
+  `statusNote` of offers that became `sourced`. Reuse the Ukrainian names of the same Kraków courses; university names stay Polish. Mechanical, only because `syntax.mjs` requires it.
+- [ ] **SR (Opus, 15 min) Review and release 5.2.0.** All tests: `syntax`, `run`, `liceum`, `liceum_ui.py`, `snapshot` (**unchanged**: no test kid picks a city),
+  `i18n_leaks.py`, `i18n_export.mjs`, `parent_print.py`, radar (Kraków 154, Katowice 33, Wrocław 11, Poznań 11 unchanged; Warszawa grows, `check` goes down).
+  **`ui_text.py`: expected unchanged** (no new key, no test kid picks Warszawa); if it shows a diff, look at it: only Warszawa offer lines may change, else find the bug.
+  Headless browser at 375 and 1280 px, calm + one skin, pl and ua: persona A + Warszawa: new offers in the "W mieście: Warszawa" groups, story card count, campus lines, official links,
+  "Pokaż miasto: Warszawa" filter, star one new offer → compare "Miasto" row; hidden cities still hidden without `?cities=all`; no page wider than the screen, no console errors
+  (blocked visit counter is fine). Version 5.2.0 in the four places (`appVersion`, two in `index.html`, line 1 of `app.js`; search "5.1.1" in `kompas/studia`), `dataVersion` today.
+  Spec doc "Tab 1": short "Kompas Studia v5.2.0" section. Tick, set the release table row v5.2 (both tables), push (`git pull --rebase` first). Write moved offers into the notes
+  and the v6.0 candidate list.
+
+**Open for Szymon (the coder takes the safest reading if no answer by 22:45):**
+(1) Tonight Warszawa part 3 (the live city), or Poznań part 2 built hidden? Safest: **Warszawa** (kids see it today).
+(2) The new Warszawa offers go live tonight (Warszawa is already on)? Safest: **yes** (same as v4.16 and v4.18).
+(3) Public universities only, no private Warszawa? Safest: **yes** (private Warszawa still needs his yes).
