@@ -1,4 +1,4 @@
-// Kompas Studia v5.1.1. Screens, navigation, results, export.
+// Kompas Studia v5.2.0. Screens, navigation, results, export.
 import { scoreAll, offerRegion, cityName, studyCities, isHomeOffer, provenStrengths, pathSteps, planFocus, planItems, WHERE, isWhere, proofText, declarationHelp, compareIds, subjectFit, ukraineInResults, estimatePoints, pointOffers, pointSubjects, offerCountry } from '../core/scoring.js';
 import { buildMarkdown, fileName, parseSaved, payLabel, needText, fromHomeText, hm } from '../core/export.js';
 import { icon, scenArt, FORCE_ICON } from './icons.js';

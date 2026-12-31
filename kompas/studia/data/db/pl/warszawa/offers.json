@@ -13,9 +13,9 @@
   "requires": {
    "note": "polski, matematyka, język obcy i jeden przedmiot rozszerzony z listy UW (m.in. historia sztuki); ten ostatni liczy się najwięcej (45%)"
   },
-  "status": "check",
-  "statusNote": "przedmioty ze strony IRK na rok 2026/27; zasady 2027/28 (uchwała Senatu UW nr 278) jeszcze nie sprawdzone",
+  "status": "sourced",
   "sourceId": "uw-hs-2026",
+  "requiresSourceId": "uw-uchwala-278-zal1",
   "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-HS/",
   "next": "praca m.in. w muzeach, np. w Muzeum Narodowym w Warszawie"
  },
@@ -42,14 +42,16 @@
     "geografia",
     "historia",
     "informatyka",
-    "WOS"
+    "WOS",
+    "angielski",
+    "niemiecki"
    ],
    "count": 1,
-   "note": "polski, matematyka, język obcy i jeden przedmiot rozszerzony: biologia, chemia, filozofia, fizyka, geografia, historia, informatyka albo WOS"
+   "note": "polski, matematyka, język obcy i jeden przedmiot rozszerzony (każdy po 25%): biologia, chemia, filozofia, fizyka, geografia, historia, informatyka, WOS albo drugi język obcy"
   },
-  "status": "check",
-  "statusNote": "przedmioty ze strony IRK na rok 2026/27; zasady 2027/28 (uchwała Senatu UW nr 278) jeszcze nie sprawdzone",
+  "status": "sourced",
   "sourceId": "uw-psych-2026",
+  "requiresSourceId": "uw-uchwala-278-zal1",
   "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/SJ-PS/",
   "next": "praca psychologa w sektorze publicznym albo prywatnym"
  },
@@ -67,9 +69,9 @@
   "requires": {
    "note": "polski, matematyka, język obcy i jeden przedmiot rozszerzony z listy UW; ten ostatni liczy się najwięcej (35%)"
   },
-  "status": "check",
-  "statusNote": "przedmioty ze strony IRK na rok 2026/27; zasady 2027/28 (uchwała Senatu UW nr 278) jeszcze nie sprawdzone",
+  "status": "sourced",
   "sourceId": "uw-sm-2026",
+  "requiresSourceId": "uw-uchwala-278-zal1",
   "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-SM/",
   "next": "praca analityka albo specjalisty w administracji państwowej i samorządowej"
  },
@@ -99,11 +101,11 @@
     "WOS"
    ],
    "count": 2,
-   "note": "polski, matematyka, język obcy i dwa różne przedmioty rozszerzone, np. historia, WOS, geografia, biologia, filozofia albo łacina"
+   "note": "polski, matematyka, język obcy i dwa różne przedmioty rozszerzone (po 30%), np. historia, WOS, geografia, biologia, filozofia albo łacina; jednym z nich może być drugi język obcy"
   },
-  "status": "check",
-  "statusNote": "przedmioty ze strony IRK na rok 2026/27; zasady 2027/28 (uchwała Senatu UW nr 278) jeszcze nie sprawdzone",
+  "status": "sourced",
   "sourceId": "uw-prawo-2026",
+  "requiresSourceId": "uw-uchwala-278-zal1",
   "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/SJ-PR/",
   "next": "po studiach egzamin na aplikację prawniczą (np. adwokat, radca prawny)"
  },
@@ -129,9 +131,9 @@
    "count": 1,
    "note": "matematyka rozszerzona obowiązkowo; najwięcej (50%) liczy się matematyka albo informatyka rozszerzona; do tego polski, język obcy i jeden przedmiot do wyboru"
   },
-  "status": "check",
-  "statusNote": "przedmioty ze strony IRK na rok 2026/27; zasady 2027/28 (uchwała Senatu UW nr 278) jeszcze nie sprawdzone",
+  "status": "sourced",
   "sourceId": "uw-inf-2026",
+  "requiresSourceId": "uw-uchwala-278-zal1",
   "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-INF/",
   "next": "praca programisty, a z czasem analityka i projektanta systemów komputerowych"
  },
@@ -159,9 +161,9 @@
    "count": 1,
    "note": "polski (liczy się najwięcej), matematyka, język obcy i jeden przedmiot rozszerzony: historia, WOS, geografia, informatyka albo filozofia"
   },
-  "status": "check",
-  "statusNote": "przedmioty ze strony IRK na rok 2026/27; zasady 2027/28 (uchwała Senatu UW nr 278) jeszcze nie sprawdzone",
+  "status": "sourced",
   "sourceId": "uw-dz-2026",
+  "requiresSourceId": "uw-uchwala-278-zal1",
   "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-DM/",
   "next": "praca w mediach tradycyjnych i cyfrowych"
  },
@@ -361,9 +363,9 @@
    "count": 1,
    "note": "polski (liczy się najbardziej), matematyka, język obcy i jeden przedmiot rozszerzony z długiej listy (m.in. biologia, geografia, historia, WOS, język obcy, polski, matematyka)"
   },
-  "status": "check",
-  "statusNote": "przedmioty ze strony IRK na rok 2026/27; zasady 2027/28 (uchwała Senatu UW nr 278) jeszcze nie sprawdzone",
+  "status": "sourced",
   "sourceId": "uw-ped-2026",
+  "requiresSourceId": "uw-uchwala-278-zal1",
   "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-PE-POWS/",
   "next": "praca w pomocy społecznej, w placówkach opiekuńczo-wychowawczych (np. jako wychowawca) albo w administracji; pedagog szkolny po studiach II stopnia"
  },
@@ -396,9 +398,9 @@
    "count": 1,
    "note": "polski, matematyka, język obcy i jeden przedmiot rozszerzony (np. biologia, geografia, historia, informatyka, WOS albo filozofia); potem test kompetencyjny UW (40% wyniku)"
   },
-  "status": "check",
-  "statusNote": "przedmioty ze strony IRK na rok 2026/27; zasady 2027/28 (uchwała Senatu UW nr 278) jeszcze nie sprawdzone",
+  "status": "sourced",
   "sourceId": "uw-soc-2026",
+  "requiresSourceId": "uw-uchwala-278-zal1",
   "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-SC/",
   "next": "przygotowanie do pracy socjologa"
  },
@@ -425,9 +427,9 @@
    "count": 1,
    "note": "polski, matematyka, język obcy i jeden przedmiot rozszerzony, który liczy się najbardziej (60%): historia, historia sztuki, historia muzyki, łacina albo greka"
   },
-  "status": "check",
-  "statusNote": "przedmioty ze strony IRK na rok 2026/27; zasady 2027/28 (uchwała Senatu UW nr 278) jeszcze nie sprawdzone",
+  "status": "sourced",
   "sourceId": "uw-hi-2026",
+  "requiresSourceId": "uw-uchwala-278-zal1",
   "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-HI/",
   "next": "praca w edukacji i popularyzacji historii, w mediach, wydawnictwach albo w administracji"
  },
@@ -452,9 +454,9 @@
    ],
    "note": "polski, matematyka, język obcy, geografia rozszerzona (liczy się najbardziej, 40%) i jeden przedmiot dodatkowy (np. biologia, historia, informatyka, WOS)"
   },
-  "status": "check",
-  "statusNote": "przedmioty ze strony IRK na rok 2026/27; zasady 2027/28 (uchwała Senatu UW nr 278) jeszcze nie sprawdzone",
+  "status": "sourced",
   "sourceId": "uw-gf-2026",
+  "requiresSourceId": "uw-uchwala-278-zal1",
   "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-GF/",
   "next": "praca w planowaniu przestrzennym, monitoringu środowiska, administracji albo firmach doradczych"
  },
@@ -479,9 +481,9 @@
    ],
    "note": "angielski rozszerzony (liczy się najbardziej, 70%), polski i matematyka; UW chce potwierdzenia angielskiego co najmniej na poziomie B2; zajęcia po angielsku"
   },
-  "status": "check",
-  "statusNote": "przedmioty ze strony IRK na rok 2026/27; zasady 2027/28 (uchwała Senatu UW nr 278) jeszcze nie sprawdzone",
+  "status": "sourced",
   "sourceId": "uw-fla-2026",
+  "requiresSourceId": "uw-uchwala-278-zal1",
   "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-FLAJLK/",
   "next": "po 2. semestrze wybierasz ścieżkę: językoznawstwo albo literatura i kultura"
  },
@@ -710,5 +712,239 @@
   "requiresSourceId": "sggw-zasady-2027",
   "url": "https://sylabus.sggw.edu.pl/pl/1/22/3/7/40/2/41",
   "next": "praca w lecznicach weterynaryjnych, Inspekcji Weterynaryjnej, stacjach sanitarno-epidemiologicznych albo laboratoriach"
+ },
+ {
+  "id": "uw-fizyka",
+  "name": "Fizyka",
+  "institution": "Uniwersytet Warszawski",
+  "kind": "programme",
+  "level": "studia I stopnia",
+  "durationYears": 3,
+  "campus": "uw-wf",
+  "cards": [
+   "nauka"
+  ],
+  "requires": {
+   "extended": [
+    "matematyka"
+   ],
+   "countFrom": [
+    "matematyka",
+    "fizyka",
+    "informatyka",
+    "chemia"
+   ],
+   "count": 1,
+   "note": "matematyka rozszerzona (45%) i jeden przedmiot rozszerzony (40%): matematyka, fizyka, informatyka albo chemia; do tego polski i język obcy (po 5%); fizyka rozszerzona daje jeszcze 5%"
+  },
+  "status": "sourced",
+  "sourceId": "uw-fz-2026",
+  "requiresSourceId": "uw-uchwala-278-zal1",
+  "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-FZ/",
+  "next": "praca w instytutach naukowych i szkołach, w firmach IT i AI, w przemyśle, bankach albo centrach medycznych"
+ },
+ {
+  "id": "uw-energetyka-jadrowa",
+  "name": "Energetyka jądrowa",
+  "institution": "Uniwersytet Warszawski",
+  "kind": "programme",
+  "level": "inżynierskie",
+  "durationYears": 3.5,
+  "campus": "uw-wf",
+  "cards": [
+   "atom",
+   "energetyka"
+  ],
+  "requires": {
+   "extended": [
+    "matematyka"
+   ],
+   "countFrom": [
+    "matematyka",
+    "fizyka",
+    "informatyka",
+    "chemia"
+   ],
+   "count": 1,
+   "note": "jak na fizyce UW: matematyka rozszerzona (45%) i jeden przedmiot rozszerzony (40%): matematyka, fizyka, informatyka albo chemia; do tego polski i język obcy (po 5%); fizyka rozszerzona daje jeszcze 5%"
+  },
+  "status": "sourced",
+  "sourceId": "uw-ej-2026",
+  "requiresSourceId": "uw-uchwala-278-zal1",
+  "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-EJ/",
+  "next": "praca w sektorze jądrowym, który powstaje w Polsce; studia z Wydziałem Chemii UW"
+ },
+ {
+  "id": "uw-bioinformatyka",
+  "name": "Bioinformatyka i biologia systemów",
+  "institution": "Uniwersytet Warszawski",
+  "kind": "programme",
+  "level": "licencjat",
+  "durationYears": 3,
+  "campus": "uw-ochota-mim",
+  "cards": [
+   "dane-medyczne",
+   "software"
+  ],
+  "requires": {
+   "must": [
+    "polski",
+    "matematyka"
+   ],
+   "countFrom": [
+    "biologia",
+    "chemia",
+    "fizyka",
+    "informatyka",
+    "matematyka"
+   ],
+   "count": 1,
+   "note": "polski, matematyka, język obcy i jeden przedmiot rozszerzony (35%): biologia, chemia, fizyka, informatyka albo matematyka; matematyka albo informatyka rozszerzona daje jeszcze 35%"
+  },
+  "status": "sourced",
+  "sourceId": "uw-bioinf-2026",
+  "requiresSourceId": "uw-uchwala-278-zal1",
+  "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-BIOINF/",
+  "next": "praca specjalisty od metod bioinformatycznych, analityka danych (data scientist) albo programisty"
+ },
+ {
+  "id": "uw-ukrainistyka",
+  "name": "Ukrainistyka z językiem angielskim",
+  "institution": "Uniwersytet Warszawski",
+  "kind": "programme",
+  "level": "studia I stopnia",
+  "durationYears": 3,
+  "campus": "uw-ukrainistyka",
+  "cards": [
+   "ukraina",
+   "jezyki"
+  ],
+  "requires": {
+   "must": [
+    "polski",
+    "matematyka"
+   ],
+   "note": "polski (35%), matematyka (15%), język obcy rozszerzony (35%; może być np. ukraiński albo angielski) i jeden przedmiot dodatkowy (15%), np. historia, geografia, WOS albo drugi język obcy"
+  },
+  "status": "sourced",
+  "sourceId": "uw-ura-2026",
+  "requiresSourceId": "uw-uchwala-278-zal1",
+  "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-URA/",
+  "next": "praca w instytucjach kultury i we współpracy z Ukrainą albo dalsza nauka na studiach II stopnia"
+ },
+ {
+  "id": "uw-zarzadzanie",
+  "name": "Zarządzanie",
+  "institution": "Uniwersytet Warszawski",
+  "kind": "programme",
+  "level": "studia I stopnia",
+  "durationYears": 3,
+  "campus": "uw-wz",
+  "cards": [
+   "handel"
+  ],
+  "requires": {
+   "must": [
+    "polski",
+    "matematyka"
+   ],
+   "note": "polski (10%), matematyka (liczy się najwięcej, 40%), język obcy (30%) i jeden przedmiot rozszerzony (20%) z długiej listy, np. matematyka, geografia, historia, WOS, informatyka, język obcy albo polski"
+  },
+  "status": "sourced",
+  "sourceId": "uw-za-2026",
+  "requiresSourceId": "uw-uchwala-278-zal1",
+  "url": "https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-ZA/",
+  "next": "praca w firmach, w administracji państwowej i samorządowej albo w organizacjach non-profit"
+ },
+ {
+  "id": "wum-ratownictwo",
+  "name": "Ratownictwo medyczne",
+  "institution": "Warszawski Uniwersytet Medyczny",
+  "kind": "programme",
+  "level": "studia I stopnia",
+  "durationYears": 3,
+  "campus": "wum-wnoz",
+  "cards": [
+   "sluzby",
+   "medycyna"
+  ],
+  "requires": {
+   "countFrom": [
+    "biologia",
+    "chemia",
+    "fizyka",
+    "WOS"
+   ],
+   "count": 1,
+   "note": "język obcy i jeden przedmiot rozszerzony: biologia, chemia albo fizyka (mnożnik 1,4) albo WOS; zajęcia także w szpitalach klinicznych"
+  },
+  "status": "sourced",
+  "sourceId": "wum-ratownictwo-strona",
+  "requiresSourceId": "wum-uchwala-2027-ratownictwo",
+  "url": "https://www.wum.edu.pl/kierunek/kierunek-ratownictwo-medyczne",
+  "next": "praca w zespołach ratownictwa medycznego (karetka) i na szpitalnych oddziałach ratunkowych (SOR)"
+ },
+ {
+  "id": "pw-cyberbezpieczenstwo",
+  "name": "Cyberbezpieczeństwo",
+  "institution": "Politechnika Warszawska",
+  "kind": "programme",
+  "level": "inżynierskie",
+  "durationYears": 3.5,
+  "campus": "pw-eiti",
+  "cards": [
+   "cyber"
+  ],
+  "requires": {
+   "must": [
+    "matematyka"
+   ],
+   "countFrom": [
+    "matematyka",
+    "fizyka",
+    "informatyka",
+    "chemia",
+    "biologia"
+   ],
+   "count": 1,
+   "note": "matematyka, język obcy i jeden przedmiot do wyboru: matematyka, fizyka albo informatyka (liczą się najwięcej), chemia albo biologia"
+  },
+  "status": "sourced",
+  "sourceId": "pw-cyber-strona",
+  "requiresSourceId": "pw-zasady-2027",
+  "url": "https://www.pw.edu.pl/studia/studia-i-stopnia/cyberbezpieczenstwo",
+  "next": "praca w firmach teleinformatycznych, bankach i instytucjach finansowych albo w zespołach reagowania na ataki w sieci"
+ },
+ {
+  "id": "pw-transport",
+  "name": "Transport",
+  "institution": "Politechnika Warszawska",
+  "kind": "programme",
+  "level": "inżynierskie",
+  "durationYears": 3.5,
+  "campus": "pw-wt",
+  "cards": [
+   "logistyka"
+  ],
+  "requires": {
+   "must": [
+    "matematyka"
+   ],
+   "countFrom": [
+    "matematyka",
+    "fizyka",
+    "informatyka",
+    "chemia",
+    "biologia",
+    "geografia"
+   ],
+   "count": 1,
+   "note": "matematyka, język obcy i jeden przedmiot do wyboru: matematyka albo fizyka (liczą się najwięcej), informatyka, chemia, biologia albo geografia"
+  },
+  "status": "sourced",
+  "sourceId": "pw-transport-strona",
+  "requiresSourceId": "pw-zasady-2027",
+  "url": "https://www.pw.edu.pl/studia/studia-i-stopnia/transport",
+  "next": "praca w firmach transportu drogowego, kolejowego i lotniczego"
  }
 ]
