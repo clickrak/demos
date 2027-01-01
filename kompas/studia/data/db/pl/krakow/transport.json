@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-22",
+ "asOf": "2027-01-05",
  "source": "https://gtfs.ztp.krakow.pl/",
  "feeds": [
   "GTFS_KRK_T.zip",
@@ -64,8 +64,8 @@
     }
    ],
    "fromHub": {
-    "min": 14,
-    "median": 17,
+    "min": 16,
+    "median": 18,
     "via": [
      [
       "tram",
@@ -193,8 +193,8 @@
     ]
    },
    "fromRynek": {
-    "min": 16,
-    "median": 17,
+    "min": 22,
+    "median": 22,
     "via": [
      [
       "tram",
@@ -248,12 +248,12 @@
     }
    ],
    "fromHub": {
-    "min": 14,
+    "min": 17,
     "median": 19,
     "via": [
      [
       "tram",
-      "16"
+      "7"
      ],
      [
       "bus",
@@ -302,12 +302,12 @@
     }
    ],
    "fromHub": {
-    "min": 32,
-    "median": 35,
+    "min": 38,
+    "median": 38,
     "via": [
      [
       "tram",
-      "3"
+      "7"
      ],
      [
       "tram",
@@ -316,8 +316,8 @@
     ]
    },
    "fromRynek": {
-    "min": 31,
-    "median": 32,
+    "min": 35,
+    "median": 35,
     "via": [
      [
       "tram",
@@ -372,15 +372,15 @@
    ],
    "fromHub": {
     "min": 14,
-    "median": 17,
+    "median": 18,
     "via": [
      [
       "tram",
-      "3"
+      "7"
      ],
      [
-      "bus",
-      "502"
+      "tram",
+      "10"
      ]
     ]
    },
@@ -480,8 +480,7 @@
      "tram": [
       "3",
       "9",
-      "13",
-      "49"
+      "13"
      ],
      "bus": [
       "144",
@@ -494,7 +493,7 @@
     }
    ],
    "fromHub": {
-    "min": 32,
+    "min": 31,
     "median": 32,
     "via": [
      [
@@ -508,8 +507,8 @@
     ]
    },
    "fromRynek": {
-    "min": 36,
-    "median": 37,
+    "min": 38,
+    "median": 38,
     "via": [
      [
       "tram",
@@ -570,8 +569,8 @@
     }
    ],
    "fromHub": {
-    "min": 14,
-    "median": 17,
+    "min": 17,
+    "median": 18,
     "via": [
      [
       "bus",
@@ -580,16 +579,16 @@
     ]
    },
    "fromRynek": {
-    "min": 19,
-    "median": 20,
+    "min": 20,
+    "median": 21,
     "via": [
      [
       "tram",
-      "10"
+      "6"
      ],
      [
       "bus",
-      "194"
+      "310"
      ]
     ]
    }
@@ -619,9 +618,9 @@
       "105",
       "124",
       "130",
-      "132",
       "179",
-      "192"
+      "192",
+      "304"
      ]
     },
     {
@@ -633,7 +632,6 @@
      "bus": [
       "105",
       "130",
-      "132",
       "179",
       "304",
       "405"
@@ -649,12 +647,12 @@
     }
    ],
    "fromHub": {
-    "min": 3,
-    "median": 3,
+    "min": 4,
+    "median": 4,
     "via": [
      [
-      "tram",
-      "7"
+      "bus",
+      "179"
      ]
     ]
    },
@@ -718,8 +716,8 @@
     }
    ],
    "fromHub": {
-    "min": 18,
-    "median": 20,
+    "min": 23,
+    "median": 24,
     "via": [
      [
       "tram",
@@ -728,16 +726,12 @@
     ]
    },
    "fromRynek": {
-    "min": 31,
-    "median": 31,
+    "min": 33,
+    "median": 33,
     "via": [
      [
       "tram",
-      "12"
-     ],
-     [
-      "tram",
-      "15"
+      "10"
      ]
     ]
    }
@@ -784,8 +778,7 @@
       "14",
       "15",
       "16",
-      "17",
-      "49"
+      "17"
      ],
      "bus": [
       "124",
@@ -801,11 +794,11 @@
    },
    "fromRynek": {
     "min": 18,
-    "median": 22,
+    "median": 24,
     "via": [
      [
       "tram",
-      "12"
+      "14"
      ]
     ]
    }
@@ -850,18 +843,22 @@
     }
    ],
    "fromHub": {
-    "min": 16,
-    "median": 18,
+    "min": 22,
+    "median": 24,
     "via": [
      [
       "bus",
-      "714"
+      "179"
+     ],
+     [
+      "bus",
+      "704"
      ]
     ]
    },
    "fromRynek": {
-    "min": 23,
-    "median": 25,
+    "min": 24,
+    "median": 24,
     "via": [
      [
       "bus",
@@ -927,8 +924,8 @@
     }
    ],
    "fromHub": {
-    "min": 21,
-    "median": 23,
+    "min": 22,
+    "median": 25,
     "via": [
      [
       "tram",
@@ -937,8 +934,8 @@
     ]
    },
    "fromRynek": {
-    "min": 31,
-    "median": 33,
+    "min": 30,
+    "median": 30,
     "via": [
      [
       "tram",
@@ -993,7 +990,7 @@
    ],
    "fromHub": {
     "min": 16,
-    "median": 16,
+    "median": 17,
     "via": [
      [
       "bus",
@@ -1020,8 +1017,7 @@
      "m": 50,
      "tram": [
       "7",
-      "9",
-      "49"
+      "9"
      ],
      "bus": []
     },
@@ -1030,8 +1026,7 @@
      "m": 210,
      "tram": [
       "7",
-      "9",
-      "49"
+      "9"
      ],
      "bus": []
     },
@@ -1043,8 +1038,8 @@
     }
    ],
    "fromHub": {
-    "min": 9,
-    "median": 9,
+    "min": 7,
+    "median": 7,
     "via": [
      [
       "tram",
@@ -1053,8 +1048,8 @@
     ]
    },
    "fromRynek": {
-    "min": 21,
-    "median": 23,
+    "min": 24,
+    "median": 24,
     "via": [
      [
       "tram",
@@ -1096,8 +1091,8 @@
     }
    ],
    "fromHub": {
-    "min": 22,
-    "median": 27,
+    "min": 23,
+    "median": 23,
     "via": [
      [
       "tram",
@@ -1105,17 +1100,17 @@
      ],
      [
       "tram",
-      "17"
+      "2"
      ]
     ]
    },
    "fromRynek": {
-    "min": 20,
-    "median": 22,
+    "min": 23,
+    "median": 23,
     "via": [
      [
       "tram",
-      "78"
+      "6"
      ]
     ]
    }
@@ -1165,16 +1160,16 @@
     }
    ],
    "fromHub": {
-    "min": 15,
-    "median": 19,
+    "min": 16,
+    "median": 20,
     "via": [
      [
       "tram",
-      "3"
+      "7"
      ],
      [
-      "bus",
-      "502"
+      "tram",
+      "10"
      ]
     ]
    },
@@ -1230,26 +1225,30 @@
     }
    ],
    "fromHub": {
-    "min": 29,
+    "min": 32,
     "median": 33,
     "via": [
      [
       "tram",
-      "16"
+      "7"
      ],
      [
-      "tram",
-      "5"
+      "bus",
+      "502"
      ]
     ]
    },
    "fromRynek": {
-    "min": 40,
-    "median": 41,
+    "min": 42,
+    "median": 43,
     "via": [
      [
-      "bus",
-      "502"
+      "tram",
+      "1"
+     ],
+     [
+      "tram",
+      "21"
      ]
     ]
    }
@@ -1317,12 +1316,12 @@
     ]
    },
    "fromRynek": {
-    "min": 14,
+    "min": 15,
     "median": 15,
     "via": [
      [
       "tram",
-      "1"
+      "6"
      ]
     ]
    }
@@ -1376,16 +1375,16 @@
     }
    ],
    "fromHub": {
-    "min": 14,
-    "median": 18,
+    "min": 15,
+    "median": 19,
     "via": [
      [
       "tram",
-      "3"
+      "7"
      ],
      [
-      "tram",
-      "74"
+      "bus",
+      "502"
      ]
     ]
    },
@@ -1427,18 +1426,22 @@
     }
    ],
    "fromHub": {
-    "min": 16,
-    "median": 18,
+    "min": 22,
+    "median": 24,
     "via": [
      [
       "bus",
-      "714"
+      "179"
+     ],
+     [
+      "bus",
+      "704"
      ]
     ]
    },
    "fromRynek": {
-    "min": 23,
-    "median": 25,
+    "min": 24,
+    "median": 24,
     "via": [
      [
       "bus",
@@ -1482,7 +1485,7 @@
    ],
    "fromHub": {
     "min": 11,
-    "median": 11,
+    "median": 15,
     "via": [
      [
       "bus",
@@ -1492,7 +1495,7 @@
    },
    "fromRynek": {
     "min": 21,
-    "median": 25,
+    "median": 24,
     "via": [
      [
       "bus",
@@ -1550,7 +1553,7 @@
     }
    ],
    "fromHub": {
-    "min": 8,
+    "min": 9,
     "median": 10,
     "via": []
    },
@@ -1603,12 +1606,16 @@
     }
    ],
    "fromHub": {
-    "min": 12,
-    "median": 15,
+    "min": 14,
+    "median": 14,
     "via": [
      [
       "tram",
       "3"
+     ],
+     [
+      "tram",
+      "2"
      ]
     ]
    },
@@ -1663,16 +1670,12 @@
     }
    ],
    "fromHub": {
-    "min": 15,
-    "median": 19,
+    "min": 16,
+    "median": 20,
     "via": [
      [
       "tram",
       "3"
-     ],
-     [
-      "bus",
-      "502"
      ]
     ]
    },
@@ -1725,12 +1728,16 @@
     }
    ],
    "fromHub": {
-    "min": 10,
+    "min": 13,
     "median": 13,
     "via": [
      [
       "tram",
       "3"
+     ],
+     [
+      "tram",
+      "2"
      ]
     ]
    },
@@ -1785,16 +1792,12 @@
     }
    ],
    "fromHub": {
-    "min": 15,
-    "median": 19,
+    "min": 16,
+    "median": 20,
     "via": [
      [
       "tram",
       "3"
-     ],
-     [
-      "bus",
-      "502"
      ]
     ]
    },
@@ -1851,7 +1854,7 @@
     }
    ],
    "fromHub": {
-    "min": 8,
+    "min": 11,
     "median": 11,
     "via": []
    },
@@ -1906,16 +1909,16 @@
     }
    ],
    "fromHub": {
-    "min": 14,
-    "median": 18,
+    "min": 15,
+    "median": 19,
     "via": [
      [
       "tram",
-      "3"
+      "7"
      ],
      [
       "tram",
-      "74"
+      "10"
      ]
     ]
    },
@@ -1953,7 +1956,6 @@
      "bus": [
       "105",
       "130",
-      "132",
       "179",
       "304",
       "405"
@@ -2018,12 +2020,12 @@
     }
    ],
    "fromHub": {
-    "min": 31,
-    "median": 34,
+    "min": 37,
+    "median": 37,
     "via": [
      [
       "tram",
-      "3"
+      "7"
      ],
      [
       "tram",
@@ -2032,8 +2034,8 @@
     ]
    },
    "fromRynek": {
-    "min": 30,
-    "median": 31,
+    "min": 34,
+    "median": 34,
     "via": [
      [
       "tram",
@@ -2097,12 +2099,16 @@
     ]
    },
    "fromRynek": {
-    "min": 20,
-    "median": 21,
+    "min": 22,
+    "median": 22,
     "via": [
      [
       "tram",
-      "13"
+      "6"
+     ],
+     [
+      "bus",
+      "301"
      ]
     ]
    }
@@ -2147,12 +2153,12 @@
     }
    ],
    "fromHub": {
-    "min": 29,
-    "median": 36,
+    "min": 33,
+    "median": 38,
     "via": [
      [
-      "tram",
-      "16"
+      "bus",
+      "125"
      ],
      [
       "tram",
@@ -2161,12 +2167,12 @@
     ]
    },
    "fromRynek": {
-    "min": 41,
-    "median": 46,
+    "min": 43,
+    "median": 44,
     "via": [
      [
       "tram",
-      "74"
+      "10"
      ]
     ]
    }
