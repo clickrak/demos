@@ -1518,6 +1518,10 @@ calendar note for the 3 cities under "Moje uczelnie". V3-b skipped: the "no cour
 - **Weekend review 26 Dec 2026: PROPOSAL, NOT YET AGREED.** Sent to Szymon at review time (4.18.0); no answer yet. The 18/19 Dec goals stay
   active: planners keep the 19 Dec release order (next: v4.19 Wrocław, v4.20 choosing between cities, v4.21 travel from Kraków, then v5.0).
   Do not plan the proposed v4.22 or move items until Szymon answers. Details: "v5.0 main improvements: weekend review 26 Dec 2026".
+- **Planner 1 Jan 2027, evening:** 5.2.0 pushed. No mail about Kompas in the last 2 days, no spec-doc comments, no UJ results in `kompas/tools/`, no R04 pictures.
+  `ui_text.py` fails: the quarterly GTFS bot (c364917, 1 Jan) wrote Kraków travel data with the buses missing on 28 of 34 campuses (UKEN now "brak danych").
+  Rhythm city, city, usability → **v5.3 = Usability 3** (see "v5.3 tasks" at the end of Part 3): B0 good travel data back + a guard in `transport.py`, campus line once
+  per group, "Gdzie to jest" fold, `sily` fold, header hides on scroll on `wyniki` (only if time). Next: v5.4 city, unless the weekend review (2 Jan) sets v6.0 goals.
 - **Planner 31 Dec 2026, evening:** 5.1.1 pushed (city switch: only Kraków and Warszawa for users, Szymon 30 Dec). No mail about Kompas in the last 2 days, no spec-doc comments,
   no UJ results in `kompas/tools/` (UJ thresholds stay parked), no R04 pictures in `studia/art/` (Graphics 2 still waits). Rhythm after the v5.0 review is city, city, usability,
   so **v5.2 = Cities 7: Warszawa part 3** (see "v5.2 tasks" at the end of Part 3). Reason: after 5.1.1 only Warszawa is a city kids can see, and it has nothing for 16 of 42 cards;
@@ -1843,6 +1847,7 @@ fits the focus, take the first "next week" item that does.
 | v5.0 | Review: four cities you can compare | Coverage per city, private flag test, weekend review; **plan 29 Dec 2026**: city summary in the radar, four-cities test, click-through with all 4 cities (bugs only), v5.0 result + v6.0 candidate list (see "v5.0 tasks"); the weekend review itself stays with the weekend review task | Opus | **done 29 Dec 2026 (5.0.0)**: radar city table, four-cities test, click-through with 4 cities (no bugs found; V3-b not needed, the "none yet" line exists), v5.0 result + v6.0 candidates under Major goals; nothing moved |
 | **v5.1** | Cities 6: Poznań part 1 (first step toward v6.0; planned 30 Dec 2026, 21:50, before the weekend review sets v6.0 goals) | Poznań switched on; 12–15 public offers (UAM, PP, UMP, UEP, UPP) for the cards kids pick most; "Poznań" chip with the Ratusz drawing (see "v5.1 tasks") | Opus + web-fetch helpers (Sonnet only for the ua batch if needed) | **done 30 Dec 2026 (5.1.0)**: Poznań on, 11 public offers on 11 cards (UAM 4, PP 1, UMP 5, UEP 1), 8 campuses, 20 sources; Poznań chip on `dlugosc`; moved: UAM Pedagogika/Historia sztuki, PP Architektura/Logistyka/Inż. biomedyczna, UPP (see "v5.1 tasks") |
 | **v5.2** | Cities 7: Warszawa part 3 (planned 31 Dec 2026, 21:50; Warszawa is live, Szymon 30 Dec: only Kraków and Warszawa for users) | 10–12 public offers for Warszawa cards with no offer yet (ukraina, nauka, atom, dane-medyczne, handel, sport, turystyka, logistyka, cyber, sluzby) from UW, AWF, PW, SGH, WUM; UW 2027/28 rules (resolution 278) for the 11 UW `check` offers (see "v5.2 tasks") | Opus + web-fetch helpers (Sonnet only for the ua batch if needed) | **done 31 Dec 2026 (5.2.0)**: 8 new public Warszawa offers (UW 5, PW 2, WUM 1) on 8 empty cards (Warszawa 33 offers on 34 cards); 11 UW offers `check` → `sourced` from annex 1 to resolution 278; 4 campuses, 13 sources; moved: AWF (sport, turystyka), SGH Zarządzanie, UW annex changes of 25.11/9.12.2026 |
+| **v5.3** | Usability 3: broken Kraków travel data + shorter results on phones (planned 1 Jan 2027, 21:50) | Put back the 22 Dec `transport.json` (the 1 Jan bot lost buses on 28 of 34 campuses) + guard in `transport.py` + test; campus line once per group; "Gdzie to jest" first 4 places + fold; `sily` other areas as a fold; header hides on scroll on `wyniki` (only if time) (see "v5.3 tasks") | Opus | planned |
 | v6.0 (later) | Poznań, Graphics 2, private Warszawa/Wrocław, München round 2 (only with Szymon's yes); from v4.21: Wrocław train time, usual time for Warszawa, other operators for Katowice, S3 times from 17 Feb 2027 | see "v5.0 main improvements: weekend review 19 Dec 2026" | — | later |
 | parked (was v4.12, v4.11, v4.10, v4.9, v4.8, v4.7, v4.6, v4.5, v4.3) | Major, part 4: UJ thresholds (5) | UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable. Needs the official UJ results saved in `kompas/tools/` | Opus + Sonnet | split from v4.1 on 6 Dec 2026; renumbered v4.2 → v4.3 the same night (Plan B) (UJ pages do not open for the night runs); renumbered v4.11 → v4.12 on 18 Dec 2026; **parked 18 Dec 2026** (Szymon: cities, usability, graphics first): slotted next only when the UJ results are in `kompas/tools/` |
 
@@ -4436,6 +4441,7 @@ Poznań, Graphics 2 and München round 2 move to v6.0; travel times from Kraków
 | v5.0 | Review | "Four cities you can compare" checked: card coverage per city, private flag test, weekend review with Szymon | Opus; **done 29 Dec 2026 (5.0.0)**: radar city table, four-cities test, click-through with 4 cities (no bugs found; V3-b not needed, the "none yet" line exists), v5.0 result + v6.0 candidates under Major goals; nothing moved |
 | v5.1 | Cities 6: Poznań part 1 | Poznań switched on; 12–15 public offers (UAM, PP, UMP, UEP, UPP); rest of Poznań in a later city release | Opus + web-fetch helpers; **done 30 Dec 2026 (5.1.0)**: Poznań on, 11 public offers on 11 cards (UAM 4, PP 1, UMP 5, UEP 1); rest of Poznań moved to v6.0 |
 | v5.2 | Cities 7: Warszawa part 3 | 10–12 public offers for empty Warszawa cards + UW 2027/28 rules for the 11 UW `check` offers; built live (Warszawa is on) | Opus + web-fetch helpers; **done 31 Dec 2026 (5.2.0)**: 8 offers (UW 5, PW 2, WUM 1), 11 UW offers sourced; AWF and SGH moved |
+| v5.3 | Usability 3 | Kraków travel data fix (bot lost buses) + guard; shorter `wyniki` (campus line once per group, places fold) and `sily` (fold); header hides on scroll on `wyniki` if time | Opus; planned 1 Jan 2027 |
 | v6.0 (later) | Poznań, Graphics 2, private Warszawa/Wrocław, München round 2 (only with Szymon's yes); from v4.21: Wrocław train time, usual time for Warszawa, other operators for Katowice, S3 times from 17 Feb 2027 | see "v5.0 main improvements: weekend review 19 Dec 2026" | — |
 
 #### v4.11 tasks (Cities 1: foundation + Katowice part 1; planned 18 Dec 2026, 22:15; Katowice instead of Warszawa at 22:10)
@@ -5771,3 +5777,78 @@ rules; only 2026/27 out → `status: "check"` + `statusNote`), `next` (a page fa
 - **SR:** all tests pass (snapshot 30 kids and `ui_text.py` 60 screens unchanged), radar: Warszawa 33 offers, 34 cards, 1 `check`; others unchanged. Browser: persona A, O, U, AB
   with Warszawa at 375 and 1280 px, calm/neon/pop, pl and ua: new offers in "W mieście: Warszawa", campus lines, links; no page wider than the screen, no console errors.
 
+
+#### v5.3 tasks (Usability 3: broken Kraków travel data + shorter results on phones; planned 1 Jan 2027, 21:50)
+
+**Planner notes.** `appVersion` 5.2.0 is pushed, so v5.3 is next. Rhythm after v5.0 is city, city, usability (v5.1 Poznań, v5.2 Warszawa), so **v5.3 = Usability 3**.
+No mail about Kompas in the last 2 days, no comments in the spec doc (the 26 Dec proposal is still not answered). No UJ results in `kompas/tools/` (UJ thresholds stay
+parked), no R04 pictures in `studia/art/` (Graphics 2 still waits). City switch unchanged (Kraków + Warszawa live).
+**Tests at plan time (c364917):** `snapshot.mjs` (30 kids unchanged), `syntax.mjs` (13 scripts, 55 data files, url allow-list 2), `run.mjs`, `liceum.mjs` pass.
+Radar: Kraków 154, Katowice i okolice 33, Warszawa 33 (34 cards), Wrocław 11, Poznań 11. **`ui_text.py` FAILS on 9 screens** (`0|7|21` × `kompas`, `wyniki`, `rodzic`).
+
+**Why it fails (checked by the planner, full text diff old vs new `transport.json`).** The quarterly GTFS bot commit c364917 (1 Jan 2027, 06:07, `asOf` 2026-12-22 → 2027-01-05)
+wrote **broken data, not just newer times**: **28 of 34 Kraków campuses lost every bus line** (only trams left), UKEN (`uken`) and PK Architektura (`pk-wa`) lost both travel
+times (kids now read "linie: brak danych · czas dojazdu: brak danych"), and many times went up only because buses are missing (AGH from Rynek 19–24 → 32–37 min, UR 16 → 26 min).
+With the 22 Dec file put back, `ui_text.py` passes (60 screens unchanged). Most likely cause: the bus feed `GTFS_KRK_A.zip` has no (or almost no) active trips on the
+chosen service day Tuesday 5 Jan 2027 (new-year timetable change), and `tools/transport.py` does not check it. This is a real bug kids see tonight, so it goes first.
+
+**What the planner measured tonight (headless Chromium, 375 × 740 px, `?test`, file loaded through "Wczytaj plik"; persona A; persona A + Warszawa + private "tak";
+persona 7 + Warszawa; persona 21).** No page errors, page width 375 on every screen.
+1. **`wyniki` is ~20 phone screens** (persona A 14 900 px, with Warszawa 16 000 px). Biggest blocks: the first option card (open on load) 3 800 px, of it "W Krakowie"
+   1 160 px for 4 offers (~290 px per offer); **the same campus line repeats under every offer** (persona A: "UKEN, ul. Podchorążych 2 · …" three times in one group);
+   "Gdzie to jest" 2 090 px (10 places for A, 12 for 7, each with the long stops line).
+2. **On `wyniki` 152 px of the 740 px screen are always covered** (sticky header 101 px + sticky `rmenu` 52 px) = one fifth of the phone screen.
+3. **`sily` is 5 phone screens**; at the end one `.small` paragraph of 783 characters lists 30 more areas in bold with "·" (hard to read, nothing to tap).
+4. Checked and fine (no task): the "?" term buttons are 24 px but already have a 44 px tap area (`style.css` line 579); `refleksja` already has tap ideas (the text fields are optional);
+   the story `kompas` (~31 screens) is a scroll story with a tab bar (v4.20) — left in U-A.
+
+**Size: about 1.5 h, light on usage (no research helpers, no Sonnet call: ≤ 3 new keys, Opus writes pl/ua/en).** Order: **G0 → B0 → U1 → U2 → U3 → (U4 only if time) → SR**.
+All Opus (one session). If usage gets tight: ship B0 + U2 + U3, move U1/U4 to U-A, say so. Never ship half a task.
+**Polish app for the test kids: wanted changes only.** B0 brings back the 22 Dec travel lines (then `ui_text.py` is unchanged again). U1 changes `wyniki` and `kompas` (campus
+line once per group), U2 changes `wyniki` ("Gdzie to jest" fold), U3 changes `sily` (fold). So after U1–U3 **`ui_text.py --update` is allowed only for `0|7|21` × `wyniki`, `kompas`,
+`sily`**, and only after the coder reads the text diff (`/tmp/ui_texts_pl.json` before/after) and sees nothing else changed. **`snapshot.mjs` (the file) must stay unchanged**:
+do not touch `core/export.js`. No scoring change, no data change except B0, no new network call, no browser storage.
+**Shared styles:** if anything goes into `style.css` / `v11.css`, run `liceum.mjs` + `liceum_ui.py` (unchanged) and look at Liceum at 375 px.
+
+- [ ] **G0 (coder, 2 min).** `git pull --rebase`. Check Gmail ("Kompas", last day) and spec doc comments; if Szymon wrote about this plan, follow him.
+- [ ] **B0 (Opus, 25 min) Put back good Kraków travel data and stop the bot from writing broken data.** Files: `kompas/studia/data/db/pl/krakow/transport.json`,
+  `kompas/tools/transport.py`, `kompas/tests/run.mjs`. (a) `git show d7155ba:kompas/studia/data/db/pl/krakow/transport.json > kompas/studia/data/db/pl/krakow/transport.json`
+  (the 22 Dec file; check it parses and `asOf` is 2026-12-22). (b) In `transport.py` `load_feed`: if a feed has 0 active trips on the chosen Tuesday, try the next Tuesdays
+  (up to 4 weeks) and use the first day where **both** feeds have trips (same day for both). (c) Before writing: compare with the old file; if the number of campuses with
+  at least one bus line falls by more than half, or more than 2 campuses lose `fromRynek`, print why and `sys.exit(1)` without writing (the workflow then does not commit;
+  the failed run shows in Actions). (d) A test in `run.mjs`: "transport.json: at least half of the Kraków campuses list a bus line and every campus has `fromRynek`"
+  (the 22 Dec file passes; if one campus has no `fromRynek` there too, use "at most 2 without"). The night run cannot download the GTFS (network allow-list), so test (b)/(c)
+  on a tiny fake feed in the scratchpad, not in the repo. Check: `ui_text.py` **unchanged** (60 screens), `run.mjs` passes, `python3 -c "import ast;ast.parse(open('kompas/tools/transport.py').read())"`.
+  No `dataVersion` change (the data is the old one). Commit "Kompas Studia v5.3 B0: good Kraków travel data back, guard in transport.py".
+- [ ] **U1 (Opus, 25 min) Campus line once per group.** `studia/app.js` `offerHtml` and its callers (card detail, side panel, story "Kierunki"; the "W Krakowie" and city groups):
+  when two or more offers in the **same group** have the same `campus`, the campus line (address · stops · time · "Zaplanuj dojazd") shows under the first of them only;
+  the next ones get one short muted line "Ten sam adres co wyżej." New key `app.card.same_campus` (ua "Та сама адреса, що вище.", en "Same address as above.").
+  Groups with one offer per campus look as today. Export and compare are not touched. Check: persona A `wyniki`, first card, "W Krakowie": UKEN line once, then 2 × short line;
+  write the new `wyniki` height; `syntax.mjs` key parity; text diff shows only these lines. Commit "… U1: campus line once per group".
+- [ ] **U2 (Opus, 15 min) "Gdzie to jest": first 4 places, the rest folded.** `studia/app.js` near line 1715 (`#r-miejsca` card, `pins`): show the first 4 `pins` as today and the
+  rest in `<details class="small"><summary>Pokaż pozostałe miejsca ({n})</summary>…</details>` inside the same card (same `<li>` markup); the transport note stays at the end.
+  Print: the fold must print open (as other folds on `wyniki`; check `@media print`). New key `app.path.where_more` "Pokaż pozostałe miejsca ({n})"
+  (ua "Показати інші місця ({n})", en "Show other places ({n})"). Fewer than 5 pins: no fold. Check: persona A (10 pins → 4 + "(6)"), persona 21 (7 → 4 + "(3)"); `parent_print.py` passes.
+  Commit "… U2: fold the places list".
+- [ ] **U3 (Opus, 15 min) `sily`: the long list of other areas as a fold with chips.** `studia/app.js` `vForces` (~line 650): the 783-character paragraph ("Nie wszystko mieści się
+  w sześciu sektorach…") keeps its first sentence; the area names move into `<details class="small"><summary>Inne obszary, które też rosną ({n})</summary>` as a plain chip list
+  (same look as other chip lists, not buttons: nothing new to tap inside). New key `app.forces.more_areas` (ua "Інші галузі, які теж зростають ({n})",
+  en "Other areas that are growing too ({n})"). The closing lines under it stay. Check: `sily` at 375 px shorter (write the height; was 3 870 px), three looks + dark,
+  ua and en show the same fold. Commit "… U3: other areas as a fold".
+- [ ] **U4 (Opus, 10 min, only if time) `wyniki` on phones: the header hides on scroll down.** CSS + a small `scroll` listener (passive) in `studia/app.js`: on screens ≤ 600 px,
+  **only on `wyniki`**, `header.top` slides up when the kid scrolls down and comes back on scroll up or at the top; the `rmenu` then sits at `top: 0`. No text change.
+  Only if Szymon says "all screens" (question 2 below) also on the other screens. Check: 375 px, three looks + dark, scroll down/up on `wyniki`; `kompas` story header
+  (`sbar`) not touched; 1280 px unchanged; `ui_text.py` not affected. Commit "… U4: header hides on scroll (wyniki, phones)". If not done: keep it in U-A.
+- [ ] **SR (Opus, 15 min) Review and release 5.3.0.** All tests: `syntax`, `run`, `liceum`, `liceum_ui.py` (unchanged), `snapshot` (**unchanged**), `ui_text.py`
+  (**changed only on `0|7|21` × `wyniki`, `kompas`, `sily`; read the diff, then `--update`**), `i18n_leaks.py`, `i18n_export.mjs`, `parent_print.py`; radar unchanged.
+  Headless browser at 375 and 1280 px, calm / neon / pop and dark: persona A and persona A + Warszawa through `sily`, `kompas` (Kierunki panel), `wyniki` (first card,
+  "Gdzie to jest" fold, city filter still works with U1), `rodzic` (travel lines back); `?lang=ua` and `?lang=en` once for the 3 new keys. No console errors (blocked visit
+  counter is fine), no page wider than the screen. Write the new page heights (`wyniki`, `sily`) under "Done". Version 5.3.0 in the four places (search "5.2.0" in
+  `kompas/studia`); **no `dataVersion` change**. Spec doc "Tab 1": short "Kompas Studia v5.3.0" section. Tick, set the release table row v5.3 (both tables), update U-A
+  (remove what was done; add anything new), push (`git pull --rebase` first; keep both sides).
+
+**Open for Szymon (the coder takes the safest reading if no answer by 22:45):**
+(1) Put back the 22 Dec travel times (buses included) and block the bot from writing data with missing buses? Safest: **yes** (the new data is wrong, kids see "brak danych").
+(2) Header that hides on scroll down: only on `wyniki`, or on all screens? Safest: **only `wyniki`, and only if time is left**.
+(3) Next after v5.3: the rhythm says city (v5.4). Poznań part 2 stays hidden (only Kraków + Warszawa live); so Warszawa part 4 (AWF, SGH Zarządzanie, UW annex changes)
+    or Poznań part 2? Safest: **Warszawa part 4** (kids see it), unless the weekend review on 2 Jan sets v6.0 goals first.
