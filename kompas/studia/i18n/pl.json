@@ -599,6 +599,7 @@
  "app.path.next_steps": "Najbliższe kroki",
  "app.path.next_note": "Odhacz, co już zrobione. Zapisuje się tylko w tej karcie.",
  "app.path.where": "Gdzie to jest",
+ "app.path.where_more": "Pokaż pozostałe miejsca ({n})",
  "app.path.transport": "Przystanki, linie i czasy z oficjalnego rozkładu jazdy Krakowa (rozkład na {asof}): {method}. Przed wyjazdem sprawdź trasę.",
  "app.path.all_places": "Wszystkie miejsca w bazie ({n})",
  "app.path.germany_title": "Niemcy i dalej",

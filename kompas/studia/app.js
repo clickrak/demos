@@ -1719,7 +1719,11 @@ function vResults() {
     <div class="card trammap">${tramMapSvg(tramLines(r))}${tramLegend(tramLines(r))}</div>
 
     <h2 id="r-miejsca">${t('app.path.where')}</h2>
-    <div class="card"><ul class="places">${pins.map(p => `<li><b>${esc(p.c.name)}</b><br><span class="small">${esc(p.c.address)} · ${transit(p.c)} · ${commute(p.c)} · <a href="${routeUrl(p.c)}" target="_blank" rel="noopener">${t('app.common.route_plan')}</a></span></li>`).join('')}</ul>
+    <div class="card">${(() => { // v5.3 U2: first 4 places, the rest in a fold (prints open)
+      const li = p => `<li><b>${esc(p.c.name)}</b><br><span class="small">${esc(p.c.address)} · ${transit(p.c)} · ${commute(p.c)} · <a href="${routeUrl(p.c)}" target="_blank" rel="noopener">${t('app.common.route_plan')}</a></span></li>`;
+      if (pins.length < 5) return `<ul class="places">${pins.map(li).join('')}</ul>`;
+      return `<ul class="places">${pins.slice(0, 4).map(li).join('')}</ul><details class="small wheremore"><summary>${t('app.path.where_more', { n: pins.length - 4 })}</summary><ul class="places">${pins.slice(4).map(li).join('')}</ul></details>`;
+    })()}
       <p class="small muted">${data.transport ? t('app.results.transport', { asof: esc(data.transport.asOf), method: transportMethod() }) : t('app.results.no_times')}</p></div>
     <details class="card allplaces"><summary>${t('app.path.all_places', { n: homeCampuses().length })}</summary><ul class="places">${homeCampuses().sort((a, b) => a.name.localeCompare(b.name, 'pl')).map(c => `<li><b>${esc(c.name)}</b>${c.status === 'do sprawdzenia' ? ' <span class="badge warn">' + t('app.results.addr_check') + '</span>' : ''}<br><span class="small">${esc(c.address)} · ${transit(c)} · ${commute(c)} · <a href="${routeUrl(c)}" target="_blank" rel="noopener">${t('app.common.route_plan')}</a></span></li>`).join('')}</ul></details>
 

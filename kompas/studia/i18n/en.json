@@ -599,6 +599,7 @@
  "app.path.next_steps": "Next steps",
  "app.path.next_note": "Tick what you have already done. It is saved only in this browser tab.",
  "app.path.where": "Where it is",
+ "app.path.where_more": "Show other places ({n})",
  "app.path.transport": "Stops, lines and times from the official Kraków timetable (timetable as of {asof}): {method}. Check the route before you leave.",
  "app.path.all_places": "All places in the database ({n})",
  "app.path.germany_title": "Germany and beyond",
