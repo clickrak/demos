@@ -670,7 +670,8 @@ function vForces() {
           <p class="small muted">${esc(c.whyNeeded)}</p></div></div>`).join('')}
           <p class="small muted">${t('app.forces.match')}</p></div>` : ''}</div>`; }).join('')}</div>
     ${(() => { const inSector = new Set(data.scenarios.sectors.flatMap(x => x.cards)), rest = data.opportunities.filter(c => !inSector.has(c.id));
-      return rest.length ? `<p class="small">${t('app.forces.rest', { list: rest.map(c => `<b>${esc(c.name)}</b>`).join(' · ') })}</p>` : ''; })()}
+      // v5.3 U3: the long list of other areas sits in a fold, as plain chips (nothing to tap inside).
+      return rest.length ? `<p class="small">${t('app.forces.rest')}</p><details class="small morearea"><summary>${t('app.forces.more_areas', { n: rest.length })}</summary><div class="tags">${rest.map(c => `<span class="tag-s">${esc(c.name)}</span>`).join('')}</div></details>` : ''; })()}
     <p class="small muted">${esc(data.scenarios.shrinking)}</p>
     <p class="lead">${t('app.forces.closing')}</p>`;
 }
