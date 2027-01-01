@@ -906,8 +906,11 @@ function toggleStar(id) {
 // v4.3: the language of the classes of an offer abroad.
 const teachTxt = o => ({ de: t('app.offer.teach_de'), en: t('app.offer.teach_en') })[o.teachLang] || '';
 const pageLink = o => /^https?:\/\//.test(o.url || '') ? `<a class="plink" href="${esc(o.url)}" target="_blank" rel="noopener">${t('app.offer.page_link')}</a>` : '';
-function offerHtml(o, chk) {
+// v5.3 U1: `seen` (a Set, one per group) shows the campus line only under the first offer of a campus in that group.
+function offerHtml(o, chk, seen) {
   const c = campus(o.campus);
+  const again = seen && seen.has(o.campus);
+  if (seen) seen.add(o.campus);
   const route = routeUrl(c);
   return `<div class="offer">
     ${starBtn(o)}<b>${esc(o.name)}</b>${plName(o)}, ${esc(o.institution)}${pageLink(o) ? ' · ' + pageLink(o) : ''}<br>
@@ -918,7 +921,7 @@ function offerHtml(o, chk) {
     ${thresholdHtml(o)}
     ${ukrNote(o)}
     ${chk.fix ? `<div class="small fix">${t('app.offer.fix', { fix: esc(chk.fix) })}</div>` : ''}
-    <div class="small">${[`${esc(c.name)}${c.outside ? '' : `, ${esc(c.address)}`}`, transit(c), commute(c), `<a href="${route}" target="_blank" rel="noopener">${c.outside ? t('app.common.route_map') : t('app.common.route_plan')}</a>`].filter(Boolean).join(' · ')}</div>
+    ${again ? `<div class="small muted">${t('app.card.same_campus')}</div>` : `<div class="small">${[`${esc(c.name)}${c.outside ? '' : `, ${esc(c.address)}`}`, transit(c), commute(c), `<a href="${route}" target="_blank" rel="noopener">${c.outside ? t('app.common.route_map') : t('app.common.route_plan')}</a>`].filter(Boolean).join(' · ')}</div>`}
   </div>`;
 }
 
@@ -958,7 +961,8 @@ function cityViewChips() {
 }
 // v4.20 U5: a city group shows its first 2 offers (reachable first); the rest waits behind "+N więcej". Choosing one city opens it.
 function cityList(g) {
-  const all = g.list.map(o => offerHtml(o.offer, o.check));
+  const seen = g.seen || (g.seen = new Set());
+  const all = g.list.map(o => offerHtml(o.offer, o.check, seen));
   if (all.length <= 2) return all.join('');
   return all.slice(0, 2).join('') + `<details class="small citymore-d"${cityView === g.id ? ' open' : ''}><summary>${plural(all.length - 2, 'app.card.city_more', { city: esc(nm('place', g.city)) })}</summary>${all.slice(2).join('')}</details>`;
 }
@@ -977,6 +981,7 @@ function cardHtml(slot, c, open, scenario) {
   const abroad = c.offers.filter(o => offerCountry(o.offer, data)), home = c.offers.filter(o => isHomeOffer(o.offer, data));
   const reach = home.filter(o => o.check.reachable), blocked = home.filter(o => !o.check.reachable && !o.check.hidden), hidden = home.filter(o => o.check.hidden);
   const first = reach[0]?.offer;
+  const seenHome = new Set();
   const my = data.scenarios.scenarios.find(x => x.id === A.scenario);
   const need = my ? t('app.card.need_mine', { name: esc(my.name), value: esc(needText(k.robustness[my.id])), others: data.scenarios.scenarios.filter(x => x !== my).map(x => `${esc(x.name)}: ${esc(needText(k.robustness[x.id]))}`).join(' · ') })
     : data.scenarios.scenarios.map(x => `${esc(x.name)}: ${esc(needText(k.robustness[x.id]))}`).join(' · ');
@@ -995,10 +1000,10 @@ function cardHtml(slot, c, open, scenario) {
     <section class="grp"><h4>${t('app.card.future')}</h4><dl>
       <dt>${t('app.card.why')}</dt><dd>${esc(k.whyNeeded)}${force ? ` <span class="muted small">(${force.name.toLowerCase()})</span>` : ''}${demand}</dd>
       <dt>${t('app.card.need')}</dt><dd>${need}${k.robustnessNote ? ` <span class="muted small">${esc(k.robustnessNote)}</span>` : ''} <span class="muted small">${t('app.card.need_note')}</span></dd></dl></section>
-    <section class="grp" data-cvcity="${esc(homeId())}"><h4 class="cityh">${cityArt(homeCity())}${t('app.card.in_krakow')}</h4>${reach.map(o => offerHtml(o.offer, o.check)).join('')}${blocked.length ? `<p class="small muted">${t('app.card.blocked')}</p>${blocked.map(o => offerHtml(o.offer, o.check)).join('')}` : ''}${hidden.length ? `<details class="small"><summary>${t('app.card.private', { n: hidden.length })}</summary>${hidden.map(o => offerHtml(o.offer, o.check)).join('')}</details>` : ''}${!home.length ? '<span class="muted">' + t('app.card.no_study') + '</span>' : ''}</section>
-    ${cityGroups(c.offers).map(g => `<section class="grp citysec" data-citysec="${esc(g.id)}" data-cvcity="${esc(g.id)}"><h4 class="cityh">${cityArt(g.city)}${t('app.card.in_city', { city: nm('place', g.city) })}</h4>${fromHomeLine(g.id)}${cityList(g)}${g.hidden.length ? `<details class="small"><summary>${t('app.card.private', { n: g.hidden.length })}</summary>${g.hidden.map(o => offerHtml(o.offer, o.check)).join('')}</details>` : ''}</section>`).join('')}
+    <section class="grp" data-cvcity="${esc(homeId())}"><h4 class="cityh">${cityArt(homeCity())}${t('app.card.in_krakow')}</h4>${reach.map(o => offerHtml(o.offer, o.check, seenHome)).join('')}${blocked.length ? `<p class="small muted">${t('app.card.blocked')}</p>${blocked.map(o => offerHtml(o.offer, o.check, seenHome)).join('')}` : ''}${hidden.length ? `<details class="small"><summary>${t('app.card.private', { n: hidden.length })}</summary>${hidden.map(o => offerHtml(o.offer, o.check, seenHome)).join('')}</details>` : ''}${!home.length ? '<span class="muted">' + t('app.card.no_study') + '</span>' : ''}</section>
+    ${cityGroups(c.offers).map(g => `<section class="grp citysec" data-citysec="${esc(g.id)}" data-cvcity="${esc(g.id)}"><h4 class="cityh">${cityArt(g.city)}${t('app.card.in_city', { city: nm('place', g.city) })}</h4>${fromHomeLine(g.id)}${cityList(g)}${g.hidden.length ? `<details class="small"><summary>${t('app.card.private', { n: g.hidden.length })}</summary>${g.hidden.map(o => offerHtml(o.offer, o.check, g.seen)).join('')}</details>` : ''}</section>`).join('')}
     ${viewCities().length >= 2 ? `<p class="small muted cvnone" hidden>${t('app.cityview.none')}</p>` : ''}
-    ${abroad.length ? `<section class="grp"><h4>${t('app.card.abroad')}</h4>${abroad.map(o => offerHtml(o.offer, o.check)).join('')}</section>` : ''}
+    ${abroad.length ? `<section class="grp"><h4>${t('app.card.abroad')}</h4>${(() => { const seen = new Set(); return abroad.map(o => offerHtml(o.offer, o.check, seen)).join(''); })()}</section>` : ''}
     <section class="grp"><h4>${t('app.card.path')}</h4>${first ? `<ul>${pathSteps(first, campus(first.campus).name).map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
       <p><b>${t('app.card.experiment')}</b> ${esc(k.experiment)}</p></section>
     ${TEST ? `<p class="testv">fit ${c.fit.toFixed(1)} · int ${c.parts.interests.toFixed(2)} · styl ${c.parts.workStyle.toFixed(2)} · wart ${c.parts.values.toFixed(2)}</p>` : ''}`;

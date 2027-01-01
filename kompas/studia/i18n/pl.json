@@ -431,6 +431,7 @@
  "app.card.need": "Przyszła potrzeba",
  "app.card.need_note": "(ocena orientacyjna)",
  "app.card.in_krakow": "W Krakowie",
+ "app.card.same_campus": "Ten sam adres co wyżej.",
  "app.card.in_city": "W mieście: {city}",
  "app.card.city_more.one": "+{n} więcej w mieście: {city}",
  "app.card.city_more.few": "+{n} więcej w mieście: {city}",

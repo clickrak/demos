@@ -259,6 +259,7 @@
  "app.card.need": "Майбутня потреба",
  "app.card.need_note": "(орієнтовна оцінка)",
  "app.card.in_krakow": "У Кракові",
+ "app.card.same_campus": "Та сама адреса, що вище.",
  "app.card.in_city": "У місті: {city}",
  "app.card.city_more.one": "+{n} ще в місті: {city}",
  "app.card.city_more.few": "+{n} ще в місті: {city}",
