@@ -286,4 +286,13 @@ for (const a of data.questions.activities) ok(PICTO_IDS.act.includes(a.id), `act
 for (const q of data.questions.situations) ok(PICTO_IDS.sit.includes(q.id), `situation ${q.id} has a pictogram`);
 console.log(`\ndeclaration helper: persona B best extra subject ${hB.gains[0]?.subject}, stars basis ${hS.total} offers`);
 
+// v5.3 B0: the 1 Jan 2027 GTFS run lost every bus line on 28 of 34 campuses. Keep the Kraków travel data whole.
+{
+  const tr = j('../studia/data/db/pl/krakow/transport.json'), cs = Object.entries(tr.campuses);
+  const withBus = cs.filter(([, c]) => (c.stops || []).some(s => (s.bus || []).length)).length;
+  const noRynek = cs.filter(([, c]) => !c.fromRynek).map(([id]) => id);
+  ok(withBus * 2 >= cs.length, `transport.json: at least half of the Kraków campuses list a bus line (${withBus} of ${cs.length})`);
+  ok(noRynek.length === 0, `transport.json: every campus has fromRynek${noRynek.length ? ' (missing: ' + noRynek.join(', ') + ')' : ''}`);
+}
+
 process.exit(bad ? 1 : 0);

@@ -8,6 +8,9 @@ Runs in GitHub Actions (the app itself never calls anything outside):
      Rynek Główny (every stop within 600 m of the square, walking time
      counted, `fromRynek`) on a weekday morning, with at most one change.
 Writes kompas/studia/data/db/pl/krakow/transport.json.
+Service day: the next Tuesday on which both feeds have trips (up to 4 weeks ahead).
+Guard (v5.3): if the new data loses bus lines on more than half of the campuses, or more
+than 2 campuses lose the time from Rynek, it exits with 1 and writes nothing.
 
 Usage: python3 kompas/tools/transport.py
 """
@@ -27,6 +30,7 @@ WALK = 1.2 / 1.25          # m/s, with a detour factor
 TRANSFER_M, DEST_M, NEAR_M = 250, 700, 500
 RYNEK = (50.0617, 19.9373)  # Rynek Główny, OpenStreetMap (same point as RYNEK in studia/story.js)
 RYNEK_M = 600               # stops within this walk of the square count as a start
+MAX_WEEKS = 4               # how many Tuesdays to try when a feed has no trips
 
 
 def get(url, tries=3):
@@ -82,19 +86,51 @@ def secs(t):
     h, m, s = t.split(':'); return int(h) * 3600 + int(m) * 60 + int(s)
 
 
-def load_feed(name, prefix, mode):
+def open_feed(name):
     z = zipfile.ZipFile(io.BytesIO(get(GTFS_BASE + name)))
-    rd = lambda f: csv.DictReader(io.TextIOWrapper(z.open(f), encoding='utf-8-sig'))
+    return z
+
+
+def _rd(z, f):
+    return csv.DictReader(io.TextIOWrapper(z.open(f), encoding='utf-8-sig'))
+
+
+def active_services(z, d):
+    """Service ids that run on day d (a date), from calendar.txt and calendar_dates.txt."""
     files = set(z.namelist())
-    # Service day: the next Tuesday the feed covers.
-    cal = list(rd('calendar.txt')) if 'calendar.txt' in files else []
-    exc = list(rd('calendar_dates.txt')) if 'calendar_dates.txt' in files else []
-    d = date.today()
-    while d.weekday() != 1: d += timedelta(days=1)
-    ds = d.strftime('%Y%m%d')
-    active = {c['service_id'] for c in cal if c['tuesday'] == '1' and c['start_date'] <= ds <= c['end_date']}
+    cal = list(_rd(z, 'calendar.txt')) if 'calendar.txt' in files else []
+    exc = list(_rd(z, 'calendar_dates.txt')) if 'calendar_dates.txt' in files else []
+    ds, wd = d.strftime('%Y%m%d'), ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'][d.weekday()]
+    active = {c['service_id'] for c in cal if c[wd] == '1' and c['start_date'] <= ds <= c['end_date']}
     for e in exc:
         if e['date'] == ds: (active.add if e['exception_type'] == '1' else active.discard)(e['service_id'])
+    return active
+
+
+def count_trips(z, d):
+    active = active_services(z, d)
+    return sum(1 for t in _rd(z, 'trips.txt') if t['service_id'] in active)
+
+
+def tuesdays(start=None, weeks=MAX_WEEKS):
+    d = start or date.today()
+    while d.weekday() != 1: d += timedelta(days=1)
+    return [d + timedelta(weeks=i) for i in range(weeks)]
+
+
+def pick_day(zips, start=None):
+    """First Tuesday (this one or up to MAX_WEEKS - 1 later) on which every feed has trips.
+    Timetable changes (e.g. the new year) can leave a feed with no trips on the nearest Tuesday."""
+    for d in tuesdays(start):
+        counts = {n: count_trips(z, d) for n, z in zips.items()}
+        print('service day', d.isoformat(), counts)
+        if all(counts.values()): return d
+    raise SystemExit('no Tuesday in the next %d weeks has trips in every feed; transport.json not written' % MAX_WEEKS)
+
+
+def load_feed(z, name, prefix, mode, d):
+    rd = lambda f: _rd(z, f)
+    active = active_services(z, d)
     routes = {r['route_id']: (r.get('route_short_name') or r['route_id'], mode) for r in rd('routes.txt')}
     trips = {t['trip_id']: routes[t['route_id']] for t in rd('trips.txt') if t['service_id'] in active}
     stops = {prefix + s['stop_id']: (s['stop_name'], float(s['stop_lat']), float(s['stop_lon'])) for s in rd('stops.txt')}
@@ -108,6 +144,25 @@ def load_feed(name, prefix, mode):
         tr[tid] = (trips[tid[len(prefix):]], [(s, a, dp) for _, s, a, dp in rows])
     info = {'serviceDay': d.isoformat(), 'feed': name}
     return stops, tr, info
+
+
+def has_bus(c):
+    return any(s.get('bus') for s in c.get('stops', []))
+
+
+def guard(prev, out):
+    """Reasons not to write out (empty list = fine). Stops a broken feed from wiping good data
+    (1 Jan 2027: the bus feed had no trips on the chosen day and 28 of 34 campuses lost every bus line)."""
+    why = []
+    pc, oc = prev.get('campuses', {}), out.get('campuses', {})
+    if not pc: return why
+    pb, ob = sum(map(has_bus, pc.values())), sum(map(has_bus, oc.values()))
+    if ob * 2 < pb:
+        why.append(f'campuses with a bus line fell from {pb} to {ob} (more than half)')
+    lost = [k for k, v in pc.items() if v.get('fromRynek') and not (oc.get(k) or {}).get('fromRynek')]
+    if len(lost) > 2:
+        why.append(f'{len(lost)} campuses lost fromRynek: {", ".join(lost)}')
+    return why
 
 
 def main():
@@ -124,9 +179,11 @@ def main():
         print('geo', c['id'], c['lat'], c['lon'], c['how'])
 
     # 2. Timetables.
+    zips = {f: open_feed(f) for f in FEEDS}
+    d = pick_day(zips)
     stops, trips, infos = {}, {}, []
     for i, f in enumerate(FEEDS):
-        s, t, info = load_feed(f, f'{i}:', 'tram' if f.endswith('_T.zip') else 'bus')
+        s, t, info = load_feed(zips[f], f, f'{i}:', 'tram' if f.endswith('_T.zip') else 'bus', d)
         stops.update(s); trips.update(t); infos.append(info)
     print(len(stops), 'stops', len(trips), 'trips')
 
@@ -224,6 +281,10 @@ def main():
             'fromRynek': times_from('rynek')
         }
         print(c['id'], out['campuses'][c['id']]['fromHub'], out['campuses'][c['id']]['fromRynek'], ns[:1])
+    why = guard(prev, out)
+    if why:
+        print('NOT writing transport.json, the new data looks broken:', *why, sep='\n  ', file=sys.stderr)
+        sys.exit(1)
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1))
 
 
