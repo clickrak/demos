@@ -5859,6 +5859,8 @@ do not touch `core/export.js`. No scoring change, no data change except B0, no n
   or more than 2 campuses lose `fromRynek` (on the 1 Jan file it says "campuses with a bus line fell from 28 to 0"). Checked on fake feeds in the scratchpad (late bus feed,
   removed days, dead feed). New `run.mjs` test (fails on the 1 Jan file, passes on the 22 Dec one). **Note:** the push changes `transport.py`, so the "Kompas transport data"
   Action runs once; with good feeds it commits newer times (normal bot work), with broken feeds it fails and writes nothing. Look at that run.
+  **It ran at 21:58 (run 53205877530):** the bus feed now has trips on 5 Jan (tram 2 753, bus 9 464), so it wrote good new data (commit 2874945, `asOf` 2027-01-05:
+  28 of 34 campuses with buses, all have `fromRynek`, 16 Rynek times moved by 1–5 min). `ui_text.py` diff read: only travel lines on `kompas`, `wyniki`, `rodzic` → `--update`.
 - U1: `offerHtml(o, chk, seen)`; one `Set` per group (home group incl. blocked and private fold, each city group incl. its fold, abroad). Persona A: 2 × "Ten sam adres co wyżej.".
   Side panel and quick offer unchanged. The story "Kierunki" text did not change for the 3 test kids (no repeated campus there).
 - U2: `.wheremore` fold after 4 places (persona A "(6)", with Warszawa "(9)", persona V "(3)"); print opens all folds (`doExport('print')`), `parent_print.py` passes.
