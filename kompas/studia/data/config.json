@@ -32,7 +32,7 @@
  "situationWeight": 0.3,
  "languageBoost": 3,
  "languageBoostCap": 6,
- "appVersion": "5.2.0",
+ "appVersion": "5.3.0",
  "dataVersion": "2026-12-31",
  "pointRules": {
   "agh": {

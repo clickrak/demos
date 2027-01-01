@@ -1,4 +1,4 @@
-// Kompas Studia v5.2.0. Screens, navigation, results, export.
+// Kompas Studia v5.3.0. Screens, navigation, results, export.
 import { scoreAll, offerRegion, cityName, studyCities, isHomeOffer, provenStrengths, pathSteps, planFocus, planItems, WHERE, isWhere, proofText, declarationHelp, compareIds, subjectFit, ukraineInResults, estimatePoints, pointOffers, pointSubjects, offerCountry } from '../core/scoring.js';
 import { buildMarkdown, fileName, parseSaved, payLabel, needText, fromHomeText, hm } from '../core/export.js';
 import { icon, scenArt, FORCE_ICON } from './icons.js';
@@ -54,7 +54,18 @@ async function load() {
   applyTheme(); applySkin();
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
   window.addEventListener('hashchange', render);
+  window.addEventListener('scroll', hideTopOnScroll, { passive: true });
   render();
+}
+// v5.3 U4: on phones (≤ 600 px) and only on `wyniki`, the header slides up while the kid scrolls down and comes back on scroll up or near the top.
+let lastY = 0;
+function hideTopOnScroll() {
+  const y = window.scrollY, root = document.documentElement;
+  const on = current().id === 'wyniki' && matchMedia('(max-width: 600px)').matches && y > 80;
+  if (!on) root.classList.remove('hidetop');
+  else if (y > lastY + 6) root.classList.add('hidetop');
+  else if (y < lastY - 6) root.classList.remove('hidetop');
+  lastY = y;
 }
 
 // Answers stay in memory only (no browser storage); the downloaded .md file is the saved copy.
@@ -218,6 +229,7 @@ function current() {
 
 function render() {
   const s = current();
+  document.documentElement.classList.remove('hidetop');
   document.querySelectorAll('.chapters [data-ch]').forEach(el => { el.classList.toggle('on', el.dataset.ch === s.ch); el.setAttribute('aria-current', el.dataset.ch === s.ch ? 'step' : 'false'); });
   const i = screens.indexOf(s);
   furthest = Math.max(furthest, i);

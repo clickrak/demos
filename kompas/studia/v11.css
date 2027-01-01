@@ -352,3 +352,9 @@ html[data-skin="pop"] .sec-more { border-color: #111; }
 .citymore { display: grid; gap: 12px; margin-top: 28px; }
 .citymore .pcard { margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
 .citymore .pcard p { margin: 0; }
+/* v5.3 U4: header hides on scroll down on `wyniki` (phones only; the class is set only there). */
+@media (max-width: 600px) {
+  html.hidetop .top { transform: translateY(-100%); }
+  html.hidetop .rmenu { top: 0; }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: no-preference) { .top { transition: transform .2s ease-out; } .rmenu { transition: top .2s ease-out; } }
