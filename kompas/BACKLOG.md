@@ -1518,6 +1518,10 @@ calendar note for the 3 cities under "Moje uczelnie". V3-b skipped: the "no cour
 - **Weekend review 26 Dec 2026: PROPOSAL, NOT YET AGREED.** Sent to Szymon at review time (4.18.0); no answer yet. The 18/19 Dec goals stay
   active: planners keep the 19 Dec release order (next: v4.19 Wrocław, v4.20 choosing between cities, v4.21 travel from Kraków, then v5.0).
   Do not plan the proposed v4.22 or move items until Szymon answers. Details: "v5.0 main improvements: weekend review 26 Dec 2026".
+- **Weekend review 2 Jan 2027: v6.0 PROPOSAL, NOT YET AGREED.** Sent to Szymon at review time (5.3.0, next major v6.0); no answer yet. The 18/19 Dec goals
+  stay active (more cities, with usability and graphics in between; city switch of 30 Dec: only Kraków + Warszawa live). Planners keep the rhythm and may take
+  releases from the proposal **only where they already fit those goals** (Warszawa part 4 = city; shorter `wyniki` = usability); do not switch a city on, add
+  private Warszawa offers or start München until Szymon says so. Details: "v6.0 main improvements: weekend review 2 Jan 2027".
 - **Planner 1 Jan 2027, evening:** 5.2.0 pushed. No mail about Kompas in the last 2 days, no spec-doc comments, no UJ results in `kompas/tools/`, no R04 pictures.
   `ui_text.py` fails: the quarterly GTFS bot (c364917, 1 Jan) wrote Kraków travel data with the buses missing on 28 of 34 campuses (UKEN now "brak danych").
   Rhythm city, city, usability → **v5.3 = Usability 3** (see "v5.3 tasks" at the end of Part 3): B0 good travel data back + a guard in `transport.py`, campus line once
@@ -1653,6 +1657,36 @@ calendar note for the 3 cities under "Moje uczelnie". V3-b skipped: the "no cour
     nearest stops). Also in the compare table, "Kraków" map section and export.
 
 **For v4.0 (set by Szymon 24 Nov 2026):** exact thresholds (item 5, SD5 UJ and UJ CM), GUS 2024 pay (item 6 and ST5), the points estimate (item 8).
+
+#### v6.0 main improvements: weekend review 2 Jan 2027 (PROPOSAL, NOT YET AGREED)
+
+> **Proposal only.** Sent to Szymon on 2 Jan 2027 (in the review session, with a phone notification); no answer yet. Until he answers, the 18/19 Dec
+> goals stay the active plan (see Major goals). No priorities are set for him.
+
+State at review: `appVersion` 5.3.0 (next major v6.0); v4.19–v5.3 all pushed (`origin/main` e566fdc). Offers per city (radar): **Kraków 154 on 42 of 42 cards**
+(13 private, 12 `check`); **Warszawa 33 on 34 cards** (public only, 1 `check`); **Katowice i okolice 33 on 25 cards** (10 private, 12 `check`); **Wrocław 11 on 12 cards**;
+**Poznań 11 on 11 cards**. Live for kids (city switch 5.1.1): Kraków + Warszawa only. Train times from Kraków: Katowice i okolice, Warszawa (not Wrocław, Poznań).
+Usability: v5.3 fixed the broken Kraków bus data (bot guard) and shortened `wyniki` (13 790 px at 375 px, ~19 phone screens) and `sily`; open U-A: first option card
+on `wyniki` is the biggest block, `kompas` story ~31 screens, footer still "grudzień 2026". Graphics: city drawings (v4.17) live; Graphics 2 waits for the R04 brief.
+No UJ results in `kompas/tools/` (UJ thresholds stay parked). No spec-doc comments.
+
+1. Warszawa part 4: AWF (sport, turystyka), SGH Zarządzanie, UW annex changes (25.11, 9.12.2026), the last 8 empty Warszawa cards. Data · M · Opus
+2. Private universities in Warszawa (Koźmiński, SWPS, Vistula, Łazarski). Data · M · Sonnet + Opus (needs his yes)
+3. Katowice i okolice on for kids: clear its 12 `check` offers (2027/28 pages), then `"live": true`. Data · S · Opus (needs his yes)
+4. Shorter `wyniki` on phones: compact first option card (goal under 12 phone screens). UI · M · Opus
+5. Shorter `kompas` story on phones (~31 screens today). UI · M · Opus
+6. Graphics 2 without Gemini: a simple line map of Poland with the 5 cities and train times from Kraków (`zasieg`, compare). Graphics · M · Opus
+7. Travel: usual train time for Warszawa, Wrocław time, S3 times from 17 Feb 2027; then local times inside Warszawa (Centralna → campus). Functionality · M · Opus
+8. Before the 7 Feb 2027 declaration: Aleks test round with Warszawa (taps fits / does not fit), fix what he finds. UI · S · Opus (needs Aleks)
+9. Poznań part 2 + Wrocław part 2 (hidden until switched on). Data · L · Sonnet + Opus
+10. Small fixes: footer date, 2027/28 pages for the 12 Kraków `check` offers. Data · S · Sonnet
+
+**Proposed split.** This week (3–9 Jan): 8 → 1 → 4 → 3 (only with his yes). Next week (10–16 Jan): 2 (with his yes), 6, 7, 5, then 9 and 10.
+**Proposed v6.0:** "Warszawa complete, shorter phone screens, Aleks test before 7 Feb".
+
+**Questions sent to Szymon (2 Jan):** (1) top items; (2) what to drop; (3) is the split fine; (4) München round 2 yes/no; (5) private universities in Warszawa
+yes/no (Katowice private done in v4.14); (6) travel times outside Kraków: train from Kraków only / also local / stop; (7) which cities kids should see
+(Kraków + Warszawa only, or also Katowice / Wrocław / Poznań); (8) is the proposed v6.0 right.
 
 #### v5.0 main improvements: weekend review 26 Dec 2026 (PROPOSAL, NOT YET AGREED)
 
@@ -1848,6 +1882,7 @@ fits the focus, take the first "next week" item that does.
 | **v5.1** | Cities 6: Poznań part 1 (first step toward v6.0; planned 30 Dec 2026, 21:50, before the weekend review sets v6.0 goals) | Poznań switched on; 12–15 public offers (UAM, PP, UMP, UEP, UPP) for the cards kids pick most; "Poznań" chip with the Ratusz drawing (see "v5.1 tasks") | Opus + web-fetch helpers (Sonnet only for the ua batch if needed) | **done 30 Dec 2026 (5.1.0)**: Poznań on, 11 public offers on 11 cards (UAM 4, PP 1, UMP 5, UEP 1), 8 campuses, 20 sources; Poznań chip on `dlugosc`; moved: UAM Pedagogika/Historia sztuki, PP Architektura/Logistyka/Inż. biomedyczna, UPP (see "v5.1 tasks") |
 | **v5.2** | Cities 7: Warszawa part 3 (planned 31 Dec 2026, 21:50; Warszawa is live, Szymon 30 Dec: only Kraków and Warszawa for users) | 10–12 public offers for Warszawa cards with no offer yet (ukraina, nauka, atom, dane-medyczne, handel, sport, turystyka, logistyka, cyber, sluzby) from UW, AWF, PW, SGH, WUM; UW 2027/28 rules (resolution 278) for the 11 UW `check` offers (see "v5.2 tasks") | Opus + web-fetch helpers (Sonnet only for the ua batch if needed) | **done 31 Dec 2026 (5.2.0)**: 8 new public Warszawa offers (UW 5, PW 2, WUM 1) on 8 empty cards (Warszawa 33 offers on 34 cards); 11 UW offers `check` → `sourced` from annex 1 to resolution 278; 4 campuses, 13 sources; moved: AWF (sport, turystyka), SGH Zarządzanie, UW annex changes of 25.11/9.12.2026 |
 | **v5.3** | Usability 3: broken Kraków travel data + shorter results on phones (planned 1 Jan 2027, 21:50) | Put back the 22 Dec `transport.json` (the 1 Jan bot lost buses on 28 of 34 campuses) + guard in `transport.py` + test; campus line once per group; "Gdzie to jest" first 4 places + fold; `sily` other areas as a fold; header hides on scroll on `wyniki` (only if time) (see "v5.3 tasks") | Opus | **done 1 Jan 2027 (5.3.0)**: 22 Dec travel data back (buses on 28 of 34 campuses again), `transport.py` tries up to 4 Tuesdays and refuses broken data, new `run.mjs` test; all of U1–U4 done; `wyniki` 14 900 → 13 790 px, `sily` 3 870 → 3 570 px (persona A, 375 px); nothing moved |
+| v5.4–v6.0 (proposal, not yet agreed) | Weekend review 2 Jan 2027 | This week: Aleks test before 7 Feb → Warszawa part 4 → shorter `wyniki` → Katowice on (only with his yes); next week: private Warszawa (with his yes), map of Poland, travel times, shorter story, Poznań/Wrocław part 2, small fixes (see "v6.0 main improvements: weekend review 2 Jan 2027") | Opus (+ Sonnet for data) | proposal, not yet agreed |
 | v6.0 (later) | Poznań, Graphics 2, private Warszawa/Wrocław, München round 2 (only with Szymon's yes); from v4.21: Wrocław train time, usual time for Warszawa, other operators for Katowice, S3 times from 17 Feb 2027 | see "v5.0 main improvements: weekend review 19 Dec 2026" | — | later |
 | parked (was v4.12, v4.11, v4.10, v4.9, v4.8, v4.7, v4.6, v4.5, v4.3) | Major, part 4: UJ thresholds (5) | UJ and UJ CM 2026 thresholds (SD5); UJ in the estimate if the UJ formula is readable. Needs the official UJ results saved in `kompas/tools/` | Opus + Sonnet | split from v4.1 on 6 Dec 2026; renumbered v4.2 → v4.3 the same night (Plan B) (UJ pages do not open for the night runs); renumbered v4.11 → v4.12 on 18 Dec 2026; **parked 18 Dec 2026** (Szymon: cities, usability, graphics first): slotted next only when the UJ results are in `kompas/tools/` |
 
@@ -4442,6 +4477,7 @@ Poznań, Graphics 2 and München round 2 move to v6.0; travel times from Kraków
 | v5.1 | Cities 6: Poznań part 1 | Poznań switched on; 12–15 public offers (UAM, PP, UMP, UEP, UPP); rest of Poznań in a later city release | Opus + web-fetch helpers; **done 30 Dec 2026 (5.1.0)**: Poznań on, 11 public offers on 11 cards (UAM 4, PP 1, UMP 5, UEP 1); rest of Poznań moved to v6.0 |
 | v5.2 | Cities 7: Warszawa part 3 | 10–12 public offers for empty Warszawa cards + UW 2027/28 rules for the 11 UW `check` offers; built live (Warszawa is on) | Opus + web-fetch helpers; **done 31 Dec 2026 (5.2.0)**: 8 offers (UW 5, PW 2, WUM 1), 11 UW offers sourced; AWF and SGH moved |
 | v5.3 | Usability 3 | Kraków travel data fix (bot lost buses) + guard; shorter `wyniki` (campus line once per group, places fold) and `sily` (fold); header hides on scroll on `wyniki` if time | Opus; **done 1 Jan 2027 (5.3.0)**: all tasks, nothing moved |
+| v5.4–v6.0 (proposal, not yet agreed) | Weekend review 2 Jan 2027 | This week: Aleks test before 7 Feb → Warszawa part 4 → shorter `wyniki` → Katowice on (only with his yes); next week: private Warszawa (with his yes), map of Poland, travel times, shorter story, Poznań/Wrocław part 2, small fixes | Opus (+ Sonnet for data); see "v6.0 main improvements: weekend review 2 Jan 2027" |
 | v6.0 (later) | Poznań, Graphics 2, private Warszawa/Wrocław, München round 2 (only with Szymon's yes); from v4.21: Wrocław train time, usual time for Warszawa, other operators for Katowice, S3 times from 17 Feb 2027 | see "v5.0 main improvements: weekend review 19 Dec 2026" | — |
 
 #### v4.11 tasks (Cities 1: foundation + Katowice part 1; planned 18 Dec 2026, 22:15; Katowice instead of Warszawa at 22:10)
